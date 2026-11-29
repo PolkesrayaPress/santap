@@ -2,7 +2,7 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 95 dari 95 uji otomatis lulus (versi 6.0.3).**
+**Ringkasan: 97 dari 97 uji otomatis lulus (versi 6.0.5).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
@@ -13,7 +13,8 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Pembuka | Pertama kali dibuka: halaman pembuka tampil | Lulus |
 | Pembuka | Setelah memilih, langsung ke Hari ini dan tercatat sudah dilihat | Lulus |
 | Pembuka | Pembukaan berikutnya dari alamat utama tetap menampilkan pembuka | Lulus |
-| Pembuka | Tautan langsung ke halaman tertentu tidak melewati pembuka | Lulus |
+| Pembuka | Dibuka dari alamat #kelas: pembuka tetap tampil dan tombol kedua mengantar ke Kelas | Lulus |
+| Pembuka | Tombol Lanjut ke halaman terakhir membuka Kelas | Lulus |
 | Audit-1 | Mulyasari L LILA 28 = 65,63 kg | Lulus |
 | Audit-1 | Gibson tidak boleh dipakai sebagai angka utama | Lulus |
 | Audit-1 | IMT tanpa celah (25,05 dan 30) | Lulus |
@@ -94,6 +95,7 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Aksesibilitas | Semua tombol yang terlihat setinggi minimal 44 px | Lulus |
 | Aksesibilitas | Semua isian punya label | Lulus |
 | P2 | Service worker aktif dan cache terisi | Lulus |
+| P2 | Saat luring halaman pembuka tetap tampil | Lulus |
 | P2 | Aplikasi terbuka saat luring | Lulus |
 | P2 | Penanda Luring tampil | Lulus |
 | P2 | Huruf tetap termuat saat luring | Lulus |

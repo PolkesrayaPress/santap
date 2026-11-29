@@ -2,7 +2,7 @@
 import hashlib, json, re, pathlib
 R = pathlib.Path(__file__).parent
 S, D = R / 'src', R.parent  # hasil langsung ke akar repo
-VER = '6.0.3'
+VER = '6.0.5'
 BAB = [
  ('ukur', 'Satu', 'Ukur tubuh', 'Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri. Setiap hasil menampilkan status formula dan ketidakpastiannya.'),
  ('tekstur', 'Dua', 'Rencana tekstur', 'Salin rencana dari tenaga kesehatan: cara makan, tekstur makanan, kekentalan minuman, batas garam, dan target minum. Aplikasi tidak menentukan level.'),

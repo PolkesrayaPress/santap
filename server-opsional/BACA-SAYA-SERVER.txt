@@ -1,4 +1,4 @@
-SANTAP 6.0.3 - Panduan pasang server opsional di hosting (cPanel)
+SANTAP 6.0.5 - Panduan pasang server opsional di hosting (cPanel)
 
 Server opsional hanya dibutuhkan untuk BACA FOTO OTOMATIS dan TANYA OTOMATIS.
 Tanpa server, semua fitur lain tetap jalan, termasuk mode "AI Anda sendiri".
@@ -13,15 +13,15 @@ LETAK FOLDER (PENTING)
   Folder api harus berada DI SAMPING index.html, sehingga alamatnya:
     https://situs-anda/api/label.php
     https://situs-anda/api/chat.php
-  Paket santap-hosting-php-v6.0.3.zip sudah tersusun begitu.
+  Paket santap-hosting-php-v6.0.5.zip sudah tersusun begitu.
   Bila memakai repo GitHub, salin folder server-opsional/api ke samping index.html.
 
 LANGKAH PASANG
 1. cPanel > File Manager > buka folder tempat SANTAP berada (folder yang berisi index.html).
-   Unggah santap-hosting-php-v6.0.3.zip ke folder itu, lalu Extract. Bila ditanya, pilih timpa (overwrite).
+   Unggah santap-hosting-php-v6.0.5.zip ke folder itu, lalu Extract. Bila ditanya, pilih timpa (overwrite).
    Isi zip langsung berupa index.html, sw.js, dan seterusnya (tanpa folder pembungkus),
    jadi file lama langsung tertimpa. config.php milik Anda tidak ikut tertimpa karena tidak ada di zip.
-   Cek: buka situs, gulir ke paling bawah, pastikan tertulis versi 6.0.3.
+   Cek: buka situs, gulir ke paling bawah, pastikan tertulis versi 6.0.5.
 
 MEMPERBARUI VERSI
   Ulangi langkah 1 dengan zip versi baru. File .htaccess di paket membuat index.html dan sw.js
