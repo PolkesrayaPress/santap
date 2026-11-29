@@ -3,7 +3,7 @@
  "short_name": "SANTAP",
  "description": "Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke. Buku rawat digital untuk pengasuh penyintas stroke di rumah.",
  "lang": "id",
- "start_url": "./#hari",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#F6F3EE",

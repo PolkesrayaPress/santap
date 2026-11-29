@@ -2,7 +2,7 @@
 import hashlib, json, re, pathlib
 R = pathlib.Path(__file__).parent
 S, D = R / 'src', R.parent  # hasil langsung ke akar repo
-VER = '6.0.2'
+VER = '6.0.3'
 BAB = [
  ('ukur', 'Satu', 'Ukur tubuh', 'Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri. Setiap hasil menampilkan status formula dan ketidakpastiannya.'),
  ('tekstur', 'Dua', 'Rencana tekstur', 'Salin rencana dari tenaga kesehatan: cara makan, tekstur makanan, kekentalan minuman, batas garam, dan target minum. Aplikasi tidak menentukan level.'),
@@ -39,7 +39,7 @@ assets = ['./', 'index.html', 'manifest.webmanifest'] + sorted('fonts/' + p.name
 h = hashlib.sha256(html.encode()).hexdigest()[:10]
 (D / 'manifest.webmanifest').write_text(json.dumps({
  'name': 'SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke', 'short_name': 'SANTAP', 'description': 'Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke. Buku rawat digital untuk pengasuh penyintas stroke di rumah.',
- 'lang': 'id', 'start_url': './#hari', 'scope': './', 'display': 'standalone', 'background_color': '#F6F3EE', 'theme_color': '#0B3B40',
+ 'lang': 'id', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#F6F3EE', 'theme_color': '#0B3B40',
  'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1))
 sw = f"""/* SANTAP service worker {VER}. Menyimpan aplikasi agar bisa dibuka tanpa internet. Tidak pernah menyimpan api/ atau data pengguna. */
 const CACHE='santap-{VER}-{h}';
@@ -48,7 +48,7 @@ self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.ad
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('santap-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
 self.addEventListener('message',e=>{{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()}});
 self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||u.pathname.includes('/api/'))return;
- if(r.mode==='navigate'){{e.respondWith(caches.match('index.html').then(m=>m||fetch(r)));return}}
+ if(r.mode==='navigate'){{e.respondWith(Promise.race([fetch(r,{{cache:'no-store'}}).then(x=>{{if(!x.ok)throw 0;return x}}),new Promise((_,j)=>setTimeout(j,4000))]).catch(()=>caches.match('index.html').then(m=>m||fetch(r))));return}}
  e.respondWith(caches.match(r,{{ignoreSearch:true}}).then(m=>m||fetch(r)))}});
 """
 (D / 'sw.js').write_text(sw)

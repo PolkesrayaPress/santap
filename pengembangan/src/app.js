@@ -1,7 +1,7 @@
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.0.2';
+const VER='6.0.3';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
@@ -523,5 +523,5 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 onChange(calcAll);onChange(showLv);onChange(renderHarian);onChange(renderProds);onChange(renderLabel);onChange(renderClass);onChange(renderVisits);onChange(()=>{if(!$('menu').hidden)renderPlan()});onChange(()=>{if(!$('kontrol').hidden)summary()});onChange(renderToday);
 setInterval(()=>{const t=iso(new Date());if(t!==today){today=t;changed()}else if(!$('hari').hidden)renderToday()},60000);
 loadRxForm();rebuildUkur();renderPlan();changed();summary();
-const h0=location.hash.slice(1);go(!store.get('welcomed',false)&&(!h0||h0==='hari')?'mulai':h0);
+const h0=location.hash.slice(1);go(!h0?'mulai':h0);
 window.__santap={MODS,TB,BB,REG,usable,imt,kemenkes,asiapas,nutriLevel,findTerms,validateRx,makeICS,weightStats,summary,sosCheck,cleanLabel,validImport,vkWeeks,get rx(){return rx},get est(){return est},VER};

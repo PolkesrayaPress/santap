@@ -2,17 +2,18 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 94 dari 94 uji otomatis lulus (versi 6.0.2).**
+**Ringkasan: 95 dari 95 uji otomatis lulus (versi 6.0.3).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
-Uji tambahan di luar skrip: server opsional dijalankan dengan PHP 8 bawaan dan penyedia `mock`. Hasil: permintaan GET dijawab 405 (deteksi server berjalan), POST tanpa kode akses dijawab 401, POST dengan kode benar dijawab 200, dan dari peramban kotak "Baca foto otomatis" serta "Tanya otomatis" muncul dan berfungsi setelah kode diisi di halaman Data saya.
+Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dibuka ulang dengan internet, dan tanpa internet versi tersimpan tetap terbuka (diuji dengan mengubah index.html di server lokal). Selain itu, server opsional dijalankan dengan PHP 8 bawaan dan penyedia `mock`. Hasil: permintaan GET dijawab 405 (deteksi server berjalan), POST tanpa kode akses dijawab 401, POST dengan kode benar dijawab 200, dan dari peramban kotak "Baca foto otomatis" serta "Tanya otomatis" muncul dan berfungsi setelah kode diisi di halaman Data saya.
 
 | Modul | Uji | Hasil |
 |---|---|---|
 | Pembuka | Pertama kali dibuka: halaman pembuka tampil | Lulus |
 | Pembuka | Setelah memilih, langsung ke Hari ini dan tercatat sudah dilihat | Lulus |
-| Pembuka | Pembukaan berikutnya langsung ke Hari ini | Lulus |
+| Pembuka | Pembukaan berikutnya dari alamat utama tetap menampilkan pembuka | Lulus |
+| Pembuka | Tautan langsung ke halaman tertentu tidak melewati pembuka | Lulus |
 | Audit-1 | Mulyasari L LILA 28 = 65,63 kg | Lulus |
 | Audit-1 | Gibson tidak boleh dipakai sebagai angka utama | Lulus |
 | Audit-1 | IMT tanpa celah (25,05 dan 30) | Lulus |
