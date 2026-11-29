@@ -61,7 +61,7 @@ Petunjuk lengkap, termasuk kode akses dan OpenRouter: `server-opsional/BACA-SAYA
 
 | File | Isi |
 |---|---|
-| `TESTING.md` | Hasil 89 uji otomatis dan daftar yang belum diuji |
+| `TESTING.md` | Hasil 93 uji otomatis dan daftar yang belum diuji |
 | `UJI-PENGGUNA.md` | Lembar uji dengan pengasuh sungguhan (Gerbang 4) |
 | `docs/AUDIT-v6.md` | Status setiap temuan audit v5.4: ditutup atau masih terbuka |
 | `design-system/MASTER.md` | Palet, token, tipografi, kontras, dan tata letak |

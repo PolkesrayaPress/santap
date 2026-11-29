@@ -2,7 +2,7 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 89 dari 89 uji otomatis lulus.**
+**Ringkasan: 94 dari 94 uji otomatis lulus (versi 6.0.2).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
@@ -10,94 +10,99 @@ Uji tambahan di luar skrip: server opsional dijalankan dengan PHP 8 bawaan dan p
 
 | Modul | Uji | Hasil |
 |---|---|---|
-| Audit 1 Antropometri | Mulyasari L LILA 28 = 65,63 kg | Lulus |
-| Audit 1 Antropometri | Gibson tidak boleh dipakai sebagai angka utama | Lulus |
-| Audit 1 Antropometri | IMT tanpa celah (25,05 dan 30) | Lulus |
-| Audit 1 Antropometri | Formula belum diverifikasi tersembunyi tanpa mode peneliti | Lulus |
-| Audit 1 Antropometri | Angka utama BB = Mulyasari, bukan rata-rata | Lulus |
-| Audit 1 Antropometri | Ketidakpastian SEE tampil | Lulus |
-| Audit 1 Antropometri | Mode peneliti: Gibson hanya pembanding | Lulus |
-| Audit 1 Antropometri | Formula TB belum diverifikasi: tidak ada angka utama, IMT tidak dihitung | Lulus |
-| Audit 1 Antropometri | IMT dihitung dari formula yang boleh dipakai | Lulus |
-| Audit 1 Antropometri | LILA dalam mm ditolak dengan pesan | Lulus |
-| P1 Buku Harian | Simpan BB perkiraan ke catatan berat ditandai perkiraan | Lulus |
-| P1 Buku Harian | Minum: tambah 3, batal 1 = 2 gelas | Lulus |
-| P1 Buku Harian | Hari ini menampilkan target dari Bab 2 | Lulus |
-| P1 Buku Harian | Catat sisa makan pagi dari Hari ini | Lulus |
-| P1 Buku Harian | Ubah (batal) sisa makan | Lulus |
-| P1 Buku Harian | Perawatan mulut pagi tercatat | Lulus |
-| P1 Buku Harian | Berat di luar batas ditolak | Lulus |
-| P1 Buku Harian | Perubahan berat hanya dari timbang (minus 1 kg, perkiraan diabaikan) | Lulus |
-| P1 Buku Harian | Grafik berat tampil dengan dua jenis titik | Lulus |
-| P1 Buku Harian | Perawatan mulut siang dari Bab 5 | Lulus |
-| Audit 2 IDDSI dan NPO | Status awal: level dimatikan | Lulus |
-| Audit 2 IDDSI dan NPO | Tanpa penetap dan tanggal: tidak tersimpan sebagai "dicatat" | Lulus |
-| Audit 2 IDDSI dan NPO | Pesan galat tampil | Lulus |
-| Audit 2 IDDSI dan NPO | Tanggal masa depan ditolak | Lulus |
-| Audit 2 IDDSI dan NPO | Rencana dicatat dengan penetap dan tanggal | Lulus |
-| Audit 2 IDDSI dan NPO | Kalimat obat mengikuti dokter atau apoteker | Lulus |
-| Audit 2 IDDSI dan NPO | Target minum di luar batas ditolak | Lulus |
-| Audit 2 IDDSI dan NPO | Hari ini menandai "perlu konfirmasi" | Lulus |
-| Audit 2 IDDSI dan NPO | NPO mematikan pilihan level | Lulus |
-| Audit 2 IDDSI dan NPO | NPO: Hari ini menyembunyikan minum dan tombol makan | Lulus |
-| Audit 2 IDDSI dan NPO | NPO: perawatan mulut tetap ada | Lulus |
-| Audit 2 IDDSI dan NPO | NPO: menu dimatikan | Lulus |
-| Audit 2 IDDSI dan NPO | Kembali ke lewat mulut tersimpan | Lulus |
-| P5 Kontrol | Jadwal tanpa tanggal ditolak | Lulus |
-| P5 Kontrol | Jadwal kontrol tersimpan dengan pertanyaan | Lulus |
-| P5 Kontrol | File kalender .ics valid | Lulus |
-| P5 Kontrol | Ringkasan memuat rencana, minum, mulut, berat, kontrol | Lulus |
-| P5 Kontrol | Ringkasan tanpa em-dash | Lulus |
-| P5 Kontrol | Hari ini menampilkan kontrol berikutnya | Lulus |
-| P3 Vitamin K | Vitamin K tersembunyi tanpa warfarin | Lulus |
-| P3 Vitamin K | Vitamin K muncul bila warfarin dicentang | Lulus |
-| P3 Vitamin K | Porsi tersimpan, nilai di luar batas ditolak | Lulus |
-| P3 Vitamin K | Tidak ada saran dosis | Lulus |
-| P6 Menu | Persetujuan wajib nama ahli gizi | Lulus |
-| P6 Menu | Ide masuk daftar disetujui dengan nama dan tanggal | Lulus |
-| P6 Menu | Ide beda level tidak bisa disetujui | Lulus |
-| P6 Menu | Rencana mingguan hanya dari menu disetujui | Lulus |
-| P6 Menu | Pilihan rencana tersimpan | Lulus |
-| P6 Menu | Tidak ada angka gizi di ide hidangan | Lulus |
-| Bab 4 Cek label | Pantangan pasien terdeteksi | Lulus |
-| Bab 4 Cek label | Persen batas natrium dihitung | Lulus |
-| Bab 4 Cek label | Alergen gluten dan susu terdeteksi | Lulus |
-| Bab 4 Cek label | JSON AI: angka negatif dibuang, simpan terkunci sampai dicocokkan | Lulus |
-| Bab 4 Cek label | Setelah dicocokkan, simpan aktif | Lulus |
-| P7 Kelas | Kuis benar menandai materi selesai | Lulus |
-| P7 Kelas | Umpan balik tetap tampil setelah dirender ulang | Lulus |
-| P7 Kelas | Kuis salah tidak menandai selesai, kunci jawaban ditampilkan | Lulus |
-| P4 Cek diri pengasuh | Cek diri memberi saran tanpa skor | Lulus |
-| P4 Cek diri pengasuh | Jawaban cek diri tidak disimpan | Lulus |
-| Bab 7 Tanya | Kata darurat langsung diarahkan ke IGD tanpa AI | Lulus |
-| Bab 7 Tanya | Salin untuk AI saya memuat aturan NutriBestie dan pertanyaan | Lulus |
-| Bab 7 Tanya | Tanpa server, kotak tanya otomatis tersembunyi | Lulus |
-| Audit 4 Privasi dan data | Cadangan berisi data, tanpa kode akses | Lulus |
-| Audit 4 Privasi dan data | File cadangan tidak valid ditolak | Lulus |
-| Audit 4 Privasi dan data | Hapus perlu dua kali tekan | Lulus |
-| Audit 4 Privasi dan data | Hapus semua data berhasil | Lulus |
-| Audit 4 Privasi dan data | Pulihkan cadangan mengembalikan data | Lulus |
-| Audit 4 Privasi dan data | Tidak ada permintaan ke host luar (termasuk Google Fonts) | Lulus |
+| Pembuka | Pertama kali dibuka: halaman pembuka tampil | Lulus |
+| Pembuka | Setelah memilih, langsung ke Hari ini dan tercatat sudah dilihat | Lulus |
+| Pembuka | Pembukaan berikutnya langsung ke Hari ini | Lulus |
+| Audit-1 | Mulyasari L LILA 28 = 65,63 kg | Lulus |
+| Audit-1 | Gibson tidak boleh dipakai sebagai angka utama | Lulus |
+| Audit-1 | IMT tanpa celah (25,05 dan 30) | Lulus |
+| Audit-1 | Formula belum diverifikasi tersembunyi tanpa mode peneliti | Lulus |
+| Audit-1 | Angka utama BB = Mulyasari, bukan rata-rata | Lulus |
+| Audit-1 | Ketidakpastian SEE tampil | Lulus |
+| Audit-1 | Mode peneliti: Gibson hanya pembanding | Lulus |
+| Audit-1 | Formula TB belum diverifikasi: tidak ada angka utama, IMT tidak dihitung | Lulus |
+| Audit-1 | IMT dihitung dari formula yang boleh dipakai | Lulus |
+| Audit-1 | LILA dalam mm ditolak dengan pesan | Lulus |
+| P1 | Simpan BB perkiraan ke catatan berat ditandai perkiraan | Lulus |
+| Audit-2 | Status awal: level dimatikan | Lulus |
+| Audit-2 | Tanpa penetap dan tanggal: tidak tersimpan sebagai "dicatat" | Lulus |
+| Audit-2 | Pesan galat tampil | Lulus |
+| Audit-2 | Tanggal masa depan ditolak | Lulus |
+| Audit-2 | Rencana dicatat dengan penetap dan tanggal | Lulus |
+| Audit-2 | Kalimat obat mengikuti dokter atau apoteker | Lulus |
+| Audit-2 | Target minum di luar batas ditolak | Lulus |
+| Audit-2 | Hari ini menandai "perlu konfirmasi" | Lulus |
+| P1 | Minum: tambah 3, batal 1 = 2 gelas | Lulus |
+| P1 | Hari ini menampilkan target dari Bab 2 | Lulus |
+| P1 | Catat sisa makan pagi dari Hari ini | Lulus |
+| P1 | Ubah (batal) sisa makan | Lulus |
+| P1 | Perawatan mulut pagi tercatat | Lulus |
+| P1 | Berat di luar batas ditolak | Lulus |
+| P1 | Perubahan berat hanya dari timbang (minus 1 kg, perkiraan diabaikan) | Lulus |
+| P1 | Grafik berat tampil dengan dua jenis titik | Lulus |
+| P1 | Perawatan mulut siang dari Bab 5 | Lulus |
+| P5 | Jadwal tanpa tanggal ditolak | Lulus |
+| P5 | Jadwal kontrol tersimpan dengan pertanyaan | Lulus |
+| P5 | File kalender .ics valid | Lulus |
+| P5 | Ringkasan memuat rencana, minum, mulut, berat, kontrol | Lulus |
+| P5 | Ringkasan tanpa em-dash | Lulus |
+| P5 | Hari ini menampilkan kontrol berikutnya | Lulus |
+| P3 | Vitamin K tersembunyi tanpa warfarin | Lulus |
+| P3 | Vitamin K muncul bila warfarin dicentang | Lulus |
+| P3 | Porsi tersimpan, nilai di luar batas ditolak | Lulus |
+| P3 | Tidak ada saran dosis | Lulus |
+| P6 | Persetujuan wajib nama ahli gizi | Lulus |
+| P6 | Ide masuk daftar disetujui dengan nama dan tanggal | Lulus |
+| P6 | Ide beda level tidak bisa disetujui | Lulus |
+| P6 | Rencana mingguan hanya dari menu disetujui | Lulus |
+| P6 | Pilihan rencana tersimpan | Lulus |
+| P6 | Tidak ada angka gizi di ide hidangan | Lulus |
+| Bab4 | Pantangan pasien terdeteksi | Lulus |
+| Bab4 | Persen batas natrium dihitung | Lulus |
+| Bab4 | Alergen gluten dan susu terdeteksi | Lulus |
+| Bab4 | JSON AI: angka negatif dibuang, simpan terkunci sampai dicocokkan | Lulus |
+| Bab4 | Setelah dicocokkan, simpan aktif | Lulus |
+| P7 | Setiap materi kelas berisi minimal 10 soal | Lulus |
+| P7 | Kuis 8 dari 10 benar menandai materi selesai | Lulus |
+| P7 | Umpan balik tetap tampil setelah dirender ulang | Lulus |
+| P7 | Kuis 7 dari 10 benar tidak menandai selesai, kunci jawaban ditampilkan | Lulus |
+| P4 | Cek diri memberi saran tanpa skor | Lulus |
+| P4 | Jawaban cek diri tidak disimpan | Lulus |
+| Bab7 | Kata darurat langsung diarahkan ke IGD tanpa AI | Lulus |
+| Bab7 | Salin untuk AI saya memuat aturan NutriBestie dan pertanyaan | Lulus |
+| Bab7 | Tanpa server, kotak tanya otomatis tersembunyi | Lulus |
+| Audit-4 | Cadangan berisi data, tanpa kode akses | Lulus |
+| Audit-4 | File cadangan tidak valid ditolak | Lulus |
+| Audit-4 | Hapus perlu dua kali tekan | Lulus |
+| Audit-4 | Hapus semua data berhasil | Lulus |
+| Audit-4 | Pulihkan cadangan mengembalikan data | Lulus |
+| Audit-4 | Tidak ada permintaan ke host luar (termasuk Google Fonts) | Lulus |
+| Audit-2 | NPO mematikan pilihan level | Lulus |
+| Audit-2 | NPO: Hari ini menyembunyikan minum dan tombol makan | Lulus |
+| Audit-2 | NPO: perawatan mulut tetap ada | Lulus |
+| Audit-2 | NPO: menu dimatikan | Lulus |
+| Audit-2 | Kembali ke lewat mulut tersimpan | Lulus |
 | Layout | Tab bab tampil di halaman bab | Lulus |
 | Layout | Tab bab tersembunyi di halaman informasi | Lulus |
+| Panduan | Panduan memuat daftar isi, 16 bagian, dan istilah | Lulus |
 | Layout | Tautan ke subbagian membuka halaman induknya | Lulus |
 | Layout | Tautan Cek diri membuka Bab 6 | Lulus |
 | Layout | HP 390: tidak ada geser ke samping | Lulus |
 | Layout | Tombol Darurat menampilkan SeGeRa Ke RS | Lulus |
 | Layout | HP 390: semua halaman tanpa geser ke samping | Lulus |
-| Layout | Desktop: tab bawah tersembunyi | Lulus |
-| Layout | Desktop: tab bab di kanan seperti buku | Lulus |
-| Panduan | Panduan memuat daftar isi, 16 bagian, dan istilah | Lulus |
 | Aksesibilitas | Semua tombol yang terlihat setinggi minimal 44 px | Lulus |
 | Aksesibilitas | Semua isian punya label | Lulus |
-| P2 Luring (PWA) | Service worker aktif dan cache terisi | Lulus |
-| P2 Luring (PWA) | Aplikasi terbuka saat luring | Lulus |
-| P2 Luring (PWA) | Penanda Luring tampil | Lulus |
-| P2 Luring (PWA) | Huruf tetap termuat saat luring | Lulus |
-| P2 Luring (PWA) | Mencatat tetap bisa saat luring | Lulus |
-| P2 Luring (PWA) | Manifest lengkap (nama, ikon 192 dan 512, standalone) | Lulus |
+| P2 | Service worker aktif dan cache terisi | Lulus |
+| P2 | Aplikasi terbuka saat luring | Lulus |
+| P2 | Penanda Luring tampil | Lulus |
+| P2 | Huruf tetap termuat saat luring | Lulus |
+| P2 | Mencatat tetap bisa saat luring | Lulus |
+| P2 | Manifest lengkap (nama, ikon 192 dan 512, standalone) | Lulus |
+| Layout | Desktop: tab bawah tersembunyi | Lulus |
+| Tema | Mode gelap: tujuh kartu bab berwarna dan teksnya terbaca | Lulus |
 | Tema | Mode gelap mengikuti sistem | Lulus |
 | Tema | Gerak dikurangi: animasi dimatikan | Lulus |
+| Layout | Desktop: tab bab di kanan seperti buku | Lulus |
 | Umum | Tidak ada galat JavaScript | Lulus |
 
 ## Yang belum diuji

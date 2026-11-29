@@ -1,5 +1,5 @@
-/* SANTAP service worker 6.0. Menyimpan aplikasi agar bisa dibuka tanpa internet. Tidak pernah menyimpan api/ atau data pengguna. */
-const CACHE='santap-6.0-b131763830';
+/* SANTAP service worker 6.0.2. Menyimpan aplikasi agar bisa dibuka tanpa internet. Tidak pernah menyimpan api/ atau data pengguna. */
+const CACHE='santap-6.0.2-e6060597f9';
 const ASSETS=["./", "index.html", "manifest.webmanifest", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/fraunces-latin-600-normal.woff2", "fonts/fraunces-latin-700-normal.woff2", "icons/logo.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('santap-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

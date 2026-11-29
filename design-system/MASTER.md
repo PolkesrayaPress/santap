@@ -5,6 +5,9 @@ Dipilih karena cocok untuk aplikasi kesehatan (teal dan mint menenangkan), teras
 
 ## 0. Tata letak v6: Buku Rawat + Hari ini
 
+- **Logo (6.0.1):** piring dilihat dari atas (lingkaran krem dan abu), garis denyut teal di dalam piring, daun mint di tepi kanan atas, di atas kotak teal sudut membulat. Tagline resmi: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke.
+- **Tautan navigasi** di kaki halaman dan kartu Hari ini berupa tombol berikon (`.fbtn`, `.lbtn`), tanpa garis bawah. Tautan di tengah kalimat tetap bergaris bawah agar terbedakan dari teks biasa.
+
 - **Hari ini** adalah pusat kegiatan harian (kartu minum, urutan makan dan perawatan mulut, pengingat timbang). Desktop: kolom utama + kolom samping 340 px.
 - **Tujuh bab bernomor** (1 Ukur sampai 7 Tanya) dengan angka bab besar Fraunces, kertas bergaris (`--paper`, `--rule`), dan tab pembatas berwarna `.t1` sampai `.t7`. HP: tab bab mendatar di atas, dapat digeser. Desktop (900 px ke atas): tab bab di sisi kanan seperti pembatas buku.
 - **Tab bawah HP** (lima item, tombol kamera bulat di tengah) hanya di bawah 900 px. Header desktop memuat Hari ini, Buku rawat, Kontrol, Panduan, Keamanan.

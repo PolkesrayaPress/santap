@@ -49,7 +49,7 @@ p{margin:0 0 .8em}a{color:var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--butter-50);text-decoration:none;margin-right:auto}
 .brand svg{width:40px;height:40px;flex:none}
 .brand b{font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:700;line-height:1;display:block}
-.brand small{display:block;font-size:13px;opacity:.88;margin-top:3px}
+.brand small{display:block;font-size:13px;opacity:.88;margin-top:3px;line-height:1.25}
 .topnav{display:flex;gap:2px}
 .topnav a,.iconbtn{color:var(--butter-50);text-decoration:none;font-size:16px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font-family:inherit;cursor:pointer}
 .topnav a:hover,.iconbtn:hover{background:#ffffff1f}
@@ -58,8 +58,8 @@ p{margin:0 0 .8em}a{color:var(--ink)}
 .sosbtn{background:var(--sos);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 16px;font:700 16px "Atkinson Hyperlegible",sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .sosbtn svg{width:18px;height:18px}
 .net{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--yolk-300);color:var(--teal-900);font-weight:700}
-@media(max-width:899px){.topnav,.top .themeLbl{display:none}.brand small{font-size:12px}}
-@media(max-width:380px){.brand small{display:none}}
+@media(max-width:899px){.topnav,.top .themeLbl{display:none}.top .brand small{font-size:11px;max-width:160px}}
+@media(max-width:360px){.top .brand small{display:none}}
 #sosPanel{background:var(--sos);color:#fff}
 #sosPanel .wrap{padding-block:14px}
 #sosPanel h2{color:#fff;font-size:22px;margin-bottom:6px}
@@ -79,7 +79,9 @@ body[data-kind=bab] .babnav{display:flex}
 .babnav a{flex:none;display:flex;align-items:center;gap:6px;padding:10px 14px 12px;border-radius:14px 14px 0 0;color:var(--teal-900);text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
 .babnav a b{font-family:Fraunces,serif;font-size:17px}
 .babnav a[aria-current=page]{background:var(--paper);color:var(--acc-ink);box-shadow:inset 0 3px 0 var(--teal-700)}
-.t1{background:var(--mint-200)}.t2{background:var(--yolk-300)}.t3{background:var(--stone-100)}.t4{background:var(--yolk-200)}.t5{background:var(--mint-100)}.t6{background:#F3E3D3}.t7{background:#E5EFC9}
+.t1,.mod.t1{background:var(--mint-200)}.t2,.mod.t2{background:var(--yolk-300)}.t3,.mod.t3{background:var(--stone-100)}.t4,.mod.t4{background:var(--yolk-200)}.t5,.mod.t5{background:var(--mint-100)}.t6,.mod.t6{background:#F3E3D3}.t7,.mod.t7{background:#E5EFC9}
+.mod[class*=" t"]{border-color:transparent;color:#0B3B40}.mod[class*=" t"] h3,.mod[class*=" t"] .eyebrow{color:#0B3B40}
+a.mod{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}a.mod:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px #062A2F}
 .paper{background:var(--paper);border-radius:0 0 26px 26px;padding:clamp(16px,3vw,36px);background-image:repeating-linear-gradient(var(--paper) 0 39px,var(--rule) 39px 40px)}
 body:not([data-kind=bab]) .paper{background:transparent;background-image:none;padding:0;border-radius:0;box-shadow:none}
 @media(min-width:900px){
@@ -184,6 +186,26 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
 .tabbar a.cam svg{width:30px;height:30px}
 body{padding-bottom:96px}
 @media(min-width:900px){.tabbar{display:none}body{padding-bottom:0}}
+/* Halaman pembuka (hanya saat pertama dibuka) */
+body[data-kind=welcome] .tabbar{display:none}body[data-kind=welcome]{padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:32px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;max-height:300px}}
+.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.hero .lead{font-size:19px;max-width:54ch}
+.art{background:var(--teal-700);border-radius:40px 40px 40px 8px;overflow:hidden;aspect-ratio:5/4}
+.art svg{width:100%;height:100%;display:block}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;counter-increment:s}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--yolk-300);color:var(--teal-900);font:700 21px Fraunces,serif;display:grid;place-items:center}
+.never{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0}
+.never li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--mint-200);border-radius:12px;padding:12px 14px}
+.beat{stroke-dasharray:520;stroke-dashoffset:520;animation:beat 3.6s linear infinite}
+@keyframes beat{0%{stroke-dashoffset:520}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-520}}
+.steam{animation:steam 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom;opacity:0}
+.steam.s2{animation-delay:1.1s}.steam.s3{animation-delay:2.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.sun{animation:sun 8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes sun{to{transform:translateY(-10px)}}
 /* Kelas */
 .mod{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .quiz fieldset{background:var(--bg)}
@@ -203,13 +225,20 @@ body{padding-bottom:96px}
 footer{background:var(--teal-900);color:var(--butter-50);border-top:3px solid var(--yolk-300)}
 footer .wrap{padding-block:32px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
 @media(max-width:820px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
-footer a{color:var(--butter-50)}footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}
+footer a{color:var(--butter-50)}footer ul{list-style:none;padding:0;margin:0}
+.flinks{display:grid;gap:8px}
+.fbtn{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border-radius:12px;background:#ffffff0f;border:1px solid #ffffff26;color:var(--butter-50);text-decoration:none;font-weight:700;transition:background .15s,border-color .15s}
+.fbtn:hover{background:#9FECDA26;border-color:var(--mint-200)}
+.fbtn svg{width:20px;height:20px;flex:none;color:var(--mint-200)}
+.lbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;margin:6px 6px 0 0;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--acc-ink);text-decoration:none;font-weight:700;font-size:15px}
+.lbtn:hover{border-color:var(--acc-ink)}
+.lbtn svg{width:18px;height:18px;flex:none}
 footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 .pulse{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 1.4s .2s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .pop{animation:pop .35s var(--ease)}
 @keyframes pop{50%{transform:scale(1.12)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pulse{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pulse,.beat{stroke-dashoffset:0}.steam{opacity:.7}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
 @media print{.top,#sosPanel,.bar,footer,.tabbar,.babnav,.noprint,.btn,.babfoot{display:none!important}body{background:#fff;color:#000;padding:0;font-size:12pt}.paper{background:#fff!important;box-shadow:none;padding:0}.card{border:1px solid #999;break-inside:avoid}.book{padding:0}}
 
@@ -225,12 +254,26 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <symbol id="i-buku" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h5"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-ukur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3 8.7 2.7a1 1 0 0 0-1.4 0L2.7 7.3a1 1 0 0 0 0 1.4l12.6 12.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="m7.5 10.5 2-2M10.5 13.5l2-2M13.5 16.5l2-2"/></symbol>
+<symbol id="i-tekstur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 21h8M12 3v4M8 5v2M16 5v2"/></symbol>
+<symbol id="i-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></symbol>
+<symbol id="i-kelas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-panduan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-formula" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-riwayat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-kal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+<symbol id="i-grafik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-arah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </defs></svg>
 <header class="top">
 <div class="wrap">
 <a class="brand" href="#hari" aria-label="SANTAP, ke halaman Hari ini">
-<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="47" cy="17" r="8" fill="#F7E280"/><path d="M12 31h40a20 20 0 0 1-40 0z" fill="#FEF9C7"/><path d="M25 53h14" stroke="#FEF9C7" stroke-width="4" stroke-linecap="round"/><path class="pulse" d="M8 31h12l4-9 6 17 5-13 3 5h18" fill="none" stroke="#9FECDA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span><b>SANTAP</b><small>Buku Rawat Pascastroke</small></span>
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="31" cy="34" r="22" fill="#FEF9C7"/><circle cx="31" cy="34" r="15.5" fill="#EDE9E5"/><path class="pulse" d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="#046670" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 6c7 0 11 4.5 11 11-7 0-11-4.5-11-11z" fill="#9FECDA"/><path d="M46.5 6.5l6 6" stroke="#046670" stroke-width="1.6" stroke-linecap="round"/></svg>
+<span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span>
 </a>
 <nav class="topnav" aria-label="Menu utama">
 <a href="#hari">Hari ini</a>
@@ -267,6 +310,49 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <a href="#tanya" class="t7"><b>7</b> Tanya</a>
 </nav>
 <main id="isi" tabindex="-1"><div class="paper">
+<section id="mulai" data-title="Selamat datang" data-kind="welcome" hidden>
+<div class="hero">
+<div>
+<p class="eyebrow">Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</p>
+<h1>Pulih dimulai dari piring.</h1>
+<p class="lead">SANTAP adalah buku rawat di HP untuk keluarga yang merawat penyintas stroke di rumah. Catat minum, makan, dan perawatan mulut setiap hari, lalu bawa ringkasannya saat kontrol.</p>
+<ol class="steps">
+<li><span><b>Salin rencana</b> dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam, pantangan.</span></li>
+<li><span><b>Catat setiap hari</b> di halaman Hari ini. Cukup ketuk, tidak perlu mengetik.</span></li>
+<li><span><b>Bawa ringkasan</b> saat kontrol agar rencana bisa dievaluasi.</span></li>
+</ol>
+<div class="btns"><a class="btn" href="#tekstur" data-welcome>Mulai: isi rencana dari tenaga kesehatan</a><a class="btn ghost" href="#hari" data-welcome>Langsung ke Hari ini</a></div>
+<p class="small" style="margin-top:12px"><a href="#panduan" data-welcome>Baca panduan lengkap</a> &middot; Halaman ini hanya muncul sekali. Bisa dibuka lagi dari Buku rawat.</p>
+</div>
+<div class="art" role="img" aria-label="Ilustrasi mangkuk hangat dengan garis denyut jantung melintas di atasnya">
+<svg viewBox="0 0 500 400" aria-hidden="true">
+<rect width="500" height="400" fill="#046670"/>
+<circle class="sun" cx="370" cy="112" r="66" fill="#F7E280"/>
+<circle class="sun" cx="370" cy="112" r="40" fill="#FEF9C7"/>
+<path d="M0 250 C70 210 120 230 180 200 S300 190 360 214 S460 200 500 226 V400 H0z" fill="#9FECDA" opacity=".55"/>
+<path d="M0 290 C90 258 170 284 260 256 S420 250 500 272 V400 H0z" fill="#0B3B40"/>
+<g transform="translate(250 300)">
+<path class="steam" d="M-40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
+<path class="steam s2" d="M0 -92c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
+<path class="steam s3" d="M40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="0" cy="-58" rx="118" ry="16" fill="#F7E280"/>
+<path d="M-118 -58h236a118 92 0 0 1-236 0z" fill="#FEF9C7"/>
+<path d="M-112 -30h224a118 92 0 0 1-224 0z" fill="#EDE9E5"/>
+<rect x="-40" y="30" width="80" height="12" rx="6" fill="#FEF9C7"/>
+</g>
+<path class="beat" d="M0 238h120l18-34 26 70 22-52 14 20h80l16-40 24 62 18-30h162" fill="none" stroke="#F7E280" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</div>
+<h2>Yang perlu Anda tahu</h2>
+<ul class="never">
+<li><b>Tidak menentukan tekstur atau kekentalan.</b> Itu wewenang tenaga kesehatan yang menilai kemampuan menelan.</li>
+<li><b>Data tetap di HP Anda.</b> Tidak ada akun, tidak dikirim ke pengembang.</li>
+<li><b>Bisa tanpa internet</b> setelah dipasang di layar utama HP.</li>
+<li><b>Bukan pengganti IGD.</b> Tanda stroke mendadak: tekan tombol merah Darurat, lalu segera ke rumah sakit atau 119.</li>
+</ul>
+</section>
+
 <section id="hari" data-title="Hari ini" data-kind="today">
 <div class="pagehead"><p class="eyebrow" id="tDate">Hari ini</p><h1>Hari ini</h1>
 <div class="chips" id="tPlan" aria-live="polite"></div></div>
@@ -306,11 +392,12 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <a class="mod t3" href="#menu" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 3</span><h3>Menu</h3><span>Daftar menu yang disetujui ahli gizi dan rencana makan seminggu.</span></a>
 <a class="mod t4" href="#label" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 4</span><h3>Cek label</h3><span>Periksa garam, gula, alergen, dan bahan tambahan sebelum memberi makanan kemasan.</span></a>
 <a class="mod t5" href="#harian" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 5</span><h3>Catatan harian</h3><span>Minum, sisa makan, perawatan mulut, berat badan, dan vitamin K.</span></a>
-<a class="mod t6" href="#kelas" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi singkat dengan kuis, ditambah cek diri untuk pengasuh.</span></a>
+<a class="mod t6" href="#kelas" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.</span></a>
 <a class="mod t7" href="#tanya" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 7</span><h3>Tanya NutriBestie</h3><span>Tanya jawab seputar label pangan.</span></a>
 </div>
 <h2 style="margin-top:28px">Lampiran</h2>
 <ul class="toc">
+<li><a href="#mulai">Halaman pembuka</a></li>
 <li><a href="#kontrol">Jadwal kontrol dan ringkasan</a></li>
 <li><a href="#data">Data saya: cadangan dan hapus</a></li>
 <li><a href="#formula">Status formula ukur tubuh</a></li>
@@ -524,7 +611,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 </section>
 
 <section id="kelas" data-bab data-title="Bab 6 Kelas pengasuh" hidden>
-<div class="babhead"><span class="num" aria-hidden="true">06</span><div><p class="eyebrow">Bab Enam</p><h1>Kelas pengasuh</h1></div><p class="intro">Enam materi singkat dengan kuis, ditambah cek diri untuk pengasuh.</p></div>
+<div class="babhead"><span class="num" aria-hidden="true">06</span><div><p class="eyebrow">Bab Enam</p><h1>Kelas pengasuh</h1></div><p class="intro">Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.</p></div>
 <div class="note"><span class="pill warn">Materi draf</span> Materi kelas disusun dari pedoman dan penelitian yang dirujuk di halaman Tentang, dan <b>masih perlu ditinjau tenaga kesehatan</b> sebelum dipakai sebagai bahan resmi.</div>
 <div class="card"><h2>Kemajuan belajar</h2><div class="bars" id="clsBar"></div><p class="small" id="clsSum"></p></div>
 <div id="clsMods"></div>
@@ -797,8 +884,8 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <h2 id="pd-b6">10. Bab 6 Kelas pengasuh dan cek diri</h2>
 <ol class="howto">
 <li>Ada 6 materi singkat: tanda stroke, posisi makan, tekstur IDDSI, tanda tersedak, perawatan mulut, serta cukup minum dan membaca label.</li>
-<li>Ketuk judul materi untuk membuka. Baca, lalu jawab kuis singkat di bawahnya dan tekan <b>Periksa jawaban</b>.</li>
-<li>Bila semua jawaban benar, materi ditandai <span class="pill">Selesai</span>. Bila belum, baca lagi lalu coba ulang.</li>
+<li>Ketuk judul materi untuk membuka. Baca, lalu jawab 10 soal di bawahnya dan tekan <b>Periksa jawaban</b>.</li>
+<li>Bila minimal 8 dari 10 jawaban benar, materi ditandai <span class="pill">Selesai</span>. Bila belum, baca lagi lalu coba ulang.</li>
 <li><b>Cek diri pengasuh:</b> lima pertanyaan tentang keadaan Anda sendiri. Pilih jawaban, lalu tekan <b>Lihat saran</b>. Ini bukan tes, tidak ada skor, dan jawaban tidak disimpan.</li>
 <li>Butuh teman bicara? Hubungi <b>Healing119</b>: telepon 119 lalu tekan 8, atau buka healing119.id.</li>
 </ol>
@@ -970,6 +1057,8 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <section id="riwayat" data-title="Riwayat versi" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
 <div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>6.0.2</b></td><td>Materi Kelas pengasuh diperdalam: tiap materi kini memiliki beberapa subbagian (apa, mengapa, langkah, yang jangan dilakukan) dan 10 soal. Materi dinyatakan selesai bila minimal 8 dari 10 jawaban benar. Posisi jawaban benar disebar agar tidak bisa ditebak.</td></tr>
+<tr><td><b>6.0.1</b></td><td>Halaman pembuka yang muncul sekali saat aplikasi pertama dibuka, lalu langsung ke Hari ini. Perbaikan kartu bab di halaman Buku rawat yang kosong pada mode gelap. Logo baru berbentuk piring dengan garis denyut dan daun. Tagline kembali ke kepanjangan SANTAP. Tautan di kaki halaman dan kartu Hari ini menjadi tombol berikon.</td></tr>
 <tr><td><b>6.0</b></td><td>Tata letak baru Buku Rawat + Hari ini: tujuh bab bernomor, tab pembatas, tab bawah di HP. Fitur baru: catatan minum, perawatan mulut, dan berat badan (timbang dibedakan dari perkiraan); mode luring dan pasang di HP; jadwal kontrol dengan file kalender; pengingat vitamin K untuk pengguna warfarin; cek diri pengasuh; rencana menu mingguan dari menu yang disetujui; kelas pengasuh dengan kuis. Perbaikan keselamatan: formula belum diverifikasi tidak lagi dirata-ratakan atau menjadi angka utama; status rencana IDDSI wajib dengan nama penetap dan tanggal; pilihan tidak boleh lewat mulut; kalimat obat cair diperbaiki; huruf disimpan sendiri tanpa Google; cadangan dan pemulihan data; kode akses server opsional. Panduan ditulis ulang untuk orang awam.</td></tr>
 <tr><td><b>5.4</b></td><td>Nama aplikasi menjadi SANTAP (Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke).</td></tr>
 <tr><td><b>5.3</b></td><td>Sistem desain dari palet Visme #50 "Lively Yet Soothing": token tiga lapis, judul Fraunces, logo diperbarui.</td></tr>
@@ -986,12 +1075,12 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 </div></main>
 </div>
 <footer><div class="wrap">
-<div><a class="brand" href="#hari" style="margin-bottom:12px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="47" cy="17" r="8" fill="#F7E280"/><path d="M12 31h40a20 20 0 0 1-40 0z" fill="#FEF9C7"/><path d="M25 53h14" stroke="#FEF9C7" stroke-width="4" stroke-linecap="round"/><path d="M8 31h12l4-9 6 17 5-13 3 5h18" fill="none" stroke="#9FECDA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span></a>
+<div><a class="brand" href="#hari" style="margin-bottom:12px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="31" cy="34" r="22" fill="#FEF9C7"/><circle cx="31" cy="34" r="15.5" fill="#EDE9E5"/><path d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="#046670" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 6c7 0 11 4.5 11 11-7 0-11-4.5-11-11z" fill="#9FECDA"/><path d="M46.5 6.5l6 6" stroke="#046670" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span></a>
 <p><b>Penafian.</b> SANTAP adalah alat bantu pengasuh. Hasilnya bukan diagnosis, terapi, atau pengganti penilaian tenaga kesehatan. Untuk tanda stroke mendadak, segera ke IGD atau hubungi 119.</p>
 <p><b>Dikembangkan oleh:</b><br>Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)<br>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)<br>Poltekkes Kemenkes Palangka Raya</p>
 <p>Tekstur dan cairan mengacu pada kerangka IDDSI.</p></div>
-<div><h3>Buku rawat</h3><ul><li><a href="#ukur">1 Ukur tubuh</a></li><li><a href="#tekstur">2 Rencana tekstur</a></li><li><a href="#menu">3 Menu</a></li><li><a href="#label">4 Cek label</a></li><li><a href="#harian">5 Catatan harian</a></li><li><a href="#kelas">6 Kelas pengasuh</a></li><li><a href="#tanya">7 Tanya NutriBestie</a></li></ul></div>
-<div><h3>Informasi</h3><ul><li><a href="#panduan">Panduan</a></li><li><a href="#keamanan">Keamanan dan Privasi</a></li><li><a href="#data">Data saya</a></li><li><a href="#formula">Status formula</a></li><li><a href="#riwayat">Riwayat versi</a></li><li><a href="#tentang">Tentang</a></li></ul><p style="margin-top:14px">Versi 6.0 &middot; 2026</p></div>
+<div><h3>Buku rawat</h3><ul class="flinks"><li><a class="fbtn" href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>1 Ukur tubuh</a></li><li><a class="fbtn" href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>2 Rencana tekstur</a></li><li><a class="fbtn" href="#menu"><svg aria-hidden="true"><use href="#i-menu"/></svg>3 Menu</a></li><li><a class="fbtn" href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>4 Cek label</a></li><li><a class="fbtn" href="#harian"><svg aria-hidden="true"><use href="#i-catat"/></svg>5 Catatan harian</a></li><li><a class="fbtn" href="#kelas"><svg aria-hidden="true"><use href="#i-kelas"/></svg>6 Kelas pengasuh</a></li><li><a class="fbtn" href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>7 Tanya NutriBestie</a></li></ul></div>
+<div><h3>Informasi</h3><ul class="flinks"><li><a class="fbtn" href="#panduan"><svg aria-hidden="true"><use href="#i-panduan"/></svg>Panduan</a></li><li><a class="fbtn" href="#keamanan"><svg aria-hidden="true"><use href="#i-shield"/></svg>Keamanan dan Privasi</a></li><li><a class="fbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Kontrol dan ringkasan</a></li><li><a class="fbtn" href="#data"><svg aria-hidden="true"><use href="#i-data"/></svg>Data saya</a></li><li><a class="fbtn" href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li><li><a class="fbtn" href="#riwayat"><svg aria-hidden="true"><use href="#i-riwayat"/></svg>Riwayat versi</a></li><li><a class="fbtn" href="#tentang"><svg aria-hidden="true"><use href="#i-info"/></svg>Tentang</a></li></ul><p style="margin-top:14px">Versi 6.0.2 &middot; 2026</p></div>
 </div></footer>
 <nav class="tabbar" aria-label="Menu cepat">
 <a href="#hari"><svg aria-hidden="true"><use href="#i-home"/></svg>Hari ini</a>
@@ -1022,15 +1111,141 @@ const NB_RULES=`Berperanlah sebagai NUTRIBESTIE, sahabat baca label pangan untuk
 Gaya: santai, hangat, kalimat pendek, bahasa Indonesia sehari-hari, maksimal sekitar 150 kata.
 Batas wajib: jangan mendiagnosis, mengatur obat, membuat diet medis individual, atau memastikan produk cocok/aman untuk pasien; arahkan ke ahli gizi atau dokter. Jangan menentukan atau mengubah level tekstur makanan atau kekentalan cairan. Jangan memakai kata vonis seperti racun, berbahaya, aman, sehat, tidak sehat. Jangan mengarang angka atau isi regulasi. Jangan menyatakan produk bebas alergen. Nutri-Level BPOM hanya untuk minuman. 1.000 mg natrium setara sekitar 2,5 g garam. Untuk gejala baru, tersedak, atau sesak, sarankan segera menghubungi tenaga kesehatan; untuk tanda stroke mendadak, ke IGD atau 119.`;
 
+/* ===== Materi Kelas Pengasuh (draf, perlu ditinjau tenaga kesehatan) =====
+   Format soal: [pertanyaan, [pilihan], indeks jawaban benar, penjelasan]. Lulus bila minimal 8 dari 10 benar. */
+const MODS=[
+ {id:'m1',t:'Kenali tanda stroke: SeGeRa Ke RS',b:`
+<h3>Apa itu stroke</h3>
+<p>Stroke terjadi ketika aliran darah ke sebagian otak tiba-tiba terganggu, karena pembuluh darah tersumbat atau pecah. Bagian otak yang tidak mendapat darah bisa rusak. Orang yang pernah stroke bisa mengalami stroke lagi, jadi keluarga perlu siaga.</p>
+<h3>Tanda bahaya: SeGeRa Ke RS</h3>
+<p>Kementerian Kesehatan memakai singkatan <b>SeGeRa Ke RS</b>. Tandanya muncul <b>tiba-tiba</b>:</p>
+<ul><li><b>Se</b>nyum tidak simetris (wajah mencong), atau tiba-tiba tersedak dan sulit menelan</li><li><b>Ge</b>rak separuh tubuh melemah</li><li>Bica<b>ra</b> pelo atau sulit dipahami</li><li><b>Ke</b>bas atau kesemutan separuh tubuh</li><li><b>R</b>abun pada satu mata</li><li><b>S</b>akit kepala hebat atau pusing berputar mendadak</li></ul>
+<h3>Yang dilakukan</h3>
+<ol><li>Segera bawa ke rumah sakit (IGD) atau hubungi <b>119</b>.</li><li><b>Catat jam</b> pertama kali tanda muncul, atau jam terakhir pasien terlihat baik. Dokter membutuhkan informasi ini.</li><li>Bawa daftar obat yang sedang diminum.</li><li>Bila tanda hilang sendiri dalam beberapa menit, <b>tetap segera ke rumah sakit</b>. Itu tetap peringatan serius.</li></ol>
+<h3>Yang jangan dilakukan</h3>
+<ul><li>Jangan memberi makan, minum, atau obat lewat mulut. Kemampuan menelan bisa ikut terganggu sehingga pasien bisa tersedak.</li><li>Jangan menusuk jari atau telinga, dan jangan membawa ke pengobatan lain dulu. Semua itu menunda pertolongan.</li><li>Jangan menunggu sampai besok.</li></ul>
+<h3>Mencegah stroke berulang</h3>
+<p>Ikuti jadwal kontrol, minum obat sesuai resep dokter, periksa tekanan darah dan gula darah sesuai anjuran, hindari rokok, dan jalankan rencana makan dari ahli gizi.</p>`,
+ q:[
+  ['Ayah tiba-tiba bicara pelo dan tangan kanannya lemas. Apa yang Anda lakukan?',['Menunggu sampai besok pagi','Menusuk ujung jari','Memberi minum air hangat','Segera ke IGD atau hubungi 119'],3,'Tanda stroke mendadak harus segera ditangani di rumah sakit.'],
+  ['Apa arti "Se" pada SeGeRa Ke RS?',['Sesak napas','Senyum tidak simetris','Sering lapar','Sendawa'],1,'Se berarti senyum tidak simetris atau wajah mencong.'],
+  ['Apa arti "Ge" pada SeGeRa Ke RS?',['Gelisah malam hari','Gatal di kulit','Gerak separuh tubuh melemah tiba-tiba','Gigi sakit'],2,'Ge berarti gerak separuh tubuh melemah secara tiba-tiba.'],
+  ['Apa arti "Ra" pada SeGeRa Ke RS?',['Bicara pelo atau sulit dipahami','Rambut rontok','Rasa haus','Ramai di telinga'],0,'Ra berarti bicara pelo atau sulit dipahami.'],
+  ['Wajah ibu mencong, tetapi 10 menit kemudian kembali normal. Apa yang tepat?',['Tidak perlu ke mana-mana karena sudah normal','Tetap segera ke rumah sakit','Tunggu sampai kontrol bulan depan','Beri jamu'],1,'Gejala yang hilang sendiri tetap peringatan serius dan perlu diperiksa segera.'],
+  ['Saat tanda stroke muncul, bolehkah pasien diberi minum atau obat lewat mulut?',['Boleh, agar tenang','Boleh, asal sedikit','Tidak, karena menelan bisa terganggu dan pasien bisa tersedak','Boleh bila pasien meminta'],2,'Kemampuan menelan bisa terganggu saat stroke, jadi jangan beri apa pun lewat mulut.'],
+  ['Menusuk jari pasien saat stroke...',['Mempercepat kesembuhan','Termasuk pertolongan pertama yang benar','Hanya mitos dan menunda pertolongan','Wajib dilakukan sebelum ke rumah sakit'],2,'Menusuk jari tidak menolong dan membuang waktu.'],
+  ['Informasi apa yang penting dicatat untuk dokter di IGD?',['Merek sabun yang dipakai','Jam pertama tanda muncul atau jam terakhir pasien terlihat baik','Warna baju pasien','Nama tetangga'],1,'Waktu mulai gejala membantu dokter menentukan pengobatan.'],
+  ['Mana yang membantu mencegah stroke berulang?',['Berhenti minum obat bila merasa sehat','Minum obat sesuai resep dan memeriksa tekanan darah sesuai anjuran','Makan sangat asin agar bertenaga','Tidak perlu kontrol'],1,'Obat dan tekanan darah yang terkontrol membantu mencegah stroke berulang.'],
+  ['Nomor darurat yang bisa dihubungi di Indonesia adalah...',['112','119','911','100'],1,'Layanan gawat darurat kesehatan dapat dihubungi di 119.']]},
+ {id:'m2',t:'Posisi aman saat makan dan minum',b:`
+<h3>Sebelum makan</h3>
+<ul><li>Pastikan pasien <b>sadar penuh</b> dan tidak mengantuk berat. Bila mengantuk, tunda dulu.</li><li>Dudukkan pasien <b>setegak mungkin</b>, di kursi atau dengan sandaran tempat tidur dinaikkan. Jangan memberi makan sambil berbaring.</li><li>Pasang gigi palsu dan kacamata bila biasa dipakai.</li><li>Siapkan makanan dan minuman sesuai <b>level IDDSI</b> dari rencana, lalu uji teksturnya.</li><li>Kurangi gangguan: matikan TV, jangan terlalu banyak orang mengajak bicara.</li></ul>
+<h3>Saat makan</h3>
+<ul><li>Duduklah <b>sejajar mata pasien</b>, jangan berdiri dan menyuapi dari atas. Posisi dari atas membuat kepala pasien mendongak, sehingga lebih mudah tersedak.</li><li>Beri <b>suapan kecil</b> dan pelan. Tunggu sampai suapan benar-benar ditelan sebelum suapan berikutnya.</li><li>Ikuti teknik yang diajarkan terapis, misalnya posisi kepala atau sisi mulut tempat meletakkan makanan.</li><li>Jangan memakai sedotan kecuali dianjurkan tenaga kesehatan.</li><li>Ajak bicara setelah pasien menelan, bukan saat mengunyah.</li><li>Bila pasien batuk berulang atau suaranya menjadi basah, <b>hentikan dulu</b>, catat, dan sampaikan ke tenaga kesehatan.</li></ul>
+<h3>Setelah makan</h3>
+<ul><li>Biarkan pasien tetap duduk tegak beberapa saat.</li><li>Periksa sisa makanan di pipi, terutama di sisi yang lemah, lalu bersihkan mulut.</li><li>Catat sisa makan di halaman Hari ini.</li></ul>`,
+ q:[
+  ['Posisi terbaik saat pasien makan adalah...',['Berbaring telentang','Duduk setegak mungkin','Miring ke sisi yang lemah','Bebas, yang penting kenyang'],1,'Duduk tegak membantu makanan masuk ke saluran yang benar.'],
+  ['Pasien sangat mengantuk saat jam makan. Sebaiknya...',['Tetap disuapi cepat-cepat','Ditunda sampai sadar penuh, dan disampaikan ke tenaga kesehatan bila sering terjadi','Diberi minum saja','Dipaksa makan'],1,'Makan saat mengantuk berat meningkatkan risiko tersedak.'],
+  ['Ukuran suapan yang dianjurkan adalah...',['Sebesar mungkin agar cepat selesai','Kecil dan pelan','Sesuka pasien','Dua suapan sekaligus'],1,'Suapan kecil lebih mudah dikendalikan saat menelan.'],
+  ['Kapan suapan berikutnya diberikan?',['Segera, tanpa menunggu','Setelah suapan sebelumnya benar-benar ditelan','Setiap 5 detik','Saat pasien membuka mulut untuk bicara'],1,'Menunggu sampai tertelan mencegah makanan menumpuk di mulut.'],
+  ['Bagaimana posisi pengasuh saat menyuapi?',['Berdiri di samping, menyuapi dari atas','Duduk sejajar mata pasien','Di belakang pasien','Tidak penting'],1,'Menyuapi dari atas membuat kepala pasien mendongak dan lebih mudah tersedak.'],
+  ['Setelah makan selesai, sebaiknya pasien...',['Langsung dibaringkan','Tetap duduk tegak beberapa saat','Diajak tidur','Diberi minum banyak sekaligus'],1,'Duduk tegak setelah makan membantu mencegah makanan naik kembali.'],
+  ['Mengapa perlu memeriksa pipi di sisi yang lemah setelah makan?',['Tidak perlu','Sisa makanan sering tertinggal di sisi yang lemah tanpa disadari pasien','Agar pasien tersenyum','Untuk mengukur suhu'],1,'Sisa makanan yang tertinggal bisa tertelan masuk ke saluran napas.'],
+  ['Saat makan, TV menyala keras dan banyak orang mengajak pasien bicara. Sebaiknya...',['Biarkan agar ramai','Kurangi gangguan supaya pasien fokus menelan','Tambah suara TV','Ajak bicara lebih sering'],1,'Pasien perlu fokus menelan dengan aman.'],
+  ['Pasien batuk berulang setiap kali disuapi. Apa yang dilakukan?',['Teruskan lebih cepat','Hentikan dulu, catat, dan sampaikan ke tenaga kesehatan','Beri minum lebih banyak','Abaikan'],1,'Batuk berulang bisa tanda makanan masuk ke saluran napas.'],
+  ['Bolehkah memakai sedotan?',['Selalu lebih aman','Hanya bila dianjurkan tenaga kesehatan','Wajib untuk semua pasien','Boleh untuk minuman panas'],1,'Sedotan bisa membuat cairan masuk terlalu cepat bagi sebagian pasien.']]},
+ {id:'m3',t:'Tekstur IDDSI dan cara mengujinya',b:`
+<h3>Apa itu IDDSI</h3>
+<p>IDDSI adalah kerangka internasional untuk menamai tekstur makanan (level 3 sampai 7) dan kekentalan minuman (level 0 sampai 4), supaya pasien, keluarga, dan tenaga kesehatan memakai istilah yang sama. <b>Level ditentukan tenaga kesehatan</b> setelah menilai kemampuan menelan, bukan oleh keluarga atau aplikasi.</p>
+<h3>Makanan</h3>
+<ul><li><b>Level 3 Cair kental:</b> bisa diminum dari gelas atau dengan sendok, licin tanpa gumpalan. Uji garpu: menetes perlahan di sela garpu.</li><li><b>Level 4 Lumat:</b> halus tanpa gumpalan, tidak perlu dikunyah. Uji sendok miring: jatuh utuh dan hanya sedikit tersisa.</li><li><b>Level 5 Cincang lembap:</b> potongan sangat kecil dan lembap. Untuk dewasa cukup kecil untuk lolos di sela garpu (sekitar 4 mm).</li><li><b>Level 6 Lunak potong kecil:</b> lunak dan lembap, potongan sekitar 1,5 cm. Uji tekan garpu: hancur saat ditekan sampai kuku ibu jari memutih.</li><li><b>Level 7:</b> makanan biasa yang mudah dikunyah, sesuai arahan.</li></ul>
+<h3>Minuman</h3>
+<p>Level 0 encer seperti air, level 1 sedikit kental, level 2 agak kental, level 3 kental sedang, level 4 sangat kental. Kekentalan minuman diuji dengan uji alir memakai alat suntik sesuai panduan IDDSI. Minta tenaga kesehatan mengajarkannya.</p>
+<h3>Hal yang sering keliru</h3>
+<ul><li>Uji tekstur <b>pada suhu saat disajikan</b>. Kekentalan berubah ketika dingin atau panas, dan minuman yang dikentalkan bisa berubah setelah didiamkan.</li><li><b>Makanan dua tekstur</b>, misalnya sup encer berisi potongan, berisiko karena cairan dan potongan bergerak berbeda di mulut.</li><li>Es krim, es batu, dan agar-agar bisa <b>mencair menjadi encer</b> di mulut. Tanyakan dulu bila pasien memakai minuman kental.</li><li>Makanan keras, lengket, berserat, berkulit, atau renyah biasanya tidak cocok untuk level rendah.</li><li><b>Pengental</b> minuman dipakai sesuai takaran di kemasan dan arahan tenaga kesehatan.</li><li>Pasien terlihat membaik? Jangan menaikkan level sendiri. Tanyakan pada kontrol.</li></ul>`,
+ q:[
+  ['Siapa yang menentukan level IDDSI pasien?',['Pengasuh','Tetangga yang pernah merawat','Tenaga kesehatan yang menilai kemampuan menelan','Aplikasi ini'],2,'Aplikasi hanya mencatat; penentuan level adalah wewenang tenaga kesehatan.'],
+  ['Kapan tekstur makanan sebaiknya diuji?',['Saat masih panas di panci','Pada suhu saat benar-benar disajikan','Sehari sebelumnya','Tidak perlu diuji'],1,'Kekentalan berubah ketika makanan dingin atau panas.'],
+  ['Uji yang dipakai untuk makanan level 4 (lumat) adalah...',['Uji sendok miring','Uji gigit','Uji timbang','Uji cium'],0,'Makanan level 4 jatuh utuh dari sendok miring dan hanya sedikit tersisa.'],
+  ['Potongan makanan level 5 (cincang lembap) untuk dewasa sebaiknya...',['Sebesar ibu jari','Cukup kecil untuk lolos di sela garpu, sekitar 4 mm','Utuh tanpa dipotong','Sebesar telur'],1,'Ukuran sekitar 4 mm sesuai kerangka IDDSI untuk dewasa.'],
+  ['Potongan makanan level 6 (lunak potong kecil) untuk dewasa sekitar...',['1,5 cm','5 cm','Utuh','Sebesar kepalan'],0,'Level 6 dipotong sekitar 1,5 cm dan harus lunak.'],
+  ['Sup encer berisi potongan sayur untuk pasien level 5. Bagaimana?',['Pasti aman','Berisiko karena ada dua tekstur berbeda; tanyakan ke tenaga kesehatan','Lebih aman dari bubur','Tidak ada bedanya'],1,'Cairan encer dan potongan bergerak berbeda di mulut sehingga mudah tersedak.'],
+  ['Pasien memakai minuman kental level 2. Bolehkah diberi es krim?',['Boleh kapan saja','Tanyakan dulu, karena es krim mencair menjadi encer di mulut','Es krim selalu level 4','Wajib setiap hari'],1,'Makanan yang mencair menjadi encer bisa tidak sesuai level minuman pasien.'],
+  ['Pasien terlihat lebih lancar menelan. Bolehkah level dinaikkan sendiri?',['Boleh bila pasien minta','Jangan; catat dan tanyakan pada kontrol','Boleh setelah 3 hari','Boleh bila keluarga setuju'],1,'Perubahan level harus berdasarkan penilaian ulang tenaga kesehatan.'],
+  ['Bagaimana memakai bubuk pengental minuman?',['Sesuka hati, makin banyak makin aman','Sesuai takaran di kemasan dan arahan tenaga kesehatan','Tidak perlu diaduk','Dicampur dengan obat'],1,'Takaran yang salah membuat kekentalan tidak sesuai level.'],
+  ['Minuman level 0 artinya...',['Encer seperti air','Sangat kental','Tidak boleh minum','Kental sedang'],0,'Level 0 adalah minuman encer.']]},
+ {id:'m4',t:'Tanda tersedak dan makanan masuk saluran napas',b:`
+<h3>Mengapa ini penting</h3>
+<p>Setelah stroke, otot menelan bisa melemah. Makanan, minuman, atau ludah bisa masuk ke saluran napas. Bila berulang, bisa terjadi infeksi paru (pneumonia aspirasi).</p>
+<h3>Tanda yang perlu dicatat dan disampaikan</h3>
+<ul><li>Batuk atau tersedak saat atau setelah menelan</li><li>Suara terdengar basah, berkumur, atau serak setelah minum</li><li>Napas berbunyi atau terengah setelah makan</li><li>Makanan tertahan lama di mulut atau keluar dari mulut</li><li>Makan menjadi sangat lama atau pasien menolak makan</li><li>Demam berulang, atau batuk berdahak setelah makan</li></ul>
+<p>Masuknya makanan ke saluran napas <b>bisa terjadi tanpa batuk</b>. Jadi perhatikan juga tanda lain seperti demam dan suara basah.</p>
+<p>Catat <b>jam, jenis makanan, dan kejadiannya</b> di kolom catatan sisa makan (Bab 5), lalu tunjukkan saat kontrol.</p>
+<h3>Bila pasien tersedak</h3>
+<ul><li><b>Masih bisa batuk keras dan bicara:</b> biarkan pasien terus batuk dan awasi. Jangan beri minum.</li><li><b>Tidak bisa bicara, tidak bisa bernapas, atau wajah membiru:</b> ini darurat. Minta orang lain menelepon 119 dan lakukan pertolongan tersedak bila Anda sudah pernah dilatih.</li><li>Jangan mengorek mulut dengan jari tanpa melihat benda yang menyumbat, karena bisa terdorong lebih dalam.</li><li>Ikuti kursus pertolongan pertama bila ada kesempatan.</li></ul>`,
+ q:[
+  ['Suara pasien terdengar basah setelah minum. Artinya...',['Normal, tidak perlu dicatat','Bisa tanda minuman masuk saluran napas; catat dan sampaikan ke tenaga kesehatan','Pasien perlu minum lebih banyak','Pasien kurang tidur'],1,'Suara basah bisa menandakan cairan masuk ke saluran napas.'],
+  ['Pasien tersedak berat dan tidak bisa bernapas. Apa yang dilakukan?',['Menunggu sampai reda','Memberi minum','Segera minta pertolongan darurat dan hubungi 119','Membaringkan pasien'],2,'Tersedak berat adalah keadaan darurat.'],
+  ['Pasien tersedak tetapi masih bisa batuk keras. Sebaiknya...',['Segera beri minum','Biarkan pasien terus batuk dan awasi','Tepuk perut keras-keras','Baringkan telentang'],1,'Batuk yang kuat adalah cara tubuh mengeluarkan sumbatan.'],
+  ['Apakah makanan bisa masuk ke saluran napas tanpa batuk?',['Tidak mungkin','Bisa, jadi perhatikan tanda lain seperti demam dan suara basah'],1,'Masuknya makanan ke saluran napas bisa terjadi diam-diam.'],
+  ['Pasien sering demam dan batuk berdahak setelah makan. Apa artinya?',['Hanya masuk angin','Bisa tanda infeksi paru; segera periksakan ke tenaga kesehatan','Tanda pasien sehat','Tidak perlu diperhatikan'],1,'Demam berulang setelah makan bisa berkaitan dengan aspirasi.'],
+  ['Saat pasien tersedak, bolehkah diberi minum?',['Boleh, agar makanan turun','Jangan','Boleh air hangat','Boleh sedikit'],1,'Minum saat tersedak bisa menambah sumbatan.'],
+  ['Bolehkah mengorek mulut pasien dengan jari tanpa melihat sumbatannya?',['Boleh, cara paling cepat','Jangan, karena sumbatan bisa terdorong lebih dalam','Wajib dilakukan','Boleh bila pasien tidur'],1,'Mengorek tanpa melihat bisa memperparah sumbatan.'],
+  ['Apa yang sebaiknya dicatat saat pasien batuk ketika makan?',['Merek sendok','Jam, jenis makanan, dan kejadiannya','Cuaca','Nama acara TV'],1,'Catatan ini membantu tenaga kesehatan menilai kemampuan menelan.'],
+  ['Makanan sering tertahan lama di mulut pasien. Artinya...',['Pasien menikmati makanan','Bisa tanda kesulitan menelan; sampaikan ke tenaga kesehatan','Makanan kurang asin','Tidak berarti apa-apa'],1,'Makanan yang tertahan menandakan menelan belum lancar.'],
+  ['Di SANTAP, kejadian batuk atau tersedak dicatat di...',['Bab 1 Ukur tubuh','Kolom catatan sisa makan di Bab 5','Halaman Tentang','Tidak bisa dicatat'],1,'Catatan sisa makan ikut masuk ringkasan kontrol.']]},
+ {id:'m5',t:'Perawatan mulut',b:`
+<h3>Mengapa penting</h3>
+<p>Mulut yang kotor penuh kuman. Bila ludah berkuman tertelan masuk ke paru-paru, bisa terjadi infeksi paru. Penelitian menunjukkan perawatan mulut yang rutin membantu mencegahnya. Pasien yang makan lewat selang <b>tetap perlu</b> perawatan mulut.</p>
+<h3>Alat</h3>
+<p>Sikat gigi berbulu lembut dan kepala kecil, sedikit pasta gigi, gelas kecil air, kain kasa atau kapas lembap, handuk, dan wadah untuk meludah.</p>
+<h3>Langkah</h3>
+<ol><li>Dudukkan pasien setegak mungkin. Bila harus berbaring, ikuti posisi yang diajarkan perawat.</li><li>Sikat gigi dan gusi dengan lembut, termasuk bagian dalam.</li><li>Bersihkan lidah, langit-langit, dan bagian dalam pipi, terutama sisi yang lemah.</li><li>Bila pasien sulit menelan atau berkumur, pakai sedikit air atau kain kasa lembap untuk mengusap sisa busa. Jangan membuat pasien menelan banyak air kumur.</li><li>Oleskan pelembap bibir bila bibir kering.</li><li>Lakukan pagi, setelah makan, dan malam sebelum tidur.</li></ol>
+<h3>Gigi palsu</h3>
+<p>Lepas dan bersihkan setiap hari, simpan sesuai petunjuk dokter gigi, dan periksa apakah ada luka di gusi.</p>
+<h3>Kapan periksa ke tenaga kesehatan</h3>
+<p>Gusi terus berdarah, sariawan atau luka yang tidak sembuh, bercak putih di mulut, gigi goyang atau sakit, atau bau mulut yang tidak hilang. Obat kumur dipakai hanya bila dianjurkan tenaga kesehatan.</p>`,
+ q:[
+  ['Mengapa perawatan mulut penting setelah stroke?',['Supaya wangi saja','Mengurangi risiko infeksi paru','Pasti menambah nafsu makan','Tidak penting'],1,'Kuman mulut yang tertelan ke paru dapat menyebabkan pneumonia.'],
+  ['Pasien makan lewat selang. Apakah tetap perlu perawatan mulut?',['Tidak, karena tidak makan lewat mulut','Ya, tetap perlu'],1,'Kuman tetap tumbuh di mulut walau tidak makan lewat mulut.'],
+  ['Sikat gigi yang dianjurkan adalah...',['Bulu keras agar bersih','Bulu lembut dengan kepala kecil','Sikat kawat','Tidak perlu sikat'],1,'Sikat lembut tidak melukai gusi.'],
+  ['Selain gigi, bagian apa yang juga dibersihkan?',['Lidah, gusi, langit-langit, dan bagian dalam pipi','Hanya gigi depan','Hanya bibir','Tidak ada'],0,'Kuman juga menempel di lidah, gusi, dan pipi.'],
+  ['Pasien sulit menelan dan tidak bisa berkumur. Cara membersihkan sisa busa?',['Beri banyak air untuk ditelan','Usap dengan sedikit air atau kain kasa lembap','Biarkan saja','Pakai obat kumur banyak'],1,'Jangan membuat pasien menelan banyak air kumur.'],
+  ['Gigi palsu sebaiknya...',['Tidak pernah dilepas','Dilepas dan dibersihkan setiap hari','Dicuci seminggu sekali','Dipakai saat tidur tanpa dibersihkan'],1,'Gigi palsu yang kotor menyimpan kuman.'],
+  ['Mengapa sisi pipi yang lemah perlu diperiksa?',['Tidak perlu','Sisa makanan sering tertinggal di sana','Agar pasien tertawa','Untuk mengukur demam'],1,'Sisa makanan bisa tertelan masuk saluran napas.'],
+  ['Ada bercak putih atau sariawan yang tidak sembuh di mulut pasien. Sebaiknya...',['Dibiarkan','Diperiksakan ke tenaga kesehatan atau dokter gigi','Digosok keras','Diberi garam'],1,'Kelainan mulut yang menetap perlu diperiksa.'],
+  ['Kapan obat kumur boleh dipakai?',['Kapan saja sebanyak-banyaknya','Hanya bila dianjurkan tenaga kesehatan','Diminum setiap pagi','Untuk menggantikan sikat gigi'],1,'Tidak semua obat kumur cocok, terutama bagi pasien sulit menelan.'],
+  ['Kapan perawatan mulut dilakukan?',['Seminggu sekali','Pagi, setelah makan, dan malam sebelum tidur','Hanya saat bau mulut','Sebulan sekali'],1,'Perawatan rutin setiap hari paling bermanfaat.']]},
+ {id:'m6',t:'Cukup minum dan membaca label',b:`
+<h3>Cukup minum</h3>
+<p>Penelitian menunjukkan pasien sulit menelan, terutama yang memakai minuman kental, sering <b>minum terlalu sedikit</b> karena kurang suka teksturnya. Kurang minum bisa menyebabkan sembelit, infeksi saluran kemih, dan lemas.</p>
+<ul><li>Ikuti <b>target minum</b> dari tenaga kesehatan dan catat setiap gelas di Hari ini.</li><li>Tawarkan minum <b>sedikit-sedikit tetapi sering</b>, sesuai level minuman.</li><li>Variasikan rasa minuman yang sesuai level, agar pasien tidak bosan.</li><li>Tanda kurang minum yang perlu disampaikan: air kencing lebih sedikit atau pekat, bibir dan mulut kering, sembelit, lebih lemas dari biasanya.</li><li>Bila pasien <b>tiba-tiba bingung disertai bicara pelo atau lemah sesisi</b>, itu tanda darurat stroke. Segera hubungi 119.</li></ul>
+<h3>Membaca label kemasan</h3>
+<ul><li>Angka di tabel gizi biasanya untuk <b>satu takaran saji</b>, bukan seluruh kemasan. Bila satu kemasan berisi beberapa sajian dan dimakan semua, kalikan angkanya.</li><li><b>Natrium tidak sama dengan garam.</b> 1.000 mg natrium setara sekitar 2,5 g garam.</li><li>Kecap, saus, mi instan, makanan kaleng, dan makanan olahan sering tinggi natrium. Bandingkan dengan batas natrium dari ahli gizi.</li><li>"Dapat mengandung susu" artinya bisa ada susu dari proses produksi. Pasien yang alergi susu perlu berhati-hati dan bertanya ke ahli gizi.</li><li>Nutri-Level (huruf A sampai D) hanya untuk minuman.</li><li>Bahan tambahan pangan yang diizinkan tidak otomatis berbahaya. Yang dilarang akan ditandai merah di Bab 4.</li></ul>`,
+ q:[
+  ['Pasien memakai minuman yang dikentalkan. Apa risikonya?',['Biasanya minum lebih banyak','Bisa minum terlalu sedikit, jadi perlu dicatat'],1,'Banyak pasien kurang suka minuman kental sehingga minum lebih sedikit.'],
+  ['1.000 mg natrium setara dengan garam sekitar...',['1 g','2,5 g','10 g','25 g'],1,'Natrium dikali sekitar 2,5 untuk memperkirakan garam.'],
+  ['Mana tanda kurang minum yang perlu disampaikan ke tenaga kesehatan?',['Air kencing lebih sedikit atau pekat','Tidur nyenyak','Nafsu makan baik','Kulit lembap'],0,'Air kencing sedikit atau pekat bisa tanda kurang cairan.'],
+  ['Cara membantu pasien minum lebih banyak adalah...',['Memberi satu gelas besar sekaligus','Menawarkan sedikit-sedikit tetapi sering, sesuai level minuman','Memaksa minum','Mengganti dengan minuman encer tanpa bertanya'],1,'Porsi kecil yang sering lebih mudah diterima dan tetap aman.'],
+  ['Angka di tabel gizi kemasan biasanya untuk...',['Seluruh isi kemasan','Satu takaran saji yang tertulis','Satu hari','Satu minggu'],1,'Perhatikan takaran saji dan jumlah sajian per kemasan.'],
+  ['Satu kemasan berisi 3 sajian dan pasien menghabiskan semuanya. Natrium yang dimakan adalah...',['Sama dengan angka per sajian','Angka per sajian dikali 3','Dibagi 3','Tidak bisa dihitung'],1,'Semua sajian yang dimakan dijumlahkan.'],
+  ['Nutri-Level huruf A sampai D berlaku untuk...',['Semua makanan','Minuman','Obat','Sayur segar'],1,'Menurut aturan BPOM, Nutri-Level hanya untuk minuman.'],
+  ['Kemasan bertuliskan "dapat mengandung susu", pasien alergi susu. Sebaiknya...',['Pasti aman','Berhati-hati dan tanyakan ke ahli gizi sebelum diberikan','Diberi dua kali lipat','Abaikan tulisan itu'],1,'Pernyataan itu berarti mungkin ada susu dari proses produksi.'],
+  ['Bahan tambahan pangan yang diizinkan BPOM...',['Pasti berbahaya','Tidak otomatis berbahaya','Selalu dilarang untuk pasien','Sama dengan racun'],1,'Yang dilarang akan ditandai merah di Bab 4.'],
+  ['Pasien tiba-tiba bingung dan bicaranya pelo. Apa yang dilakukan?',['Beri minum banyak karena pasti kurang minum','Anggap darurat stroke dan segera hubungi 119','Tunggu sampai besok','Ajak tidur'],1,'Bingung mendadak disertai bicara pelo adalah tanda darurat.']]}];
+/* Sebar posisi jawaban benar agar tidak selalu di pilihan yang sama. Pilihan berupa angka tetap urut. */
+(()=>{let k=0;for(const m of MODS)for(const q of m.q){const o=q[1],n=o.length;k++;if(o.every(x=>/^\d/.test(x)))continue;const t=(k*7+2)%n;if(t!==q[2]){[o[t],o[q[2]]]=[o[q[2]],o[t]];q[2]=t}}})();
+
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.0';
+const VER='6.0.2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme'];
+const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed'];
 const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('pulih_'+k)}catch(e){}}};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let today=iso(new Date());
@@ -1355,31 +1570,19 @@ function renderVitK(){$('hrVitK').hidden=!rx.warfarin;if(!rx.warfarin)return;con
  const a=w[3],b=w[2];$('vkSum').textContent=`Minggu ini ${a.tot} porsi dari ${a.n} hari tercatat. Minggu lalu ${b.tot} porsi dari ${b.n} hari tercatat. Bandingkan pada jumlah hari yang sama. Bila polanya berubah banyak, sampaikan ke dokter.`}
 
 /* ===== BAB 6: KELAS (P7) dan CEK DIRI (P4) ===== */
-const MODS=[
- {id:'m1',t:'Kenali tanda stroke: SeGeRa Ke RS',b:'<p>Stroke bisa terjadi lagi. Kementerian Kesehatan memakai singkatan <b>SeGeRa Ke RS</b> untuk mengenali tanda yang muncul tiba-tiba:</p><ul><li><b>Se</b>nyum tidak simetris (wajah mencong), atau tiba-tiba tersedak dan sulit menelan</li><li><b>Ge</b>rak separuh tubuh melemah</li><li>Bica<b>ra</b> pelo atau sulit dipahami</li><li><b>Ke</b>bas atau kesemutan separuh tubuh</li><li><b>R</b>abun pada satu mata</li><li><b>S</b>akit kepala hebat atau pusing berputar mendadak</li></ul><p><b>Yang dilakukan:</b> segera ke rumah sakit (IGD) atau hubungi 119. Jangan menunggu gejala hilang sendiri.</p><p><b>Yang jangan dilakukan:</b> menusuk jari, memberi minum atau makan, atau membawa ke pengobatan lain dulu. Semua itu menunda pertolongan.</p>',
-  q:[['Ayah tiba-tiba bicara pelo dan tangan kanannya lemas. Apa yang Anda lakukan?',['Menunggu sampai besok pagi','Menusuk ujung jari','Memberi minum air hangat','Segera ke IGD atau hubungi 119'],3,'Tanda stroke mendadak harus segera ditangani di rumah sakit.'],['Apa arti "Se" pada SeGeRa Ke RS?',['Sesak napas','Senyum tidak simetris','Sering lapar','Sendawa'],1,'Se berarti senyum tidak simetris atau wajah mencong.']]},
- {id:'m2',t:'Posisi aman saat makan dan minum',b:'<ul><li>Dudukkan pasien <b>setegak mungkin</b>, di kursi atau dengan sandaran tempat tidur dinaikkan. Jangan memberi makan sambil berbaring.</li><li>Pastikan pasien <b>sadar penuh</b> dan tidak mengantuk berat.</li><li>Beri <b>suapan kecil dan pelan</b>. Tunggu sampai suapan ditelan habis sebelum suapan berikutnya.</li><li>Ikuti teknik menelan yang diajarkan terapis, misalnya posisi kepala tertentu.</li><li>Kurangi gangguan: matikan TV, ajak bicara setelah menelan.</li><li>Biarkan pasien tetap duduk tegak beberapa saat setelah makan.</li><li>Periksa sisa makanan di pipi sisi yang lemah.</li></ul>',
-  q:[['Posisi terbaik saat pasien makan adalah...',['Berbaring telentang','Duduk setegak mungkin','Miring ke sisi yang lemah','Bebas, yang penting kenyang'],1,'Duduk tegak membantu makanan masuk ke saluran yang benar.'],['Pasien sangat mengantuk saat jam makan. Sebaiknya...',['Tetap disuapi cepat-cepat','Ditunda sampai sadar penuh, dan sampaikan ke tenaga kesehatan bila sering terjadi','Diberi minum saja','Dipaksa makan'],1,'Makan saat mengantuk berat meningkatkan risiko tersedak.']]},
- {id:'m3',t:'Tekstur IDDSI dan cara mengujinya',b:'<p>IDDSI adalah kerangka internasional untuk menamai tekstur makanan (level 3 sampai 7) dan kekentalan minuman (level 0 sampai 4). <b>Level ditentukan tenaga kesehatan</b> setelah menilai kemampuan menelan.</p><ul><li><b>Level 4 Lumat:</b> uji sendok miring, makanan jatuh utuh dan hanya sedikit tersisa.</li><li><b>Level 5 Cincang lembap:</b> potongan cukup kecil untuk lolos di sela garpu.</li><li><b>Level 6 Lunak potong kecil:</b> potongan sekitar 1,5 cm, hancur saat ditekan garpu.</li></ul><p>Uji selalu pada <b>suhu saat disajikan</b>. Jangan mengubah level sendiri walau pasien terlihat membaik; tanyakan dulu.</p>',
-  q:[['Siapa yang menentukan level IDDSI pasien?',['Pengasuh','Tetangga yang pernah merawat','Tenaga kesehatan yang menilai kemampuan menelan','Aplikasi ini'],2,'Aplikasi hanya mencatat; penentuan level adalah wewenang tenaga kesehatan.'],['Kapan tekstur makanan sebaiknya diuji?',['Saat masih panas di panci','Pada suhu saat benar-benar disajikan','Sehari sebelumnya','Tidak perlu diuji'],1,'Kekentalan berubah ketika makanan dingin atau panas.']]},
- {id:'m4',t:'Tanda tersedak dan makanan masuk saluran napas',b:'<p>Setelah stroke, makanan atau minuman bisa masuk ke saluran napas. Catat dan sampaikan ke tenaga kesehatan bila ada:</p><ul><li>Batuk atau tersedak saat atau setelah menelan</li><li>Suara terdengar basah atau serak setelah minum</li><li>Napas berbunyi, atau makanan tertahan lama di mulut</li><li>Demam berulang atau batuk berdahak setelah makan</li></ul><p><b>Darurat:</b> pasien tidak bisa bicara atau bernapas, atau wajah membiru. Segera minta pertolongan dan hubungi 119.</p>',
-  q:[['Suara pasien terdengar basah setelah minum. Artinya...',['Normal, tidak perlu dicatat','Bisa tanda minuman masuk saluran napas, catat dan sampaikan ke tenaga kesehatan','Pasien perlu minum lebih banyak','Pasien kurang tidur'],1,'Suara basah bisa menandakan cairan masuk ke saluran napas.'],['Pasien tersedak berat dan tidak bisa bernapas. Apa yang dilakukan?',['Menunggu sampai reda','Memberi minum','Segera minta pertolongan darurat dan hubungi 119','Membaringkan pasien'],2,'Tersedak berat adalah keadaan darurat.']]},
- {id:'m5',t:'Perawatan mulut',b:'<p>Mulut yang kotor penuh kuman. Bila kuman ikut tertelan ke paru-paru, bisa terjadi infeksi paru (pneumonia). Penelitian menunjukkan perawatan mulut rutin membantu mencegahnya.</p><ul><li>Sikat gigi dan gusi dengan sikat lembut, pagi, siang setelah makan, dan malam.</li><li>Bersihkan lidah dan langit-langit pelan-pelan.</li><li>Lepas dan cuci gigi palsu setiap hari.</li><li>Bila pasien sulit menelan, pakai sedikit air atau kain kasa lembap. Jangan membuat pasien menelan banyak air kumur.</li><li>Pasien yang makan lewat selang <b>tetap perlu</b> perawatan mulut.</li></ul>',
-  q:[['Mengapa perawatan mulut penting setelah stroke?',['Supaya wangi saja','Mengurangi risiko infeksi paru','Pasti menambah nafsu makan','Tidak penting'],1,'Kuman mulut yang tertelan ke paru dapat menyebabkan pneumonia.'],['Pasien makan lewat selang. Apakah tetap perlu perawatan mulut?',['Tidak, karena tidak makan lewat mulut','Ya, tetap perlu'],1,'Kuman tetap tumbuh di mulut walau tidak makan lewat mulut.']]},
- {id:'m6',t:'Cukup minum dan membaca label',b:'<p>Pasien yang memakai minuman kental sering <b>minum terlalu sedikit</b> karena kurang suka teksturnya. Catat gelas yang diminum dan ikuti target dari tenaga kesehatan.</p><p>Tanda kurang minum yang perlu disampaikan ke tenaga kesehatan: air kencing lebih sedikit atau pekat, bibir dan mulut kering, sembelit, lebih lemas atau bingung dari biasanya.</p><p><b>Membaca label:</b> natrium tidak sama dengan garam. 1.000 mg natrium setara sekitar 2,5 g garam. Cek label di Bab 4 sebelum memberi makanan kemasan.</p>',
-  q:[['Pasien memakai minuman yang dikentalkan. Apa risikonya?',['Biasanya minum lebih banyak','Bisa minum terlalu sedikit, jadi perlu dicatat'],1,'Banyak pasien kurang suka minuman kental sehingga minum lebih sedikit.'],['1.000 mg natrium setara dengan garam sekitar...',['1 g','2,5 g','10 g','25 g'],1,'Natrium dikali sekitar 2,5 untuk memperkirakan garam.']]}];
+/* MODS ada di kelas.js */
 let cls=store.get('class',{});
 function renderClass(){const done=MODS.filter(m=>cls[m.id]&&cls[m.id].done).length;
  $('clsBar').innerHTML=`<div class="b"><span>Selesai</span><div class="t"><div class="f" style="width:${done/MODS.length*100}%"></div></div><span>${done}/${MODS.length}</span></div>`;
- $('clsSum').textContent=done===MODS.length?'Semua materi selesai. Ulangi kapan saja untuk menyegarkan ingatan.':`${MODS.length-done} materi lagi. Satu materi sekitar 3 menit.`;
+ $('clsSum').textContent=done===MODS.length?'Semua materi selesai. Ulangi kapan saja untuk menyegarkan ingatan.':`${MODS.length-done} materi lagi. Satu materi sekitar 10 menit: baca, lalu jawab 10 soal. Lulus bila minimal 8 benar.`;
  const open=[...document.querySelectorAll('#clsMods details[open]')].map(d=>d.dataset.mod);
- $('clsMods').innerHTML=MODS.map((m,mi)=>{const s=cls[m.id];return `<details class="card" data-mod="${m.id}"${open.includes(m.id)?' open':''}><summary>Materi ${mi+1}: ${esc(m.t)} ${s&&s.done?'<span class="pill" style="margin-left:8px">Selesai</span>':''}</summary><div class="prose">${m.b}</div><form class="quiz" data-quiz="${m.id}"><h3>Kuis singkat</h3>${m.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="${m.id}_${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<p class="small" data-fb="${qi}" aria-live="polite"></p></fieldset>`).join('')}<button class="btn" type="submit">Periksa jawaban</button><p class="small" data-res aria-live="polite"></p></form></details>`}).join('')}
+ $('clsMods').innerHTML=MODS.map((m,mi)=>{const s=cls[m.id];return `<details class="card" data-mod="${m.id}"${open.includes(m.id)?' open':''}><summary>Materi ${mi+1}: ${esc(m.t)} ${s&&s.done?'<span class="pill" style="margin-left:8px">Selesai</span>':''}</summary><div class="prose">${m.b}</div><form class="quiz" data-quiz="${m.id}"><h3>Kuis ${m.q.length} soal (lulus bila minimal ${Math.ceil(m.q.length*0.8)} benar)</h3>${m.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="${m.id}_${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<p class="small" data-fb="${qi}" aria-live="polite"></p></fieldset>`).join('')}<button class="btn" type="submit">Periksa jawaban</button><p class="small" data-res aria-live="polite"></p></form></details>`}).join('')}
 $('clsMods').addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.dataset.quiz,m=MODS.find(x=>x.id===id);if(!m)return;let ok=0,ans=0;const picks={};
  m.q.forEach((q,qi)=>{const sel=f.querySelector(`input[name=${id}_${qi}]:checked`);if(sel){ans++;picks[qi]=sel.value;if(+sel.value===q[2])ok++}});
  const fill=form=>{m.q.forEach((q,qi)=>{const fb=form.querySelector(`[data-fb="${qi}"]`);if(picks[qi]===undefined){fb.textContent='Belum dijawab.';return}const r=form.querySelector(`input[name=${id}_${qi}][value="${picks[qi]}"]`);if(r)r.checked=true;fb.innerHTML=+picks[qi]===q[2]?'<b>Benar.</b> '+esc(q[3]):'<b>Belum tepat.</b> Jawaban yang benar: '+esc(q[1][q[2]])+'. '+esc(q[3])})};
  if(ans<m.q.length){fill(f);return}
- const prev=cls[id]||{};cls[id]={done:!!prev.done||ok===m.q.length,best:Math.max(prev.best||0,ok),at:today};store.set('class',cls);changed();
- const nf=document.querySelector(`form[data-quiz="${id}"]`);if(nf){nf.closest('details').open=true;fill(nf);nf.querySelector('[data-res]').textContent=`${ok} dari ${m.q.length} benar.${ok===m.q.length?' Materi ini selesai.':' Baca lagi materinya, lalu coba sekali lagi.'}`}});
+ const prev=cls[id]||{};cls[id]={done:!!prev.done||ok>=Math.ceil(m.q.length*0.8),best:Math.max(prev.best||0,ok),at:today};store.set('class',cls);changed();
+ const nf=document.querySelector(`form[data-quiz="${id}"]`);if(nf){nf.closest('details').open=true;fill(nf);nf.querySelector('[data-res]').textContent=`${ok} dari ${m.q.length} benar.${ok>=Math.ceil(m.q.length*0.8)?' Materi ini selesai.':' Baca lagi materinya, lalu coba sekali lagi.'}`}});
 const CEK=[['Minggu ini, apakah Anda bisa tidur cukup?',[1,2],'Coba bergantian jaga malam dengan anggota keluarga lain. Tidur sebentar saat pasien tidur juga membantu.'],
  ['Apakah ada orang lain yang bisa menggantikan Anda merawat, walau satu atau dua jam?',[1,2],'Buat daftar orang yang bisa dimintai tolong: saudara, tetangga, kader posyandu lansia, atau perawat kunjungan rumah. Minta bantuan untuk tugas kecil yang jelas.'],
  ['Apakah Anda masih sempat makan teratur dan minum cukup?',[1,2],'Siapkan makanan sederhana untuk Anda sendiri sekalian saat memasak untuk pasien. Taruh botol minum di dekat Anda.'],
@@ -1474,7 +1677,7 @@ $('copy').addEventListener('click',()=>copyText($('sum').textContent,$('cpMsg'))
 $('sumPrint').addEventListener('click',()=>window.print());
 
 /* ===== DATA SAYA ===== */
-const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s'};
+const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b'};
 $('expBtn').addEventListener('click',()=>{const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});download('santap-cadangan-'+today+'.json',JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1),'application/json');flash($('expMsg'),'Cadangan diunduh. Kode akses server tidak ikut disimpan.')});
 function validImport(o){if(!o||o.app!=='SANTAP'||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'Bukan file cadangan SANTAP.';
  for(const[k,v]of Object.entries(o.data)){const s=SHAPE[k];if(!s)return 'Isi file tidak dikenali: '+k;if(s==='a'&&!Array.isArray(v))return 'Bagian '+k+' rusak.';if(s==='o'&&(typeof v!=='object'||v===null||Array.isArray(v)))return 'Bagian '+k+' rusak.';if(s==='b'&&typeof v!=='boolean')return 'Bagian '+k+' rusak.';if(s==='s'&&typeof v!=='string')return 'Bagian '+k+' rusak.'}return null}
@@ -1496,7 +1699,7 @@ const glass=f=>`<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M5 4h24l-3 
 function renderToday(){const npo=isNPO(),t=target(),c=drink[today]||0;
  $('tDate').textContent=longDate(today);
  const ch=[];if(npo)ch.push('<span class="pill bad">Tidak boleh lewat mulut</span>');
- else if(!planOK())ch.push('<span class="pill warn">Belum ada rencana tertulis</span> <a href="#tekstur">Isi Bab 2</a>');
+ else if(!planOK())ch.push('<span class="pill warn">Belum ada rencana tertulis</span> <a class="lbtn" href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Isi Bab 2</a>');
  else{if(rx.lv)ch.push(`<span class="pill">Makanan IDDSI ${esc(rx.lv)}</span>`);if(rx.cair)ch.push(`<span class="pill">Minuman IDDSI ${esc(rx.cair)}</span>`);ch.push(rx.status==='confirm'?'<span class="pill warn">Perlu konfirmasi tenaga kesehatan</span>':`<span class="small">dari ${esc(rx.by)}, ${esc(rx.date)}</span>`)}
  $('tPlan').innerHTML=ch.join(' ');
  $('tNpo').hidden=!npo;$('tDrinkCard').hidden=npo;
@@ -1514,11 +1717,11 @@ function renderToday(){const npo=isNPO(),t=target(),c=drink[today]||0;
    return `<div class="${cl}"><span class="tm">${s.tm.replace(':','.')}</span><span class="what"><b>${what}</b>${!npo&&!m?' <span class="small" style="color:inherit">berapa yang tersisa?</span>':''}</span><div class="act">${act}</div></div>`}
   return `<div class="${cl}"><span class="tm">${s.tm.replace(':','.')}</span><span class="what"><b>Bersihkan mulut</b></span><div class="act"><button class="qbtn" type="button" data-toral="${s.key}" aria-pressed="${!!o[s.key]}">${o[s.key]?'Sudah':'Tandai sudah'}</button></div></div>`}).join('')+
   `<div class="slot${weighed?' done':''}"><span class="tm">Mingguan</span><span class="what"><b>Timbang berat badan</b></span><div class="act">${weighed?`<span>${fmt(ws.last.kg)} kg (${dm(ws.last.d)})</span>`:'<a class="qbtn" href="#harian" style="display:inline-flex;align-items:center;text-decoration:none">Catat berat</a>'}</div></div>`;
- const nv=nextVisit();$('tVisit').innerHTML=`<h3>Kontrol berikutnya</h3>${nv?`<p class="big" style="font-size:22px">${esc(longDate(nv.d))}</p><p class="small">${esc(nv.place||'')}${nv.t?' · '+esc(nv.t):''}${nv.qs.length?' · '+nv.qs.length+' pertanyaan siap':''}</p>`:'<p class="small">Belum ada jadwal.</p>'}<a href="#kontrol">Atur jadwal dan ringkasan</a>`;
- $('tWeight').innerHTML=`<h3>Berat badan</h3>${ws?`<p class="big" style="font-size:24px">${fmt(ws.last.kg)} kg</p><p class="small">Timbang ${dm(ws.last.d)}${ws.prev?`, ${sgn(ws.dPrev)} kg dari timbang sebelumnya`:''}.</p>`:'<p class="small">Belum ada hasil timbang.</p>'}<a href="#harian">Lihat grafik</a>`;
- $('tVitK').hidden=!rx.warfarin;if(rx.warfarin){const w=vkWeeks();$('tVitK').innerHTML=`<h3>Sayur hijau minggu ini</h3><p class="small">${w[3].tot} porsi dari ${w[3].n} hari tercatat. Minggu lalu ${w[2].tot} porsi. Usahakan jumlahnya mirip.</p><a href="#harian">Catat porsi</a>`}
+ const nv=nextVisit();$('tVisit').innerHTML=`<h3>Kontrol berikutnya</h3>${nv?`<p class="big" style="font-size:22px">${esc(longDate(nv.d))}</p><p class="small">${esc(nv.place||'')}${nv.t?' · '+esc(nv.t):''}${nv.qs.length?' · '+nv.qs.length+' pertanyaan siap':''}</p>`:'<p class="small">Belum ada jadwal.</p>'}<a class="lbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Atur jadwal dan ringkasan</a>`;
+ $('tWeight').innerHTML=`<h3>Berat badan</h3>${ws?`<p class="big" style="font-size:24px">${fmt(ws.last.kg)} kg</p><p class="small">Timbang ${dm(ws.last.d)}${ws.prev?`, ${sgn(ws.dPrev)} kg dari timbang sebelumnya`:''}.</p>`:'<p class="small">Belum ada hasil timbang.</p>'}<a class="lbtn" href="#harian"><svg aria-hidden="true"><use href="#i-grafik"/></svg>Lihat grafik</a>`;
+ $('tVitK').hidden=!rx.warfarin;if(rx.warfarin){const w=vkWeeks();$('tVitK').innerHTML=`<h3>Sayur hijau minggu ini</h3><p class="small">${w[3].tot} porsi dari ${w[3].n} hari tercatat. Minggu lalu ${w[2].tot} porsi. Usahakan jumlahnya mirip.</p><a class="lbtn" href="#harian"><svg aria-hidden="true"><use href="#i-catat"/></svg>Catat porsi</a>`}
  const done=MODS.filter(m=>cls[m.id]&&cls[m.id].done).length,nx=MODS.find(m=>!(cls[m.id]&&cls[m.id].done));
- $('tClass').innerHTML=`<h3>Kelas pengasuh</h3><p class="small">${done} dari ${MODS.length} materi selesai.${nx?' Berikutnya: '+esc(nx.t)+'.':''}</p><a href="#kelas">Belajar 3 menit</a> &middot; <a href="#cekDiri">Cek diri pengasuh</a>`}
+ $('tClass').innerHTML=`<h3>Kelas pengasuh</h3><p class="small">${done} dari ${MODS.length} materi selesai.${nx?' Berikutnya: '+esc(nx.t)+'.':''}</p><a class="lbtn" href="#kelas"><svg aria-hidden="true"><use href="#i-kelas"/></svg>Lanjut belajar</a><a class="lbtn" href="#cekDiri"><svg aria-hidden="true"><use href="#i-info"/></svg>Cek diri pengasuh</a>`}
 $('tSched').addEventListener('click',e=>{const d=e.target.dataset;if(d.meal&&!isNPO()){meals.push({d:today,t:d.meal,s:+d.sisa,n:''});store.set('meals',meals);changed()}
  else if(d.unmeal){meals=meals.filter(m=>!(m.d===today&&m.t===d.unmeal));store.set('meals',meals);changed()}
  else if(d.toral){toggleOral(today,d.toral)}});
@@ -1531,9 +1734,10 @@ function go(id){let tgt=null;if(!PAGES.some(p=>p.id===id)){const el=id&&document
  const pg=PAGES.find(p=>p.id===id);PAGES.forEach(p=>{const on=p===pg;p.hidden=!on;if(on){p.classList.remove('page');void p.offsetWidth;p.classList.add('page')}});
  const kind=pg.hasAttribute('data-bab')?'bab':(pg.dataset.kind||'info');document.body.dataset.kind=kind;
  document.querySelectorAll('.babnav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const tab=TABMAP[id]||(id==='hari'?'hari':'buku');
+ const tab=id==='mulai'?'':(TABMAP[id]||'buku');
  document.querySelectorAll('.tabbar a').forEach(a=>{const h=a.getAttribute('href').slice(1);h===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.querySelectorAll('.topnav a').forEach(a=>{const h=a.getAttribute('href').slice(1);const cur=h===id||(a.dataset.group==='buku'&&(kind==='bab'||id==='buku'));cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(id!=='mulai'&&!store.get('welcomed',false))store.set('welcomed',true);
  document.title=(id==='hari'?'SANTAP: Hari ini':(pg.dataset.title||id)+' | SANTAP');
  if(id==='kontrol')summary();if(id==='hari')renderToday();if(id==='menu')renderPlan();
  if(tgt){if(tgt.tagName==='DETAILS')tgt.open=true;tgt.scrollIntoView()}else window.scrollTo(0,0);
@@ -1557,8 +1761,9 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 
 onChange(calcAll);onChange(showLv);onChange(renderHarian);onChange(renderProds);onChange(renderLabel);onChange(renderClass);onChange(renderVisits);onChange(()=>{if(!$('menu').hidden)renderPlan()});onChange(()=>{if(!$('kontrol').hidden)summary()});onChange(renderToday);
 setInterval(()=>{const t=iso(new Date());if(t!==today){today=t;changed()}else if(!$('hari').hidden)renderToday()},60000);
-loadRxForm();rebuildUkur();renderPlan();changed();summary();go(location.hash.slice(1));
-window.__santap={TB,BB,REG,usable,imt,kemenkes,asiapas,nutriLevel,findTerms,validateRx,makeICS,weightStats,summary,sosCheck,cleanLabel,validImport,vkWeeks,get rx(){return rx},get est(){return est},VER};
+loadRxForm();rebuildUkur();renderPlan();changed();summary();
+const h0=location.hash.slice(1);go(!store.get('welcomed',false)&&(!h0||h0==='hari')?'mulai':h0);
+window.__santap={MODS,TB,BB,REG,usable,imt,kemenkes,asiapas,nutriLevel,findTerms,validateRx,makeICS,weightStats,summary,sosCheck,cleanLabel,validImport,vkWeeks,get rx(){return rx},get est(){return est},VER};
 
 })();
 </script>

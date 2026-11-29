@@ -2,14 +2,14 @@
 import hashlib, json, re, pathlib
 R = pathlib.Path(__file__).parent
 S, D = R / 'src', R.parent  # hasil langsung ke akar repo
-VER = '6.0'
+VER = '6.0.2'
 BAB = [
  ('ukur', 'Satu', 'Ukur tubuh', 'Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri. Setiap hasil menampilkan status formula dan ketidakpastiannya.'),
  ('tekstur', 'Dua', 'Rencana tekstur', 'Salin rencana dari tenaga kesehatan: cara makan, tekstur makanan, kekentalan minuman, batas garam, dan target minum. Aplikasi tidak menentukan level.'),
  ('menu', 'Tiga', 'Menu', 'Daftar menu yang disetujui ahli gizi dan rencana makan seminggu. Ide hidangan berstatus draf sampai disetujui.'),
  ('label', 'Empat', 'Cek label', 'Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, dan bahan tambahan pangan.'),
  ('harian', 'Lima', 'Catatan harian', 'Minum, perawatan mulut, berat badan, sisa makan, dan vitamin K. Semua ikut tercetak di ringkasan kontrol.'),
- ('kelas', 'Enam', 'Kelas pengasuh', 'Enam materi singkat dengan kuis, ditambah cek diri untuk pengasuh.'),
+ ('kelas', 'Enam', 'Kelas pengasuh', 'Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.'),
  ('tanya', 'Tujuh', 'Tanya NutriBestie', 'Tanya jawab santai seputar label pangan. Untuk keputusan diet pasien, tetap tanyakan ke ahli gizi.'),
 ]
 pages = (S / 'pages_app.html').read_text() + '\n' + (S / 'pages_info.html').read_text()
@@ -27,7 +27,7 @@ for i, (sid, word, title, intro) in enumerate(BAB):
     foot = f'<nav class="babfoot" aria-label="Pindah bab">{prev}<span class="small">Bab {n} dari {len(BAB)}</span>{nxt}</nav>\n'
     pages = pages[:b] + foot + pages[b + len('<!--/bab-->'):]
 assert '<!--/bab-->' not in pages
-js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'app.js']) + '\n})();'
+js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'app.js']) + '\n})();'
 html = (S / 'layout.html').read_text().replace('{{CSS}}', (S / 'styles.css').read_text()).replace('{{PAGES}}', pages).replace('{{JS}}', js).replace('{{VER}}', VER)
 for bad in ['\u2014', 'fonts.googleapis', 'fonts.gstatic', '{{']:
     assert bad not in html, bad
@@ -38,7 +38,7 @@ assert not dup, dup
 assets = ['./', 'index.html', 'manifest.webmanifest'] + sorted('fonts/' + p.name for p in (D / 'fonts').glob('*.woff2')) + ['icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png']
 h = hashlib.sha256(html.encode()).hexdigest()[:10]
 (D / 'manifest.webmanifest').write_text(json.dumps({
- 'name': 'SANTAP: Buku Rawat Pascastroke', 'short_name': 'SANTAP', 'description': 'Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke. Buku rawat digital untuk pengasuh penyintas stroke di rumah.',
+ 'name': 'SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke', 'short_name': 'SANTAP', 'description': 'Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke. Buku rawat digital untuk pengasuh penyintas stroke di rumah.',
  'lang': 'id', 'start_url': './#hari', 'scope': './', 'display': 'standalone', 'background_color': '#F6F3EE', 'theme_color': '#0B3B40',
  'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1))
 sw = f"""/* SANTAP service worker {VER}. Menyimpan aplikasi agar bisa dibuka tanpa internet. Tidak pernah menyimpan api/ atau data pengguna. */

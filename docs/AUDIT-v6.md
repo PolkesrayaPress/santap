@@ -22,7 +22,7 @@ Sumber temuan: audit independen terhadap `santap-github-v5.4.zip` (29 November 2
 | Gerbang | Status | Keterangan |
 |---|---|---|
 | 1 Keselamatan klinis | **Terpenuhi untuk aturan aplikasi** | Formula belum diverifikasi tidak menghasilkan angka utama; IDDSI mengikuti rencana tercatat. Isi klinis (materi kelas, ide menu) masih draf dan perlu tinjauan tenaga kesehatan |
-| 2 Pengujian fitur | **Terpenuhi** | 89 uji otomatis untuk P1 sampai P7 dan modul lama: input, perhitungan, simpan, batal, data tidak lengkap, nilai di luar batas |
+| 2 Pengujian fitur | **Terpenuhi** | 93 uji otomatis untuk P1 sampai P7 dan modul lama: input, perhitungan, simpan, batal, data tidak lengkap, nilai di luar batas |
 | 3 Pengujian luring | **Terpenuhi di Chrome** | Belum diuji di Safari iPhone |
 | 4 Kemudahan pengasuh | **Terbuka** | Belum ada uji dengan pengasuh sungguhan. Lembar uji: `UJI-PENGGUNA.md` |
 | 5 Dokumentasi | **Terpenuhi** | Panduan 16 bagian dengan tanya jawab dan daftar istilah, Keamanan, Riwayat, README, TESTING, dan dokumen ini disusun sesuai perilaku aplikasi |
