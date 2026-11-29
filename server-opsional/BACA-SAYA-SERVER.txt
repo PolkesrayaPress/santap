@@ -1,0 +1,51 @@
+SANTAP v5.4 - Panduan pasang di hosting (cPanel)
+
+ISI PAKET
+  index.html              Aplikasi (semua modul, termasuk mesin NutriBestie)
+  api/label.php           Penghubung AI untuk membaca foto label
+  api/chat.php            Penghubung AI untuk Tanya NutriBestie
+  api/config.sample.php   Contoh pengaturan
+  api/.htaccess           Mengunci file pengaturan dari akses luar
+
+LANGKAH PASANG
+1. cPanel > File Manager > public_html domain Anda. Unggah ZIP ini lalu Extract.
+   Pindahkan isi folder santap ke public_html.
+2. Di folder api, salin config.sample.php menjadi config.php.
+3. Uji dulu tanpa biaya: isi 'provider' => 'mock', buka situs, coba Cek label (foto) dan Tanya NutriBestie.
+4. Setelah alur berjalan, ganti ke penyedia sungguhan (lihat bagian OPENROUTER).
+5. Aktifkan HTTPS: cPanel > SSL/TLS Status > AutoSSL.
+
+OPENROUTER (pilihan gratis)
+1. Daftar di openrouter.ai, buat API key di openrouter.ai/keys.
+2. Buka pengaturan privasi akun OpenRouter. Matikan semua izin agar data dipakai untuk pelatihan model
+   (untuk model berbayar dan model gratis).
+3. Buka openrouter.ai/collections/free-models. Pilih:
+   - satu model gratis yang bisa membaca GAMBAR untuk 'model' (baca foto),
+   - satu model gratis untuk teks untuk 'chat_model' (boleh sama).
+   ID model gratis berakhiran :free.
+4. Isi config.php:
+     'provider'   => 'openrouter',
+     'api_key'    => 'kunci-api-anda',
+     'model'      => 'id-model-visi:free',
+     'chat_model' => 'id-model-teks:free',
+     'daily_cap'  => 45,
+5. Uji satu foto dan satu pertanyaan. Jika muncul pesan "layanan AI sedang tidak bisa dihubungi",
+   model yang dipilih mungkin sedang penuh, sudah tidak gratis, atau tidak tersedia pada penyedia
+   yang tidak mengumpulkan data. Pilih model lain.
+
+BATAS PAKET GRATIS
+  - Kuota dihitung per akun OpenRouter, bukan per pengguna aplikasi. Semua pengguna berbagi kuota yang sama.
+  - Tanpa pernah membeli kredit: sekitar 50 permintaan per hari. Setelah pernah membeli kredit 10 USD: sekitar 1.000 per hari.
+  - Setiap foto dan setiap pertanyaan = 1 permintaan.
+  - 'daily_cap' di config.php menghentikan aplikasi sebelum kuota akun habis. Setelah membeli kredit, naikkan ke 950.
+  - Model gratis bisa hilang atau berganti sewaktu-waktu. Periksa secara berkala.
+
+KEAMANAN
+  - Kunci API hanya ada di config.php di server, tidak pernah dikirim ke peramban.
+  - Foto dan percakapan tidak disimpan di server.
+  - Permintaan OpenRouter selalu meminta penyedia yang tidak mengumpulkan data (data_collection: deny).
+  - Pertanyaan bertanda darurat dijawab langsung dengan arahan ke IGD tanpa dikirim ke AI.
+  - Jika memakai model berbayar, pasang batas pengeluaran di dasbor penyedia.
+
+SYARAT SERVER
+  PHP 8.0 atau lebih baru dengan ekstensi curl dan mbstring.

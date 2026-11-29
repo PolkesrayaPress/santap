@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SANTAP (Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke): pendamping pelaksanaan rencana gizi penyintas stroke di rumah untuk pengasuh dan ahli gizi.">
+<meta name="theme-color" content="#046670">
+<meta name="referrer" content="no-referrer">
+<title>SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230B3B40'/%3E%3Cpath d='M12 31h40a20 20 0 0 1-40 0z' fill='%23FEF9C7'/%3E%3Cpath d='M8 31h12l4-9 6 17 5-13 3 5h18' fill='none' stroke='%239FECDA' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang dan meyakinkan; untuk pengasuh lansia dan ahli gizi.
+   IDEA: poster perjalanan pemulihan: jalan panjang yang ditempuh dari piring ke piring.
+   PICTURE: mangkuk dan sendok dengan garis denyut yang terus bergerak, matahari bata di belakang.
+   COLOUR and TYPE: Visme #50 Lively Yet Soothing #046670 #9FECDA #FEF9C7 #F7E280 #EDE9E5; Fraunces lembut untuk judul, Atkinson Hyperlegible untuk isi.
+   LAYOUT: struktur seperti TANASKA: skip link, header, hero + 3 langkah, kartu modul, "yang tidak dilakukan", tabel rilis, footer. */
+:root{color-scheme:light dark;
+ /* Primitif: Visme #50 "Lively Yet Soothing" + turunan gelap untuk teks */
+ --teal-700:#046670;--teal-900:#0B3B40;--teal-950:#062A2F;--mint-200:#9FECDA;--butter-50:#FEF9C7;--yolk-300:#F7E280;--stone-100:#EDE9E5;
+ --danger-700:#B3261E;
+ /* Semantik */
+ --navy:var(--teal-700);--cream:var(--butter-50);--sage:var(--mint-200);--red:var(--yolk-300);--brick:var(--teal-900);
+ --bg:light-dark(#F6F3EE,#062A2F);--surface:light-dark(#FFFDF6,#0B3B40);--surface-2:light-dark(#EDE9E5,#0F4A50);
+ --ink:light-dark(#0B3B40,#FEF9C7);--ink-2:light-dark(#046670,#9FECDA);--line:light-dark(#DCD6CC,#1E5A60);
+ --pri:light-dark(#046670,#F7E280);--on-pri:light-dark(#FEF9C7,#0B3B40);
+ --acc-ink:light-dark(#046670,#F7E280);--on-acc:#0B3B40;--focus:light-dark(#046670,#F7E280);--sos:var(--danger-700);
+ --ok-bg:light-dark(#D3F6EE,#14535A);--ok-ink:light-dark(#0B3B40,#D3F6EE);
+ --warn-bg:light-dark(#FBF1B8,#4A4316);--warn-ink:light-dark(#4A3E00,#FBF1B8);
+ --bad-bg:light-dark(#F9DAD7,#4E2422);--bad-ink:light-dark(#8C1D16,#FFB4AB);
+ --ai-bg:light-dark(#FEF9C7,#2E3A1A);
+ --r:20px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;font-variation-settings:"SOFT" 100;text-wrap:balance;margin:0 0 .45em;letter-spacing:.005em}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:20px;font-weight:500}
+p{margin:0 0 .8em}a{color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yolk-300);color:var(--teal-900);padding:10px 14px;border-radius:10px;z-index:99;font-weight:700}
+.skip:focus{left:12px}
+.top{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:20;border-bottom:3px solid var(--red)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:68px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;margin-right:auto}
+.brand svg{width:42px;height:42px;flex:none}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.01em;line-height:1}
+.brand small{display:block;font-size:13px;opacity:.85;margin-top:3px}
+.mainnav{display:flex;gap:4px;align-items:center}
+.mainnav a,.iconbtn{color:var(--cream);text-decoration:none;font-size:16px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font-family:inherit;cursor:pointer}
+.mainnav a:hover,.iconbtn:hover{background:#ffffff1f}
+.mainnav a[aria-current=page]{background:var(--yolk-300);color:var(--teal-900);font-weight:700}
+.iconbtn svg{width:20px;height:20px;flex:none}
+@media(max-width:420px){.brand small{font-size:12px}.brand b{font-size:22px}}
+#menuBtn{display:none}
+@media(max-width:900px){#menuBtn{display:inline-flex}.mainnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 16px;border-bottom:3px solid var(--red)}.mainnav.open{display:flex}}
+.sos{background:var(--sos);color:#fff}
+.sos .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;font-size:16px}
+.sos svg{flex:none;width:26px;height:26px}
+.sos b{font-size:17px}
+.page{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section[hidden]{display:none}
+main{padding-block:clamp(20px,3vw,40px) 56px;outline:none}
+.pagehead{margin-bottom:16px}
+.pagehead p{max-width:64ch;color:var(--ink-2);margin:0}
+.eyebrow{font-size:15px;font-weight:700;color:var(--acc-ink);margin-bottom:4px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.subnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);background:var(--surface);font-size:16px}
+.subnav a svg{width:18px;height:18px}
+.subnav a[aria-current=page]{background:var(--pri);color:var(--on-pri);border-color:var(--pri);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:44px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .lead{font-size:19px;max-width:54ch}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;counter-increment:s}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--on-acc);font:700 21px Fraunces,serif;display:grid;place-items:center}
+.art{background:var(--teal-700);border-radius:40px 40px 40px 8px;overflow:hidden;aspect-ratio:5/4}
+.art svg{width:100%;height:100%;display:block}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:44px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.mod:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px #046670}
+.mod .ic{width:52px;height:52px;border-radius:16px 16px 16px 4px;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;border-bottom:3px solid var(--red)}
+.mod .ic svg{width:26px;height:26px}
+.mod h3{margin:6px 0 0}
+.mod p{color:var(--ink-2);margin:0;flex:1}
+.mod .links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.mod .links a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 5px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--sage)}
+input[type=checkbox]{width:22px!important;height:22px;min-height:0!important;padding:0;accent-color:var(--teal-700);flex:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-offset:1px}
+.btn{font:inherit;font-size:16px;font-weight:700;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--pri);background:var(--pri);color:var(--on-pri);cursor:pointer;margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s var(--ease),filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--pri)}
+.btn.hot{background:var(--sos);border-color:var(--sos);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.result{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(40px,6vw,58px);line-height:1;margin:6px 0 8px}
+.small{font-size:15px;color:var(--ink-2)}
+.err{color:var(--bad-ink);font-weight:700;font-size:16px}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:14px;font-weight:700;margin:3px 4px 3px 0;white-space:nowrap;background:var(--ok-bg);color:var(--ok-ink)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-ink)}.pill.bad{background:var(--bad-bg);color:var(--bad-ink)}
+span.bad,span.bad b{color:var(--bad-ink)}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--ink-2)}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.bars .b{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.8em;gap:8px;align-items:center;margin:7px 0;font-size:15px}
+.bars .t{height:24px;background:var(--surface-2);border-radius:999px;overflow:hidden}.bars .f{height:100%;background:var(--sage);border-right:4px solid var(--teal-700);transition:width .5s var(--ease)}
+.level{border-left:6px solid var(--ink-2);padding-left:14px}
+.photo{border:2px dashed var(--sage);border-radius:var(--r);padding:14px;margin:12px 0;position:relative;background:var(--bg)}
+input.ai,textarea.ai{border:2px dashed var(--ink-2);background:var(--ai-bg)}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 14px;font-size:16px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace}
+fieldset{border:1px solid var(--line);border-radius:12px}
+.prose{max-width:76ch}.prose h2{margin-top:1.3em}.prose li{margin-bottom:.45em}
+.never{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:0 0 44px}
+.never li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sage);border-radius:12px;padding:14px 16px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+.howto{counter-reset:h;list-style:none;padding:0}
+.howto li{counter-increment:h;position:relative;padding-left:46px;margin-bottom:12px;min-height:32px}
+.howto li::before{content:counter(h);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--cream);font:700 16px Fraunces,serif;display:grid;place-items:center}
+:root[data-theme=dark] .howto li::before{background:var(--red);color:var(--on-acc)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.log{max-height:480px;min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{padding:10px 14px;border-radius:16px;max-width:88%;white-space:pre-wrap;line-height:1.5}
+.msg.u{align-self:flex-end;background:var(--pri);color:var(--on-pri);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg.sos{background:var(--sos);color:#fff;font-weight:700}
+.msg.err{align-self:center;background:var(--bad-bg);color:var(--bad-ink);font-size:15px}
+.typing{display:flex;gap:5px}.typing span{width:8px;height:8px;border-radius:50%;background:var(--ink-2);animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--sage)}
+footer{background:var(--teal-900);color:var(--cream);border-top:3px solid var(--red)}
+footer .wrap{padding-block:36px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:820px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer a{color:var(--cream)}footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}
+footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
+.pulse{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 1.4s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.beat{stroke-dasharray:520;stroke-dashoffset:520;animation:beat 3.6s linear infinite}
+@keyframes beat{0%{stroke-dashoffset:520}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-520}}
+.steam{animation:steam 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom;opacity:0}
+.steam.s2{animation-delay:1.1s}.steam.s3{animation-delay:2.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.sun{animation:sun 8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes sun{to{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pulse,.beat{stroke-dashoffset:0}.steam{opacity:.7}.reveal{opacity:1;transform:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+@media print{.top,.sos,footer,.subnav,.btn{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke isi</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#beranda" aria-label="SANTAP, ke beranda">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0B3B40"/><circle cx="47" cy="17" r="8" fill="#F7E280"/><path d="M12 31h40a20 20 0 0 1-40 0z" fill="#FEF9C7"/><path d="M25 53h14" stroke="#FEF9C7" stroke-width="4" stroke-linecap="round"/><path class="pulse" d="M8 31h12l4-9 6 17 5-13 3 5h18" fill="none" stroke="#9FECDA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span>
+</a>
+<button class="iconbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<nav class="mainnav" id="mainnav" aria-label="Menu utama">
+<a href="#beranda">Beranda</a>
+<a href="#ukur" data-tools>Alat</a>
+<a href="#panduan">Panduan</a>
+<a href="#keamanan">Keamanan dan Privasi</a>
+<a href="#tentang">Tentang</a>
+<button class="iconbtn" id="themeBtn" type="button" aria-label="Ganti tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeLbl">Gelap</span></button>
+</nav>
+</div>
+</header>
+<div class="sos" role="note"><div class="wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>Tanda stroke mendadak?</b> Wajah mencong, lengan atau tungkai lemah sesisi, bicara pelo: segera ke IGD terdekat atau hubungi <b>119</b>. Jangan memakai aplikasi ini untuk kondisi darurat.</span></div></div>
+
+<main id="isi" class="wrap" tabindex="-1">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-ukur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3 8.7 2.7a1 1 0 0 0-1.4 0L2.7 7.3a1 1 0 0 0 0 1.4l12.6 12.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="m7.5 10.5 2-2M10.5 13.5l2-2M13.5 16.5l2-2"/></symbol>
+<symbol id="i-tekstur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-makan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 21h8"/><path d="M12 3v4M8 5v2M16 5v2"/></symbol>
+<symbol id="i-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></symbol>
+<symbol id="i-ringkas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-tanya" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5h.01"/></symbol>
+<symbol id="i-formula" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+</defs>
+</svg>
+
+<section id="beranda" class="page" data-title="Beranda">
+<div class="hero">
+<div>
+<p class="eyebrow">SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</p>
+<h1>Pulih dimulai dari piring.</h1>
+<p class="lead">SANTAP membantu keluarga menjalankan rencana gizi penyintas stroke di rumah: tekstur makanan yang tepat, label kemasan yang terbaca, dan catatan makan yang siap dibawa saat kontrol.</p>
+<ol class="steps">
+<li><span><b>Terima rencana</b> dari tenaga kesehatan: level tekstur, cairan, batas natrium, pantangan.</span></li>
+<li><span><b>Jalankan setiap hari</b>: cek label sebelum memberi makanan kemasan, catat sisa makan.</span></li>
+<li><span><b>Bawa ringkasan</b> ke ahli gizi agar rencana bisa dievaluasi.</span></li>
+</ol>
+<div class="ctas"><a class="btn" href="#tekstur">Mulai dari rencana diet</a><a class="btn ghost" href="#panduan">Baca panduan</a></div>
+</div>
+<div class="art" role="img" aria-label="Ilustrasi mangkuk hangat dengan garis denyut jantung melintas di atasnya">
+<svg viewBox="0 0 500 400" aria-hidden="true">
+<rect width="500" height="400" fill="#046670"/>
+<circle class="sun" cx="370" cy="112" r="66" fill="#F7E280"/>
+<circle class="sun" cx="370" cy="112" r="40" fill="#FEF9C7"/>
+<path d="M0 250 C70 210 120 230 180 200 S300 190 360 214 S460 200 500 226 V400 H0z" fill="#9FECDA" opacity=".55"/>
+<path d="M0 290 C90 258 170 284 260 256 S420 250 500 272 V400 H0z" fill="#0B3B40"/>
+<path d="M190 400 C230 340 250 300 266 286 L292 286 C300 310 312 350 330 400z" fill="#EDE9E5" opacity=".9"/>
+<g transform="translate(250 300)">
+<path class="steam" d="M-40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
+<path class="steam s2" d="M0 -92c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
+<path class="steam s3" d="M40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 -70 L150 -150" stroke="#9FECDA" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="0" cy="-58" rx="118" ry="16" fill="#F7E280"/>
+<path d="M-118 -58h236a118 92 0 0 1-236 0z" fill="#FEF9C7"/>
+<path d="M-112 -30h224a118 92 0 0 1-224 0z" fill="#EDE9E5"/>
+<rect x="-40" y="30" width="80" height="12" rx="6" fill="#FEF9C7"/>
+</g>
+<path class="beat" d="M0 238h120l18-34 26 70 22-52 14 20h80l16-40 24 62 18-30h162" fill="none" stroke="#F7E280" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</div>
+
+<h2 class="reveal">Enam alat dalam satu tempat</h2>
+<div class="cards">
+<article class="mod reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-tekstur"/></svg></div><h3>Rencana diet</h3><p>Simpan level tekstur dan cairan IDDSI, batas natrium, pantangan, serta menu yang ditetapkan tenaga kesehatan.</p><p class="small">Status: siap dipakai</p><div class="links"><a href="#tekstur">Buka</a><a href="#panduan">Pelajari</a></div></article>
+<article class="mod reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-label"/></svg></div><h3>Cek label (NutriBestie)</h3><p>Foto atau ketik label kemasan. Natrium dihitung terhadap batas pasien, alergen dan BTP terdeteksi, pantangan ditandai.</p><p class="small">Status: siap dipakai; baca foto lewat AI Anda sendiri, atau otomatis bila server dipasang</p><div class="links"><a href="#label">Buka</a><a href="#panduan">Pelajari</a></div></article>
+<article class="mod reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-tanya"/></svg></div><h3>Tanya NutriBestie</h3><p>Tanya jawab santai seputar label: komposisi, gula, natrium, BTP, alergen. Pertanyaan tanda darurat langsung diarahkan ke IGD.</p><p class="small">Status: siap dipakai lewat AI Anda sendiri; otomatis bila server dipasang</p><div class="links"><a href="#tanya">Buka</a><a href="#panduan">Pelajari</a></div></article>
+<article class="mod reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-makan"/></svg></div><h3>Catatan makan</h3><p>Catat sisa makan tiap waktu makan dan kendala seperti batuk atau tersedak. Grafik 7 hari memberi tanda bila asupan turun.</p><p class="small">Status: siap dipakai</p><div class="links"><a href="#makan">Buka</a><a href="#panduan">Pelajari</a></div></article>
+<article class="mod reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-ukur"/></svg></div><h3>Ukur tanpa berdiri</h3><p>Estimasi tinggi dan berat badan dari tinggi lutut, ulna, atau LILA untuk pasien yang tidak bisa berdiri.</p><p class="small">Status: uji ilmiah; status tiap formula ditampilkan</p><div class="links"><a href="#ukur">Buka</a><a href="#panduan">Pelajari</a></div></article>
+<article class="mod reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-ringkas"/></svg></div><h3>Ringkasan untuk ahli gizi</h3><p>Satu halaman berisi antropometri, rencana, asupan 7 hari, dan produk yang dicek, siap disalin atau ditunjukkan.</p><p class="small">Status: siap dipakai</p><div class="links"><a href="#ringkas">Buka</a><a href="#panduan">Pelajari</a></div></article>
+</div>
+
+<h2 class="reveal">Apa yang tidak dilakukan SANTAP</h2>
+<ul class="never">
+<li class="reveal"><b>Tidak menentukan level tekstur atau cairan.</b> Itu wewenang tenaga kesehatan yang menilai fungsi menelan.</li>
+<li class="reveal"><b>Tidak mendiagnosis dan tidak memberi terapi.</b> Semua hasil adalah alat bantu, bukan keputusan klinis.</li>
+<li class="reveal"><b>Tidak menyimpan data di server.</b> Catatan tersimpan hanya di peramban perangkat Anda.</li>
+<li class="reveal"><b>Tidak menyimpan foto label.</b> Foto hanya diteruskan untuk dibaca, lalu dibuang.</li>
+<li class="reveal"><b>Tidak menebak angka.</b> Kolom kosong berarti tidak dihitung; bacaan AI wajib dicocokkan dulu.</li>
+<li class="reveal"><b>Tidak menggantikan IGD.</b> Tanda stroke mendadak harus segera ke rumah sakit.</li>
+</ul>
+
+<h2 class="reveal">Status rilis</h2>
+<div class="card scroll reveal"><table><thead><tr><th>Modul</th><th>Bentuk</th><th>Versi</th><th>Status</th></tr></thead><tbody>
+<tr><td>Rencana diet</td><td>Web</td><td>5.0</td><td><span class="pill">Siap dipakai</span></td></tr>
+<tr><td>Cek label (NutriBestie v4)</td><td>Web; server opsional</td><td>5.2</td><td><span class="pill">Siap dipakai</span></td></tr>
+<tr><td>Tanya NutriBestie</td><td>Web; server opsional</td><td>5.2</td><td><span class="pill">Siap dipakai</span></td></tr>
+<tr><td>Catatan makan</td><td>Web</td><td>5.0</td><td><span class="pill">Siap dipakai</span></td></tr>
+<tr><td>Ukur tanpa berdiri (AntroGizi)</td><td>Web</td><td>5.0</td><td><span class="pill warn">Uji ilmiah</span></td></tr>
+<tr><td>Ringkasan</td><td>Web</td><td>5.0</td><td><span class="pill">Siap dipakai</span></td></tr>
+</tbody></table><p class="small" style="margin-top:10px"><a href="#riwayat">Lihat riwayat versi lengkap</a></p></div>
+</section>
+
+<section id="panduan" class="page" data-title="Panduan" hidden>
+<div class="pagehead"><p class="eyebrow">Panduan</p><h1>Cara memakai SANTAP</h1><p>Panduan ini ditulis untuk pengasuh di rumah. Bacalah sekali dari atas, lalu kembali ke bagian yang Anda perlukan.</p></div>
+<div class="prose">
+<h2>Sebelum mulai</h2>
+<ol class="howto">
+<li>Pastikan pasien sudah diperiksa tenaga kesehatan dan Anda menerima rencana diet tertulis: level tekstur makanan, level cairan, batas natrium, dan pantangan.</li>
+<li>Pakai satu perangkat yang sama setiap hari. Data tersimpan di perangkat itu saja.</li>
+<li>Bila ada tanda stroke baru (wajah mencong, lemah sesisi, bicara pelo), hentikan semua kegiatan dan segera ke IGD atau hubungi 119.</li>
+</ol>
+<h2>1. Rencana diet</h2>
+<ol class="howto">
+<li>Buka <a href="#tekstur">Rencana diet</a>.</li>
+<li>Pilih level IDDSI makanan dan level cairan persis seperti tertulis di resep. Jika resep belum ada, biarkan kosong dan tanyakan ke tenaga kesehatan.</li>
+<li>Isi batas natrium harian dan pantangan bila ditetapkan ahli gizi. Pisahkan beberapa pantangan dengan koma, misalnya: susu, udang.</li>
+<li>Tulis menu yang disetujui ahli gizi, satu per baris, lalu tekan <b>Simpan resep</b>.</li>
+<li>Uji tekstur setiap kali menyajikan, pada suhu saat makanan benar-benar diberikan.</li>
+</ol>
+<h2>2. Cek label sebelum memberi makanan kemasan</h2>
+<ol class="howto">
+<li>Buka <a href="#label">Cek label</a>. Cara termudah tanpa biaya: tekan <b>Salin prompt baca label</b>, buka ChatGPT, Gemini, atau Claude, tempel prompt, lampirkan foto tabel gizi dan komposisi, lalu salin jawaban JSON-nya ke kolom <b>Tempel jawaban AI</b> dan tekan <b>Isi formulir</b>.</li>
+<li>Bila aplikasi dipasang dengan server, tersedia juga tombol foto otomatis: centang persetujuan lalu potret label (maksimal 3 foto).</li>
+<li>Kolom yang diisi AI berwarna merah muda. Cocokkan satu per satu dengan kemasan, perbaiki bila berbeda, lalu centang <b>sudah mencocokkan</b>.</li>
+<li>Isi jumlah sajian yang benar-benar dimakan. Natrium dihitung sebagai persen dari batas harian pasien.</li>
+<li>Bila muncul peringatan pantangan atau bahan dilarang, jangan berikan produk itu dan tanyakan ke ahli gizi.</li>
+<li>Tekan <b>Simpan ke daftar produk</b> agar produk masuk ringkasan.</li>
+</ol>
+<h2>3. Tanya NutriBestie</h2>
+<ol class="howto">
+<li>Buka <a href="#tanya">Tanya NutriBestie</a>. Tanpa server: ketik pertanyaan, tekan <b>Salin untuk AI saya</b>, lalu tempel di ChatGPT, Gemini, atau Claude. Aturan NutriBestie ikut tersalin. Dengan server: centang persetujuan lalu kirim langsung.</li>
+<li>Bila ingin jawaban yang mengingatkan batas pasien, centang juga "sertakan rencana diet". Yang dikirim hanya level, batas natrium, dan pantangan, tanpa identitas.</li>
+<li>Ketik pertanyaan atau pilih contoh pertanyaan, lalu tekan Kirim.</li>
+<li>Anggap jawaban sebagai penjelasan umum. Keputusan diet pasien tetap di tangan ahli gizi.</li>
+</ol>
+<h2>4. Catatan makan</h2>
+<ol class="howto">
+<li>Setelah setiap waktu makan, buka <a href="#makan">Catatan makan</a>.</li>
+<li>Pilih tanggal, waktu makan, dan perkiraan sisa di piring: habis, sisa seperempat, setengah, tiga perempat, atau tidak dimakan.</li>
+<li>Tulis kendala bila ada, terutama batuk, tersedak, suara basah setelah menelan, atau menolak makan.</li>
+<li>Bila grafik menandai 3 hari atau lebih dengan asupan di bawah separuh porsi, hubungi ahli gizi lebih awal dari jadwal kontrol.</li>
+</ol>
+<h2>5. Ukur tanpa berdiri</h2>
+<ol class="howto">
+<li>Ukur tinggi lutut dengan pasien berbaring, lutut dan pergelangan kaki ditekuk 90 derajat, dari telapak kaki sampai permukaan atas lutut. Ukur di sisi yang tidak lumpuh bila memungkinkan.</li>
+<li>Ukur LILA di titik tengah lengan atas, pita melingkar rata tanpa menekan. Masukkan dalam <b>sentimeter</b>.</li>
+<li>Pilih metode. Untuk lansia, gunakan metode bertanda <span class="pill">Siap uji</span> lebih dulu.</li>
+<li>Perhatikan label status di setiap hasil. Angka dari formula bertanda <span class="pill bad">Belum diverifikasi</span> jangan dipakai untuk keputusan pasien.</li>
+</ol>
+<h2>6. Ringkasan untuk kontrol</h2>
+<ol class="howto">
+<li>Sebelum kontrol, buka <a href="#ringkas">Ringkasan</a>.</li>
+<li>Tekan <b>Salin ringkasan</b> lalu tempel di WhatsApp atau catatan, atau tunjukkan layar langsung ke ahli gizi.</li>
+<li>Minta ahli gizi memperbarui rencana diet bila ada perubahan, lalu ubah isian di Rencana diet.</li>
+</ol>
+<h2>Pertanyaan umum</h2>
+<details><summary>Apakah data saya hilang bila ganti ponsel?</summary><p>Ya. Data hanya tersimpan di peramban perangkat yang dipakai. Salin ringkasan secara berkala bila ingin menyimpan cadangan.</p></details>
+<details><summary>Mengapa hasil foto harus dicocokkan lagi?</summary><p>AI bisa salah membaca angka yang kecil, buram, atau terlipat. Pencocokan mencegah kesalahan baca menjadi kesimpulan gizi.</p></details>
+<details><summary>Kenapa Nutri-Level tidak muncul untuk biskuit?</summary><p>Menurut PerBPOM 10/2026, Nutri-Level hanya untuk minuman. Untuk makanan, aplikasi menampilkan jumlah zat gizi yang dimakan tanpa label warna.</p></details>
+<details><summary>Bolehkah dipakai tanpa rencana dari tenaga kesehatan?</summary><p>Cek label dan catatan makan tetap bisa dipakai, tetapi tekstur makanan dan cairan jangan diubah tanpa penilaian tenaga kesehatan.</p></details>
+</div>
+</section>
+
+<section id="keamanan" class="page" data-title="Keamanan dan Privasi" hidden>
+<div class="pagehead"><p class="eyebrow">Keamanan dan Privasi</p><h1>Data Anda tetap di perangkat Anda</h1><p>SANTAP dirancang agar data kesehatan pasien tidak berpindah tangan. Berikut cara kerjanya.</p></div>
+<div class="prose">
+<h2>Data yang disimpan</h2>
+<ul>
+<li>Isian ukur, rencana diet, catatan makan, dan daftar produk disimpan di <b>penyimpanan lokal peramban</b> pada perangkat yang Anda pakai.</li>
+<li>Tidak ada akun, kata sandi, atau basis data di server. Tidak ada data yang dikirim ke pengembang.</li>
+<li>Siapa pun yang memegang perangkat dapat melihat isinya. Kunci layar ponsel Anda.</li>
+</ul>
+<h2>Mode AI Anda sendiri (tanpa server)</h2>
+<ul>
+<li>Aplikasi hanya menyalin prompt ke papan klip. Foto dan pertanyaan Anda kirim sendiri di aplikasi AI milik Anda, sehingga tunduk pada kebijakan akun Anda di layanan tersebut.</li>
+<li>Matikan pengaturan "pakai percakapan untuk melatih model" di aplikasi AI Anda bila tersedia.</li>
+<li>Jawaban JSON yang ditempel diperiksa aplikasi: hanya kolom yang dikenal yang dipakai, angka negatif atau rusak dibuang, dan semua isian wajib dicocokkan dengan kemasan.</li>
+</ul>
+<h2>Saat membaca foto label otomatis (server)</h2>
+<ul>
+<li>Foto hanya dikirim bila Anda mencentang persetujuan. Tanpa centang, tidak ada yang dikirim.</li>
+<li>Foto dikecilkan di perangkat, dikirim melalui HTTPS ke server aplikasi, lalu diteruskan ke penyedia AI untuk dibaca. Server tidak menyimpan foto.</li>
+<li>Yang dikirim hanya foto label. Identitas, catatan makan, dan rencana diet pasien tidak ikut terkirim.</li>
+<li>Jangan memotret wajah, resep dokter, atau dokumen pasien bersama label.</li>
+<li>Kunci API penyedia AI hanya ada di server, tidak pernah sampai ke peramban.</li>
+<li>Setiap pengguna dibatasi beberapa permintaan per menit untuk mencegah penyalahgunaan.</li>
+</ul>
+<h2>Saat memakai Tanya NutriBestie</h2>
+<ul>
+<li>Pertanyaan dikirim hanya bila Anda mencentang persetujuan, dan hanya ke layanan AI melalui server aplikasi.</li>
+<li>Rencana diet ikut dikirim hanya bila Anda mencentangnya, tanpa nama atau identitas pasien.</li>
+<li>Percakapan tidak disimpan di server maupun di perangkat; hilang saat halaman ditutup.</li>
+<li>Pertanyaan yang memuat tanda darurat dijawab langsung dengan arahan ke IGD tanpa dikirim ke AI.</li>
+<li>Bila memakai OpenRouter, server meminta hanya penyedia yang tidak melatih model dengan data Anda.</li>
+</ul>
+<h2>Menghapus data</h2>
+<ul>
+<li>Buka <a href="#ringkas">Ringkasan</a>, tekan <b>Hapus semua data di perangkat ini</b>, lalu tekan sekali lagi untuk memastikan.</li>
+<li>Menghapus data situs di pengaturan peramban juga menghapus semua catatan.</li>
+</ul>
+<h2>Batas penggunaan klinis</h2>
+<ul>
+<li>Hasil antropometri adalah estimasi formula. Status tiap formula dapat dilihat di <a href="#formula">Status formula</a>.</li>
+<li>Nutri-Level adalah estimasi berdasarkan kriteria PerBPOM 10/2026, bukan label resmi dan bukan penilaian keamanan pangan.</li>
+<li>Pengolahan data mengikuti prinsip UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi: seperlunya, atas persetujuan, dan tidak disimpan lebih lama dari yang diperlukan.</li>
+</ul>
+<h2>Melaporkan masalah</h2>
+<p>Bila menemukan hasil yang keliru atau celah keamanan, hubungi pengembang melalui halaman <a href="#tentang">Tentang</a>. Jangan sertakan data pasien dalam laporan.</p>
+</div>
+</section>
+
+<section id="tentang" class="page" data-title="Tentang" hidden>
+<div class="pagehead"><p class="eyebrow">Tentang</p><h1>Dibuat untuk dapur rumah</h1><p>Sebagian besar penyintas stroke melanjutkan pemulihan di rumah. Di sana, rencana gizi dijalankan oleh keluarga, sering tanpa pendamping. SANTAP menjembatani jarak itu.</p></div>
+<div class="grid">
+<div class="card"><h2>Dikembangkan oleh</h2>
+<table><tbody>
+<tr><td><b>Deddy Eko Heryanto, S.T.</b></td><td>Pranata Komputer Ahli Muda</td></tr>
+<tr><td><b>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd.</b></td><td>PLP Ahli Muda</td></tr>
+<tr><td colspan="2">Poltekkes Kemenkes Palangka Raya</td></tr>
+</tbody></table></div>
+<div class="card"><h2>Rujukan utama</h2>
+<ul>
+<li>PNPK Tata Laksana Stroke, KMK HK.01.07/MENKES/304/2026</li>
+<li>Kerangka IDDSI untuk tekstur makanan dan cairan</li>
+<li>PerBPOM 10/2026 tentang Informasi Nilai Gizi</li>
+<li>PerBPOM 11/2019 dan 22/2023 tentang BTP</li>
+<li>Fatmah; Mulyasari dan Purbowati (2018) untuk estimasi antropometri</li>
+</ul></div>
+</div>
+</section>
+
+<section id="riwayat" class="page" data-title="Riwayat Versi" hidden>
+<div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
+<div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>5.4</b></td><td>Nama aplikasi menjadi SANTAP (Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke).</td></tr>
+<tr><td><b>5.3</b></td><td>Sistem desain baru dari palet Visme #50 "Lively Yet Soothing": token tiga lapis, judul Fraunces, bentuk organik, logo diperbarui.</td></tr>
+<tr><td><b>5.2</b></td><td>Mode AI sendiri tanpa server (salin prompt, tempel JSON), siap dipasang di GitHub Pages; server terdeteksi otomatis.</td></tr>
+<tr><td><b>5.1</b></td><td>Tanya NutriBestie (tanya jawab label), dukungan OpenRouter, kuota harian bersama.</td></tr>
+<tr><td><b>5.0</b></td><td>Desain baru dengan palet SANTAP, logo, beranda, panduan, halaman keamanan dan privasi, tema gelap dan terang, animasi ringan.</td></tr>
+<tr><td><b>4.0</b></td><td>Baca foto label melalui server, wajib pencocokan sebelum simpan.</td></tr>
+<tr><td><b>3.0</b></td><td>Mesin NutriBestie: alergen, BTP, Nutri-Level, pantangan, batas natrium pasien.</td></tr>
+<tr><td><b>2.0</b></td><td>Status verifikasi formula, level cairan IDDSI.</td></tr>
+<tr><td><b>1.0</b></td><td>Prototipe pertama: ukur tanpa berdiri, tekstur, catatan makan, ringkasan.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ukur" class="page" data-title="Ukur tanpa berdiri" hidden>
+<div class="pagehead"><p class="eyebrow">Alat 1</p><h1>Ukur tanpa berdiri</h1><p>Estimasi tinggi dan berat badan untuk pasien yang tidak dapat berdiri. Setiap hasil menampilkan status verifikasi formulanya.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="grid">
+<div>
+<div class="card"><h2>Estimasi tinggi badan</h2>
+<p class="small">Untuk pasien yang tidak dapat berdiri. Ukur di sisi tubuh yang tidak lumpuh bila memungkinkan.</p>
+<div class="row"><div><label for="jk">Jenis kelamin</label><select id="jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+<div><label for="usia">Usia (tahun)</label><input id="usia" type="number" inputmode="decimal" min="18" max="100" value="62"></div></div>
+<label for="mTB">Metode</label>
+<select id="mTB">
+<option value="fatmahTL">Tinggi lutut (Fatmah)</option>
+<option value="chumlea">Tinggi lutut (Chumlea)</option>
+<option value="ulna">Panjang ulna (Mulyasari)</option>
+<option value="fatmahPD">Panjang depa (Fatmah)</option>
+<option value="julia">Tinggi lutut + panjang depa (Julia)</option>
+<option value="digRL">Rentang lengan (Digssie)</option>
+<option value="digHRL">Setengah rentang lengan (Digssie)</option>
+<option value="demispan">Demispan</option>
+</select>
+<div class="row" id="inTB"></div>
+</div>
+<div class="card"><h2>Estimasi berat badan</h2>
+<label for="mBB">Metode</label>
+<select id="mBB">
+<option value="lila">LILA (Mulyasari dan Gibson)</option>
+<option value="wirawan">LILA + lingkar betis (Wirawan)</option>
+<option value="jung">LILA + tinggi lutut (Jung)</option>
+</select>
+<div class="row" id="inBB"></div>
+<p class="small">Semua ukuran lingkar dalam <b>sentimeter</b>. Contoh LILA 27,5 cm, bukan 275 mm.</p>
+</div>
+</div>
+<div>
+<div class="card" aria-live="polite"><h3>Tinggi badan estimasi</h3><div id="outTB"></div></div>
+<div class="card" aria-live="polite"><h3>Berat badan estimasi</h3><div id="outBB"></div></div>
+<div class="card" aria-live="polite"><h3>Indeks massa tubuh</h3><div id="outIMT"></div>
+<p class="small">Dihitung dari estimasi di atas. Kedua standar ditampilkan berdampingan.</p></div>
+</div>
+</div>
+<p class="small">Contoh angka awal hanya untuk peragaan. Ganti dengan hasil ukur pasien.</p>
+</section>
+
+<section id="tekstur" class="page" data-title="Rencana diet" hidden>
+<div class="pagehead"><p class="eyebrow">Alat 2</p><h1>Rencana diet</h1><p>Salin rencana dari tenaga kesehatan ke sini. Aplikasi tidak menentukan level tekstur atau cairan.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="grid">
+<div class="card"><h2>Rencana diet dari tenaga kesehatan</h2>
+<p><b>Aplikasi ini tidak menentukan level tekstur maupun cairan.</b> Keduanya ditetapkan tenaga kesehatan yang kompeten menilai fungsi menelan (dokter, dokter rehabilitasi medik, atau terapis wicara) bersama ahli gizi. Masukkan level yang tertulis di resep mereka.</p>
+<div class="row"><div><label for="lv">Level IDDSI dari resep</label>
+<select id="lv"><option value="">Belum ada resep</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div><label for="cair">Level cairan dari resep</label>
+<select id="cair"><option value="">Tidak ditentukan</option><option value="0">0 Encer</option><option value="1">1 Sedikit kental</option><option value="2">2 Agak kental</option><option value="3">3 Kental sedang</option><option value="4">4 Sangat kental</option></select></div>
+<div><label for="lvBy">Ditetapkan oleh</label><input id="lvBy" placeholder="Nama dan profesi"></div>
+<div><label for="lvDate">Tanggal resep</label><input id="lvDate" type="date"></div></div>
+<div class="row"><div><label for="naLim">Batas natrium harian dari ahli gizi (mg)</label><input id="naLim" type="number" inputmode="decimal" placeholder="Kosongkan bila tidak ditetapkan"></div>
+<div><label for="alg">Alergi atau pantangan pasien</label><input id="alg" placeholder="Contoh: susu, udang"></div></div>
+<label for="menu">Daftar menu dari ahli gizi (satu per baris)</label>
+<textarea id="menu" rows="6" placeholder="Diisi atau disetujui ahli gizi"></textarea>
+<button class="btn" id="saveLv">Simpan resep</button> <span class="small" id="lvMsg"></span>
+</div>
+<div class="card" aria-live="polite" id="lvOut"></div>
+</div>
+</section>
+
+<section id="makan" class="page" data-title="Catatan makan" hidden>
+<div class="pagehead"><p class="eyebrow">Alat 3</p><h1>Catatan makan</h1><p>Catat sisa makan setiap waktu makan. Grafik tujuh hari menandai bila asupan turun.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="grid">
+<div class="card"><h2>Catat sisa makan</h2>
+<p class="small">Setelah pasien selesai makan, perkirakan berapa bagian yang tersisa di piring.</p>
+<div class="row"><div><label for="mDate">Tanggal</label><input id="mDate" type="date"></div>
+<div><label for="mTime">Waktu makan</label><select id="mTime"><option>Pagi</option><option>Selingan pagi</option><option>Siang</option><option>Selingan sore</option><option>Malam</option></select></div>
+<div><label for="mSisa">Sisa di piring</label><select id="mSisa"><option value="0">Habis</option><option value="25">Sisa ¼</option><option value="50">Sisa ½</option><option value="75">Sisa ¾</option><option value="100">Tidak dimakan</option></select></div></div>
+<label for="mNote">Catatan (batuk saat makan, tersedak, menolak)</label><input id="mNote">
+<button class="btn" id="addMeal">Tambah catatan</button>
+</div>
+<div class="card"><h2>Rata-rata asupan 7 hari</h2><div class="bars" id="mBars"></div>
+<p class="small" id="mFlag"></p></div>
+</div>
+<div class="card"><h3>Riwayat</h3><table class="stack"><thead><tr><th>Tanggal</th><th>Waktu</th><th>Dimakan</th><th>Catatan</th><th></th></tr></thead><tbody id="mRows"></tbody></table></div>
+</section>
+
+<section id="formula" class="page" data-title="Status formula" hidden>
+<div class="pagehead"><p class="eyebrow">Audit</p><h1>Status formula</h1><p>Daftar kerja verifikasi formula antropometri: populasi asal, sumber, dan kelayakan penggunaan.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="card"><h2>Status verifikasi formula</h2>
+<p>Setiap formula hanya sah untuk populasi tempat ia disusun. Tabel ini adalah daftar kerja audit: kolom status diperbarui setelah sumber primer dibaca oleh penanggung jawab keilmuan.</p>
+<table class="stack"><thead><tr><th>Formula</th><th>Populasi asal</th><th>Sumber</th><th>Status</th></tr></thead><tbody id="regRows"></tbody></table>
+<p class="small"><span class="pill ok">Siap uji</span> sumber primer ditemukan dan populasinya mendekati penyintas stroke usia lanjut. <span class="pill warn">Populasi berbeda</span> sumber ditemukan, tetapi populasi asal berbeda dari sasaran. <span class="pill bad">Belum diverifikasi</span> sumber primer belum dibaca; hasil hanya untuk uji, bukan untuk pasien.</p>
+</div>
+</section>
+
+<section id="label" class="page" data-title="Cek label (NutriBestie)" hidden>
+<div class="pagehead"><p class="eyebrow">Alat 4</p><h1>Cek label (NutriBestie)</h1><p>Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, dan bahan tambahan pangan.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="grid">
+<div class="card"><h2>Cek label sebelum diberikan</h2>
+<p class="small">Mesin baca label NutriBestie. Foto label untuk mengisi formulir otomatis, atau salin angka secara manual. Tidak ada angka yang ditebak: kolom kosong berarti tidak dihitung.</p>
+<div class="photo" id="byoBlock">
+<h3>Baca foto dengan AI Anda sendiri (gratis)</h3>
+<p class="small">Tanpa server dan tanpa kunci API. Foto diunggah di aplikasi AI milik Anda, sesuai akun dan kebijakan data Anda.</p>
+<ol class="howto">
+<li><button class="btn" type="button" id="byoCopy" style="margin-top:0">Salin prompt baca label</button> <span class="small" id="byoMsg"></span></li>
+<li>Buka ChatGPT, Gemini, atau Claude di ponsel. Tempel prompt, lampirkan foto tabel gizi dan komposisi, lalu kirim.</li>
+<li>Salin seluruh jawaban AI (berupa kode JSON), tempel di bawah, lalu tekan <b>Isi formulir</b>.</li>
+</ol>
+<label for="byoJson">Tempel jawaban AI di sini</label>
+<textarea id="byoJson" rows="4" placeholder='{"versi":"pulih-label-1", ...}'></textarea>
+<button class="btn" type="button" id="byoFill">Isi formulir</button>
+<details style="margin-top:12px"><summary>Lihat isi prompt</summary><pre id="byoPrompt"></pre></details>
+</div>
+<div class="photo" id="srvBlock" hidden>
+<h3>Baca foto otomatis (server)</h3>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="phOk" style="width:auto;min-height:0;margin-top:5px"> <span>Saya setuju foto label dikirim ke layanan AI pihak ketiga untuk dibaca. Foto tidak disimpan. Jangan memotret wajah atau dokumen pasien.</span></label>
+<label for="phIn" class="btn" style="display:inline-flex;align-items:center;justify-content:center">Ambil atau pilih foto (maks. 3)</label>
+<input id="phIn" type="file" accept="image/*" capture="environment" multiple style="position:absolute;width:1px;height:1px;opacity:0">
+<p class="small">Tips: satu foto untuk tabel gizi dan satu untuk komposisi, tegak lurus, terang, tidak silau.</p>
+<div id="phMsg" aria-live="polite"></div>
+</div>
+<label for="lbNm">Nama produk</label><input id="lbNm" placeholder="Contoh: biskuit susu">
+<label for="lbType">Jenis produk</label>
+<select id="lbType"><option value="B">Makanan atau pangan lain</option><option value="A1">Minuman siap minum</option><option value="A2">Minuman bubuk atau konsentrat</option></select>
+<div class="row">
+<div><label for="lbSaji">Takaran saji (g atau ml)</label><input id="lbSaji" type="number" inputmode="decimal"></div>
+<div class="mA"><label for="lbVol">Volume siap minum per sajian (ml)</label><input id="lbVol" type="number" inputmode="decimal"></div>
+<div><label for="lbEat">Sajian yang dimakan</label><input id="lbEat" type="number" inputmode="decimal" step="0.5" value="1"></div>
+</div>
+<p class="small mA">Untuk bubuk atau konsentrat, isi volume minuman setelah disiapkan sesuai petunjuk penyajian di kemasan. Jika petunjuk tidak ada, Nutri-Level tidak dihitung.</p>
+<h3 style="margin-top:14px">Per sajian</h3>
+<div class="row">
+<div><label for="lbE">Energi (kkal)</label><input id="lbE" type="number" inputmode="decimal"></div>
+<div><label for="lbF">Lemak total (g)</label><input id="lbF" type="number" inputmode="decimal"></div>
+<div><label for="lbSF">Lemak jenuh (g)</label><input id="lbSF" type="number" inputmode="decimal"></div>
+<div><label for="lbP">Protein (g)</label><input id="lbP" type="number" inputmode="decimal"></div>
+<div><label for="lbS">Gula (g)</label><input id="lbS" type="number" inputmode="decimal"></div>
+<div><label for="lbNa">Natrium (mg)</label><input id="lbNa" type="number" inputmode="decimal"></div>
+</div>
+<label class="mA" style="font-weight:400"><input type="checkbox" id="lbMilk" style="width:auto;min-height:0"> Susu cair plain atau susu bubuk plain (syarat lemak total dikecualikan)</label>
+<label for="lbComp">Komposisi</label><textarea id="lbComp" rows="4" placeholder="Salin daftar komposisi persis seperti di kemasan"></textarea>
+<label for="lbDecl">Pernyataan alergen di kemasan (bila ada)</label><input id="lbDecl" placeholder="Contoh: Mengandung susu dan kedelai">
+<label id="vfWrap" style="font-weight:400;display:none;gap:8px;align-items:flex-start"><input type="checkbox" id="lbVf" style="width:auto;min-height:0;margin-top:5px"> <span><b>Saya sudah mencocokkan isian bertanda merah muda dengan kemasan.</b></span></label>
+<button class="btn" id="lbSave">Simpan ke daftar produk</button> <span class="small" id="lbMsg"></span>
+</div>
+<div class="card" aria-live="polite" id="lbOut"></div>
+</div>
+<div class="card"><h3>Produk yang sudah dicek</h3><table class="stack"><thead><tr><th>Produk</th><th>Natrium dimakan</th><th>Gula dimakan</th><th>Temuan</th><th></th></tr></thead><tbody id="lbRows"></tbody></table></div>
+</section>
+
+<section id="tanya" class="page" data-title="Tanya NutriBestie" hidden>
+<div class="pagehead"><p class="eyebrow">Alat 5</p><h1>Tanya NutriBestie</h1><p>Tanya jawab seputar label pangan dengan gaya santai. Untuk keputusan diet pasien, tetap tanyakan ke ahli gizi.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="grid">
+<div class="card"><div id="chatLog" class="log" aria-live="polite"></div>
+<form id="chatForm"><label for="chatIn">Pertanyaan Anda</label><textarea id="chatIn" rows="3" maxlength="1500" placeholder="Contoh: maltodekstrin itu termasuk gula?"></textarea>
+<button class="btn" id="chatSend" type="submit">Kirim pertanyaan</button> <button class="btn ghost" id="chatClear" type="button">Hapus percakapan</button></form></div>
+<div class="card"><h2>Sebelum bertanya</h2>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="chatOk" style="width:auto;min-height:0;margin-top:5px"> <span>Saya setuju pertanyaan dikirim ke layanan AI pihak ketiga untuk dijawab. Jangan menulis nama, alamat, atau identitas pasien.</span></label>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="chatCtx" style="width:auto;min-height:0;margin-top:5px"> <span>Sertakan rencana diet (level tekstur, cairan, batas natrium, pantangan) tanpa identitas, agar jawaban mengingatkan batas pasien.</span></label>
+<h3 style="margin-top:16px">Contoh pertanyaan</h3>
+<div class="note" id="chatByo" style="margin:14px 0;background:var(--ok-bg);color:var(--ok-ink)"><b>Belum ada server?</b> Ketik pertanyaan di kolom kiri, lalu tekan tombol ini untuk menyalin pertanyaan beserta aturan NutriBestie. Tempel di ChatGPT, Gemini, atau Claude milik Anda.<br><button class="btn" type="button" id="chatCopy">Salin untuk AI saya</button> <span class="small" id="chatCopyMsg"></span></div>
+<div class="chips" id="chips"><button type="button">Maltodekstrin itu termasuk gula?</button><button type="button">Apa beda natrium dan garam?</button><button type="button">Arti "dapat mengandung susu" di kemasan?</button><button type="button">Cara membandingkan dua merek kecap?</button></div>
+<p class="note" style="margin-top:16px">Jawaban dibuat AI dan bisa keliru. NutriBestie tidak menentukan tekstur makanan, tidak mendiagnosis, dan tidak memastikan produk cocok untuk pasien. Percakapan tidak disimpan dan hilang saat halaman ditutup.</p>
+</div>
+</div>
+</section>
+
+<section id="ringkas" class="page" data-title="Ringkasan untuk ahli gizi" hidden>
+<div class="pagehead"><p class="eyebrow">Alat 6</p><h1>Ringkasan untuk ahli gizi</h1><p>Semua catatan dalam satu halaman, siap disalin atau ditunjukkan saat kontrol.</p></div>
+<ul class="subnav" aria-label="Alat"><li><a href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>Ukur</a></li><li><a href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana diet</a></li><li><a href="#makan"><svg aria-hidden="true"><use href="#i-makan"/></svg>Catatan makan</a></li><li><a href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>Cek label</a></li><li><a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya NutriBestie</a></li><li><a href="#ringkas"><svg aria-hidden="true"><use href="#i-ringkas"/></svg>Ringkasan</a></li><li><a href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li></ul>
+
+<div class="card"><h2>Ringkasan untuk ahli gizi</h2>
+<p class="small">Salin dan kirimkan, atau tunjukkan layar ini saat kontrol.</p>
+<pre id="sum"></pre><button class="btn" id="copy">Salin ringkasan</button> <span class="small" id="cpMsg"></span>
+<button class="btn ghost" id="wipe">Hapus semua data di perangkat ini</button>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<div><a class="brand" href="#beranda" style="margin-bottom:12px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="47" cy="17" r="8" fill="#F7E280"/><path d="M12 31h40a20 20 0 0 1-40 0z" fill="#FEF9C7"/><path d="M25 53h14" stroke="#FEF9C7" stroke-width="4" stroke-linecap="round"/><path d="M8 31h12l4-9 6 17 5-13 3 5h18" fill="none" stroke="#9FECDA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span></a>
+<p><b>Penafian.</b> SANTAP adalah alat bantu pengasuh. Hasilnya bukan diagnosis, terapi, atau pengganti penilaian tenaga kesehatan. Untuk tanda stroke mendadak, segera ke IGD atau hubungi 119.</p>
+<p><b>Dikembangkan oleh:</b><br>Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)<br>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)<br>Poltekkes Kemenkes Palangka Raya</p>
+<p>Tekstur dan cairan mengacu pada kerangka IDDSI.</p></div>
+<div><h3>Alat</h3><ul><li><a href="#tekstur">Rencana diet</a></li><li><a href="#label">Cek label</a></li><li><a href="#tanya">Tanya NutriBestie</a></li><li><a href="#makan">Catatan makan</a></li><li><a href="#ukur">Ukur tanpa berdiri</a></li><li><a href="#ringkas">Ringkasan</a></li></ul></div>
+<div><h3>Informasi</h3><ul><li><a href="#panduan">Panduan</a></li><li><a href="#keamanan">Keamanan dan Privasi</a></li><li><a href="#formula">Status formula</a></li><li><a href="#riwayat">Riwayat Versi</a></li><li><a href="#tentang">Tentang</a></li></ul><p style="margin-top:14px">Versi 5.4 &middot; 2026</p></div>
+</div></footer>
+<script>
+{
+/* ===== CALC: fungsi murni, diuji terpisah ===== */
+const r1=x=>Math.round(x*10)/10;
+const JK=jk=>jk==='P'?1:0;
+const TB={
+ chumlea:(d)=>d.jk==='L'?2.02*d.tl-0.04*d.usia+64.19:1.83*d.tl-0.24*d.usia+84.88,
+ fatmahTL:(d)=>d.jk==='L'?56.343+2.102*d.tl:62.682+1.889*d.tl,
+ ulna:(d)=>2.525*d.pu-5.828*JK(d.jk)+99.384,
+ fatmahPD:(d)=>d.jk==='L'?23.247+0.826*d.pd:28.312+0.784*d.pd,
+ julia:(d)=>d.jk==='L'?34.426+0.513*d.pd+0.813*d.tl:40.915+0.457*d.pd+0.818*d.tl,
+ digRL:(d)=>59.30+0.63*d.rl-4.33*JK(d.jk),
+ digHRL:(d)=>79.93+1.05*d.hrl-6.12*JK(d.jk),
+ demispan:(d)=>d.jk==='L'?1.40*d.ds+57.8:1.35*d.ds+60.1
+};
+const TBneed={chumlea:['tl'],fatmahTL:['tl'],ulna:['pu'],fatmahPD:['pd'],julia:['tl','pd'],digRL:['rl'],digHRL:['hrl'],demispan:['ds']};
+const BB={
+ lila:(d)=>[['Mulyasari',2.863*d.lila-4.019*JK(d.jk)-14.533],['Gibson',d.jk==='L'?2.592*d.lila-12.902:2.001*d.lila-1.223]],
+ wirawan:(d)=>[['Wirawan',d.jk==='L'?1.143*d.lila+1.716*d.betis-31.872:0.946*d.lila+0.874*d.betis-4.415]],
+ jung:(d)=>[['Jung',3.07*d.lila+1.10*d.tl-75.81]]
+};
+const BBneed={lila:['lila'],wirawan:['lila','betis'],jung:['lila','tl']};
+const FIELD={tl:['Tinggi lutut (cm)',35,70,50],pu:['Panjang ulna (cm)',18,35,26],pd:['Panjang depa (cm)',120,210,160],rl:['Rentang lengan (cm)',120,210,160],hrl:['Setengah rentang lengan (cm)',60,105,80],ds:['Demispan (cm)',60,105,78],lila:['LILA (cm)',15,50,26],betis:['Lingkar betis (cm)',20,50,31]};
+function imt(bb,tbcm){const m=tbcm/100;return bb/(m*m)}
+function kemenkes(v){return v<17?['Kurus tingkat berat','bad']:v<18.5?['Kurus tingkat ringan','warn']:v<=25?['Normal','ok']:v<=27?['Gemuk tingkat ringan','warn']:['Gemuk tingkat berat','bad']}
+function asiapas(v){return v<18.5?['Berat badan kurang','warn']:v<23?['Normal','ok']:v<25?['Berisiko (overweight)','warn']:v<30?['Obesitas I','bad']:['Obesitas II','bad']}
+window.__calc={TB,BB,imt,kemenkes,asiapas};
+/* Register audit: st = ok | warn | bad */
+const REG={
+ fatmahTL:['Tinggi lutut (Fatmah)','Lansia Indonesia 60 sampai 92 tahun (n=217)','Fatmah, studi lansia 2005 sampai 2008','ok'],
+ fatmahPD:['Panjang depa (Fatmah)','Lansia Indonesia 60 sampai 92 tahun (n=217)','Fatmah, studi lansia 2005 sampai 2008','ok'],
+ chumlea:['Tinggi lutut (Chumlea)','Lansia non-Asia','Chumlea dkk.; sumber primer belum dibaca','warn'],
+ ulna:['Panjang ulna (Mulyasari)','Mahasiswa Indonesia 19 sampai 29 tahun (n=303)','Mulyasari dan Purbowati, J Gizi Indon 2018;7(1):30-36','warn'],
+ julia:['Tinggi lutut + panjang depa (Julia)','Belum diketahui','Belum ditelusuri','bad'],
+ digRL:['Rentang lengan (Digssie)','Belum diketahui','Belum ditelusuri','bad'],
+ digHRL:['Setengah rentang lengan (Digssie)','Belum diketahui','Belum ditelusuri','bad'],
+ demispan:['Demispan','Belum diketahui','Belum ditelusuri','bad'],
+ Mulyasari:['BB dari LILA (Mulyasari)','Mahasiswa Indonesia 19 sampai 29 tahun (n=303); SEE 4,90 kg','Mulyasari dan Purbowati, J Gizi Indon 2018;7(1):30-36','warn'],
+ Gibson:['BB dari LILA (Gibson)','Belum diketahui','Tahun sitasi tidak konsisten (2005 atau 2025)','bad'],
+ Wirawan:['BB dari LILA + lingkar betis (Wirawan)','Belum diketahui','Belum ditelusuri','bad'],
+ Jung:['BB dari LILA + tinggi lutut (Jung)','Belum diketahui','Belum ditelusuri','bad']
+};
+const ST={ok:'Siap uji',warn:'Populasi berbeda',bad:'Belum diverifikasi'};
+const badge=k=>{const r=REG[k];return `<span class="pill ${r[3]}">${ST[r[3]]}</span>`};
+/* ===== END CALC ===== */
+/* ===== NutriBestie DB v4 (dibangkitkan dari CSV) ===== */
+const ALG=[{"t":["gandum","wheat","wheat flour","tepung gandum","tepung terigu","terigu"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["rye","gandum hitam"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["barley","jelai"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["oats","oat","haver"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["spelt"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["wheat gluten","gluten gandum","vital wheat gluten"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["wheat protein","protein gandum"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["wheat starch","pati gandum"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["wheat bran","dedak gandum","bekatul gandum"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["semolina","durum semolina"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["durum wheat","durum"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["couscous","kuskus"],"c":"Serealia mengandung gluten","k":"GLUTEN_CEREALS","v":"Term menunjukkan serealia mengandung gluten atau turunannya. Untuk klaim bebas gluten, gunakan modul klaim BPOM terpisah."},{"t":["modified starch","pati modifikasi","modified food starch"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"Sumber pati tidak selalu gandum. Jangan tandai gluten tanpa sumber yang jelas."},{"t":["starch","pati"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"Pati dapat berasal dari berbagai sumber. Jangan tandai gluten tanpa sumber yang jelas."},{"t":["malt","malt extract","ekstrak malt"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"Malt sering berasal dari barley tetapi sumber harus dibaca dari konteks label. Jangan pastikan tanpa sumber."},{"t":["hydrolyzed vegetable protein","HVP","protein nabati terhidrolisis"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"HVP dapat berasal dari berbagai sumber. Jangan otomatis diklasifikasikan sebagai gandum atau kedelai."},{"t":["telur","egg","whole egg","egg powder","powdered egg"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["putih telur","egg white","dried egg white","albumen"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["kuning telur","egg yolk","yolk powder"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["ovalbumin","ovalbumen"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["ovomucoid"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["ovotransferrin","conalbumin"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["egg lecithin","lesitin telur"],"c":"Telur","k":"EGG","v":"Bahan secara eksplisit berasal dari telur."},{"t":["albumin","albumen"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"Kata 'albumin' sendiri tidak cukup untuk memastikan asal telur. Jika tertulis egg albumin/albumen, klasifikasikan sebagai telur."},{"t":["ikan","fish"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["fish sauce","saus ikan"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["fish protein","protein ikan"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["fish gelatin","gelatin ikan"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["anchovy","teri"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["tuna"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["salmon"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["sardine","sarden"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["mackerel","makarel"],"c":"Ikan","k":"FISH","v":"Bahan secara eksplisit berasal dari ikan."},{"t":["gelatin","gelatine"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"Gelatin dapat berasal dari berbagai sumber. Jangan otomatis tandai sebagai ikan tanpa sumber."},{"t":["udang","shrimp","prawn"],"c":"Krustasea","k":"CRUSTACEAN","v":"Term termasuk krustasea."},{"t":["lobster"],"c":"Krustasea","k":"CRUSTACEAN","v":"Term termasuk krustasea."},{"t":["kepiting","crab"],"c":"Krustasea","k":"CRUSTACEAN","v":"Term termasuk krustasea."},{"t":["krill"],"c":"Krustasea","k":"CRUSTACEAN","v":"Term termasuk krustasea."},{"t":["tiram","oyster"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["kerang","clam","mussel","shellfish"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["bekicot","snail"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["siput laut","sea snail"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["cumi-cumi","squid"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["gurita","octopus"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["sotong","cuttlefish"],"c":"Moluska","k":"MOLLUSC","v":"Term termasuk moluska."},{"t":["kacang tanah","peanut","groundnut"],"c":"Kacang tanah","k":"PEANUT","v":"Bahan secara eksplisit berasal dari kacang tanah."},{"t":["peanut butter","selai kacang tanah"],"c":"Kacang tanah","k":"PEANUT","v":"Bahan secara eksplisit berasal dari kacang tanah."},{"t":["peanut flour","tepung kacang tanah"],"c":"Kacang tanah","k":"PEANUT","v":"Bahan secara eksplisit berasal dari kacang tanah."},{"t":["peanut protein","protein kacang tanah"],"c":"Kacang tanah","k":"PEANUT","v":"Bahan secara eksplisit berasal dari kacang tanah."},{"t":["peanut oil","minyak kacang tanah","arachis oil"],"c":"Kacang tanah","k":"PEANUT","v":"Bahan secara eksplisit berasal dari kacang tanah."},{"t":["kedelai","soy","soya","soybean"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soy protein","protein kedelai"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soy protein isolate","isolat protein kedelai","soy isolate"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soy protein concentrate","konsentrat protein kedelai"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soy flour","tepung kedelai"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soy milk","susu kedelai"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["tofu","tahu"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["tempeh","tempe"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soy lecithin","lesitin kedelai"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["soybean oil","minyak kedelai"],"c":"Kedelai","k":"SOY","v":"Bahan secara eksplisit berasal dari kedelai."},{"t":["lecithin","lecithins","lesitin"],"c":"Perlu verifikasi sumber","k":"AMBIGUOUS_SOURCE","v":"Lesitin dapat berasal dari kedelai, telur, bunga matahari, atau sumber lain. Jangan otomatis tandai sebagai kedelai."},{"t":["susu","milk","milk powder","susu bubuk"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["whey","whey protein","whey powder","protein whey"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["casein","kasein"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["caseinate","kaseinat","sodium caseinate","calcium caseinate"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["lactose","laktosa"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["cream","krim susu","dairy cream"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["butter","mentega"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["cheese","keju"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["milk solids","padatan susu","milk solid"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["skim milk","susu skim"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["buttermilk"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["milk protein","protein susu"],"c":"Susu termasuk laktosa","k":"MILK","v":"Bahan secara eksplisit berasal dari susu atau merupakan komponen susu yang dicakup aturan label."},{"t":["kacang kenari","kenari"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["almond","badam"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["hazelnut","hazel nut"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["walnut"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["pecan","kacang pecan"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["brazil nut","kacang Brazil"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["pistachio","pistasi"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["macadamia","Queensland nut","kacang Queensland"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["cashew","kacang mede","kacang mete"],"c":"Kacang pohon","k":"TREE_NUT","v":"Term termasuk kacang pohon yang dicantumkan BPOM."},{"t":["sulfur dioxide","belerang dioksida","SO2"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["sodium sulfite","natrium sulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["sodium bisulfite","natrium bisulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["sodium metabisulfite","natrium metabisulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["potassium sulfite","kalium sulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["potassium bisulfite","kalium bisulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["potassium metabisulfite","kalium metabisulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["calcium bisulfite","kalsium bisulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["sulfite","sulfit"],"c":"Sulfit","k":"SULFITE","v":"Presence of a sulfite term alone does not establish that the regulatory threshold is reached. If the label explicitly states 'contains sulfites', treat that declaration as direct evidence."},{"t":["mengandung alergen"],"c":"Gunakan alergen yang disebut setelah frasa","k":"LABEL_DECLARATION","v":"Pernyataan alergen eksplisit pada kemasan harus diprioritaskan di atas inferensi kamus bahan."},{"t":["mungkin mengandung"],"c":"Precautionary allergen statement","k":"LABEL_DECLARATION","v":"Pernyataan alergen eksplisit pada kemasan harus diprioritaskan di atas inferensi kamus bahan."},{"t":["dapat mengandung"],"c":"Precautionary allergen statement","k":"LABEL_DECLARATION","v":"Pernyataan alergen eksplisit pada kemasan harus diprioritaskan di atas inferensi kamus bahan."},{"t":["diproduksi menggunakan peralatan yang juga memproses"],"c":"Shared-equipment allergen statement","k":"LABEL_DECLARATION","v":"Pernyataan alergen eksplisit pada kemasan harus diprioritaskan di atas inferensi kamus bahan."}];
+const BTPDB=[{"t":["Tartrazin CI. No. 19140","Tartrazine","Tartrazin","Yellow 5","INS 102","INS102","E 102","E102"],"n":"Tartrazin CI. No. 19140 (Tartrazine)","i":"102","g":"Pewarna (Sintetis)","p":false},{"t":["Kuning FCF CI. No. 15985","Sunset Yellow FCF","Sunset Yellow","Kuning FCF","INS 110","INS110","E 110","E110"],"n":"Kuning FCF CI. No. 15985 (Sunset yellow FCF)","i":"110","g":"Pewarna (Sintetis)","p":false},{"t":["Karmin dan ekstrak cochineal","Ekstrak cochineal","Cochineal","Carmines","INS 120","Carmine","INS120","Karmin","E 120","E120"],"n":"Karmin dan ekstrak cochineal (Carmines and cochineal extract)","i":"120","g":"Pewarna (Alami)","p":false},{"t":["Karmoisin CI. No. 14720","Carmoisine","Azorubine","Karmoisin","INS 122","INS122","E 122","E122"],"n":"Karmoisin CI. No. 14720 (Carmoisine)","i":"122","g":"Pewarna (Sintetis)","p":false},{"t":["Ponceau 4R CI. No. 16255","Cochineal Red A","Ponceau 4R","INS 124","INS124","E 124","E124"],"n":"Ponceau 4R CI. No. 16255","i":"124","g":"Pewarna (Sintetis)","p":false},{"t":["Eritrosin CI. No. 45430","Erythrosine","Eritrosin","INS 127","INS127","E 127","E127"],"n":"Eritrosin CI. No. 45430 (Erythrosine)","i":"127","g":"Pewarna (Sintetis)","p":false},{"t":["Potassium Sorbate","Kalium Sorbat","Kalium sorbat","INS 202","INS202","E 202","E202"],"n":"Kalium sorbat (Potassium sorbate)","i":"202","g":"Pengawet","p":false},{"t":["Sodium Benzoate","Natrium Benzoat","Natrium benzoat","INS 211","INS211","E 211","E211"],"n":"Natrium benzoat (Sodium benzoate)","i":"211","g":"Pengawet","p":false},{"t":["Sodium Metabisulphite","Natrium metabisulfit","Sodium Metabisulfite","Natrium Metabisulfit","INS 223","INS223","E 223","E223"],"n":"Natrium metabisulfit (Sodium metabisulphite)","i":"223","g":"Pengawet","p":false},{"t":["Natrium Nitrit","Natrium nitrit","Sodium Nitrite","INS 250","INS250","E 250","E250"],"n":"Natrium nitrit (Sodium nitrite)","i":"250","g":"Pengawet","p":false},{"t":["Natrium nitrat","Sodium Nitrate","Natrium Nitrat","INS 251","INS251","E 251","E251"],"n":"Natrium nitrat (Sodium nitrate)","i":"251","g":"Pengawet","p":false},{"t":["Calcium Propionate","Kalsium propionat","Kalsium Propionat","INS 282","INS282","E 282","E282"],"n":"Kalsium propionat (Calcium propionate)","i":"282","g":"Pengawet","p":false},{"t":["Butil hidrokinon tersier/TBHQ","Tertiary Butylhydroquinone","INS 319","INS319","E 319","TBHQ","E319"],"n":"Butil hidrokinon tersier/TBHQ (Tertiary butyl hydroquinone)","i":"319","g":"Antioksidan","p":false},{"t":["Butylated Hydroxyanisole","Butil hidroksianisol/BHA","INS 320","INS320","E 320","E320","BHA"],"n":"Butil hidroksianisol/BHA (Butylated hydroxyanisole)","i":"320","g":"Antioksidan","p":false},{"t":["Butylated Hydroxytoluene","Butil hidroksitoluen/BHT","INS 321","INS321","E 321","E321","BHT"],"n":"Butil hidroksitoluen/BHT (Butylated hydroxytoluene)","i":"321","g":"Antioksidan","p":false},{"t":["INS 322(i)","INS322(i)","Lecithins","E 322(i)","Lecithin","E322(i)","Lesitin","E322"],"n":"Lesitin (Lecithins)","i":"322(i)","g":"Pengemulsi; Penstabil","p":false},{"t":["Citric Acid","Asam Sitrat","Asam sitrat","INS 330","INS330","E 330","E330"],"n":"Asam sitrat (Citric acid)","i":"330","g":"Pengatur Keasaman","p":false},{"t":["Carrageenan","Karagenan","Karagen","INS 407","INS407","E 407","E407"],"n":"Karagen (Carrageenan)","i":"407","g":"Pembentuk Gel; Pengemulsi; Pengental; Peningkat Volume; Penstabil","p":false},{"t":["Guar Gum","Gom guar","Gom Guar","INS 412","INS412","E 412","E412"],"n":"Gom guar (Guar gum)","i":"412","g":"Pengemulsi; Pengental; Peningkat Volume; Penstabil","p":false},{"t":["Xanthan Gum","Gom xanthan","Gom Xanthan","INS 415","INS415","E 415","E415"],"n":"Gom xanthan (Xanthan gum)","i":"415","g":"Pembuih; Pengental; Penstabil","p":false},{"t":["Pectins","INS 440","INS440","Pectin","Pektin","E 440","E440"],"n":"Pektin (Pectins)","i":"440","g":"Pembentuk Gel; Pengemulsi; Pengental; Penstabil","p":false},{"t":["Difosfat, keluarga INS 450","Sodium Acid Pyrophosphate","INS 450 family","Pyrophosphate","INS450 family","E 450 family","Diphosphates","E450 family","Diphosphate","Difosfat","SAPP","E450"],"n":"Difosfat (Diphosphates), keluarga INS 450","i":"450 family","g":"Garam Pengemulsi; Pengemulsi; Penstabil","p":false},{"t":["Tripolifosfat, keluarga INS 451","Potassium Tripolyphosphate","Sodium Tripolyphosphate","Tripolyphosphate","INS 451 family","Triphosphates","Tripolifosfat","INS451 family","E 451 family","E451 family","E451"],"n":"Tripolifosfat (Tripolyphosphates), keluarga INS 451","i":"451 family","g":"Garam Pengemulsi; Penstabil","p":false},{"t":["Sodium Carboxymethyl Cellulose","Natrium Karboksimetil Selulosa","Natrium karboksimetil selulosa","INS 466","INS466","E 466","E466","CMC"],"n":"Natrium karboksimetil selulosa (Sodium carboxymethyl cellulose)","i":"466","g":"Pengemulsi; Pengental; Peningkat Volume; Penstabil","p":false},{"t":["Mono dan digliserida asam lemak","Mono- and Diglycerides","Mono and Diglycerides","Mono dan Digliserida","INS 471","INS471","E 471","E471"],"n":"Mono dan digliserida asam lemak (Mono- and di-glycerides of fatty acids)","i":"471","g":"Antibuih; Pengemulsi; Pengental; Peningkat Volume; Penstabil","p":false},{"t":["Natrium hidrogen karbonat","Sodium Hydrogen Carbonate","Natrium Bikarbonat","Sodium Bicarbonate","INS 500(ii)","INS500(ii)","E 500(ii)","E500(ii)","Soda Kue","E500"],"n":"Natrium hidrogen karbonat (Sodium hydrogen carbonate)","i":"500(ii)","g":"Pengatur Keasaman; Pengembang; Penstabil","p":false},{"t":["Monosodium L-glutamate","Mononatrium L-glutamat","Monosodium Glutamate","INS 621","INS621","E 621","E621","MSG"],"n":"Mononatrium L-glutamat (Monosodium L-glutamate)","i":"621","g":"Penguat Rasa","p":false},{"t":["Dinatrium 5'-guanilat","Dinatrium Guanilat","Disodium Guanylate","INS 627","INS627","E 627","E627"],"n":"Dinatrium 5'-guanilat (Disodium 5'-guanylate)","i":"627","g":"Penguat Rasa","p":false},{"t":["Dinatrium 5'-inosinat","Disodium Inosinate","Dinatrium Inosinat","INS 631","INS631","E 631","E631"],"n":"Dinatrium 5'-inosinat (Disodium 5'-inosinate)","i":"631","g":"Penguat Rasa","p":false},{"t":["Acesulfame Potassium","Acesulfame-K","Asesulfam-K","INS 950","INS950","E 950","E950"],"n":"Asesulfam-K (Acesulfame potassium)","i":"950","g":"Pemanis (Buatan)","p":false},{"t":["Aspartame","Aspartam","INS 951","INS951","E 951","E951"],"n":"Aspartam (Aspartame)","i":"951","g":"Pemanis (Buatan)","p":false},{"t":["Siklamat, keluarga INS 952","Calcium Cyclamate","Sodium Cyclamate","INS 952 family","INS952 family","Cyclamic Acid","E 952 family","E952 family","Cyclamate","Siklamat","E952"],"n":"Siklamat (Cyclamates), keluarga INS 952","i":"952 family","g":"Pemanis (Buatan)","p":false},{"t":["Sakarin dan garamnya, keluarga INS 954","Potassium Saccharin","Calcium Saccharin","Sodium Saccharin","INS 954 family","INS954 family","E 954 family","E954 family","Saccharin","Sakarin","E954"],"n":"Sakarin dan garamnya (Saccharin), keluarga INS 954","i":"954 family","g":"Pemanis (Buatan)","p":false},{"t":["Sucralose","Sukralosa","INS 955","INS955","E 955","E955"],"n":"Sukralosa (Sucralose/Trichlorogalactosucrose)","i":"955","g":"Pemanis (Buatan)","p":false},{"t":["Steviol Glycosides","Glikosida Steviol","Glikosida steviol","INS 960","INS960","Stevia","E 960","E960"],"n":"Glikosida steviol (Steviol glycosides)","i":"960","g":"Pemanis (Alami)","p":false},{"t":["Maltitol dan maltitol sirup, keluarga INS 965","INS 965 family","Maltitol Sirup","Maltitol Syrup","INS965 family","E 965 family","E965 family","Maltitol","E965"],"n":"Maltitol dan maltitol sirup, keluarga INS 965","i":"965 family","g":"Pemanis (Alami)","p":false},{"t":["Erythritol","Eritritol","INS 968","INS968","E 968","E968"],"n":"Eritritol (Erythritol)","i":"968","g":"Pemanis (Alami)","p":false},{"t":["Boric acid and substances","Asam borat dan senyawanya"],"n":"Asam borat dan senyawanya","i":"","g":"","p":true},{"t":["Salicylic acid and its salts","Asam salisilat dan garamnya"],"n":"Asam salisilat dan garamnya","i":"","g":"","p":true},{"t":["Diethylpyrocarbonate","Dietilpirokarbonat"],"n":"Dietilpirokarbonat","i":"","g":"","p":true},{"t":["Dihydrosafrole","Dihidrosafrol"],"n":"Dihidrosafrol","i":"","g":"","p":true},{"t":["Dulcamara"],"n":"Dulcamara","i":"","g":"","p":true},{"t":["Dulsin","Dulcin"],"n":"Dulsin","i":"","g":"","p":true},{"t":["Formaldehida","Formaldehyde"],"n":"Formaldehida","i":"","g":"","p":true},{"t":["Potassium bromate","Kalium bromat"],"n":"Kalium bromat","i":"","g":"","p":true},{"t":["Potassium chlorate","Kalium klorat"],"n":"Kalium klorat","i":"","g":"","p":true},{"t":["Chloramphenicol","Kloramfenikol"],"n":"Kloramfenikol","i":"","g":"","p":true},{"t":["Minyak nabati yang dibrominasi","Brominated vegetable oil"],"n":"Minyak nabati yang dibrominasi","i":"","g":"","p":true},{"t":["Nitrobenzene","Nitrobenzen"],"n":"Nitrobenzen","i":"","g":"","p":true},{"t":["Nitrofurazone","Nitrofurazon"],"n":"Nitrofurazon","i":"","g":"","p":true},{"t":["Paraformaldehyde","Paraformaldehida"],"n":"Paraformaldehida","i":"","g":"","p":true},{"t":["Cinnamyl anthranilate","Sinamil antranilat"],"n":"Sinamil antranilat","i":"","g":"","p":true},{"t":["C.I. Basic Yellow 2","Auramine"],"n":"Auramine","i":"","g":"","p":true},{"t":["Alkanet"],"n":"Alkanet","i":"","g":"","p":true},{"t":["C.I. Solvent Yellow 2","Butter Yellow"],"n":"Butter Yellow","i":"","g":"","p":true},{"t":["Food Black 2","Black 7984"],"n":"Black 7984","i":"","g":"","p":true},{"t":["Pigment Brown 7","Burn Umber"],"n":"Burn Umber","i":"","g":"","p":true},{"t":["C.I. Basic Orange 2","Chrysoidine"],"n":"Chrysoidine","i":"","g":"","p":true},{"t":["C.I. Food Yellow 8","Chrysoine S"],"n":"Chrysoine S","i":"","g":"","p":true},{"t":["Citrus Red No. 2"],"n":"Citrus Red No. 2","i":"","g":"","p":true},{"t":["Chocolate Brown FB","Food Brown 2"],"n":"Chocolate Brown FB","i":"","g":"","p":true},{"t":["C.I. Food Red 4","Fast Red E"],"n":"Fast Red E","i":"","g":"","p":true},{"t":["C.I. Food Yellow 2","Fast Yellow AB"],"n":"Fast Yellow AB","i":"","g":"","p":true},{"t":["C.I. Acid Green No. 3","Guinea Green B"],"n":"Guinea Green B","i":"","g":"","p":true},{"t":["Indanthrene Blue RS","C.I. Food Blue"],"n":"Indanthrene Blue RS","i":"","g":"","p":true},{"t":["C.I. Basic Violet 14","Magenta"],"n":"Magenta","i":"","g":"","p":true},{"t":["Ext. D&C Yellow No. 1","Metanil Yellow"],"n":"Metanil Yellow","i":"","g":"","p":true},{"t":["C.I. Solvent Orange 2","Oil Orange SS"],"n":"Oil Orange SS","i":"","g":"","p":true},{"t":["C.I. Solvent Orange 7","Oil Orange XO"],"n":"Oil Orange XO","i":"","g":"","p":true},{"t":["C.I. Solvent Yellow 5","Oil Yellow AB"],"n":"Oil Yellow AB","i":"","g":"","p":true},{"t":["C.I. Solvent Yellow 6","Oil Yellow OB"],"n":"Oil Yellow OB","i":"","g":"","p":true},{"t":["C.I. Food Orange 4","Orange G"],"n":"Orange G","i":"","g":"","p":true},{"t":["C.I. Food Orange 2","Orange GGN"],"n":"Orange GGN","i":"","g":"","p":true},{"t":["Food Orange 1","Orange RN"],"n":"Orange RN","i":"","g":"","p":true},{"t":["Orchid and Orcein"],"n":"Orchid and Orcein","i":"","g":"","p":true},{"t":["Ponceau 3R","Acid Red 6"],"n":"Ponceau 3R","i":"","g":"","p":true},{"t":["C.I. Food Red 1","Ponceau SX"],"n":"Ponceau SX","i":"","g":"","p":true},{"t":["C.I. Food Red 8","Ponceau 6R"],"n":"Ponceau 6R","i":"","g":"","p":true},{"t":["C.I. Food Red 15","Rhodamin B"],"n":"Rhodamin B","i":"","g":"","p":true},{"t":["C.I. Solvent Yellow 14","Sudan I"],"n":"Sudan I","i":"","g":"","p":true},{"t":["Food Red 2","Scarlet GN"],"n":"Scarlet GN","i":"","g":"","p":true},{"t":["Violet 6 B"],"n":"Violet 6 B","i":"","g":"","p":true}];
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v))}catch(e){}}};
+let vals=store.get('vals',{});
+const state={tb:null,bb:null};
+
+function fields(box,keys){box.innerHTML=keys.map(k=>{const f=FIELD[k];const v=vals[k]??f[3];return `<div><label for="f_${box.id}_${k}">${f[0]}</label><input id="f_${box.id}_${k}" data-k="${k}" type="number" inputmode="decimal" step="0.1" value="${esc(v)}"></div>`}).join('')}
+function read(box,keys){const d={jk:$('jk').value,usia:+$('usia').value},errs=[];for(const k of keys){const el=box.querySelector(`[data-k=${k}]`);const v=parseFloat(String(el.value).replace(',','.'));const f=FIELD[k];vals[k]=el.value;if(!isFinite(v))errs.push(`${f[0]} belum diisi.`);else if(v<f[1]||v>f[2])errs.push(`${f[0]} ${v} di luar rentang wajar ${f[1]} sampai ${f[2]} cm.${k==='lila'&&v>f[2]?' Apakah Anda memasukkan milimeter?':''}`);d[k]=v}return{d,errs}}
+
+function calcAll(){
+ const mt=$('mTB').value,mb=$('mBB').value;
+ const a=read($('inTB'),TBneed[mt]),b=read($('inBB'),BBneed[mb]);
+ const u=+$('usia').value;if(mt==='chumlea'&&!(u>=18&&u<=100))a.errs.push('Usia diperlukan untuk metode Chumlea (18 sampai 100 tahun).');
+ store.set('vals',vals);
+ if(a.errs.length){state.tb=null;$('outTB').innerHTML=`<p class="err">${a.errs.map(esc).join('<br>')}</p>`}
+ else{state.tb=TB[mt](a.d);state.tbM=$('mTB').selectedOptions[0].text;state.tbK=mt;$('outTB').innerHTML=`<div class="result">${fmt(state.tb)} cm</div><p class="small">${esc(state.tbM)}. Populasi asal: ${esc(REG[mt][1])}.</p>${badge(mt)}`}
+ if(b.errs.length){state.bb=null;$('outBB').innerHTML=`<p class="err">${b.errs.map(esc).join('<br>')}</p>`}
+ else{const res=BB[mb](b.d);state.bbAll=res;state.bb=res.reduce((s,x)=>s+x[1],0)/res.length;
+  $('outBB').innerHTML=`<div class="result">${fmt(state.bb)} kg</div>`+(res.length>1?`<table><tbody>${res.map(x=>`<tr><td>${esc(x[0])} ${badge(x[0])}</td><td class="n">${fmt(x[1])} kg</td></tr>`).join('')}</tbody></table><p class="small">Angka besar adalah rata-rata kedua formula. Selisih antar formula menunjukkan ketidakpastian estimasi.</p>`:`<p class="small">${esc(res[0][0])}. Populasi asal: ${esc(REG[res[0][0]][1])}.</p>${badge(res[0][0])}`)}
+ if(state.tb&&state.bb){const v=imt(state.bb,state.tb),k=kemenkes(v),ap=asiapas(v);state.imt=v;state.k=k[0];state.ap=ap[0];
+  $('outIMT').innerHTML=`<div class="result">${fmt(v)}</div><span class="pill ${k[1]}">Kemenkes: ${esc(k[0])}</span><span class="pill ${ap[1]}">Asia Pasifik: ${esc(ap[0])}</span>`}
+ else{state.imt=null;$('outIMT').innerHTML='<p class="small">Lengkapi tinggi dan berat badan.</p>'}
+ summary();
+}
+function rebuild(){fields($('inTB'),TBneed[$('mTB').value]);fields($('inBB'),BBneed[$('mBB').value]);calcAll()}
+['mTB','mBB'].forEach(id=>$(id).addEventListener('change',rebuild));
+['jk','usia'].forEach(id=>$(id).addEventListener('input',calcAll));
+$('jk').addEventListener('change',calcAll);
+$('inTB').addEventListener('input',calcAll);$('inBB').addEventListener('input',calcAll);
+
+/* Tekstur */
+const CAIR={'0':'Encer','1':'Sedikit kental','2':'Agak kental','3':'Kental sedang','4':'Sangat kental'};
+const LV={
+ '3':['Cair kental (Liquidised)','Bisa diminum dari gelas atau dimakan dengan sendok, tidak perlu dikunyah, licin tanpa gumpalan atau serat.','Uji garpu: cairan menetes perlahan di sela garpu.'],
+ '4':['Lumat (Pureed)','Halus merata tanpa gumpalan, tidak lengket, mempertahankan bentuk di sendok, tidak perlu dikunyah.','Uji sendok miring: makanan jatuh utuh saat sendok dimiringkan dan hanya meninggalkan sedikit sisa.'],
+ '5':['Cincang lembap (Minced and Moist)','Potongan sangat kecil dan lembap, mudah dilumat dengan lidah, tidak ada cairan yang terpisah.','Untuk dewasa, potongan cukup kecil untuk lolos di sela garpu (sekitar 4 mm).'],
+ '6':['Lunak potong kecil (Soft and Bite-sized)','Lunak dan lembap, perlu sedikit dikunyah, dipotong kecil.','Untuk dewasa potongan sekitar 1,5 cm. Uji tekan garpu: hancur saat ditekan hingga kuku ibu jari memutih.'],
+ '7':['Biasa, mudah dikunyah','Makanan sehari-hari yang lunak sesuai resep.','Ikuti batasan tambahan dari ahli gizi bila ada.']
+};
+let rx=store.get('rx',{lv:'',cair:'',by:'',date:'',menu:'',naLim:'',alg:''});
+$('naLim').value=rx.naLim||'';$('alg').value=rx.alg||'';$('lv').value=rx.lv;$('cair').value=rx.cair||'';$('lvBy').value=rx.by;$('lvDate').value=rx.date;$('menu').value=rx.menu;
+function showLv(){const l=$('lv').value;if(!l){$('lvOut').innerHTML='<h3>Belum ada resep tekstur</h3><p>Minta ahli gizi atau terapis wicara menilai kemampuan menelan sebelum mengubah tekstur makanan. Bila pasien sering batuk atau tersedak saat makan atau minum, sampaikan pada kunjungan berikutnya, atau segera bila disertai sesak.</p>';return}
+ const d=LV[l],menu=$('menu').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ $('lvOut').innerHTML=`<div class="level"><p class="small">Level ${esc(l)} IDDSI</p><h2>${esc(d[0])}</h2><p>${esc(d[1])}</p><p><b>Cara cek:</b> ${esc(d[2])} Uji pada suhu saat makanan benar-benar disajikan, karena kekentalan berubah ketika dingin atau panas.</p>${$('cair').value?`<p><b>Cairan:</b> level ${esc($('cair').value)} (${esc(CAIR[$('cair').value])}). Semua minuman, termasuk kuah dan obat cair, mengikuti level ini.</p>`:''}</div><h3>Menu yang disetujui</h3>${menu.length?`<ul>${menu.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'<p class="small">Belum ada. Minta daftar menu dari ahli gizi.</p>'}<p class="small">Ringkasan ini membantu, bukan pengganti dokumen resmi IDDSI dan arahan tenaga kesehatan.</p>`}
+$('lv').addEventListener('change',showLv);$('cair').addEventListener('change',showLv);$('menu').addEventListener('input',showLv);
+$('saveLv').addEventListener('click',()=>{rx={lv:$('lv').value,cair:$('cair').value,naLim:$('naLim').value,alg:$('alg').value,by:$('lvBy').value,date:$('lvDate').value,menu:$('menu').value};store.set('rx',rx);$('lvMsg').textContent='Tersimpan di perangkat ini.';summary();renderLabel()});
+
+/* Catatan makan */
+let meals=store.get('meals',[]);
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('mDate').value=today;
+function days7(){const out=[];const base=new Date(today+'T00:00:00Z');for(let i=6;i>=0;i--){const d=new Date(base);d.setUTCDate(d.getUTCDate()-i);out.push(d.toISOString().slice(0,10))}return out}
+function renderMeals(){
+ meals.sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+ $('mRows').innerHTML=meals.length?meals.map((m,i)=>`<tr><td>${esc(m.d)}</td><td>${esc(m.t)}</td><td>${100-m.s}%</td><td>${esc(m.n||'')}</td><td><button class="btn ghost" style="margin:0;min-height:36px;padding:4px 10px" data-del="${i}" aria-label="Hapus catatan">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada catatan.</td></tr>';
+ const ds=days7();let low=0;
+ $('mBars').innerHTML=ds.map(d=>{const x=meals.filter(m=>m.d===d);if(!x.length)return `<div class="b"><span>${d.slice(8)}/${d.slice(5,7)}</span><div class="t"></div><span class="small">kosong</span></div>`;const avg=x.reduce((s,m)=>s+100-m.s,0)/x.length;if(avg<50)low++;return `<div class="b"><span>${d.slice(8)}/${d.slice(5,7)}</span><div class="t"><div class="f" style="width:${avg}%"></div></div><span>${Math.round(avg)}%</span></div>`}).join('');
+ $('mFlag').innerHTML=low>=3?`<span class="bad"><b>${low} hari dengan asupan di bawah separuh porsi.</b> Hubungi ahli gizi atau fasilitas kesehatan lebih awal dari jadwal kontrol.</span>`:'Persentase adalah bagian porsi yang dimakan, bukan kecukupan energi.';
+ summary();
+}
+$('addMeal').addEventListener('click',()=>{if(!$('mDate').value)return;meals.push({d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim()});store.set('meals',meals);$('mNote').value='';renderMeals()});
+$('mRows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){meals.splice(+i,1);store.set('meals',meals);renderMeals()}});
+
+/* ===== Cek label: mesin NutriBestie deterministik ===== */
+const norm=t=>' '+String(t).toLowerCase().replace(/[^a-z0-9à-ÿ]+/g,' ')+' ';
+function findTerms(text,list){
+ const T=norm(text),hits=[];
+ list.forEach((rec,ri)=>{for(const term of rec.t){const q=norm(term);if(q.trim().length<2)continue;let i=T.indexOf(q);while(i>=0){hits.push({ri,s:i,e:i+q.length,term});i=T.indexOf(q,i+1)}}});
+ const keep=hits.filter(h=>!hits.some(o=>o!==h&&o.s<=h.s&&o.e>=h.e&&(o.e-o.s)>(h.e-h.s)));
+ const byRec=new Map();keep.forEach(h=>{if(!byRec.has(h.ri))byRec.set(h.ri,h.term)});
+ return [...byRec].map(([ri,term])=>({rec:list[ri],term}));
+}
+const LVL=['A','B','C','D'];
+function lev(v,cut){for(let i=0;i<3;i++)if(v<=cut[i])return i;return 3}
+function nutriLevel(d,sweet){
+ if(!(d.vol>0))return{err:'Volume siap minum per sajian belum diisi, jadi Nutri-Level tidak dihitung.'};
+ const per=x=>x/d.vol*100,out={},miss=[];
+ if(isFinite(d.S))out.S=[per(d.S),lev(per(d.S),[0.5,6,12.5])];else miss.push('gula');
+ if(isFinite(d.Na))out.Na=[per(d.Na),lev(per(d.Na),[5,120,500])];else miss.push('natrium');
+ if(d.milk)out.F=null;else if(isFinite(d.F))out.F=[per(d.F),lev(per(d.F),[0.5,3,17])];else miss.push('lemak total');
+ if(miss.length)return{err:`Data ${miss.join(', ')} belum diisi, jadi Nutri-Level tidak dapat ditentukan.`,out};
+ let L=Math.max(out.S[1],out.Na[1],out.F?out.F[1]:0),note='';
+ if(L<=1){
+  if(sweet==='unk')note=`Level ${LVL[L]} masih sementara: komposisi belum diisi, sehingga penggunaan BTP pemanis belum dapat diverifikasi.`;
+  else if(sweet==='art'){L=2;note='Terdeteksi BTP pemanis buatan. Level A dan B tidak boleh memakai pemanis buatan, sehingga estimasi menjadi Level C.'}
+  else if(sweet==='nat'&&L===0){L=1;note='Terdeteksi BTP pemanis alami. Level A tidak boleh memakai BTP pemanis, sehingga estimasi menjadi Level B.'}
+ }
+ return{out,L,note};
+}
+let prods=store.get('prods',[]);
+function lbRead(){const n=id=>{const v=String($(id).value).trim().replace(',','.');return v===''?NaN:parseFloat(v)};
+ return{nm:$('lbNm').value.trim()||'Produk tanpa nama',type:$('lbType').value,saji:n('lbSaji'),vol:n('lbVol'),eat:n('lbEat'),E:n('lbE'),F:n('lbF'),SF:n('lbSF'),P:n('lbP'),S:n('lbS'),Na:n('lbNa'),milk:$('lbMilk').checked,comp:$('lbComp').value,decl:$('lbDecl').value}}
+let lbLast=null;
+function renderLabel(){
+ const d=lbRead(),isA=d.type!=='B';document.querySelectorAll('.mA').forEach(e=>e.style.display=isA?'':'none');
+ const eat=d.eat>0?d.eat:NaN,html=[];
+ const SRC=/(pati|starch)\s+(jagung|tapioka|singkong|ubi|kentang|beras|sagu|corn|tapioca|cassava|potato|rice)/i;
+ const algs=(d.comp.trim()?findTerms(d.comp,ALG):[]).filter(a=>!(/^(pati|starch)$/i.test(a.term)&&SRC.test(d.comp)&&!new RegExp('(pati|starch)(?!\\s+(jagung|tapioka|singkong|ubi|kentang|beras|sagu|corn|tapioca|cassava|potato|rice))','i').test(d.comp))),btps=d.comp.trim()?findTerms(d.comp,BTPDB):[];
+ const pem=btps.filter(b=>/Pemanis/.test(b.rec.g)),sweet=!d.comp.trim()?'unk':pem.some(b=>/Buatan/.test(b.rec.g))?'art':pem.length?'nat':'none';
+ html.push(`<h2>${esc(d.nm)}</h2>`);
+ /* Pantangan pasien: diprioritaskan */
+ const pt=(rx.alg||'').split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
+ const ptHit=pt.filter(w=>norm(d.comp+' '+d.decl).includes(norm(w))||algs.some(a=>norm(a.rec.c).includes(norm(w))));
+ if(ptHit.length)html.push(`<p class="err">Cocok dengan pantangan pasien di rencana diet: ${ptHit.map(esc).join(', ')}. Jangan diberikan sebelum dikonfirmasi ke ahli gizi.</p>`);
+ /* Tekstur */
+ if(rx.lv&&+rx.lv<=6)html.push(`<p><b>Tekstur:</b> pasien memakai level ${esc(rx.lv)} (${esc(LV[rx.lv][0])}). Label tidak menunjukkan tekstur. Lakukan cara cek level ${esc(rx.lv)} pada produk sebelum diberikan; bila tidak lolos, jangan diberikan dalam bentuk aslinya.</p>`);
+ if(rx.cair&&isA)html.push(`<p><b>Cairan:</b> pasien memakai cairan level ${esc(rx.cair)} (${esc(CAIR[rx.cair])}). Minuman ini harus disesuaikan kekentalannya sesuai arahan tenaga kesehatan.</p>`);
+ /* Angka yang dimakan */
+ const rows=[['Energi',d.E,'kkal'],['Lemak total',d.F,'g'],['Lemak jenuh',d.SF,'g'],['Protein',d.P,'g'],['Gula',d.S,'g'],['Natrium',d.Na,'mg']].filter(r=>isFinite(r[1]));
+ if(rows.length&&isFinite(eat)){
+  const lim=+rx.naLim>0?+rx.naLim:null;
+  html.push(`<h3>Jumlah yang dimakan (${fmt(eat)} sajian)</h3><table><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[2]==='mg'||r[2]==='kkal'?Math.round(r[1]*eat):fmt(r[1]*eat)} ${r[2]}</td></tr>`).join('')}</tbody></table>`);
+  if(isFinite(d.Na)){const tot=d.Na*eat;html.push(lim?`<p><b>${Math.round(tot/lim*100)}% dari batas natrium harian pasien</b> (${lim.toLocaleString('id-ID')} mg, ditetapkan ahli gizi). Setara garam sekitar ${fmt(tot*2.5/1000)} g.</p>`:`<p class="small">Setara garam sekitar ${fmt(tot*2.5/1000)} g. Batas natrium harian pasien belum diisi di Rencana diet.</p>`)}
+ } else html.push('<p class="small">Isi angka per sajian dan jumlah sajian yang dimakan untuk menghitung asupan.</p>');
+ /* Nutri-Level */
+ if(isA){const r=nutriLevel(d,sweet);
+  if(r.err)html.push(`<h3>Nutri-Level BPOM</h3><p class="small">${esc(r.err)}</p>`);
+  else{const f=(k,u)=>r.out[k]?`${fmt(r.out[k][0])} ${u}/100 ml, Level ${LVL[r.out[k][1]]}`:'dikecualikan';
+   html.push(`<h3>Estimasi Nutri-Level: <span class="pill">${LVL[r.L]}</span></h3><table><tbody><tr><td>Gula</td><td class="n">${f('S','g')}</td></tr><tr><td>Natrium</td><td class="n">${f('Na','mg')}</td></tr><tr><td>Lemak total</td><td class="n">${f('F','g')}</td></tr></tbody></table>${r.note?`<p>${esc(r.note)}</p>`:''}<p class="small">Estimasi berdasarkan kriteria PerBPOM 10/2026 untuk minuman, bukan Nutri-Level resmi pada kemasan dan bukan penilaian keamanan.</p>`)}}
+ else html.push('<p class="small">Nutri-Level hanya berlaku untuk minuman, jadi tidak dihitung untuk produk ini.</p>');
+ /* Alergen */
+ const decl=d.decl.trim();
+ html.push('<h3>Alergen</h3>'+(decl?`<p><b>Pernyataan kemasan:</b> ${esc(decl)}</p>`:'')+(algs.length?`<ul>${algs.map(a=>`<li><b>${esc(a.rec.c)}</b> (dari "${esc(a.term)}")${a.rec.k==='SULFITE'?': <span class="small">Istilah sulfit saja belum memastikan kadarnya mencapai ambang wajib cantum. Bila kemasan menyatakan mengandung sulfit, ikuti pernyataan itu.</span>':a.rec.k==='AMBIGUOUS_SOURCE'?`: <span class="small">${esc(a.rec.v)}</span>`:''}</li>`).join('')}</ul>`:(d.comp.trim()?'<p>Pada komposisi yang diisi, tidak teridentifikasi alergen yang disebutkan secara eksplisit.</p>':'<p class="small">Komposisi belum diisi.</p>')));
+ /* BTP */
+ if(btps.length){const pr=btps.filter(b=>b.rec.p),ok=btps.filter(b=>!b.rec.p);
+  html.push('<h3>Bahan tambahan pangan</h3>'+(pr.length?`<p class="err">Temuan regulatori serius: ${pr.map(b=>esc(b.rec.n)).join(', ')} termasuk bahan yang dilarang digunakan sebagai BTP. Jangan diberikan dan laporkan ke BPOM.</p>`:'')+(ok.length?`<ul>${ok.map(b=>`<li>${esc(b.rec.n)}${b.rec.i?` (INS ${esc(b.rec.i)})`:''}: ${esc(b.rec.g)}</li>`).join('')}</ul><p class="small">Keberadaan BTP yang diizinkan tidak berarti berbahaya. Kesesuaian kadarnya tidak dapat ditentukan dari label.</p>`:''))}
+ if(typeof aiFilled!=='undefined'&&aiFilled&&!$('lbVf').checked)html.splice(1,0,'<p class="note"><b>Belum dicocokkan.</b> Hasil di bawah memakai angka bacaan AI yang belum diperiksa.</p>');
+ $('lbOut').innerHTML=html.join('');
+ lbLast={nm:d.nm,na:isFinite(d.Na)&&isFinite(eat)?d.Na*eat:null,s:isFinite(d.S)&&isFinite(eat)?d.S*eat:null,f:[...ptHit.map(w=>'pantangan: '+w),...btps.filter(b=>b.rec.p).map(b=>'BTP dilarang: '+b.rec.n),...algs.filter(a=>a.rec.k!=='AMBIGUOUS_SOURCE'&&a.rec.k!=='LABEL_DECLARATION').map(a=>a.rec.c)]};
+}
+function renderProds(){
+ $('lbRows').innerHTML=prods.length?prods.map((p,i)=>`<tr><td>${esc(p.nm)}</td><td>${p.na==null?'tidak diisi':Math.round(p.na)+' mg'}</td><td>${p.s==null?'tidak diisi':fmt(p.s)+' g'}</td><td>${esc([...new Set(p.f)].join('; ')||'tidak ada')}</td><td><button class="btn ghost" style="margin:0;min-height:36px;padding:4px 10px" data-pdel="${i}">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada produk.</td></tr>';
+ summary();
+}
+document.querySelector('#label .card').addEventListener('input',renderLabel);$('lbType').addEventListener('change',renderLabel);
+$('lbSave').addEventListener('click',()=>{renderLabel();if(!lbLast)return;prods.unshift(lbLast);prods=prods.slice(0,30);store.set('prods',prods);$('lbMsg').textContent='Tersimpan. Formulir dikosongkan untuk produk berikutnya.';['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbComp','lbDecl'].forEach(id=>$(id).value='');$('lbEat').value='1';$('lbMilk').checked=false;aiFilled=false;$('vfWrap').style.display='none';$('phMsg').innerHTML='';document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));lockSave();renderProds();renderLabel()});
+$('lbRows').addEventListener('click',e=>{const i=e.target.dataset.pdel;if(i!==undefined){prods.splice(+i,1);store.set('prods',prods);renderProds()}});
+
+
+/* ===== Baca foto label (via api/label.php) ===== */
+const API='api/label.php';
+let aiFilled=false;
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.85).split(',')[1])};img.onerror=()=>rej(new Error('Foto tidak dapat dibuka.'));img.src=u})}
+async function readOne(file){
+ const image=await shrink(file);
+ let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,mime:'image/jpeg',consent:true})})}catch(e){throw new Error('Layanan baca foto belum tersedia di alamat ini. Fitur aktif setelah aplikasi dipasang di domain dengan api/label.php.')}
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j||!j.data)throw new Error((j&&j.error)||'Layanan baca foto belum tersedia di alamat ini. Fitur aktif setelah aplikasi dipasang di domain dengan api/label.php.');
+ return j.data;
+}
+function merge(list){const o={tidak_terbaca:[]};for(const d of list){for(const[k,v]of Object.entries(d)){if(k==='tidak_terbaca'){o.tidak_terbaca.push(...v);continue}if(o[k]==null&&v!=null)o[k]=v}}return o}
+function applyAI(d){
+ document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));
+ const notes=[],set=(id,v)=>{if(v==null||v==='')return;$(id).value=typeof v==='number'?String(Math.round(v*100)/100):v;$(id).classList.add('ai')};
+ const tm={minuman_siap_minum:'A1',minuman_bubuk_konsentrat:'A2',pangan_lain:'B'};
+ if(d.jenis&&tm[d.jenis]){$('lbType').value=tm[d.jenis];$('lbType').classList.add('ai')}
+ set('lbNm',d.nama_produk);set('lbSaji',d.takaran_saji);set('lbVol',d.volume_saji_ml);
+ let f=1;
+ if(d.basis==='per_100g'||d.basis==='per_100ml'){if(d.takaran_saji>0){f=d.takaran_saji/100;notes.push(`Tabel gizi ditulis ${d.basis==='per_100g'?'per 100 g':'per 100 ml'}; angka sudah dikonversi ke per sajian ${d.takaran_saji} ${d.satuan_takaran||''}.`)}else{f=null;notes.push('Tabel gizi ditulis per 100 g/ml tetapi takaran saji tidak terbaca, jadi angka gizi tidak diisi.')}}
+ else if(!d.basis)notes.push('Dasar angka (per sajian atau per 100 g) tidak terbaca. Pastikan angka yang terisi adalah per sajian.');
+ if(f!==null){const g=x=>x==null?null:x*f;set('lbE',g(d.energi_kkal));set('lbF',g(d.lemak_total_g));set('lbSF',g(d.lemak_jenuh_g));set('lbP',g(d.protein_g));set('lbS',g(d.gula_g));set('lbNa',g(d.natrium_mg))}
+ if(d.natrium_mg==null&&d.garam_g!=null)notes.push(`Label mencantumkan garam ${d.garam_g} g, bukan natrium. Kolom natrium dibiarkan kosong; isi bila kemasan mencantumkan natrium.`);
+ set('lbComp',d.komposisi);set('lbDecl',d.pernyataan_alergen);
+ if(d.petunjuk_penyajian)notes.push('Petunjuk penyajian di kemasan: "'+d.petunjuk_penyajian+'". Isi volume siap minum per sajian sesuai petunjuk ini.');
+ if(d.tidak_terbaca.length)notes.push('Tidak terbaca: '+[...new Set(d.tidak_terbaca)].join(', ')+'.');
+ aiFilled=true;$('vfWrap').style.display='flex';$('lbVf').checked=false;lockSave();
+ $('phMsg').innerHTML=`<div class="note"><b>Isian bertanda merah muda berasal dari AI.</b> Cocokkan satu per satu dengan kemasan sebelum dipakai.${notes.length?'<ul>'+notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul>':''}</div>`;
+ renderLabel();
+}
+$('phIn').addEventListener('change',async e=>{
+ const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
+ if(!$('phOk').checked){$('phMsg').innerHTML='<p class="err">Centang persetujuan pengiriman foto terlebih dahulu.</p>';return}
+ $('phMsg').innerHTML=`<p class="small">Membaca ${files.length} foto...</p>`;
+ try{const res=[];for(const f of files)res.push(await readOne(f));applyAI(merge(res))}catch(err){$('phMsg').innerHTML=`<p class="err">${esc(err.message)}</p><p class="small">Anda tetap bisa mengisi formulir secara manual.</p>`}
+});
+document.querySelector('#label .card').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('ai');lockSave()});
+$('lbVf').addEventListener('change',()=>{lockSave();renderLabel()});
+function lockSave(){$('lbSave').disabled=aiFilled&&!$('lbVf').checked}
+
+/* ===== Tanya NutriBestie (api/chat.php) ===== */
+let chat=[];
+const DANGER=['pelo','mencong','lemah sebelah','lemah sesisi','lumpuh mendadak','tidak sadar','pingsan','kejang','sesak','tersedak parah','tidak bisa bernapas','muntah darah','nyeri dada','sakit kepala hebat','bunuh diri'];
+const SOSMSG='Ini terdengar seperti kondisi darurat. Segera bawa ke IGD terdekat atau hubungi 119 sekarang. Jangan menunggu jawaban aplikasi.';
+function drawChat(extra){
+ const intro='<div class="msg a">Hai, aku NutriBestie. Tanyakan apa saja tentang label pangan: komposisi, gula, natrium, bahan tambahan, atau alergen. Untuk keputusan diet pasien, tetap tanyakan ke ahli gizi ya.</div>';
+ $('chatLog').innerHTML=intro+chat.map(m=>`<div class="msg ${m.role==='user'?'u':m.sos?'sos':'a'}">${esc(m.content)}</div>`).join('')+(extra||'');
+ $('chatLog').scrollTop=$('chatLog').scrollHeight;
+}
+async function ask(q){
+ q=q.trim();if(!q)return;
+ if(DANGER.some(w=>q.toLowerCase().includes(w))){chat.push({role:'user',content:q},{role:'assistant',content:SOSMSG,sos:true});$('chatIn').value='';drawChat();return}
+ if(!$('chatOk').checked){drawChat('<div class="msg err">Centang persetujuan di kolom "Sebelum bertanya" terlebih dahulu.</div>');return}
+ chat.push({role:'user',content:q});$('chatIn').value='';$('chatSend').disabled=true;
+ drawChat('<div class="msg a typing" aria-label="NutriBestie sedang mengetik"><span></span><span></span><span></span></div>');
+ const body={consent:true,messages:chat.filter(m=>!m.sos).map(m=>({role:m.role,content:m.content})).slice(-10)};
+ if($('chatCtx').checked)body.context={lv:rx.lv,cair:rx.cair,naLim:rx.naLim,alg:rx.alg};
+ try{const r=await fetch('api/chat.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j||!j.reply)throw new Error((j&&j.error)||'Tanya jawab otomatis belum tersedia di alamat ini. Pakai tombol "Salin untuk AI saya" di sebelah kanan.');
+  chat.push({role:'assistant',content:j.reply,sos:!!j.emergency});drawChat();
+ }catch(err){chat.pop();$('chatIn').value=q;drawChat(`<div class="msg err">${esc(err.message)}</div>`)}
+ finally{$('chatSend').disabled=false}
+}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();ask($('chatIn').value)});
+$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('chatIn').value)}});
+$('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('chatIn').value=e.target.textContent;$('chatIn').focus()}});
+$('chatClear').addEventListener('click',()=>{chat=[];drawChat()});
+drawChat();
+
+/* ===== Mode AI sendiri (tanpa server, cocok untuk GitHub Pages) ===== */
+const LABEL_PROMPT=`Anda adalah penyalin label pangan olahan Indonesia untuk aplikasi SANTAP. Tugas Anda HANYA menyalin apa yang terlihat pada foto label yang saya lampirkan, bukan menilai atau memberi saran.
+Aturan:
+- Jangan menebak. Jika angka atau teks tidak terlihat jelas, isi null dan sebutkan di "tidak_terbaca".
+- Salin angka persis seperti di label. Gunakan titik sebagai pemisah desimal.
+- "basis": dasar angka pada tabel gizi, salah satu dari "per_sajian", "per_100g", "per_100ml". Jika ada kolom per sajian, pakai kolom itu.
+- Natrium dalam miligram. Jika label hanya mencantumkan garam (g), isi "garam_g" dan biarkan "natrium_mg" null. Jangan mengonversi.
+- "gula_g" adalah gula total pada tabel gizi. Jangan menghitung dari komposisi.
+- "komposisi" dan "pernyataan_alergen" disalin persis, termasuk kode INS.
+- "petunjuk_penyajian" disalin bila ada.
+- "jenis": "minuman_siap_minum", "minuman_bubuk_konsentrat", atau "pangan_lain", hanya jika jelas; jika tidak, null.
+Balas HANYA dengan satu blok JSON berikut, tanpa penjelasan lain:
+{"versi":"pulih-label-1","nama_produk":null,"jenis":null,"basis":null,"takaran_saji":null,"satuan_takaran":null,"sajian_per_kemasan":null,"volume_saji_ml":null,"energi_kkal":null,"lemak_total_g":null,"lemak_jenuh_g":null,"protein_g":null,"gula_g":null,"natrium_mg":null,"garam_g":null,"komposisi":null,"pernyataan_alergen":null,"petunjuk_penyajian":null,"tidak_terbaca":[]}`;
+$('byoPrompt').textContent=LABEL_PROMPT;
+async function copyText(t,msgEl){try{await navigator.clipboard.writeText(t);msgEl.textContent='Tersalin. Tempel di aplikasi AI Anda.'}catch(e){msgEl.textContent='Tidak bisa menyalin otomatis. Buka "Lihat isi prompt", blok teks, lalu salin.'}}
+$('byoCopy').addEventListener('click',()=>copyText(LABEL_PROMPT,$('byoMsg')));
+function cleanLabel(d){
+ const num=['takaran_saji','sajian_per_kemasan','volume_saji_ml','energi_kkal','lemak_total_g','lemak_jenuh_g','protein_g','gula_g','natrium_mg','garam_g'];
+ const str=['nama_produk','jenis','basis','satuan_takaran','komposisi','pernyataan_alergen','petunjuk_penyajian'];
+ const o={};
+ num.forEach(k=>{let v=d[k];if(typeof v==='string')v=parseFloat(v.replace(',','.'));o[k]=(typeof v==='number'&&isFinite(v)&&v>=0)?v:null});
+ str.forEach(k=>{o[k]=typeof d[k]==='string'?d[k].trim().slice(0,4000):null});
+ if(!['per_sajian','per_100g','per_100ml'].includes(o.basis))o.basis=null;
+ if(!['minuman_siap_minum','minuman_bubuk_konsentrat','pangan_lain'].includes(o.jenis))o.jenis=null;
+ o.tidak_terbaca=Array.isArray(d.tidak_terbaca)?d.tidak_terbaca.filter(x=>typeof x==='string').map(x=>x.slice(0,120)):[];
+ return o;
+}
+$('byoFill').addEventListener('click',()=>{
+ const raw=$('byoJson').value,m=raw.match(/\{[\s\S]*\}/);
+ if(!m){$('phMsg').innerHTML='<p class="err">Tidak ditemukan kode JSON. Salin seluruh jawaban AI, termasuk tanda kurung kurawal { }.</p>';return}
+ let d;try{d=JSON.parse(m[0])}catch(e){$('phMsg').innerHTML='<p class="err">JSON tidak lengkap atau rusak. Minta AI mengulang jawaban hanya dalam format JSON.</p>';return}
+ if(d.versi&&d.versi!=='pulih-label-1'){$('phMsg').innerHTML='<p class="err">Versi JSON tidak dikenali. Salin ulang prompt terbaru.</p>';return}
+ applyAI(cleanLabel(d));$('byoJson').value='';
+ $('phMsg').scrollIntoView({behavior:'smooth',block:'center'});
+});
+/* Deteksi server: tampilkan baca otomatis hanya bila api/label.php tersedia */
+fetch('api/label.php',{method:'GET'}).then(r=>{if(r.status===405){$('srvBlock').hidden=false}}).catch(()=>{});
+fetch('api/chat.php',{method:'GET'}).then(r=>{if(r.status===405){window.__chatServer=true}}).catch(()=>{});
+/* Tanya lewat AI sendiri */
+const NB_RULES=`Berperanlah sebagai NUTRIBESTIE, sahabat baca label pangan untuk pengasuh penyintas stroke di rumah (aplikasi SANTAP).
+Gaya: santai, hangat, kalimat pendek, bahasa Indonesia sehari-hari, maksimal sekitar 150 kata.
+Batas wajib: jangan mendiagnosis, mengatur obat, membuat diet medis individual, atau memastikan produk cocok/aman untuk pasien; arahkan ke ahli gizi atau dokter. Jangan menentukan atau mengubah level tekstur makanan atau kekentalan cairan. Jangan memakai kata vonis seperti racun, berbahaya, aman, sehat, tidak sehat. Jangan mengarang angka atau isi regulasi. Jangan menyatakan produk bebas alergen. Nutri-Level BPOM hanya untuk minuman. 1.000 mg natrium setara sekitar 2,5 g garam. Untuk gejala baru, tersedak, atau sesak, sarankan segera menghubungi tenaga kesehatan; untuk tanda stroke mendadak, ke IGD atau 119.`;
+$('chatCopy').addEventListener('click',()=>{
+ const q=$('chatIn').value.trim();
+ if(!q){$('chatCopyMsg').textContent='Ketik pertanyaan dulu di kolom kiri.';return}
+ if(DANGER.some(w=>q.toLowerCase().includes(w))){chat.push({role:'user',content:q},{role:'assistant',content:SOSMSG,sos:true});$('chatIn').value='';drawChat();return}
+ let ctx='';if($('chatCtx').checked){const p=[];if(rx.lv)p.push('level tekstur IDDSI '+rx.lv);if(rx.cair)p.push('level cairan IDDSI '+rx.cair);if(rx.naLim)p.push('batas natrium '+rx.naLim+' mg/hari');if(rx.alg)p.push('pantangan: '+rx.alg);if(p.length)ctx='\nRencana diet dari tenaga kesehatan (jangan diubah, hanya untuk mengingatkan): '+p.join('; ')+'.'}
+ copyText(NB_RULES+ctx+'\n\nPertanyaan saya: '+q,$('chatCopyMsg'));
+});
+/* Register */
+$('regRows').innerHTML=Object.values(REG).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="pill ${r[3]}">${ST[r[3]]}</span></td></tr>`).join('');
+
+/* Ringkasan */
+function summary(){
+ if(typeof meals==='undefined'||typeof rx==='undefined')return;
+ const ds=days7(),last=meals.filter(m=>ds.includes(m.d));
+ const avg=last.length?Math.round(last.reduce((s,m)=>s+100-m.s,0)/last.length):null;
+ const notes=last.filter(m=>m.n).map(m=>`  ${m.d} ${m.t}: ${m.n}`);
+ $('sum').textContent=[
+ 'RINGKASAN SANTAP ('+today+')',
+ '',
+ 'Antropometri estimasi',
+ state.tb?`  Tinggi badan: ${fmt(state.tb)} cm (${state.tbM}; status formula: ${ST[REG[state.tbK][3]]})`:'  Tinggi badan: belum lengkap',
+ state.bb?`  Berat badan: ${fmt(state.bb)} kg (${state.bbAll.map(x=>x[0]+' '+fmt(x[1])+' ['+ST[REG[x[0]][3]]+']').join('; ')})`:'  Berat badan: belum lengkap',
+ state.imt?`  IMT: ${fmt(state.imt)} (Kemenkes: ${state.k}; Asia Pasifik: ${state.ap})`:'  IMT: belum dapat dihitung',
+ '',
+ 'Tekstur dan cairan',
+ rx.lv?`  Makanan: level IDDSI ${rx.lv} (${LV[rx.lv][0]}); cairan: ${rx.cair?'level '+rx.cair+' ('+CAIR[rx.cair]+')':'tidak ditentukan'}; ditetapkan oleh ${rx.by||'tidak dicatat'} pada ${rx.date||'tanggal tidak dicatat'}`:'  Belum ada resep tekstur',
+ '',
+ 'Batas natrium dari ahli gizi: '+(rx.naLim?rx.naLim+' mg/hari':'belum ditetapkan')+(rx.alg?'; pantangan: '+rx.alg:''),
+ '',
+ 'Asupan 7 hari terakhir',
+ avg===null?'  Belum ada catatan':`  ${last.length} kali makan tercatat, rata-rata ${avg}% porsi dimakan`,
+ ...(notes.length?['  Catatan pengasuh:',...notes]:[]),
+ '',
+ 'Produk kemasan yang dicek (NutriBestie)',
+ ...(typeof prods!=='undefined'&&prods.length?prods.slice(0,10).map(p=>`  ${p.nm}: natrium ${p.na==null?'-':Math.round(p.na)+' mg'}, gula ${p.s==null?'-':fmt(p.s)+' g'}${p.f.length?'; '+[...new Set(p.f)].join('; '):''}`):['  Belum ada']),
+ '',
+ 'Catatan: angka antropometri adalah estimasi formula, bukan hasil penimbangan langsung.'
+ ].join('\n');
+}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('cpMsg').textContent='Tersalin.'}catch(e){$('cpMsg').textContent='Tidak bisa menyalin otomatis. Blok teks lalu salin manual.'}});
+let wipeArm=false;
+$('wipe').addEventListener('click',()=>{if(!wipeArm){wipeArm=true;$('wipe').textContent='Tekan sekali lagi untuk menghapus';return}
+ try{['vals','rx','meals','prods'].forEach(k=>localStorage.removeItem('pulih_'+k))}catch(e){}meals=[];rx={lv:'',cair:'',by:'',date:'',menu:'',naLim:'',alg:''};prods=[];$('naLim').value='';$('alg').value='';vals={};$('lv').value='';$('cair').value='';$('lvBy').value='';$('lvDate').value='';$('menu').value='';wipeArm=false;$('wipe').textContent='Data terhapus';rebuild();renderMeals();showLv();renderProds();renderLabel();});
+
+/* Router, tema, menu, animasi */
+const PAGES=[...document.querySelectorAll('main>section')];
+const TOOLS=['ukur','tekstur','makan','label','tanya','ringkas','formula'];
+let firstNav=true;
+function go(id){
+ if(!PAGES.some(p=>p.id===id))id='beranda';
+ PAGES.forEach(p=>{const on=p.id===id;p.hidden=!on;if(on){p.classList.remove('page');void p.offsetWidth;p.classList.add('page')}});
+ document.querySelectorAll('.mainnav a').forEach(a=>{const t=a.getAttribute('href').slice(1);const cur=t===id||(a.hasAttribute('data-tools')&&TOOLS.includes(id));cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('.subnav a').forEach(a=>{a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const pg=PAGES.find(p=>p.id===id);document.title=(id==='beranda'?'SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke':pg.dataset.title+' | SANTAP');
+ $('mainnav').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);if(!firstNav)$('isi').focus({preventScroll:true});
+ firstNav=false;observeReveal();
+}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('menuBtn').addEventListener('click',()=>{const o=$('mainnav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(o))});
+function applyTheme(t){if(t)document.documentElement.dataset.theme=t;const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);$('themeLbl').textContent=dark?'Terang':'Gelap';return dark}
+applyTheme(store.get('theme',null));
+$('themeBtn').addEventListener('click',()=>{const dark=applyTheme();const next=dark?'light':'dark';store.set('theme',next);applyTheme(next)});
+let io=null;
+function observeReveal(){const els=[...document.querySelectorAll('.reveal:not(.in)')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach((e,i)=>{e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)})}
+
+go(location.hash.slice(1));
+rebuild();showLv();renderMeals();renderLabel();renderProds();
+}
+</script>
+</body>
+</html>
