@@ -1,4 +1,4 @@
-# SANTAP 6.0.5
+# SANTAP 6.1.0
 
 **Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke**
 
@@ -48,7 +48,7 @@ Folder `server-opsional` dan `pengembangan` boleh ikut terunggah. GitHub tidak m
 
 ## Server opsional (baca foto dan tanya otomatis)
 
-Untuk hosting cPanel dengan PHP 8: pakai paket terpisah **santap-hosting-php-v6.0.5.zip** yang sudah berisi folder `api` di samping `index.html`. Bila memakai repo ini, **salin folder `server-opsional/api` ke samping `index.html`** sehingga alamatnya menjadi `situs-anda/api/label.php` dan `situs-anda/api/chat.php`. Aplikasi mendeteksi server otomatis.
+Untuk hosting cPanel dengan PHP 8: pakai paket terpisah **santap-hosting-php-v6.1.0.zip** yang sudah berisi folder `api` di samping `index.html`. Bila memakai repo ini, **salin folder `server-opsional/api` ke samping `index.html`** sehingga alamatnya menjadi `situs-anda/api/label.php` dan `situs-anda/api/chat.php`. Aplikasi mendeteksi server otomatis.
 
 Petunjuk lengkap, termasuk kode akses dan OpenRouter: `server-opsional/BACA-SAYA-SERVER.txt`.
 

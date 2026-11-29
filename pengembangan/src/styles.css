@@ -229,3 +229,5 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pulse,.beat{stroke-dashoffset:0}.steam{opacity:.7}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
 @media print{.top,#sosPanel,.bar,footer,.tabbar,.babnav,.noprint,.btn,.babfoot{display:none!important}body{background:#fff;color:#000;padding:0;font-size:12pt}.paper{background:#fff!important;box-shadow:none;padding:0}.card{border:1px solid #999;break-inside:avoid}.book{padding:0}}
+.claims li{margin-bottom:10px}table.stat td{padding:6px 8px}details.more,details.giz{margin:10px 0}
+#lbOut .pill{white-space:normal}#lbOut{overflow-wrap:anywhere}

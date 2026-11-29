@@ -184,17 +184,17 @@
 <div class="note bad" id="lbNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut.</b> Produk kemasan jangan diberikan lewat mulut. Cek label tetap bisa dipakai untuk belajar.</div>
 <div class="grid">
 <div class="card"><h2>Cek label sebelum diberikan</h2>
-<p class="small">Mesin baca label NutriBestie. Foto label untuk mengisi formulir otomatis, atau salin angka secara manual. Tidak ada angka yang ditebak: kolom kosong berarti tidak dihitung.</p>
+<p class="small">Mesin baca label NutriBestie: alergen, gula dan pemanis, tabel gizi, bahan tambahan, klaim kemasan, dan tingkat pengolahan. Foto label untuk mengisi formulir otomatis, atau salin secara manual. Tidak ada angka yang ditebak: kolom kosong berarti tidak dihitung.</p>
 <div class="photo" id="byoBlock">
 <h3>Baca foto dengan AI Anda sendiri (gratis) <span class="pill net">Butuh internet</span></h3>
 <p class="small">Tanpa server dan tanpa kunci API. Foto diunggah di aplikasi AI milik Anda, sesuai akun dan kebijakan data Anda.</p>
 <ol class="howto">
 <li><button class="btn" type="button" id="byoCopy" style="margin-top:0">Salin prompt baca label</button> <span class="small" id="byoMsg" role="status"></span></li>
-<li>Buka ChatGPT, Gemini, atau Claude di HP. Tempel prompt, lampirkan foto tabel gizi dan komposisi, lalu kirim.</li>
+<li>Buka ChatGPT, Gemini, atau Claude di HP. Tempel prompt, lampirkan foto tabel gizi, komposisi, pernyataan alergen, dan bagian depan kemasan (boleh beberapa foto sekaligus), lalu kirim.</li>
 <li>Salin seluruh jawaban AI (berupa kode JSON), tempel di bawah, lalu tekan <b>Isi formulir</b>.</li>
 </ol>
 <label for="byoJson">Tempel jawaban AI di sini</label>
-<textarea id="byoJson" rows="4" placeholder='{"versi":"pulih-label-1", ...}'></textarea>
+<textarea id="byoJson" rows="4" placeholder='{"versi":"santap-label-2", ...}'></textarea>
 <button class="btn" type="button" id="byoFill">Isi formulir</button>
 <details style="margin-top:12px"><summary>Lihat isi prompt</summary><pre id="byoPrompt"></pre></details>
 </div>
@@ -203,9 +203,9 @@
 <label class="chk"><input type="checkbox" id="phOk"> <span>Saya setuju foto label dikirim ke layanan AI pihak ketiga untuk dibaca. Foto tidak disimpan. Jangan memotret wajah atau dokumen pasien.</span></label>
 <label for="phIn" class="btn" style="display:inline-flex">Ambil atau pilih foto (maks. 3)</label>
 <input id="phIn" type="file" accept="image/*" capture="environment" multiple class="vh">
-<p class="small">Tips: satu foto untuk tabel gizi dan satu untuk komposisi, tegak lurus, terang, tidak silau.</p>
-<div id="phMsg" aria-live="polite"></div>
+<p class="small">Tips: satu foto untuk tabel gizi, satu untuk komposisi dan alergen, satu untuk bagian depan kemasan. Tegak lurus, terang, tidak silau.</p>
 </div>
+<div id="phMsg" aria-live="polite"></div>
 <div id="lbForm">
 <label for="lbNm">Nama produk</label><input id="lbNm" placeholder="Contoh: biskuit susu" autocomplete="off">
 <label for="lbType">Jenis produk</label>
@@ -225,9 +225,20 @@
 <div><label for="lbS">Gula (g)</label><input id="lbS" type="number" inputmode="decimal"></div>
 <div><label for="lbNa">Natrium (mg)</label><input id="lbNa" type="number" inputmode="decimal"></div>
 </div>
+<details class="more"><summary>Rincian tabel gizi lain (opsional)</summary>
+<p class="small">Dipakai untuk mengecek klaim kemasan, misalnya "rendah kolesterol" atau "sumber serat".</p>
+<div class="row">
+<div><label for="lbK">Karbohidrat total (g)</label><input id="lbK" type="number" inputmode="decimal"></div>
+<div><label for="lbFib">Serat pangan (g)</label><input id="lbFib" type="number" inputmode="decimal"></div>
+<div><label for="lbTF">Lemak trans (g)</label><input id="lbTF" type="number" inputmode="decimal"></div>
+<div><label for="lbCh">Kolesterol (mg)</label><input id="lbCh" type="number" inputmode="decimal"></div>
+</div>
+</details>
 <label class="chk mA"><input type="checkbox" id="lbMilk"> <span>Susu cair plain atau susu bubuk plain (syarat lemak total dikecualikan)</span></label>
 <label for="lbComp">Komposisi</label><textarea id="lbComp" rows="4" placeholder="Salin daftar komposisi persis seperti di kemasan"></textarea>
-<label for="lbDecl">Pernyataan alergen di kemasan (bila ada)</label><input id="lbDecl" placeholder="Contoh: Mengandung susu dan kedelai" autocomplete="off">
+<label for="lbDecl">Pernyataan "Mengandung ..." di kemasan (bila ada)</label><input id="lbDecl" placeholder="Contoh: Mengandung susu dan kedelai" autocomplete="off">
+<label for="lbMay">Pernyataan "Dapat mengandung ..." di kemasan (bila ada)</label><input id="lbMay" placeholder="Contoh: Dapat mengandung kacang tanah" autocomplete="off">
+<label for="lbClaim">Klaim di kemasan (bila ada, satu per baris)</label><textarea id="lbClaim" rows="2" placeholder="Contoh: Rendah gula"></textarea>
 <label class="chk" id="vfWrap" hidden><input type="checkbox" id="lbVf"> <span><b>Saya sudah mencocokkan isian bertanda kuning dengan kemasan.</b></span></label>
 <button class="btn" id="lbSave" type="button">Simpan ke daftar produk</button> <span class="small" id="lbMsg" role="status"></span>
 </div>

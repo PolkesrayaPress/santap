@@ -1,7 +1,7 @@
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.0.5';
+const VER='6.1.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
@@ -189,45 +189,77 @@ function nutriLevel(d,sweet){
  return{out,L,note}}
 let prods=store.get('prods',[]);
 let aiFilled=false,lbLast=null;
-function lbRead(){const n=id=>num($(id).value);return{nm:$('lbNm').value.trim()||'Produk tanpa nama',type:$('lbType').value,saji:n('lbSaji'),vol:n('lbVol'),eat:n('lbEat'),E:n('lbE'),F:n('lbF'),SF:n('lbSF'),P:n('lbP'),S:n('lbS'),Na:n('lbNa'),milk:$('lbMilk').checked,comp:$('lbComp').value,decl:$('lbDecl').value}}
+let lbX=null;
+function lbRead(){const n=id=>num($(id).value);return{nm:$('lbNm').value.trim()||'Produk tanpa nama',type:$('lbType').value,saji:n('lbSaji'),vol:n('lbVol'),eat:n('lbEat'),E:n('lbE'),F:n('lbF'),SF:n('lbSF'),P:n('lbP'),S:n('lbS'),Na:n('lbNa'),K:n('lbK'),Fib:n('lbFib'),TF:n('lbTF'),Ch:n('lbCh'),milk:$('lbMilk').checked,comp:$('lbComp').value,decl:$('lbDecl').value,may:$('lbMay').value,claim:$('lbClaim').value}}
+const LB_IDS=['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbK','lbFib','lbTF','lbCh','lbComp','lbDecl','lbMay','lbClaim'];
 const SRC=/(pati|starch)\s+(jagung|tapioka|singkong|ubi|kentang|beras|sagu|corn|tapioca|cassava|potato|rice)/i;
 function renderLabel(){
  const d=lbRead(),isA=d.type!=='B';document.querySelectorAll('.mA').forEach(e=>e.style.display=isA?'':'none');
  $('lbNpo').hidden=!isNPO();
- const eat=d.eat>0?d.eat:NaN,html=[];
+ const eat=d.eat>0?d.eat:NaN,html=[],X=lbX,st=X?X.status:{};
  const algs=(d.comp.trim()?findTerms(d.comp,ALG):[]).filter(a=>!(/^(pati|starch)$/i.test(a.term)&&SRC.test(d.comp)&&!new RegExp('(pati|starch)(?!\\s+(jagung|tapioka|singkong|ubi|kentang|beras|sagu|corn|tapioca|cassava|potato|rice))','i').test(d.comp)));
  const btps=d.comp.trim()?findTerms(d.comp,BTPDB):[];
  const pem=btps.filter(b=>/Pemanis/.test(b.rec.g)),sweet=!d.comp.trim()?'unk':pem.some(b=>/Buatan/.test(b.rec.g))?'art':pem.length?'nat':'none';
+ const sug=sugarCheck(d.comp,btps),asp=allergenSplit(d.decl,d.may),nova=novaCheck(d.comp,btps,st.komposisi);
+ const claims=[...new Set(d.claim.split(/\n|;/).map(x=>x.trim()).filter(Boolean))];
+ const form=d.type==='A1'?'cair':d.type==='B'&&!(X&&/ml/i.test(X.satuan_takaran||''))?'padat':null;
+ const cl=claims.length?claimCheck(claims,{...d,form},sug):null;
+ const flags=[];
  html.push(`<h2>${esc(d.nm)}</h2>`);
  if(isNPO())html.push('<p class="err">Pasien tidak boleh makan atau minum lewat mulut. Jangan berikan produk ini lewat mulut.</p>');
  const pt=(rx.alg||'').split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
- const ptHit=pt.filter(w=>norm(d.comp+' '+d.decl).includes(norm(w))||algs.some(a=>norm(a.rec.c).includes(norm(w))));
- if(ptHit.length)html.push(`<p class="err">Cocok dengan pantangan pasien di rencana: ${ptHit.map(esc).join(', ')}. Jangan diberikan sebelum dikonfirmasi ke ahli gizi.</p>`);
+ const ptHit=pt.filter(w=>norm(d.comp+' '+d.decl+' '+d.may).includes(norm(w))||algs.some(a=>norm(a.rec.c).includes(norm(w)))||asp.may.some(a=>norm(a.c).includes(norm(w))));
+ if(ptHit.length){html.push(`<p class="err">Cocok dengan pantangan pasien di rencana: ${ptHit.map(esc).join(', ')}. Jangan diberikan sebelum dikonfirmasi ke ahli gizi.</p>`);flags.push('Cocok dengan pantangan pasien: '+ptHit.join(', '))}
  if(planOK()&&rx.lv&&+rx.lv<=6)html.push(`<p><b>Tekstur:</b> pasien memakai level ${esc(rx.lv)} (${esc(LV[rx.lv][0])})${rx.status==='confirm'?', perlu konfirmasi tenaga kesehatan':''}. Label tidak menunjukkan tekstur. Lakukan cara cek level ${esc(rx.lv)} pada produk sebelum diberikan; bila tidak lolos, jangan diberikan dalam bentuk aslinya.</p>`);
  if(planOK()&&rx.cair&&isA)html.push(`<p><b>Minuman:</b> pasien memakai level ${esc(rx.cair)} (${esc(CAIR[rx.cair])}). Minuman ini harus disesuaikan kekentalannya sesuai arahan tenaga kesehatan.</p>`);
- const rows=[['Energi',d.E,'kkal'],['Lemak total',d.F,'g'],['Lemak jenuh',d.SF,'g'],['Protein',d.P,'g'],['Gula',d.S,'g'],['Natrium',d.Na,'mg']].filter(r=>isFinite(r[1]));
+ /* Status bacaan foto */
+ if(X&&Object.keys(st).length){const rows=STKEYS.filter(([k])=>st[k]).map(([k,n])=>`<tr><td>${n}</td><td><span class="pill ${STX[st[k]][1]}">${STX[st[k]][0]}</span></td></tr>`).join('');
+  if(rows)html.push(`<h3>Status bacaan foto</h3><table class="stat"><tbody>${rows}</tbody></table><p class="small">Kolom kosong karena bagian itu tidak ada di foto atau tidak berlaku bukan berarti AI gagal membaca.${X.foto_tambahan.length?' Untuk melengkapi, foto juga: <b>'+X.foto_tambahan.map(esc).join(', ')+'</b>.':''}</p>`)}
+ /* Alergen */
+ const decl=d.decl.trim();
+ html.push('<h3>Alergen</h3>'+(asp.conTxt?`<p><b>Kemasan menyatakan:</b> ${esc(asp.conTxt)}</p>`:'')+(algs.length?`<p class="small">Dari komposisi:</p><ul>${algs.map(a=>`<li><b>${esc(a.rec.c)}</b> (dari "${esc(a.term)}")${a.rec.k==='SULFITE'?': <span class="small">Istilah sulfit saja belum memastikan kadarnya mencapai ambang wajib cantum. Bila kemasan menyatakan mengandung sulfit, ikuti pernyataan itu.</span>':a.rec.k==='AMBIGUOUS_SOURCE'?`: <span class="small">${esc(a.rec.v)}</span>`:''}</li>`).join('')}</ul>`:(d.comp.trim()?'<p>Pada komposisi yang terbaca, tidak teridentifikasi alergen yang disebutkan secara eksplisit.</p>':'<p class="small">Komposisi belum diisi.</p>'))
+  +(asp.mayTxt?`<p><b>Dapat mengandung (kontaminasi silang):</b> ${esc(asp.mayTxt)}${asp.may.length?' <span class="small">('+asp.may.map(a=>esc(a.c)).join(', ')+')</span>':''}</p><p class="small">Ini berbeda dari "mengandung": bahan tidak sengaja ditambahkan, tetapi bisa terbawa dari jalur produksi. Bagi pasien dengan alergi, tetap perlu ditanyakan ke tenaga kesehatan.</p>`:'')
+  +(st.alergen&&st.alergen!=='terbaca'?`<p class="small">Pernyataan alergen: ${STX[st.alergen][0].toLowerCase()}.</p>`:''));
+ algs.filter(a=>a.rec.k!=='AMBIGUOUS_SOURCE'&&a.rec.k!=='LABEL_DECLARATION').forEach(a=>flags.push('Mengandung '+a.rec.c.toLowerCase()));
+ /* Gula dan pemanis */
+ if(sug){html.push('<h3>Gula dan pemanis</h3>'+`<ul><li><b>Gula atau pemanis berbasis gula:</b> ${sug.a.length?sug.a.map(r=>esc(r.n)).join(', '):'tidak terdeteksi'}${sug.a.length>1?' <span class="small">(ada beberapa sumber gula dengan nama berbeda)</span>':''}</li><li><b>BTP pemanis:</b> ${sug.b.length?sug.b.map(r=>esc(r.n)+(r.i?' (INS '+esc(r.i)+', '+esc(r.g.replace(/^Pemanis\s*/,'').replace(/[()]/g,'').toLowerCase())+')':'')).join(', '):'tidak terdeteksi'}</li><li><b>Karbohidrat berbasis pati (bukan otomatis gula):</b> ${sug.c.length?sug.c.map(r=>esc(r.n)).join(', '):'tidak terdeteksi'}</li><li><b>Gula total di tabel gizi:</b> ${isFinite(d.S)?fmt(d.S)+' g per sajian':'tidak tersedia'}</li></ul><p class="small">Jumlah gula tidak dihitung dari urutan komposisi. Angka gula pada tabel gizi menjadi dasar utama. BTP pemanis dan maltodekstrin tidak dihitung sebagai gula.${sug.a.some(r=>r.c===1)?' Malt dihitung sebagai pemanis hanya bila berfungsi sebagai pemanis.':''}</p>`)}
+ /* Tabel gizi: jumlah dimakan + rincian lengkap + Nutri-Level */
+ const rows=[['Energi',d.E,'kkal'],['Lemak total',d.F,'g'],['Lemak jenuh',d.SF,'g'],['Lemak trans',d.TF,'g'],['Kolesterol',d.Ch,'mg'],['Protein',d.P,'g'],['Karbohidrat total',d.K,'g'],['Serat pangan',d.Fib,'g'],['Gula',d.S,'g'],['Natrium',d.Na,'mg']].filter(r=>isFinite(r[1]));
  if(rows.length&&isFinite(eat)){const lim=num(rx.naLim)>0?num(rx.naLim):null;
   html.push(`<h3>Jumlah yang dimakan (${fmt(eat)} sajian)</h3><table><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[2]==='mg'||r[2]==='kkal'?Math.round(r[1]*eat):fmt(r[1]*eat)} ${r[2]}</td></tr>`).join('')}</tbody></table>`);
-  if(isFinite(d.Na)){const tot=d.Na*eat;html.push(lim?`<p><b>${Math.round(tot/lim*100)}% dari batas natrium harian pasien</b> (${lim.toLocaleString('id-ID')} mg, ditetapkan ahli gizi). Setara garam sekitar ${fmt(tot*2.5/1000)} g.</p>`:`<p class="small">Setara garam sekitar ${fmt(tot*2.5/1000)} g. Batas natrium harian pasien belum diisi di Bab 2.</p>`)}}
+  if(isFinite(d.Na)){const tot=d.Na*eat;html.push(lim?`<p><b>${Math.round(tot/lim*100)}% dari batas natrium harian pasien</b> (${lim.toLocaleString('id-ID')} mg, ditetapkan ahli gizi). Setara garam sekitar ${fmt(tot*2.5/1000)} g.</p>`:`<p class="small">Setara garam sekitar ${fmt(tot*2.5/1000)} g. Batas natrium harian pasien belum diisi di Bab 2.</p>`);if(lim&&tot/lim>=0.5)flags.push(`Natrium ${Math.round(tot/lim*100)}% dari batas harian pasien`)}}
  else html.push('<p class="small">Isi angka per sajian dan jumlah sajian yang dimakan untuk menghitung asupan.</p>');
+ if(X&&X.gizi.length)html.push(`<details class="giz"><summary>Tabel gizi lengkap dari foto (${X.gizi.length} baris${X.basis?', '+X.basis.replace('per_','per ').replace('100g','100 g').replace('100ml','100 ml'):''})</summary><table><thead><tr><th>Zat gizi</th><th class="n">Jumlah</th><th class="n">%AKG</th></tr></thead><tbody>${X.gizi.map(r=>`<tr><td>${esc(r.zat)}</td><td class="n">${r.nilai==null?'-':f1(r.nilai)+' '+esc(r.satuan||'')}</td><td class="n">${r.akg_persen==null?'-':f1(r.akg_persen)+'%'}</td></tr>`).join('')}</tbody></table><p class="small">%AKG pada label dihitung untuk kebutuhan energi umum, bukan kebutuhan pasien. Kebutuhan pasien ditentukan ahli gizi.</p></details>`);
  if(isA){const r=nutriLevel(d,sweet);
   if(r.err)html.push(`<h3>Nutri-Level BPOM</h3><p class="small">${esc(r.err)}</p>`);
   else{const f=(k,u)=>r.out[k]?`${fmt(r.out[k][0])} ${u}/100 ml, Level ${LVL[r.out[k][1]]}`:'dikecualikan';
-   html.push(`<h3>Estimasi Nutri-Level: <span class="pill">${LVL[r.L]}</span></h3><table><tbody><tr><td>Gula</td><td class="n">${f('S','g')}</td></tr><tr><td>Natrium</td><td class="n">${f('Na','mg')}</td></tr><tr><td>Lemak total</td><td class="n">${f('F','g')}</td></tr></tbody></table>${r.note?`<p>${esc(r.note)}</p>`:''}<p class="small">Estimasi berdasarkan kriteria PerBPOM 10/2026 untuk minuman, bukan Nutri-Level resmi pada kemasan dan bukan penilaian keamanan.</p>`)}}
+   html.push(`<h3>Estimasi Nutri-Level: <span class="pill">${LVL[r.L]}</span></h3><table><tbody><tr><td>Gula</td><td class="n">${f('S','g')}</td></tr><tr><td>Natrium</td><td class="n">${f('Na','mg')}</td></tr><tr><td>Lemak total</td><td class="n">${f('F','g')}</td></tr></tbody></table>${r.note?`<p>${esc(r.note)}</p>`:''}<p class="small">Estimasi berdasarkan kriteria PerBPOM 10/2026 untuk minuman, bukan Nutri-Level resmi pada kemasan dan bukan penilaian keamanan.</p>`)}
+  if(X&&X.nutri_level_tercantum)html.push(`<p><b>Nutri-Level tercetak di kemasan:</b> <span class="pill">${esc(X.nutri_level_tercantum)}</span></p>`)}
  else html.push('<p class="small">Nutri-Level hanya berlaku untuk minuman, jadi tidak dihitung untuk produk ini.</p>');
- const decl=d.decl.trim();
- html.push('<h3>Alergen</h3>'+(decl?`<p><b>Pernyataan kemasan:</b> ${esc(decl)}</p>`:'')+(algs.length?`<ul>${algs.map(a=>`<li><b>${esc(a.rec.c)}</b> (dari "${esc(a.term)}")${a.rec.k==='SULFITE'?': <span class="small">Istilah sulfit saja belum memastikan kadarnya mencapai ambang wajib cantum. Bila kemasan menyatakan mengandung sulfit, ikuti pernyataan itu.</span>':a.rec.k==='AMBIGUOUS_SOURCE'?`: <span class="small">${esc(a.rec.v)}</span>`:''}</li>`).join('')}</ul>`:(d.comp.trim()?'<p>Pada komposisi yang diisi, tidak teridentifikasi alergen yang disebutkan secara eksplisit.</p>':'<p class="small">Komposisi belum diisi.</p>')));
+ /* BTP */
  if(btps.length){const pr=btps.filter(b=>b.rec.p),ok=btps.filter(b=>!b.rec.p);
-  html.push('<h3>Bahan tambahan pangan</h3>'+(pr.length?`<p class="err">Temuan regulatori serius: ${pr.map(b=>esc(b.rec.n)).join(', ')} termasuk bahan yang dilarang digunakan sebagai BTP. Jangan diberikan dan laporkan ke BPOM.</p>`:'')+(ok.length?`<ul>${ok.map(b=>`<li>${esc(b.rec.n)}${b.rec.i?` (INS ${esc(b.rec.i)})`:''}: ${esc(b.rec.g)}</li>`).join('')}</ul><p class="small">Keberadaan BTP yang diizinkan tidak berarti berbahaya. Kesesuaian kadarnya tidak dapat ditentukan dari label.</p>`:''))}
+  html.push('<h3>Bahan tambahan pangan</h3>'+(pr.length?`<p class="err">Temuan regulatori serius: ${pr.map(b=>esc(b.rec.n)).join(', ')} termasuk bahan yang dilarang digunakan sebagai BTP. Jangan diberikan dan laporkan ke BPOM.</p>`:'')+(ok.length?`<ul>${ok.map(b=>`<li>${esc(b.rec.n)}${b.rec.i?` (INS ${esc(b.rec.i)})`:''}: ${esc(b.rec.g)}</li>`).join('')}</ul><p class="small">Keberadaan BTP yang diizinkan tidak berarti berbahaya. Kesesuaian kadarnya tidak dapat ditentukan dari label.</p>`:''));
+  pr.forEach(b=>flags.push('BTP dilarang: '+b.rec.n))}
+ /* Klaim */
+ if(cl){html.push('<h3>Klaim kemasan</h3><ul class="claims">'+cl.out.map(x=>`<li><b>"${esc(x.c)}"</b> <span class="pill ${CL[x.s][1]}">${CL[x.s][0]}</span><br><span class="small">${esc(x.w)}</span></li>`).join('')+'</ul>'+(cl.gate.length?`<p class="small">Catatan: per sajian, ${cl.gate.join(', ')} melebihi batas umum pencantuman klaim. Ada pengecualian untuk klaim yang berkaitan dengan zat itu sendiri, jadi ini bukan vonis.</p>`:'')+'<p class="small">Kesesuaian satu klaim bukan penilaian produk secara keseluruhan.</p>');
+  cl.out.filter(x=>x.s==='no').forEach(x=>flags.push('Klaim "'+x.c+'" tidak sesuai angka label'))}
+ else if(st.klaim==='tidak_terlihat')html.push('<h3>Klaim kemasan</h3><p class="small">Bagian depan kemasan tidak ada di foto, jadi klaim belum dicek.</p>');
+ /* NOVA */
+ html.push(`<h3>Tingkat pengolahan (NOVA)</h3><p><span class="pill">${NOVA_TXT[nova.st][0]}</span></p><p class="small">${NOVA_TXT[nova.st][1]}</p>${nova.m.length?`<ul>${nova.m.slice(0,10).map(x=>`<li>${esc(x[0])}: ${esc(x[1])}</li>`).join('')}</ul>`:''}<p class="small">NOVA menilai tingkat dan tujuan pengolahan, bukan keamanan pangan, legalitas BPOM, atau mutu gizi keseluruhan. Pengawet atau antioksidan saja tidak otomatis menjadikan produk ultra-proses.</p>`);
+ /* Info kemasan lain */
+ if(X){const info=[['Petunjuk penyajian',X.petunjuk_penyajian],['Cara penyimpanan',X.petunjuk_penyimpanan],['Kedaluwarsa',X.kedaluwarsa],['Nomor izin edar',X.izin_edar],['Berat bersih',X.berat_bersih],['Sajian per kemasan',X.sajian_per_kemasan]].filter(x=>x[1]!=null&&x[1]!=='');
+  if(info.length)html.push(`<h3>Info lain di kemasan</h3><table><tbody>${info.map(x=>`<tr><td>${x[0]}</td><td>${esc(String(x[1]))}</td></tr>`).join('')}</tbody></table>`+(X.kedaluwarsa?'<p class="small">Cocokkan tanggal kedaluwarsa dengan kemasan sebelum diberikan.</p>':''))}
+ html.splice(1,0,`<div class="note"><b>Yang paling perlu diperhatikan</b>${flags.length?'<ul>'+flags.map(f=>`<li>${esc(f)}</li>`).join('')+'</ul>':'<p class="small" style="margin:4px 0 0">Tidak ada temuan khusus dari data yang terbaca. Tetap cocokkan dengan rencana dari tenaga kesehatan.</p>'}</div>`);
  if(aiFilled&&!$('lbVf').checked)html.splice(1,0,'<p class="note"><b>Belum dicocokkan.</b> Hasil di bawah memakai angka bacaan AI yang belum diperiksa.</p>');
  $('lbOut').innerHTML=html.join('');
- lbLast={nm:d.nm,na:isFinite(d.Na)&&isFinite(eat)?d.Na*eat:null,s:isFinite(d.S)&&isFinite(eat)?d.S*eat:null,f:[...ptHit.map(w=>'pantangan: '+w),...btps.filter(b=>b.rec.p).map(b=>'BTP dilarang: '+b.rec.n),...algs.filter(a=>a.rec.k!=='AMBIGUOUS_SOURCE'&&a.rec.k!=='LABEL_DECLARATION').map(a=>a.rec.c)],d:today}}
+ lbLast={nm:d.nm,na:isFinite(d.Na)&&isFinite(eat)?d.Na*eat:null,s:isFinite(d.S)&&isFinite(eat)?d.S*eat:null,f:[...ptHit.map(w=>'pantangan: '+w),...btps.filter(b=>b.rec.p).map(b=>'BTP dilarang: '+b.rec.n),...algs.filter(a=>a.rec.k!=='AMBIGUOUS_SOURCE'&&a.rec.k!=='LABEL_DECLARATION').map(a=>a.rec.c),...asp.may.map(a=>'dapat mengandung '+a.c.toLowerCase())],d:today}}
 function renderProds(){$('lbRows').innerHTML=prods.length?prods.map((p,i)=>`<tr><td>${esc(p.nm)}</td><td>${p.na==null?'tidak diisi':Math.round(p.na)+' mg'}</td><td>${p.s==null?'tidak diisi':fmt(p.s)+' g'}</td><td>${esc([...new Set(p.f||[])].join('; ')||'tidak ada')}</td><td><button class="btn ghost sm" type="button" data-pdel="${i}">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada produk.</td></tr>'}
 function lockSave(){$('lbSave').disabled=aiFilled&&!$('lbVf').checked}
-$('lbForm').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('ai');lockSave();renderLabel()});
+const LB_ST={lbComp:'komposisi',lbDecl:'alergen',lbMay:'alergen',lbClaim:'klaim',lbNm:'nama_produk',lbSaji:'takaran_saji'};
+$('lbForm').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('ai');if(lbX&&LB_ST[e.target.id])delete lbX.status[LB_ST[e.target.id]];lockSave();renderLabel()});
 $('lbType').addEventListener('change',renderLabel);
 $('lbVf').addEventListener('change',()=>{lockSave();renderLabel()});
-$('lbSave').addEventListener('click',()=>{renderLabel();if(!lbLast)return;prods.unshift(lbLast);prods=prods.slice(0,30);store.set('prods',prods);flash($('lbMsg'),'Tersimpan. Formulir dikosongkan untuk produk berikutnya.');['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbComp','lbDecl'].forEach(id=>$(id).value='');$('lbEat').value='1';$('lbMilk').checked=false;$('lbType').value='B';aiFilled=false;$('vfWrap').hidden=true;$('phMsg').innerHTML='';document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));lockSave();renderProds();renderLabel();changed()});
+$('lbSave').addEventListener('click',()=>{renderLabel();if(!lbLast)return;prods.unshift(lbLast);prods=prods.slice(0,30);store.set('prods',prods);flash($('lbMsg'),'Tersimpan. Formulir dikosongkan untuk produk berikutnya.');LB_IDS.forEach(id=>$(id).value='');lbX=null;$('lbEat').value='1';$('lbMilk').checked=false;$('lbType').value='B';aiFilled=false;$('vfWrap').hidden=true;$('phMsg').innerHTML='';document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));lockSave();renderProds();renderLabel();changed()});
 $('lbRows').addEventListener('click',e=>{const i=e.target.dataset.pdel;if(i!==undefined){prods.splice(+i,1);store.set('prods',prods);renderProds();changed()}});
 const codeHdr=()=>{const c=store.get('code','');return c?{'X-Santap-Code':c}:{}};
 function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.85).split(',')[1])};img.onerror=()=>rej(new Error('Foto tidak dapat dibuka.'));img.src=u})}
@@ -236,42 +268,50 @@ async function readOne(file){const image=await shrink(file);let r;
  let j=null;try{j=await r.json()}catch(e){}
  if(r.status===401)throw new Error('Kode akses server kosong atau salah. Isi di halaman Data saya.');
  if(!r.ok||!j||!j.data)throw new Error((j&&j.error)||'Layanan baca foto belum tersedia di alamat ini.');return j.data}
-function merge(list){const o={tidak_terbaca:[]};for(const d of list){for(const[k,v]of Object.entries(d)){if(k==='tidak_terbaca'){if(Array.isArray(v))o.tidak_terbaca.push(...v);continue}if(o[k]==null&&v!=null)o[k]=v}}return o}
+function merge(list){const o=cleanLabel({}),rank={terbaca:3,tidak_terbaca:2,tidak_terlihat:1,tidak_relevan:0};
+ for(const d of list){for(const k of Object.keys(o)){if(['inti','gizi','alergen','klaim','status','foto_tambahan','tidak_terbaca','versi'].includes(k))continue;if(o[k]==null&&d[k]!=null)o[k]=d[k]}
+  for(const k of Object.keys(o.inti))if(o.inti[k]==null&&d.inti[k]!=null)o.inti[k]=d.inti[k];
+  for(const r of d.gizi)if(!o.gizi.some(x=>norm(x.zat)===norm(r.zat)))o.gizi.push(r);
+  for(const k of ['mengandung','dapat_mengandung'])if(!o.alergen[k]&&d.alergen[k])o.alergen[k]=d.alergen[k];
+  o.klaim=[...new Set([...o.klaim,...d.klaim])];o.foto_tambahan=[...new Set([...o.foto_tambahan,...d.foto_tambahan])];o.tidak_terbaca.push(...d.tidak_terbaca);
+  for(const[k,v]of Object.entries(d.status))if(!o.status[k]||rank[v]>rank[o.status[k]])o.status[k]=v}
+ return o}
 function applyAI(d){document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));
- ['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbComp','lbDecl'].forEach(id=>$(id).value='');$('lbMilk').checked=false;
- const notes=[],set=(id,v)=>{if(v==null||v==='')return;$(id).value=typeof v==='number'?String(Math.round(v*100)/100):v;$(id).classList.add('ai')};
- const tm={minuman_siap_minum:'A1',minuman_bubuk_konsentrat:'A2',pangan_lain:'B'};
+ LB_IDS.forEach(id=>$(id).value='');$('lbMilk').checked=false;lbX=d;
+ const notes=[],I=d.inti,set=(id,v)=>{if(v==null||v==='')return;$(id).value=typeof v==='number'?String(Math.round(v*100)/100):v;$(id).classList.add('ai')};
+ const tm={minuman_siap_minum:'A1',minuman_bubuk_konsentrat:'A2',pangan_padat:'B',pangan_lain:'B'};
  if(d.jenis&&tm[d.jenis]){$('lbType').value=tm[d.jenis];$('lbType').classList.add('ai')}
  set('lbNm',d.nama_produk);set('lbSaji',d.takaran_saji);set('lbVol',d.volume_saji_ml);
  let f=1;
  if(d.basis==='per_100g'||d.basis==='per_100ml'){if(d.takaran_saji>0){f=d.takaran_saji/100;notes.push(`Tabel gizi ditulis ${d.basis==='per_100g'?'per 100 g':'per 100 ml'}; angka sudah dikonversi ke per sajian ${d.takaran_saji} ${d.satuan_takaran||''}.`)}else{f=null;notes.push('Tabel gizi ditulis per 100 g/ml tetapi takaran saji tidak terbaca, jadi angka gizi tidak diisi.')}}
- else if(!d.basis)notes.push('Dasar angka (per sajian atau per 100 g) tidak terbaca. Pastikan angka yang terisi adalah per sajian.');
- if(f!==null){const g=x=>x==null?null:x*f;set('lbE',g(d.energi_kkal));set('lbF',g(d.lemak_total_g));set('lbSF',g(d.lemak_jenuh_g));set('lbP',g(d.protein_g));set('lbS',g(d.gula_g));set('lbNa',g(d.natrium_mg))}
- if(d.natrium_mg==null&&d.garam_g!=null)notes.push(`Label mencantumkan garam ${d.garam_g} g, bukan natrium. Kolom natrium dibiarkan kosong; isi bila kemasan mencantumkan natrium.`);
- set('lbComp',d.komposisi);set('lbDecl',d.pernyataan_alergen);
+ else if(d.basis==='per_kemasan'){if(d.sajian_per_kemasan>0){f=1/d.sajian_per_kemasan;notes.push(`Tabel gizi ditulis per kemasan; angka sudah dibagi ${d.sajian_per_kemasan} sajian.`)}else{f=null;notes.push('Tabel gizi ditulis per kemasan tetapi jumlah sajian per kemasan tidak terbaca, jadi angka gizi tidak diisi.')}}
+ else if(!d.basis&&d.status.tabel_gizi!=='tidak_terlihat')notes.push('Dasar angka (per sajian atau per 100 g) tidak terbaca. Pastikan angka yang terisi adalah per sajian.');
+ if(f!==null){const g=x=>x==null?null:x*f;set('lbE',g(I.energi_kkal));set('lbF',g(I.lemak_total_g));set('lbSF',g(I.lemak_jenuh_g));set('lbP',g(I.protein_g));set('lbS',g(I.gula_g));set('lbNa',g(I.natrium_mg));set('lbK',g(I.karbohidrat_total_g));set('lbFib',g(I.serat_pangan_g));set('lbTF',g(I.lemak_trans_g));set('lbCh',g(I.kolesterol_mg))}
+ if(I.natrium_mg==null&&I.garam_g!=null)notes.push(`Label mencantumkan garam ${I.garam_g} g, bukan natrium. Kolom natrium dibiarkan kosong; isi bila kemasan mencantumkan natrium.`);
+ set('lbComp',d.komposisi);set('lbDecl',d.alergen.mengandung);set('lbMay',d.alergen.dapat_mengandung);set('lbClaim',d.klaim.join('\n'));
  if(d.petunjuk_penyajian)notes.push('Petunjuk penyajian di kemasan: "'+d.petunjuk_penyajian+'". Isi volume siap minum per sajian sesuai petunjuk ini.');
- if(d.tidak_terbaca&&d.tidak_terbaca.length)notes.push('Tidak terbaca: '+[...new Set(d.tidak_terbaca)].join(', ')+'.');
+ const extra=d.gizi.filter(r=>!/energi total|^energi$|lemak total|lemak jenuh|lemak trans|kolesterol|protein|karbohidrat|serat|gula|natrium|garam|sodium/i.test(r.zat));
+ if(extra.length)notes.push(`Tabel gizi juga memuat ${extra.length} zat lain (${extra.slice(0,6).map(r=>r.zat).join(', ')}${extra.length>6?', dan lainnya':''}). Lihat "Tabel gizi lengkap dari foto" di hasil.`);
+ const lbl={nama_produk:'nama produk',takaran_saji:'takaran saji',tabel_gizi:'tabel gizi',komposisi:'komposisi',alergen:'pernyataan alergen',klaim:'klaim kemasan',petunjuk_penyajian:'petunjuk penyajian',kedaluwarsa:'kedaluwarsa',izin_edar:'izin edar'};
+ const unclear=Object.entries(d.status).filter(([k,v])=>v==='tidak_terbaca').map(([k])=>lbl[k]||k.replace(/_/g,' ')),missing=Object.entries(d.status).filter(([k,v])=>v==='tidak_terlihat'&&lbl[k]).map(([k])=>lbl[k]);
+ if(unclear.length)notes.push('Terlihat tetapi kurang jelas: '+unclear.join(', ')+'. Foto ulang lebih dekat.');
+ if(missing.length)notes.push('Tidak ada di foto: '+missing.join(', ')+'. Ini bukan kegagalan membaca.');
+ if(d.foto_tambahan.length)notes.push('Untuk melengkapi, foto juga: '+d.foto_tambahan.join(', ')+'.');
+ if(d.tidak_terbaca.length)notes.push('Tidak terbaca: '+[...new Set(d.tidak_terbaca)].join(', ')+'.');
  aiFilled=true;$('vfWrap').hidden=false;$('lbVf').checked=false;lockSave();
  $('phMsg').innerHTML=`<div class="note"><b>Isian bertanda kuning berasal dari AI.</b> Cocokkan satu per satu dengan kemasan sebelum dipakai.${notes.length?'<ul>'+notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul>':''}</div>`;
  renderLabel()}
 $('phIn').addEventListener('change',async e=>{const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
  if(!$('phOk').checked){$('phMsg').innerHTML='<p class="err">Centang persetujuan pengiriman foto terlebih dahulu.</p>';return}
  $('phMsg').innerHTML=`<p class="small">Membaca ${files.length} foto...</p>`;
- try{const res=[];for(const f of files)res.push(await readOne(f));applyAI(cleanLabel(merge(res)))}catch(err){$('phMsg').innerHTML=`<p class="err">${esc(err.message)}</p><p class="small">Anda tetap bisa mengisi formulir secara manual.</p>`}});
+ try{const res=[];for(const f of files)res.push(await readOne(f));applyAI(merge(res.map(cleanLabel)))}catch(err){$('phMsg').innerHTML=`<p class="err">${esc(err.message)}</p><p class="small">Anda tetap bisa mengisi formulir secara manual.</p>`}});
 $('byoPrompt').textContent=LABEL_PROMPT;
 $('byoCopy').addEventListener('click',()=>copyText(LABEL_PROMPT,$('byoMsg')));
-function cleanLabel(d){const nk=['takaran_saji','sajian_per_kemasan','volume_saji_ml','energi_kkal','lemak_total_g','lemak_jenuh_g','protein_g','gula_g','natrium_mg','garam_g'];
- const sk=['nama_produk','jenis','basis','satuan_takaran','komposisi','pernyataan_alergen','petunjuk_penyajian'];const o={};
- nk.forEach(k=>{let v=d[k];if(typeof v==='string')v=parseFloat(v.replace(',','.'));o[k]=(typeof v==='number'&&isFinite(v)&&v>=0)?v:null});
- sk.forEach(k=>{o[k]=typeof d[k]==='string'?d[k].trim().slice(0,4000):null});
- if(!['per_sajian','per_100g','per_100ml'].includes(o.basis))o.basis=null;
- if(!['minuman_siap_minum','minuman_bubuk_konsentrat','pangan_lain'].includes(o.jenis))o.jenis=null;
- o.tidak_terbaca=Array.isArray(d.tidak_terbaca)?d.tidak_terbaca.filter(x=>typeof x==='string').map(x=>x.slice(0,120)):[];return o}
 $('byoFill').addEventListener('click',()=>{const raw=$('byoJson').value,m=raw.match(/\{[\s\S]*\}/);
  if(!m){$('phMsg').innerHTML='<p class="err">Tidak ditemukan kode JSON. Salin seluruh jawaban AI, termasuk tanda kurung kurawal { }.</p>';return}
  let d;try{d=JSON.parse(m[0])}catch(e){$('phMsg').innerHTML='<p class="err">JSON tidak lengkap atau rusak. Minta AI mengulang jawaban hanya dalam format JSON.</p>';return}
  if(!d||typeof d!=='object'||Array.isArray(d)){$('phMsg').innerHTML='<p class="err">Isi JSON tidak dikenali.</p>';return}
- if(d.versi&&d.versi!=='pulih-label-1'){$('phMsg').innerHTML='<p class="err">Versi JSON tidak dikenali. Salin ulang prompt terbaru.</p>';return}
+ if(d.versi&&!['pulih-label-1','santap-label-2'].includes(d.versi)){$('phMsg').innerHTML='<p class="err">Versi JSON tidak dikenali. Salin ulang prompt terbaru.</p>';return}
  applyAI(cleanLabel(d));$('byoJson').value='';$('phMsg').scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ===== BAB 5: CATATAN HARIAN (P1, P3) ===== */
@@ -527,4 +567,4 @@ loadRxForm();rebuildUkur();renderPlan();changed();summary();
 const h0=location.hash.slice(1);if(h0&&h0!=='mulai'&&h0!=='hari'&&document.getElementById(h0)){const g=document.getElementById('wlNext');if(g){g.href='#'+h0;g.lastChild.textContent='Lanjut ke halaman terakhir'}}
 try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 go('mulai');
-window.__santap={MODS,TB,BB,REG,usable,imt,kemenkes,asiapas,nutriLevel,findTerms,validateRx,makeICS,weightStats,summary,sosCheck,cleanLabel,validImport,vkWeeks,get rx(){return rx},get est(){return est},VER};
+window.__santap={MODS,sugarCheck,allergenSplit,novaCheck,claimCheck,TB,BB,REG,usable,imt,kemenkes,asiapas,nutriLevel,findTerms,validateRx,makeICS,weightStats,summary,sosCheck,cleanLabel,validImport,vkWeeks,get rx(){return rx},get est(){return est},VER};

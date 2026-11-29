@@ -132,13 +132,14 @@
 <li>Lihat tabel <b>Informasi Nilai Gizi</b> di kemasan.</li>
 <li>Isi nama produk, jenis produk, takaran saji, dan angka <b>per sajian</b>: energi, lemak, protein, gula, natrium.</li>
 <li>Salin <b>komposisi</b> persis seperti di kemasan, termasuk kode INS.</li>
+<li>Bila ada, isi pernyataan <b>"Mengandung ..."</b> dan <b>"Dapat mengandung ..."</b> di kolom masing-masing, serta <b>klaim</b> di kemasan (misalnya "Rendah gula"), satu per baris. Angka karbohidrat, serat, lemak trans, dan kolesterol ada di bagian <b>Rincian tabel gizi lain</b>.</li>
 <li>Isi <b>sajian yang dimakan</b>, misalnya 0,5 bila hanya setengah.</li>
 </ol>
 <h3>Cara B: foto dengan AI Anda sendiri (gratis, butuh internet)</h3>
 <ol class="howto">
 <li>Tekan <b>Salin prompt baca label</b>.</li>
 <li>Buka ChatGPT, Gemini, atau Claude di HP. Tempel prompt tadi.</li>
-<li>Lampirkan foto tabel gizi dan foto komposisi. Foto tegak lurus, terang, tidak silau. Kirim.</li>
+<li>Lampirkan foto tabel gizi, komposisi dan alergen, serta bagian depan kemasan (tempat klaim). Boleh beberapa foto sekaligus. Foto tegak lurus, terang, tidak silau. Kirim.</li>
 <li>AI membalas dengan kode yang diawali tanda <b>{</b>. Salin <b>seluruh</b> balasan itu.</li>
 <li>Kembali ke SANTAP, tempel di kolom <b>Tempel jawaban AI di sini</b>, lalu tekan <b>Isi formulir</b>.</li>
 <li>Kolom yang diisi AI berwarna <b>kuning bergaris putus</b>. Cocokkan satu per satu dengan kemasan. Perbaiki bila berbeda.</li>
@@ -154,7 +155,15 @@
 <li><b>Tulisan merah:</b> produk cocok dengan pantangan pasien, atau mengandung bahan yang dilarang. Jangan berikan, tanyakan ke ahli gizi.</li>
 <li><b>Persen batas natrium:</b> berapa bagian dari batas garam harian pasien yang terpakai oleh produk ini.</li>
 <li><b>Nutri-Level</b> hanya untuk minuman. Huruf A sampai D adalah perkiraan, bukan label resmi.</li>
-<li><b>Alergen dan BTP</b> (bahan tambahan pangan) ditampilkan dari komposisi. BTP yang diizinkan tidak berarti berbahaya.</li>
+<li><b>Yang paling perlu diperhatikan:</b> ringkasan temuan penting di bagian atas hasil.</li>
+<li><b>Status bacaan foto:</b> tiap bagian diberi tanda <i>Terbaca</i>, <i>Terlihat tetapi kurang jelas</i>, <i>Tidak ada di foto</i>, atau <i>Tidak berlaku untuk produk ini</i>. Kolom kosong karena bagian itu tidak difoto bukan berarti AI gagal membaca. Aplikasi juga memberi tahu bagian kemasan mana yang perlu difoto.</li>
+<li><b>Alergen:</b> dibedakan antara "mengandung" (bahan memang dipakai) dan "dapat mengandung" (bisa terbawa dari jalur produksi). SANTAP tidak pernah menyatakan produk bebas alergen.</li>
+<li><b>Gula dan pemanis:</b> dipisah menjadi gula atau pemanis berbasis gula, BTP pemanis, dan karbohidrat berbasis pati seperti maltodekstrin (bukan otomatis gula). Jumlah gula diambil dari tabel gizi, tidak dihitung dari urutan komposisi.</li>
+<li><b>Tabel gizi lengkap dari foto:</b> semua baris tabel, termasuk vitamin, mineral, dan %AKG. %AKG di label dihitung untuk orang sehat pada umumnya, bukan kebutuhan pasien.</li>
+<li><b>BTP</b> (bahan tambahan pangan) ditampilkan dari komposisi. BTP yang diizinkan tidak berarti berbahaya.</li>
+<li><b>Klaim kemasan:</b> klaim seperti "rendah gula" atau "bebas lemak" dicek dengan angka per 100 g atau 100 ml sesuai PerBPOM 1/2022. Hasilnya: sesuai angka yang terlihat, tidak sesuai, belum bisa dipastikan (misalnya butuh produk pembanding atau persetujuan BPOM), atau perlu konteks tambahan.</li>
+<li><b>Tingkat pengolahan (NOVA):</b> menunjukkan apakah komposisi memuat penanda formulasi industri. Ini bukan penilaian keamanan atau legalitas.</li>
+<li><b>Info lain di kemasan:</b> petunjuk penyajian, cara penyimpanan, tanggal kedaluwarsa, dan nomor izin edar bila terbaca.</li>
 <li>Tekan <b>Simpan ke daftar produk</b> agar masuk ringkasan kontrol.</li>
 </ul>
 
@@ -368,6 +377,7 @@
 <section id="riwayat" data-title="Riwayat versi" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
 <div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>6.1.0</b></td><td>Fungsi baca label NutriBestie dikembalikan lengkap. Prompt baca label versi 2 (santap-label-2) membaca seluruh tabel gizi termasuk vitamin, mineral, dan %AKG, karbohidrat, serat, lemak trans, kolesterol, pernyataan "mengandung" dan "dapat mengandung", klaim kemasan, cara penyimpanan, kedaluwarsa, dan izin edar, dengan empat status bacaan per bagian. Modul baru: gula dan pemanis, audit klaim kemasan, dan tingkat pengolahan NOVA. Pesan hasil baca kini tampil walau tanpa server.</td></tr>
 <tr><td><b>6.0.5</b></td><td>Halaman pembuka kini selalu tampil setiap kali SANTAP dibuka atau dimuat ulang, termasuk saat HP membuka kembali tab terakhir (misalnya alamat yang berakhiran #kelas) dan dari ikon aplikasi yang sudah terpasang. Bila dibuka dari halaman tertentu, tombol kedua menjadi "Lanjut ke halaman terakhir".</td></tr>
 <tr><td><b>6.0.4</b></td><td>Judul pertanyaan di kuis Kelas pengasuh dan di semua formulir kini berada utuh di dalam kotak, tidak lagi menempel di garis bingkai.</td></tr>
 <tr><td><b>6.0.3</b></td><td>Halaman pembuka tampil setiap kali SANTAP dibuka dari alamat utama (juga dari ikon di layar HP). Bila ada internet, halaman selalu diambil versi terbaru dari server, sehingga pembaruan di hosting langsung terlihat. Bila tanpa internet, versi tersimpan tetap terbuka.</td></tr>

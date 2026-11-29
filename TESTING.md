@@ -2,11 +2,11 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 97 dari 97 uji otomatis lulus (versi 6.0.5).**
+**Ringkasan: 112 dari 112 uji otomatis lulus (versi 6.1.0).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
-Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dibuka ulang dengan internet, dan tanpa internet versi tersimpan tetap terbuka (diuji dengan mengubah index.html di server lokal). Selain itu, server opsional dijalankan dengan PHP 8 bawaan dan penyedia `mock`. Hasil: permintaan GET dijawab 405 (deteksi server berjalan), POST tanpa kode akses dijawab 401, POST dengan kode benar dijawab 200, dan dari peramban kotak "Baca foto otomatis" serta "Tanya otomatis" muncul dan berfungsi setelah kode diisi di halaman Data saya.
+Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dibuka ulang dengan internet, dan tanpa internet versi tersimpan tetap terbuka (diuji dengan mengubah index.html di server lokal). Selain itu, label.php dengan penyedia mock mengembalikan data versi 2 (santap-label-2) lengkap dengan status bacaan. Server opsional juga dijalankan dengan PHP 8 bawaan dan penyedia `mock`. Hasil: permintaan GET dijawab 405 (deteksi server berjalan), POST tanpa kode akses dijawab 401, POST dengan kode benar dijawab 200, dan dari peramban kotak "Baca foto otomatis" serta "Tanya otomatis" muncul dan berfungsi setelah kode diisi di halaman Data saya.
 
 | Modul | Uji | Hasil |
 |---|---|---|
@@ -64,6 +64,21 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Bab4 | Alergen gluten dan susu terdeteksi | Lulus |
 | Bab4 | JSON AI: angka negatif dibuang, simpan terkunci sampai dicocokkan | Lulus |
 | Bab4 | Setelah dicocokkan, simpan aktif | Lulus |
+| Bab4-NB | Prompt baca label versi 2 memuat empat status dan semua bagian | Lulus |
+| Bab4-NB | JSON v2 (Roma Malkist): energi, karbohidrat, natrium terisi | Lulus |
+| Bab4-NB | Vitamin dan %AKG tampil di tabel gizi lengkap | Lulus |
+| Bab4-NB | Bagian yang tidak ada di foto tidak dianggap gagal membaca | Lulus |
+| Bab4-NB | Pesan hasil baca terlihat walau tanpa server | Lulus |
+| Bab4-NB | Tanpa komposisi: NOVA belum bisa dinilai | Lulus |
+| Bab4-NB | Gula dan pemanis: tiga kelompok dipisahkan | Lulus |
+| Bab4-NB | Alergen: mengandung dan dapat mengandung dibedakan | Lulus |
+| Bab4-NB | NOVA: penanda formulasi industri terdeteksi | Lulus |
+| Bab4-NB | Klaim "Rendah gula" diuji per 100 g: 25 g melebihi batas 5 g | Lulus |
+| Bab4-NB | Klaim "Tanpa penambahan gula" bertentangan dengan gula di komposisi | Lulus |
+| Bab4-NB | Klaim "Bebas lemak": 2 g/100 g melebihi batas 0,5 g | Lulus |
+| Bab4-NB | Klaim sumber vitamin/mineral dan perbandingan tidak dipaksakan | Lulus |
+| Bab4-NB | Ringkasan "Yang paling perlu diperhatikan" tampil | Lulus |
+| Bab4-NB | JSON lama (pulih-label-1) dengan pernyataan gabungan tetap dipisah | Lulus |
 | P7 | Setiap materi kelas berisi minimal 10 soal | Lulus |
 | P7 | Kuis 8 dari 10 benar menandai materi selesai | Lulus |
 | P7 | Umpan balik tetap tampil setelah dirender ulang | Lulus |

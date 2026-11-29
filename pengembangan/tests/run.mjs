@@ -13,6 +13,7 @@ const p = await ctx.newPage();
 const errs = [], ext = [];
 p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/api\/(label|chat)\.php/.test(m.text()) && !/404/.test(m.text())) errs.push(m.text()) });
 p.on('request', r => { if (!r.url().startsWith(URL0) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) ext.push(r.url()) });
+const ROMA = {"versi": "santap-label-2", "nama_produk": "Roma Malkist", "jenis": "pangan_padat", "basis": "per_sajian", "takaran_saji": 21, "satuan_takaran": "g", "sajian_per_kemasan": 6, "inti": {"energi_kkal": 100, "energi_dari_lemak_kkal": 35, "lemak_total_g": 3.5, "lemak_jenuh_g": 2, "lemak_trans_g": null, "kolesterol_mg": null, "protein_g": 2, "karbohidrat_total_g": 14, "serat_pangan_g": null, "gula_g": 1, "natrium_mg": 125, "garam_g": null}, "gizi": [{"zat": "Energi total", "nilai": 100, "satuan": "kkal", "akg_persen": 5}, {"zat": "Energi dari lemak", "nilai": 35, "satuan": "kkal", "akg_persen": null}, {"zat": "Karbohidrat total", "nilai": 14, "satuan": "g", "akg_persen": 4}, {"zat": "Vitamin B1", "nilai": null, "satuan": null, "akg_persen": 20}, {"zat": "Vitamin B2", "nilai": null, "satuan": null, "akg_persen": 10}, {"zat": "Vitamin B6", "nilai": null, "satuan": null, "akg_persen": 20}, {"zat": "Vitamin B12", "nilai": null, "satuan": null, "akg_persen": 20}], "komposisi": null, "alergen": {"mengandung": null, "dapat_mengandung": null}, "klaim": [], "status": {"nama_produk": "terbaca", "takaran_saji": "terbaca", "tabel_gizi": "terbaca", "volume_saji_ml": "tidak_relevan", "garam_g": "tidak_relevan", "komposisi": "tidak_terlihat", "alergen": "tidak_terlihat", "petunjuk_penyajian": "tidak_terlihat"}, "foto_tambahan": ["komposisi", "bagian depan kemasan"]};
 const ls = k => p.evaluate(k => JSON.parse(localStorage.getItem('pulih_' + k) || 'null'), k);
 const go = async h => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(150) };
 await p.goto(URL0); await p.waitForTimeout(800);
@@ -168,6 +169,31 @@ await p.click('#byoFill'); await p.waitForTimeout(80);
 ok('Bab4', 'JSON AI: angka negatif dibuang, simpan terkunci sampai dicocokkan', (await p.inputValue('#lbNa')) === '' && await p.isDisabled('#lbSave') && (await p.inputValue('#lbS')) === '6.5', await p.inputValue('#lbNa') + '/' + await p.inputValue('#lbS'));
 await p.check('#lbVf'); await p.waitForTimeout(50);
 ok('Bab4', 'Setelah dicocokkan, simpan aktif', await p.isEnabled('#lbSave'));
+
+/* ---- 6.1: fungsi baca NutriBestie lengkap ---- */
+ok('Bab4-NB', 'Prompt baca label versi 2 memuat empat status dan semua bagian', (await p.textContent('#byoPrompt')).includes('santap-label-2') && (await p.textContent('#byoPrompt')).includes('tidak_terlihat') && (await p.textContent('#byoPrompt')).includes('dapat_mengandung') && (await p.textContent('#byoPrompt')).includes('akg_persen'));
+await p.fill('#byoJson', JSON.stringify(ROMA)); await p.click('#byoFill'); await p.waitForTimeout(120);
+const rm = await p.textContent('#lbOut'), rmsg = await p.textContent('#phMsg');
+ok('Bab4-NB', 'JSON v2 (Roma Malkist): energi, karbohidrat, natrium terisi', (await p.inputValue('#lbE')) === '100' && (await p.inputValue('#lbK')) === '14' && (await p.inputValue('#lbNa')) === '125' && (await p.inputValue('#lbSaji')) === '21');
+ok('Bab4-NB', 'Vitamin dan %AKG tampil di tabel gizi lengkap', rm.includes('Tabel gizi lengkap dari foto (7 baris') && rm.includes('Vitamin B12') && rm.includes('20%'));
+ok('Bab4-NB', 'Bagian yang tidak ada di foto tidak dianggap gagal membaca', rm.includes('Tidak ada di foto') && rmsg.includes('bukan kegagalan membaca') && rmsg.includes('komposisi, bagian depan kemasan'));
+ok('Bab4-NB', 'Pesan hasil baca terlihat walau tanpa server', await p.isVisible('#phMsg .note'));
+ok('Bab4-NB', 'Tanpa komposisi: NOVA belum bisa dinilai', rm.includes('Belum bisa dinilai'));
+await p.selectOption('#lbType', 'B'); await p.fill('#lbSaji', '20'); await p.fill('#lbS', '5'); await p.fill('#lbF', '0.4'); await p.fill('#lbNa', '20');
+await p.fill('#lbComp', 'Tepung terigu, gula, sirup glukosa, maltodekstrin, minyak nabati, pengemulsi lesitin kedelai, perisa vanili, pemanis sukralosa (INS 955).');
+await p.fill('#lbDecl', 'Mengandung gandum dan kedelai.'); await p.fill('#lbMay', 'Dapat mengandung kacang tanah.');
+await p.fill('#lbClaim', 'Rendah gula\nTanpa penambahan gula\nBebas lemak\nTinggi kalsium\nLebih rendah gula 30%'); await p.waitForTimeout(150);
+const nb = await p.textContent('#lbOut');
+ok('Bab4-NB', 'Gula dan pemanis: tiga kelompok dipisahkan', nb.includes('Gula dan pemanis') && /Gula atau pemanis berbasis gula:\s*gula, glukosa/.test(nb) && nb.includes('Sukralosa') && /bukan otomatis gula\):\s*maltodekstrin/.test(nb), nb.slice(nb.indexOf('Gula dan pemanis'), nb.indexOf('Gula dan pemanis') + 400));
+ok('Bab4-NB', 'Alergen: mengandung dan dapat mengandung dibedakan', nb.includes('Kemasan menyatakan: Mengandung gandum') && nb.includes('Dapat mengandung (kontaminasi silang)') && nb.includes('Kacang tanah'));
+ok('Bab4-NB', 'NOVA: penanda formulasi industri terdeteksi', nb.includes('Konsisten dengan NOVA 4') && nb.includes('perisa') && nb.includes('maltodekstrin'));
+const cls = await p.$$eval('#lbOut ul.claims li', l => l.map(x => x.textContent));
+ok('Bab4-NB', 'Klaim "Rendah gula" diuji per 100 g: 25 g melebihi batas 5 g', cls[0].includes('Tidak sesuai') && cls[0].includes('25 g/100 g') && cls[0].includes('batas 5 g/100 g'), cls[0]);
+ok('Bab4-NB', 'Klaim "Tanpa penambahan gula" bertentangan dengan gula di komposisi', cls[1].includes('Tidak sesuai') && cls[1].includes('gula'), cls[1]);
+ok('Bab4-NB', 'Klaim "Bebas lemak": 2 g/100 g melebihi batas 0,5 g', cls[2].includes('Tidak sesuai') && cls[2].includes('2 g/100 g') && cls[2].includes('0,5 g/100 g'), cls[2]);
+ok('Bab4-NB', 'Klaim sumber vitamin/mineral dan perbandingan tidak dipaksakan', cls[3].includes('Belum bisa dipastikan') && cls[4].includes('Belum bisa dipastikan') && cls[4].includes('pembanding'));
+ok('Bab4-NB', 'Ringkasan "Yang paling perlu diperhatikan" tampil', nb.includes('Yang paling perlu diperhatikan') && nb.includes('tidak sesuai angka label'));
+ok('Bab4-NB', 'JSON lama (pulih-label-1) dengan pernyataan gabungan tetap dipisah', await p.evaluate(() => { const o = window.__santap.cleanLabel({ versi: 'pulih-label-1', pernyataan_alergen: 'Mengandung susu. Dapat mengandung kacang.' }); return o.alergen.mengandung === 'Mengandung susu.' && o.alergen.dapat_mengandung === 'Dapat mengandung kacang.' }));
 
 /* ---- P7 dan P4: kelas, cek diri ---- */
 await go('kelas');
