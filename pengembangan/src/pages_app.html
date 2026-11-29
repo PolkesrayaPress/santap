@@ -1,0 +1,318 @@
+<section id="hari" data-title="Hari ini" data-kind="today">
+<div class="pagehead"><p class="eyebrow" id="tDate">Hari ini</p><h1>Hari ini</h1>
+<div class="chips" id="tPlan" aria-live="polite"></div></div>
+<div class="today">
+<div>
+<div class="note bad" id="tNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut (NPO atau lewat selang).</b> Jangan beri makanan, minuman, atau obat lewat mulut. Ikuti jadwal dan petunjuk tim kesehatan untuk makanan selang. Perawatan mulut tetap penting.</div>
+<div class="card" id="tDrinkCard">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Minum hari ini</h2><span class="big" id="tDrinkNum" aria-live="polite">0</span></div>
+<div class="glasses" id="tGlasses" role="img" aria-label="Jumlah gelas"></div>
+<p class="small" id="tDrinkNote"></p>
+<div class="btns"><button class="btn" type="button" id="tDrinkAdd" style="margin-top:0">+ Tambah 1 gelas</button><button class="btn ghost" type="button" id="tDrinkUndo" style="margin-top:0">Batal 1 gelas</button></div>
+</div>
+<div class="card"><h2>Urutan hari ini</h2>
+<p class="small">Ketuk sesuai yang sudah dilakukan. Catatan otomatis masuk ke Bab 5 Harian.</p>
+<div class="sched" id="tSched"></div>
+<details style="margin-top:14px"><summary>Atur jam makan</summary>
+<div class="row"><div><label for="tmPagi">Makan pagi</label><input id="tmPagi" type="time"></div><div><label for="tmSiang">Makan siang</label><input id="tmSiang" type="time"></div><div><label for="tmMalam">Makan malam</label><input id="tmMalam" type="time"></div></div>
+<p class="small">Jam hanya pengingat urutan. Sesuaikan dengan kebiasaan di rumah.</p></details>
+</div>
+</div>
+<aside>
+<a class="ctacam" href="#label"><svg aria-hidden="true"><use href="#i-cam"/></svg><span><b>Cek label kemasan</b><span class="small" style="color:inherit">Sebelum memberi makanan atau minuman kemasan</span></span></a>
+<div class="card mini" id="tVisit"></div>
+<div class="card mini" id="tWeight"></div>
+<div class="card mini" id="tVitK" hidden></div>
+<div class="card mini" id="tClass"></div>
+<div class="card mini" id="tInstall" hidden><h3>Pasang SANTAP di HP</h3><p class="small">Setelah dipasang, SANTAP bisa dibuka tanpa internet, seperti aplikasi biasa.</p><button class="btn sm" type="button" id="installBtn">Pasang sekarang</button></div>
+</aside>
+</div>
+</section>
+
+<section id="buku" data-title="Buku rawat" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Daftar isi</p><h1>Buku rawat</h1><p>Tujuh bab untuk belajar dan mengatur perawatan gizi. Untuk kegiatan harian, cukup buka <a href="#hari">Hari ini</a>.</p></div>
+<div class="grid3">
+<a class="mod t1" href="#ukur" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 1</span><h3>Ukur tubuh</h3><span>Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri.</span></a>
+<a class="mod t2" href="#tekstur" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 2</span><h3>Rencana tekstur</h3><span>Salin rencana dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam.</span></a>
+<a class="mod t3" href="#menu" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 3</span><h3>Menu</h3><span>Daftar menu yang disetujui ahli gizi dan rencana makan seminggu.</span></a>
+<a class="mod t4" href="#label" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 4</span><h3>Cek label</h3><span>Periksa garam, gula, alergen, dan bahan tambahan sebelum memberi makanan kemasan.</span></a>
+<a class="mod t5" href="#harian" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 5</span><h3>Catatan harian</h3><span>Minum, sisa makan, perawatan mulut, berat badan, dan vitamin K.</span></a>
+<a class="mod t6" href="#kelas" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi singkat dengan kuis, ditambah cek diri untuk pengasuh.</span></a>
+<a class="mod t7" href="#tanya" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 7</span><h3>Tanya NutriBestie</h3><span>Tanya jawab seputar label pangan.</span></a>
+</div>
+<h2 style="margin-top:28px">Lampiran</h2>
+<ul class="toc">
+<li><a href="#kontrol">Jadwal kontrol dan ringkasan</a></li>
+<li><a href="#data">Data saya: cadangan dan hapus</a></li>
+<li><a href="#formula">Status formula ukur tubuh</a></li>
+<li><a href="#panduan">Panduan lengkap</a></li>
+<li><a href="#keamanan">Keamanan dan privasi</a></li>
+<li><a href="#tentang">Tentang SANTAP</a></li>
+<li><a href="#riwayat">Riwayat versi</a></li>
+</ul>
+</section>
+
+<section id="ukur" data-bab hidden>
+<div class="card noprint"><label class="chk"><input type="checkbox" id="expert"> <span><b>Mode peneliti.</b> Tampilkan juga formula yang belum diverifikasi, hanya sebagai pembanding. Jangan dipakai untuk keputusan pasien.</span></label></div>
+<div class="grid">
+<div>
+<div class="card"><h2>Perkiraan tinggi badan</h2>
+<p class="small">Untuk pasien yang tidak dapat berdiri. Ukur di sisi tubuh yang tidak lumpuh bila memungkinkan.</p>
+<div class="row"><div><label for="jk">Jenis kelamin</label><select id="jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+<div><label for="usia">Usia (tahun)</label><input id="usia" type="number" inputmode="decimal" min="18" max="100" value="62"></div></div>
+<label for="mTB">Cara mengukur</label>
+<select id="mTB"></select>
+<div class="row" id="inTB"></div>
+</div>
+<div class="card"><h2>Perkiraan berat badan</h2>
+<label for="mBB">Cara mengukur</label>
+<select id="mBB"></select>
+<div class="row" id="inBB"></div>
+<p class="small">Semua ukuran lingkar dalam <b>sentimeter</b>. Contoh LILA 27,5 cm, bukan 275 mm.</p>
+</div>
+</div>
+<div>
+<div class="card" aria-live="polite"><h3>Tinggi badan perkiraan</h3><div id="outTB"></div></div>
+<div class="card" aria-live="polite"><h3>Berat badan perkiraan</h3><div id="outBB"></div>
+<button class="btn ghost sm noprint" type="button" id="bbToLog" style="margin-top:10px">Simpan ke catatan berat (ditandai perkiraan)</button> <span class="small" id="bbToLogMsg" role="status"></span></div>
+<div class="card" aria-live="polite"><h3>Indeks massa tubuh (IMT)</h3>
+<label for="imtSrc">Berat yang dipakai</label><select id="imtSrc"><option value="est">Berat perkiraan di atas</option><option value="scale">Berat timbang terakhir (Bab 5)</option></select>
+<div id="outIMT"></div>
+<p class="small">IMT hanya dihitung bila tinggi dan berat berasal dari formula yang boleh dipakai. Kedua standar ditampilkan berdampingan.</p></div>
+</div>
+</div>
+<p class="small">Angka awal hanya contoh. Ganti dengan hasil ukur pasien. Lihat <a href="#formula">status setiap formula</a>.</p>
+<!--/bab--></section>
+
+<section id="tekstur" data-bab hidden>
+<div class="grid">
+<div class="card"><h2>Rencana dari tenaga kesehatan</h2>
+<p><b>Aplikasi ini tidak menentukan tekstur makanan maupun kekentalan minuman.</b> Keduanya ditetapkan tenaga kesehatan yang menilai kemampuan menelan (dokter, dokter rehabilitasi medik, atau terapis wicara) bersama ahli gizi. Salin saja yang tertulis di rencana mereka.</p>
+<fieldset><legend>Cara pasien makan dan minum</legend>
+<label class="chk"><input type="radio" name="oral" value="oral" id="oralYes" checked> <span>Boleh makan dan minum lewat mulut</span></label>
+<label class="chk"><input type="radio" name="oral" value="npo" id="oralNo"> <span><b>Tidak boleh lewat mulut</b> (puasa total/NPO, atau makan lewat selang)</span></label>
+</fieldset>
+<label for="rxStatus">Status rencana</label>
+<select id="rxStatus"><option value="none">Belum ada rencana tertulis</option><option value="recorded">Rencana telah dicatat dari tenaga kesehatan</option><option value="confirm">Perlu konfirmasi tenaga kesehatan</option></select>
+<p class="small" id="rxStatusHelp"></p>
+<div class="row"><div><label for="lv">Level makanan IDDSI</label>
+<select id="lv"><option value="">Belum ditentukan</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div><label for="cair">Level minuman IDDSI</label>
+<select id="cair"><option value="">Belum ditentukan</option><option value="0">0 Encer</option><option value="1">1 Sedikit kental</option><option value="2">2 Agak kental</option><option value="3">3 Kental sedang</option><option value="4">4 Sangat kental</option></select></div></div>
+<div class="row"><div><label for="lvBy">Ditetapkan oleh</label><input id="lvBy" placeholder="Nama dan profesi" autocomplete="off"></div>
+<div><label for="lvDate">Tanggal rencana</label><input id="lvDate" type="date"></div></div>
+<div class="row"><div><label for="naLim">Batas natrium harian (mg)</label><input id="naLim" type="number" inputmode="decimal" placeholder="Kosongkan bila tidak ditetapkan"></div>
+<div><label for="alg">Alergi atau pantangan</label><input id="alg" placeholder="Contoh: susu, udang" autocomplete="off"></div></div>
+<div class="row"><div><label for="minTarget">Target minum per hari (gelas)</label><input id="minTarget" type="number" inputmode="numeric" min="1" max="20" placeholder="Dari tenaga kesehatan"></div>
+<div><label for="gelasMl">Ukuran 1 gelas (ml)</label><input id="gelasMl" type="number" inputmode="numeric" min="50" max="500" placeholder="Opsional"></div></div>
+<label class="chk" style="margin-top:14px"><input type="checkbox" id="warfarin"> <span><b>Dokter meresepkan warfarin</b> (obat pengencer darah). Centang hanya bila memang tertulis di resep. Ini menyalakan pengingat vitamin K di Bab 5.</span></label>
+<button class="btn" id="saveLv" type="button">Simpan rencana</button> <span class="small" id="lvMsg" role="status"></span>
+</div>
+<div class="card" aria-live="polite" id="lvOut"></div>
+</div>
+<!--/bab--></section>
+
+<section id="menu" data-bab hidden>
+<div class="note bad" id="mnNpo" hidden><b>Pasien tidak boleh makan lewat mulut.</b> Rencana menu tidak dipakai. Ikuti petunjuk tim kesehatan untuk makanan selang.</div>
+<div class="note" id="mnNoPlan" hidden>Rencana tekstur belum dicatat di <a href="#tekstur">Bab 2</a>. Ide hidangan di bawah hanya bacaan, belum bisa dipilih untuk pasien.</div>
+<div class="grid">
+<div class="card"><h2>Menu yang disetujui ahli gizi</h2>
+<p class="small">Satu menu per baris. Hanya menu di daftar ini yang bisa dipilih di rencana mingguan.</p>
+<label for="menuList">Daftar menu</label>
+<textarea id="menuList" rows="7" placeholder="Contoh: Bubur saring ayam wortel"></textarea>
+<button class="btn" type="button" id="menuSave">Simpan daftar menu</button> <span class="small" id="menuMsg" role="status"></span>
+</div>
+<div class="card"><h2>Ide hidangan (draf)</h2>
+<p class="small"><span class="pill warn">Perlu persetujuan klinis</span> Ide ini disusun sebagai bahan diskusi dan <b>belum divalidasi</b> ahli gizi. Tidak memuat angka gizi. Tunjukkan ke ahli gizi sebelum dipakai.</p>
+<div class="row"><div><label for="ideaLv">Lihat ide untuk level</label><select id="ideaLv"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div><label for="ideaBy">Disetujui oleh</label><input id="ideaBy" placeholder="Nama ahli gizi" autocomplete="off"></div></div>
+<div id="ideaList"></div>
+</div>
+</div>
+<div class="card"><h2>Rencana makan minggu ini</h2>
+<p class="small">Pilih dari menu yang sudah disetujui. Bisa dicetak dan ditempel di dapur.</p>
+<div class="scroll"><table id="planTbl"><thead><tr><th>Hari</th><th>Pagi</th><th>Siang</th><th>Malam</th></tr></thead><tbody></tbody></table></div>
+<div class="btns noprint"><button class="btn" type="button" id="planPrint">Cetak rencana</button><button class="btn ghost" type="button" id="planClear">Kosongkan minggu ini</button></div>
+</div>
+<!--/bab--></section>
+
+<section id="label" data-bab hidden>
+<div class="note bad" id="lbNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut.</b> Produk kemasan jangan diberikan lewat mulut. Cek label tetap bisa dipakai untuk belajar.</div>
+<div class="grid">
+<div class="card"><h2>Cek label sebelum diberikan</h2>
+<p class="small">Mesin baca label NutriBestie. Foto label untuk mengisi formulir otomatis, atau salin angka secara manual. Tidak ada angka yang ditebak: kolom kosong berarti tidak dihitung.</p>
+<div class="photo" id="byoBlock">
+<h3>Baca foto dengan AI Anda sendiri (gratis) <span class="pill net">Butuh internet</span></h3>
+<p class="small">Tanpa server dan tanpa kunci API. Foto diunggah di aplikasi AI milik Anda, sesuai akun dan kebijakan data Anda.</p>
+<ol class="howto">
+<li><button class="btn" type="button" id="byoCopy" style="margin-top:0">Salin prompt baca label</button> <span class="small" id="byoMsg" role="status"></span></li>
+<li>Buka ChatGPT, Gemini, atau Claude di HP. Tempel prompt, lampirkan foto tabel gizi dan komposisi, lalu kirim.</li>
+<li>Salin seluruh jawaban AI (berupa kode JSON), tempel di bawah, lalu tekan <b>Isi formulir</b>.</li>
+</ol>
+<label for="byoJson">Tempel jawaban AI di sini</label>
+<textarea id="byoJson" rows="4" placeholder='{"versi":"pulih-label-1", ...}'></textarea>
+<button class="btn" type="button" id="byoFill">Isi formulir</button>
+<details style="margin-top:12px"><summary>Lihat isi prompt</summary><pre id="byoPrompt"></pre></details>
+</div>
+<div class="photo" id="srvBlock" hidden>
+<h3>Baca foto otomatis (server) <span class="pill net">Butuh internet</span></h3>
+<label class="chk"><input type="checkbox" id="phOk"> <span>Saya setuju foto label dikirim ke layanan AI pihak ketiga untuk dibaca. Foto tidak disimpan. Jangan memotret wajah atau dokumen pasien.</span></label>
+<label for="phIn" class="btn" style="display:inline-flex">Ambil atau pilih foto (maks. 3)</label>
+<input id="phIn" type="file" accept="image/*" capture="environment" multiple class="vh">
+<p class="small">Tips: satu foto untuk tabel gizi dan satu untuk komposisi, tegak lurus, terang, tidak silau.</p>
+<div id="phMsg" aria-live="polite"></div>
+</div>
+<div id="lbForm">
+<label for="lbNm">Nama produk</label><input id="lbNm" placeholder="Contoh: biskuit susu" autocomplete="off">
+<label for="lbType">Jenis produk</label>
+<select id="lbType"><option value="B">Makanan atau pangan lain</option><option value="A1">Minuman siap minum</option><option value="A2">Minuman bubuk atau konsentrat</option></select>
+<div class="row">
+<div><label for="lbSaji">Takaran saji (g atau ml)</label><input id="lbSaji" type="number" inputmode="decimal"></div>
+<div class="mA"><label for="lbVol">Volume siap minum per sajian (ml)</label><input id="lbVol" type="number" inputmode="decimal"></div>
+<div><label for="lbEat">Sajian yang dimakan</label><input id="lbEat" type="number" inputmode="decimal" step="0.5" value="1"></div>
+</div>
+<p class="small mA">Untuk bubuk atau konsentrat, isi volume minuman setelah disiapkan sesuai petunjuk penyajian di kemasan. Jika petunjuk tidak ada, Nutri-Level tidak dihitung.</p>
+<h3 style="margin-top:14px">Per sajian</h3>
+<div class="row">
+<div><label for="lbE">Energi (kkal)</label><input id="lbE" type="number" inputmode="decimal"></div>
+<div><label for="lbF">Lemak total (g)</label><input id="lbF" type="number" inputmode="decimal"></div>
+<div><label for="lbSF">Lemak jenuh (g)</label><input id="lbSF" type="number" inputmode="decimal"></div>
+<div><label for="lbP">Protein (g)</label><input id="lbP" type="number" inputmode="decimal"></div>
+<div><label for="lbS">Gula (g)</label><input id="lbS" type="number" inputmode="decimal"></div>
+<div><label for="lbNa">Natrium (mg)</label><input id="lbNa" type="number" inputmode="decimal"></div>
+</div>
+<label class="chk mA"><input type="checkbox" id="lbMilk"> <span>Susu cair plain atau susu bubuk plain (syarat lemak total dikecualikan)</span></label>
+<label for="lbComp">Komposisi</label><textarea id="lbComp" rows="4" placeholder="Salin daftar komposisi persis seperti di kemasan"></textarea>
+<label for="lbDecl">Pernyataan alergen di kemasan (bila ada)</label><input id="lbDecl" placeholder="Contoh: Mengandung susu dan kedelai" autocomplete="off">
+<label class="chk" id="vfWrap" hidden><input type="checkbox" id="lbVf"> <span><b>Saya sudah mencocokkan isian bertanda kuning dengan kemasan.</b></span></label>
+<button class="btn" id="lbSave" type="button">Simpan ke daftar produk</button> <span class="small" id="lbMsg" role="status"></span>
+</div>
+</div>
+<div class="card" aria-live="polite" id="lbOut"></div>
+</div>
+<div class="card"><h3>Produk yang sudah dicek</h3><table class="stack"><thead><tr><th>Produk</th><th>Natrium dimakan</th><th>Gula dimakan</th><th>Temuan</th><th></th></tr></thead><tbody id="lbRows"></tbody></table></div>
+<!--/bab--></section>
+
+<section id="harian" data-bab hidden>
+<div class="note bad" id="hrNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut.</b> Catatan minum dan sisa makan dimatikan. Perawatan mulut dan berat badan tetap dicatat.</div>
+<div class="grid">
+<div class="card" id="hrDrink"><h2>Minum</h2>
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px"><span class="small">Hari ini</span><span class="big" id="hDrinkNum">0</span></div>
+<div class="btns"><button class="btn" type="button" id="hDrinkAdd">+ 1 gelas</button><button class="btn ghost" type="button" id="hDrinkUndo">Batal 1 gelas</button></div>
+<h3 style="margin-top:16px">Tujuh hari terakhir</h3><div class="bars" id="hDrinkBars"></div>
+<p class="small" id="hDrinkNote"></p>
+</div>
+<div class="card"><h2>Perawatan mulut</h2>
+<p class="small">Bersihkan gigi, gigi palsu, gusi, dan lidah. Mulut yang bersih membantu mengurangi risiko infeksi paru akibat tersedak.</p>
+<div class="btns" id="hOral" role="group" aria-label="Perawatan mulut hari ini"></div>
+<h3 style="margin-top:16px">Tujuh hari terakhir</h3>
+<div class="scroll"><table id="hOralTbl"><thead><tr><th>Tanggal</th><th>Pagi</th><th>Siang</th><th>Malam</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<div class="card"><h2>Berat badan</h2>
+<p class="small">Timbang seminggu sekali pada waktu yang sama, misalnya Minggu pagi sebelum makan. Bedakan berat <b>hasil timbang</b> dengan berat <b>perkiraan</b> dari Bab 1.</p>
+<div class="grid">
+<div>
+<div class="row"><div><label for="wDate">Tanggal</label><input id="wDate" type="date"></div><div><label for="wKg">Berat (kg)</label><input id="wKg" type="number" inputmode="decimal" step="0.1" min="20" max="250"></div></div>
+<fieldset><legend>Sumber angka</legend>
+<label class="chk"><input type="radio" name="wSrc" value="scale" checked> <span>Timbang langsung (timbangan badan, timbangan kursi, atau timbangan tempat tidur)</span></label>
+<label class="chk"><input type="radio" name="wSrc" value="est"> <span>Perkiraan dari ukur tubuh (Bab 1)</span></label></fieldset>
+<label for="wNote">Catatan (opsional)</label><input id="wNote" placeholder="Contoh: pakai baju tebal" autocomplete="off">
+<button class="btn" type="button" id="wAdd">Simpan berat</button> <span class="small" id="wMsg" role="status"></span>
+</div>
+<div><div class="chart" id="wChart"></div><p class="small" id="wSum" aria-live="polite"></p></div>
+</div>
+<table class="stack" style="margin-top:12px"><thead><tr><th>Tanggal</th><th>Berat</th><th>Sumber</th><th>Catatan</th><th></th></tr></thead><tbody id="wRows"></tbody></table>
+</div>
+<div class="card" id="hrMeal"><h2>Sisa makan</h2>
+<div class="grid"><div>
+<p class="small">Setelah pasien selesai makan, perkirakan berapa bagian yang tersisa di piring.</p>
+<div class="row"><div><label for="mDate">Tanggal</label><input id="mDate" type="date"></div>
+<div><label for="mTime">Waktu makan</label><select id="mTime"><option>Pagi</option><option>Selingan pagi</option><option>Siang</option><option>Selingan sore</option><option>Malam</option></select></div>
+<div><label for="mSisa">Sisa di piring</label><select id="mSisa"><option value="0">Habis</option><option value="25">Sisa seperempat</option><option value="50">Sisa setengah</option><option value="75">Sisa tiga perempat</option><option value="100">Tidak dimakan</option></select></div></div>
+<label for="mNote">Catatan (batuk saat makan, tersedak, menolak)</label><input id="mNote" autocomplete="off">
+<button class="btn" id="addMeal" type="button">Tambah catatan</button>
+</div><div><h3>Rata-rata porsi dimakan, 7 hari</h3><div class="bars" id="mBars"></div><p class="small" id="mFlag"></p></div></div>
+<table class="stack"><thead><tr><th>Tanggal</th><th>Waktu</th><th>Dimakan</th><th>Catatan</th><th></th></tr></thead><tbody id="mRows"></tbody></table>
+</div>
+<div class="card" id="hrVitK" hidden><h2>Vitamin K (untuk pengguna warfarin)</h2>
+<p>Warfarin bekerja melawan vitamin K. <b>Sayuran hijau tidak perlu dihindari.</b> Yang penting jumlahnya <b>kurang lebih sama setiap hari dan setiap minggu</b>, tanpa perubahan mendadak.</p>
+<p class="small">Sumber vitamin K yang tinggi antara lain sayuran hijau berdaun gelap seperti bayam, brokoli, kubis (kol), dan kale. Jangan mulai vitamin, jamu, atau teh herbal tanpa bertanya ke dokter. Bila pola makan berubah karena sakit atau ganti menu, beri tahu dokter. Aplikasi ini tidak mengatur dosis obat.</p>
+<div class="row"><div><label for="vkDate">Tanggal</label><input id="vkDate" type="date"></div><div><label for="vkN">Porsi sayur hijau hari itu</label><input id="vkN" type="number" inputmode="numeric" min="0" max="10" step="1"></div></div>
+<button class="btn" type="button" id="vkSave">Simpan porsi</button> <span class="small" id="vkMsg" role="status"></span>
+<h3 style="margin-top:16px">Jumlah porsi per minggu</h3><div class="bars" id="vkBars"></div><p class="small" id="vkSum"></p>
+</div>
+<!--/bab--></section>
+
+<section id="kelas" data-bab hidden>
+<div class="note"><span class="pill warn">Materi draf</span> Materi kelas disusun dari pedoman dan penelitian yang dirujuk di halaman Tentang, dan <b>masih perlu ditinjau tenaga kesehatan</b> sebelum dipakai sebagai bahan resmi.</div>
+<div class="card"><h2>Kemajuan belajar</h2><div class="bars" id="clsBar"></div><p class="small" id="clsSum"></p></div>
+<div id="clsMods"></div>
+<div class="card" id="cekDiri"><h2>Cek diri pengasuh</h2>
+<p>Merawat orang tersayang itu berat. Lima pertanyaan ini untuk merenung sejenak, <b>bukan tes dan tanpa skor</b>. Jawaban tidak disimpan.</p>
+<div id="cdQs"></div>
+<div id="cdOut" aria-live="polite"></div>
+<div class="note ok" style="margin-top:14px"><b>Butuh teman bicara?</b> Layanan Healing119 dari Kementerian Kesehatan: telepon <a href="tel:119">119</a> lalu tekan ekstensi 8, atau buka healing119.id. Bila ada pikiran menyakiti diri, segera hubungi layanan itu atau minta orang terdekat menemani.</div>
+</div>
+<!--/bab--></section>
+
+<section id="tanya" data-bab hidden>
+<div class="grid">
+<div class="card"><div id="chatLog" class="log" aria-live="polite"></div>
+<form id="chatForm"><label for="chatIn">Pertanyaan Anda</label><textarea id="chatIn" rows="3" maxlength="1500" placeholder="Contoh: maltodekstrin itu termasuk gula?"></textarea>
+<div class="btns"><button class="btn" id="chatSend" type="submit">Kirim pertanyaan</button> <button class="btn ghost" id="chatClear" type="button">Hapus percakapan</button></div></form></div>
+<div class="card"><h2>Sebelum bertanya</h2>
+<div class="note ok" id="chatByo"><b>Tanpa server (gratis):</b> ketik pertanyaan di kolom kiri, lalu tekan tombol ini untuk menyalin pertanyaan beserta aturan NutriBestie. Tempel di ChatGPT, Gemini, atau Claude milik Anda. <span class="pill net">Butuh internet</span><br><button class="btn" type="button" id="chatCopy">Salin untuk AI saya</button> <span class="small" id="chatCopyMsg" role="status"></span></div>
+<div id="chatSrv" hidden>
+<p><b>Tanya otomatis lewat server</b> <span class="pill net">Butuh internet</span></p>
+<label class="chk"><input type="checkbox" id="chatOk"> <span>Saya setuju pertanyaan dikirim ke layanan AI pihak ketiga untuk dijawab. Jangan menulis nama, alamat, atau identitas pasien.</span></label>
+</div>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="chatCtx"> <span>Sertakan rencana diet (level tekstur, minuman, batas natrium, pantangan) tanpa identitas, agar jawaban mengingatkan batas pasien.</span></label>
+<h3 style="margin-top:16px">Contoh pertanyaan</h3>
+<div class="chips" id="chips"><button type="button">Maltodekstrin itu termasuk gula?</button><button type="button">Apa beda natrium dan garam?</button><button type="button">Arti "dapat mengandung susu" di kemasan?</button><button type="button">Cara membandingkan dua merek kecap?</button></div>
+<p class="note" style="margin-top:16px">Jawaban dibuat AI dan bisa keliru. NutriBestie tidak menentukan tekstur makanan, tidak mendiagnosis, dan tidak memastikan produk cocok untuk pasien. Pertanyaan yang mengandung tanda darurat tidak dikirim ke AI dan langsung diarahkan ke IGD. Percakapan tidak disimpan dan hilang saat halaman ditutup.</p>
+</div>
+</div>
+<!--/bab--></section>
+
+<section id="kontrol" data-title="Kontrol dan ringkasan" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Jadwal kontrol dan ringkasan</h1><p>Catat jadwal kontrol, siapkan pertanyaan, lalu bawa ringkasan catatan ke dokter atau ahli gizi.</p></div>
+<div class="grid">
+<div class="card noprint"><h2>Tambah jadwal kontrol</h2>
+<div class="row"><div><label for="vDate">Tanggal</label><input id="vDate" type="date"></div><div><label for="vTime">Jam (opsional)</label><input id="vTime" type="time"></div></div>
+<label for="vPlace">Tempat atau poli</label><input id="vPlace" placeholder="Contoh: Poli Gizi RSUD" autocomplete="off">
+<label for="vWho">Bertemu dengan</label><input id="vWho" placeholder="Contoh: ahli gizi, dokter saraf" autocomplete="off">
+<label for="vQs">Pertanyaan yang ingin ditanyakan (satu per baris)</label><textarea id="vQs" rows="4"></textarea>
+<p class="small">Ide pertanyaan, ketuk untuk menambahkan:</p>
+<div class="chips" id="vQIdeas"><button type="button">Apakah level tekstur makanan perlu diubah?</button><button type="button">Apakah level kekentalan minuman perlu diubah?</button><button type="button">Berapa target minum per hari?</button><button type="button">Berat badan turun, apa yang perlu dilakukan?</button><button type="button">Bagaimana cara memberi obat bila sulit menelan?</button></div>
+<button class="btn" type="button" id="vAdd">Simpan jadwal</button> <span class="small" id="vMsg" role="status"></span>
+</div>
+<div><div class="card"><h2>Jadwal</h2><div id="vList"></div></div></div>
+</div>
+<div class="card" id="sumCard"><h2>Ringkasan untuk tenaga kesehatan</h2>
+<p class="small noprint">Salin lalu kirim lewat WhatsApp, cetak, atau tunjukkan layar ini saat kontrol.</p>
+<pre id="sum"></pre>
+<div class="btns noprint"><button class="btn" id="copy" type="button">Salin ringkasan</button><button class="btn ghost" id="sumPrint" type="button">Cetak ringkasan</button> <span class="small" id="cpMsg" role="status"></span></div>
+</div>
+</section>
+
+<section id="formula" data-title="Status formula" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Lampiran Bab 1</p><h1>Status formula ukur tubuh</h1><p>Setiap formula hanya sah untuk populasi tempat ia disusun. Tabel ini adalah daftar kerja audit. Status diperbarui setelah sumber utama dibaca oleh penanggung jawab keilmuan.</p></div>
+<div class="card scroll"><table class="stack"><thead><tr><th>Formula</th><th>Populasi asal</th><th>Sumber</th><th>Ketidakpastian</th><th>Status</th></tr></thead><tbody id="regRows"></tbody></table>
+<p class="small" style="margin-top:12px"><span class="pill">Siap uji</span> sumber utama ditemukan dan populasinya mendekati penyintas stroke usia lanjut. <span class="pill warn">Populasi berbeda</span> sumber ditemukan, tetapi populasi asalnya berbeda dari sasaran. <span class="pill bad">Belum diverifikasi</span> sumber utama belum dibaca. Formula ini <b>tidak tampil</b> kecuali mode peneliti dinyalakan, tidak menjadi angka utama, dan tidak dipakai untuk IMT.</p></div>
+</section>
+
+<section id="data" data-title="Data saya" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Data saya</h1><p>Semua catatan tersimpan di peramban perangkat ini saja. Buat cadangan secara berkala.</p></div>
+<div class="note"><b>Perangkat dipakai bersama?</b> Siapa pun yang membuka peramban ini dapat melihat catatan pasien. Kunci layar HP, jangan memakai mode tamu bersama orang lain, dan hapus data sebelum meminjamkan atau menjual perangkat.</div>
+<div class="grid3">
+<div class="card"><h2>Buat cadangan</h2><p class="small">Mengunduh satu file berisi semua catatan. Simpan di tempat aman. File ini berisi data kesehatan.</p><button class="btn" type="button" id="expBtn">Unduh cadangan</button> <span class="small" id="expMsg" role="status"></span></div>
+<div class="card"><h2>Pulihkan cadangan</h2><p class="small">Pilih file cadangan SANTAP. Data di perangkat ini akan diganti isi file.</p><label for="impIn" class="btn" style="display:inline-flex">Pilih file cadangan</label><input id="impIn" type="file" accept="application/json,.json" class="vh"><p class="small" id="impMsg" role="status"></p></div>
+<div class="card"><h2>Hapus semua data</h2><p class="small">Menghapus semua catatan SANTAP di perangkat ini. Tidak bisa dibatalkan.</p><button class="btn hot" type="button" id="wipe">Hapus semua data di perangkat ini</button> <span class="small" id="wipeMsg" role="status"></span></div>
+</div>
+<div class="card"><h2>Kode akses server</h2>
+<p class="small">Hanya bila pengelola situs memasang server opsional dan memberi Anda kode akses. Kode disimpan di perangkat ini saja dan dikirim bersama permintaan foto atau tanya otomatis.</p>
+<div class="row"><div><label for="accCode">Kode akses</label><input id="accCode" type="password" autocomplete="off"></div></div>
+<button class="btn" type="button" id="accSave">Simpan kode</button> <span class="small" id="accMsg" role="status"></span>
+</div>
+</section>

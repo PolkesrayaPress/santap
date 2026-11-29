@@ -3,6 +3,15 @@
 Sumber palet: Visme, "50 Gorgeous Color Schemes From Award-Winning Websites", skema **#50 Lively Yet Soothing**.
 Dipilih karena cocok untuk aplikasi kesehatan (teal dan mint menenangkan), terasa hangat dan "dapur" (mentega dan kuning telur), dan berbeda dari aplikasi kesehatan umum yang serba biru-cyan.
 
+## 0. Tata letak v6: Buku Rawat + Hari ini
+
+- **Hari ini** adalah pusat kegiatan harian (kartu minum, urutan makan dan perawatan mulut, pengingat timbang). Desktop: kolom utama + kolom samping 340 px.
+- **Tujuh bab bernomor** (1 Ukur sampai 7 Tanya) dengan angka bab besar Fraunces, kertas bergaris (`--paper`, `--rule`), dan tab pembatas berwarna `.t1` sampai `.t7`. HP: tab bab mendatar di atas, dapat digeser. Desktop (900 px ke atas): tab bab di sisi kanan seperti pembatas buku.
+- **Tab bawah HP** (lima item, tombol kamera bulat di tengah) hanya di bawah 900 px. Header desktop memuat Hari ini, Buku rawat, Kontrol, Panduan, Keamanan.
+- Tombol **Darurat** selalu ada di header; panel SeGeRa Ke RS terbuka di bawah header.
+- Huruf disimpan sendiri di `fonts/` (Fraunces 600 dan 700, Atkinson Hyperlegible 400 dan 700). Tidak memuat Google Fonts.
+- Target sentuh minimal 44 px (tombol cepat 46 px). Semua animasi mati bila pengguna memilih gerak dikurangi.
+
 ## 1. Token primitif
 
 | Token | Nilai | Asal |

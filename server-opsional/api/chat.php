@@ -16,6 +16,9 @@ if ($origin !== '' && ($cfg['allowed_origin'] ?? '') !== '') {
   header('Access-Control-Allow-Origin: ' . $cfg['allowed_origin']);
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['error' => 'Gunakan POST.']);
+/* Kode akses opsional (bukan login yang kuat; lihat BACA-SAYA-SERVER.txt) */
+$need = (string)($cfg['access_code'] ?? '');
+if ($need !== '' && !hash_equals($need, (string)($_SERVER['HTTP_X_SANTAP_CODE'] ?? ''))) out(401, ['error' => 'Kode akses server kosong atau salah.']);
 
 $in = json_decode((string)file_get_contents('php://input', false, null, 0, 60000), true);
 if (!is_array($in) || empty($in['consent'])) out(400, ['error' => 'Persetujuan belum diberikan.']);
@@ -46,6 +49,7 @@ file_put_contents($qf, (string)($used + 1), LOCK_EX);
 $ctx = '';
 if (!empty($in['context']) && is_array($in['context'])) {
   $c = $in['context']; $parts = [];
+  if (!empty($c['npo'])) $parts[] = 'pasien TIDAK BOLEH makan atau minum lewat mulut (NPO atau selang)';
   if (!empty($c['lv'])) $parts[] = 'level tekstur IDDSI ' . preg_replace('/\D/', '', (string)$c['lv']);
   if (isset($c['cair']) && $c['cair'] !== '') $parts[] = 'level cairan IDDSI ' . preg_replace('/\D/', '', (string)$c['cair']);
   if (!empty($c['naLim'])) $parts[] = 'batas natrium ' . (int)$c['naLim'] . ' mg/hari dari ahli gizi';

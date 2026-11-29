@@ -20,5 +20,10 @@ return [
   // Sisakan cadangan, misalnya 45 atau 950. Isi 0 untuk tanpa batas.
   'daily_cap' => 45,
 
+  // Isi dengan alamat situs Anda, misalnya 'https://santap.contoh.id', agar situs lain tidak bisa memakai server ini.
   'allowed_origin' => '',
+
+  // Kode akses opsional. Bila diisi, pengguna harus mengetik kode yang sama di halaman Data saya.
+  // Ini perlindungan dasar, bukan sistem login: siapa pun yang tahu kodenya bisa memakai server.
+  'access_code' => '',
 ];

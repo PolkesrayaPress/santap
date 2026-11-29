@@ -19,6 +19,9 @@ if ($origin !== '' && ($cfg['allowed_origin'] ?? '') !== '') {
   header('Access-Control-Allow-Origin: ' . $cfg['allowed_origin']);
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['error' => 'Gunakan POST.']);
+/* Kode akses opsional (bukan login yang kuat; lihat BACA-SAYA-SERVER.txt) */
+$need = (string)($cfg['access_code'] ?? '');
+if ($need !== '' && !hash_equals($need, (string)($_SERVER['HTTP_X_SANTAP_CODE'] ?? ''))) out(401, ['error' => 'Kode akses server kosong atau salah.']);
 
 /* Batas laju sederhana per IP, disimpan di folder sementara tanpa data pribadi selain hash IP */
 $ip = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '0') . __DIR__);

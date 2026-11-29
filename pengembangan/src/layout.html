@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SANTAP (Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke): buku rawat digital untuk pengasuh penyintas stroke di rumah. Catat minum, makan, berat badan, perawatan mulut, dan cek label pangan.">
+<meta name="theme-color" content="#0B3B40">
+<meta name="referrer" content="no-referrer">
+<title>SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+{{CSS}}
+</style>
+</head>
+<body data-kind="today">
+<a class="skip" href="#isi">Lompat ke isi</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-catat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-tanya" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-buku" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</defs></svg>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#hari" aria-label="SANTAP, ke halaman Hari ini">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="47" cy="17" r="8" fill="#F7E280"/><path d="M12 31h40a20 20 0 0 1-40 0z" fill="#FEF9C7"/><path d="M25 53h14" stroke="#FEF9C7" stroke-width="4" stroke-linecap="round"/><path class="pulse" d="M8 31h12l4-9 6 17 5-13 3 5h18" fill="none" stroke="#9FECDA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>SANTAP</b><small>Buku Rawat Pascastroke</small></span>
+</a>
+<nav class="topnav" aria-label="Menu utama">
+<a href="#hari">Hari ini</a>
+<a href="#buku" data-group="buku">Buku rawat</a>
+<a href="#kontrol">Kontrol</a>
+<a href="#panduan">Panduan</a>
+<a href="#keamanan">Keamanan</a>
+</nav>
+<span class="net" id="netChip" hidden>Luring</span>
+<button class="iconbtn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="themeLbl" id="themeLbl">Gelap</span></button>
+<button class="sosbtn" id="sosBtn" type="button" aria-expanded="false" aria-controls="sosPanel"><svg aria-hidden="true"><use href="#i-warn"/></svg>Darurat</button>
+</div>
+</header>
+<div id="sosPanel" hidden role="region" aria-label="Tanda darurat stroke"><div class="wrap">
+<h2>Tanda stroke mendadak? SeGeRa Ke RS</h2>
+<ul>
+<li><b>Se</b>nyum tidak simetris (wajah mencong), atau tiba-tiba tersedak dan sulit menelan</li>
+<li><b>Ge</b>rak separuh tubuh melemah tiba-tiba</li>
+<li>Bica<b>ra</b> pelo atau tidak jelas</li>
+<li><b>Ke</b>bas atau kesemutan separuh tubuh</li>
+<li><b>R</b>abun pada satu mata, atau <b>S</b>akit kepala hebat mendadak</li>
+</ul>
+<p style="margin:0"><b>Segera bawa ke rumah sakit (IGD) atau hubungi <a href="tel:119">119</a>.</b> Jangan menunggu, jangan memberi makan atau minum, dan jangan memakai aplikasi ini untuk keadaan darurat. Sesak napas atau tersedak berat juga keadaan darurat.</p>
+</div></div>
+<div class="bar" id="updBar" hidden><div class="wrap"><span>Versi baru SANTAP sudah siap.</span><button class="btn sm" id="updBtn" type="button">Muat ulang sekarang</button></div></div>
+<div class="book">
+<nav class="babnav" aria-label="Bab buku rawat">
+<a href="#ukur" class="t1"><b>1</b> Ukur</a>
+<a href="#tekstur" class="t2"><b>2</b> Tekstur</a>
+<a href="#menu" class="t3"><b>3</b> Menu</a>
+<a href="#label" class="t4"><b>4</b> Label</a>
+<a href="#harian" class="t5"><b>5</b> Harian</a>
+<a href="#kelas" class="t6"><b>6</b> Kelas</a>
+<a href="#tanya" class="t7"><b>7</b> Tanya</a>
+</nav>
+<main id="isi" tabindex="-1"><div class="paper">
+{{PAGES}}
+</div></main>
+</div>
+<footer><div class="wrap">
+<div><a class="brand" href="#hari" style="margin-bottom:12px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="47" cy="17" r="8" fill="#F7E280"/><path d="M12 31h40a20 20 0 0 1-40 0z" fill="#FEF9C7"/><path d="M25 53h14" stroke="#FEF9C7" stroke-width="4" stroke-linecap="round"/><path d="M8 31h12l4-9 6 17 5-13 3 5h18" fill="none" stroke="#9FECDA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span></a>
+<p><b>Penafian.</b> SANTAP adalah alat bantu pengasuh. Hasilnya bukan diagnosis, terapi, atau pengganti penilaian tenaga kesehatan. Untuk tanda stroke mendadak, segera ke IGD atau hubungi 119.</p>
+<p><b>Dikembangkan oleh:</b><br>Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)<br>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)<br>Poltekkes Kemenkes Palangka Raya</p>
+<p>Tekstur dan cairan mengacu pada kerangka IDDSI.</p></div>
+<div><h3>Buku rawat</h3><ul><li><a href="#ukur">1 Ukur tubuh</a></li><li><a href="#tekstur">2 Rencana tekstur</a></li><li><a href="#menu">3 Menu</a></li><li><a href="#label">4 Cek label</a></li><li><a href="#harian">5 Catatan harian</a></li><li><a href="#kelas">6 Kelas pengasuh</a></li><li><a href="#tanya">7 Tanya NutriBestie</a></li></ul></div>
+<div><h3>Informasi</h3><ul><li><a href="#panduan">Panduan</a></li><li><a href="#keamanan">Keamanan dan Privasi</a></li><li><a href="#data">Data saya</a></li><li><a href="#formula">Status formula</a></li><li><a href="#riwayat">Riwayat versi</a></li><li><a href="#tentang">Tentang</a></li></ul><p style="margin-top:14px">Versi {{VER}} &middot; 2026</p></div>
+</div></footer>
+<nav class="tabbar" aria-label="Menu cepat">
+<a href="#hari"><svg aria-hidden="true"><use href="#i-home"/></svg>Hari ini</a>
+<a href="#harian"><svg aria-hidden="true"><use href="#i-catat"/></svg>Catat</a>
+<a href="#label" class="cam" aria-label="Foto label kemasan"><svg aria-hidden="true"><use href="#i-cam"/></svg></a>
+<a href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Tanya</a>
+<a href="#buku" data-group="buku"><svg aria-hidden="true"><use href="#i-buku"/></svg>Buku</a>
+</nav>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

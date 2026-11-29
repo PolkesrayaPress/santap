@@ -1,8 +1,8 @@
-# SANTAP
+# SANTAP 6.0
 
 **Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke**
 
-Pendamping pelaksanaan rencana gizi penyintas stroke di rumah, untuk pengasuh dan ahli gizi.
+Buku rawat digital untuk keluarga yang merawat penyintas stroke di rumah. SANTAP membantu menjalankan dan mencatat rencana gizi dari tenaga kesehatan, lalu membawa ringkasannya saat kontrol.
 
 Dikembangkan oleh:
 - Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)
@@ -10,50 +10,70 @@ Dikembangkan oleh:
 
 Poltekkes Kemenkes Palangka Raya
 
-## Fitur
+## Isi aplikasi
 
-| Alat | Fungsi |
+Tata letak **Buku Rawat + Hari ini**: halaman Hari ini untuk kegiatan harian, tujuh bab bernomor untuk belajar dan mengatur, serta lampiran.
+
+| Bagian | Fungsi |
 |---|---|
-| Rencana diet | Menyimpan level tekstur dan cairan IDDSI, batas natrium, pantangan, dan menu dari tenaga kesehatan |
-| Cek label (NutriBestie v4) | Natrium terhadap batas pasien, pantangan, alergen, BTP, Nutri-Level minuman |
-| Tanya NutriBestie | Tanya jawab seputar label pangan dengan aturan keselamatan NutriBestie |
-| Catatan makan | Sisa makan per waktu makan, grafik 7 hari, tanda asupan turun |
-| Ukur tanpa berdiri | Estimasi tinggi dan berat badan (AntroGizi) dengan status verifikasi formula |
-| Ringkasan | Satu halaman untuk dibawa saat kontrol ke ahli gizi |
+| Hari ini | Minum per gelas, urutan makan dan perawatan mulut, pengingat timbang, kontrol berikutnya |
+| Bab 1 Ukur tubuh | Perkiraan tinggi dan berat (AntroGizi). Formula belum diverifikasi hanya muncul di mode peneliti sebagai pembanding |
+| Bab 2 Rencana tekstur | Salin rencana tenaga kesehatan: lewat mulut atau NPO, status rencana, level IDDSI, batas natrium, pantangan, target minum, warfarin |
+| Bab 3 Menu | Daftar menu disetujui ahli gizi, ide hidangan draf yang perlu persetujuan, rencana makan mingguan yang bisa dicetak |
+| Bab 4 Cek label | Mesin NutriBestie v4: natrium terhadap batas pasien, pantangan, alergen, BTP, Nutri-Level minuman |
+| Bab 5 Catatan harian | Minum, perawatan mulut, berat badan (timbang dibedakan dari perkiraan), sisa makan, vitamin K |
+| Bab 6 Kelas pengasuh | Enam materi dengan kuis, ditambah cek diri pengasuh tanpa skor |
+| Bab 7 Tanya NutriBestie | Tanya jawab seputar label. Tanda darurat tidak dikirim ke AI |
+| Lampiran | Jadwal kontrol (file kalender .ics), ringkasan untuk tenaga kesehatan, cadangan dan hapus data, status formula |
 
-## Cara kerja AI (mengikuti pola KINERJA AI)
+Panduan lengkap untuk orang awam ada di dalam aplikasi (menu **Panduan**).
 
-Aplikasi ini **tidak membutuhkan server dan tidak menyimpan kunci API**.
+## Cara kerja
 
-1. Aplikasi membuat prompt baca label atau prompt tanya jawab berisi aturan NutriBestie.
-2. Pengguna menyalin prompt ke ChatGPT, Gemini, atau Claude miliknya sendiri, beserta foto label.
-3. Jawaban AI berupa JSON ditempel kembali ke aplikasi.
-4. Aplikasi memeriksa JSON, mengisi formulir, dan mewajibkan pengguna mencocokkan isian dengan kemasan.
-5. Semua perhitungan gizi, Nutri-Level, alergen, dan BTP dikerjakan mesin aturan di peramban, bukan oleh AI.
-
-Data pengguna tersimpan hanya di peramban perangkat masing-masing (localStorage). Tidak ada basis data.
+- Semua data tersimpan di peramban perangkat pengguna (localStorage, awalan `pulih_`). Tidak ada akun dan tidak ada basis data.
+- Huruf dan ikon disimpan di repo ini. Aplikasi tidak memuat apa pun dari Google atau layanan pihak ketiga.
+- Bisa dipasang di HP dan dipakai tanpa internet (PWA: `manifest.webmanifest` dan `sw.js`).
+- AI dipakai lewat dua cara: **AI milik pengguna sendiri** (salin prompt, tempel jawaban JSON) yang jalan di GitHub Pages, atau **server opsional PHP** bila dipasang di hosting.
+- Semua perhitungan gizi, Nutri-Level, alergen, dan BTP dikerjakan mesin aturan di peramban, bukan oleh AI.
 
 ## Memasang di GitHub Pages
 
-1. Buat repositori baru di GitHub, misalnya `santap`. Boleh publik.
-2. Unggah `index.html`, `.nojekyll`, dan `README.md` ke cabang `main` (Add file > Upload files).
-   Folder `server-opsional` tidak perlu diunggah. Jika ikut terunggah, file PHP di dalamnya tidak dijalankan GitHub dan tidak berisi kunci.
-3. Buka Settings > Pages. Pada Source pilih **Deploy from a branch**, cabang `main`, folder `/ (root)`, lalu Save.
+1. Buat repositori baru di GitHub, misalnya `santap`.
+2. Unggah **seluruh isi** folder ini ke cabang `main` (Add file, lalu Upload files). Pastikan folder `fonts` dan `icons`, serta file `sw.js`, `manifest.webmanifest`, dan `.nojekyll` ikut terunggah.
+3. Buka Settings, lalu Pages. Source: **Deploy from a branch**, cabang `main`, folder `/ (root)`. Simpan.
 4. Tunggu 1 sampai 3 menit. Situs aktif di `https://NAMA-AKUN.github.io/santap/`.
-5. Opsional: pakai domain sendiri lewat Settings > Pages > Custom domain, lalu buat data DNS CNAME ke `NAMA-AKUN.github.io` di pengelola domain. Centang Enforce HTTPS.
+5. Opsional: domain sendiri lewat Settings, Pages, Custom domain. Centang Enforce HTTPS. Mode luring dan pemasangan di HP hanya bekerja di HTTPS.
+
+Folder `server-opsional` dan `pengembangan` boleh ikut terunggah. GitHub tidak menjalankan PHP, dan tidak ada kunci di dalamnya.
+
+## Server opsional (baca foto dan tanya otomatis)
+
+Untuk hosting cPanel dengan PHP 8: pakai paket terpisah **santap-hosting-php-v6.0.zip** yang sudah berisi folder `api` di samping `index.html`. Bila memakai repo ini, **salin folder `server-opsional/api` ke samping `index.html`** sehingga alamatnya menjadi `situs-anda/api/label.php` dan `situs-anda/api/chat.php`. Aplikasi mendeteksi server otomatis.
+
+Petunjuk lengkap, termasuk kode akses dan OpenRouter: `server-opsional/BACA-SAYA-SERVER.txt`.
 
 ## Jangan pernah
 
-- Mengunggah `config.php` atau kunci API apa pun ke GitHub. Repositori publik dapat dibaca siapa saja.
-- Menambahkan data pasien ke repositori.
+- Mengunggah `config.php`, kunci API, atau kode akses ke GitHub. Repositori publik dapat dibaca siapa saja.
+- Menambahkan data pasien atau file cadangan pengguna ke repositori.
 
-## Server opsional (baca foto dan tanya jawab otomatis)
+## Dokumen lain
 
-Folder `server-opsional/api` berisi penghubung PHP untuk hosting cPanel (OpenRouter, Gemini, OpenAI, Anthropic). Jika `index.html` dipasang bersama folder `api` di hosting PHP, tombol otomatis muncul dengan sendirinya. Di GitHub Pages tombol itu tersembunyi dan aplikasi memakai mode AI sendiri. Lihat `server-opsional/BACA-SAYA-SERVER.txt`.
+| File | Isi |
+|---|---|
+| `TESTING.md` | Hasil 89 uji otomatis dan daftar yang belum diuji |
+| `UJI-PENGGUNA.md` | Lembar uji dengan pengasuh sungguhan (Gerbang 4) |
+| `docs/AUDIT-v6.md` | Status setiap temuan audit v5.4: ditutup atau masih terbuka |
+| `design-system/MASTER.md` | Palet, token, tipografi, kontras, dan tata letak |
+| `pengembangan/` | Kode sumber, skrip build, dan skrip uji |
 
-## Sistem desain
+## Mengubah aplikasi
 
-Palet, token warna, tipografi, kontras, dan aturan komponen ada di [`design-system/MASTER.md`](design-system/MASTER.md). Palet berasal dari skema Visme #50 "Lively Yet Soothing".
+Ubah file di `pengembangan/src/`, lalu jalankan `python3 pengembangan/build.py`. Skrip menulis ulang `index.html`, `sw.js`, dan `manifest.webmanifest` di akar repo dan memeriksa bahwa tidak ada em-dash, tidak ada pemanggilan Google Fonts, dan tidak ada id ganda. Nama cache service worker berubah otomatis, sehingga pengguna mendapat pita "Versi baru".
+
+## Huruf
+
+Fraunces dan Atkinson Hyperlegible berlisensi SIL Open Font License 1.1. Lisensi ada di folder `fonts`.
 
 ## Penafian
 
