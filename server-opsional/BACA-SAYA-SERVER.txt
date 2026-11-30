@@ -1,4 +1,4 @@
-SANTAP 6.1.0 - Panduan pasang server opsional di hosting (cPanel)
+SANTAP 6.2.0 - Panduan pasang server opsional di hosting (cPanel)
 
 Server opsional hanya dibutuhkan untuk BACA FOTO OTOMATIS dan TANYA OTOMATIS.
 Tanpa server, semua fitur lain tetap jalan, termasuk mode "AI Anda sendiri".
@@ -13,15 +13,15 @@ LETAK FOLDER (PENTING)
   Folder api harus berada DI SAMPING index.html, sehingga alamatnya:
     https://situs-anda/api/label.php
     https://situs-anda/api/chat.php
-  Paket santap-hosting-php-v6.1.0.zip sudah tersusun begitu.
+  Paket santap-hosting-php-v6.2.0.zip sudah tersusun begitu.
   Bila memakai repo GitHub, salin folder server-opsional/api ke samping index.html.
 
 LANGKAH PASANG
 1. cPanel > File Manager > buka folder tempat SANTAP berada (folder yang berisi index.html).
-   Unggah santap-hosting-php-v6.1.0.zip ke folder itu, lalu Extract. Bila ditanya, pilih timpa (overwrite).
+   Unggah santap-hosting-php-v6.2.0.zip ke folder itu, lalu Extract. Bila ditanya, pilih timpa (overwrite).
    Isi zip langsung berupa index.html, sw.js, dan seterusnya (tanpa folder pembungkus),
    jadi file lama langsung tertimpa. config.php milik Anda tidak ikut tertimpa karena tidak ada di zip.
-   Cek: buka situs, gulir ke paling bawah, pastikan tertulis versi 6.1.0.
+   Cek: buka situs, gulir ke paling bawah, pastikan tertulis versi 6.2.0.
 
 MEMPERBARUI VERSI
   Ulangi langkah 1 dengan zip versi baru. File .htaccess di paket membuat index.html dan sw.js
@@ -63,6 +63,14 @@ OPENROUTER (pilihan gratis)
 5. Uji satu foto dan satu pertanyaan. Bila muncul pesan "layanan AI sedang tidak bisa dihubungi",
    model mungkin penuh, sudah tidak gratis, atau tidak tersedia. Pilih model lain.
 
+MENERIMA MASUKAN PENGGUNA (opsional)
+  - Di config.php ubah 'masukan' => false menjadi 'masukan' => true.
+  - Tombol "Kirim ke server SANTAP" lalu muncul di halaman Beri masukan.
+  - Masukan disimpan di api/data/masukan.jsonl (satu baris per kiriman). Folder data dibuat otomatis
+    dan tertutup dari akses web. Unduh file itu lewat cPanel File Manager.
+  - Isinya hanya penilaian aplikasi, peran, dan saran. Tidak ada data pasien.
+  - Bila kode akses diisi, masukan juga memerlukan kode itu. Batas ukuran file 5 MB.
+
 BATAS PAKET GRATIS OPENROUTER
   - Kuota dihitung per akun OpenRouter. Semua pengguna aplikasi berbagi kuota yang sama.
   - Tanpa pernah membeli kredit: sekitar 50 permintaan per hari. Setelah pernah membeli kredit 10 USD: sekitar 1.000 per hari.
@@ -72,7 +80,7 @@ BATAS PAKET GRATIS OPENROUTER
 KEAMANAN
   - Kunci API hanya ada di config.php di server, tidak pernah dikirim ke peramban.
   - JANGAN unggah config.php ke GitHub.
-  - Foto dan percakapan tidak disimpan di server.
+  - Foto dan percakapan tidak disimpan di server. Hanya masukan pengguna yang disimpan, bila diaktifkan.
   - Permintaan OpenRouter meminta penyedia yang tidak mengumpulkan data (data_collection: deny).
   - Pertanyaan bertanda darurat dijawab di peramban dengan arahan ke IGD tanpa dikirim ke AI.
   - Bila pasien ditandai tidak boleh lewat mulut dan pengguna mencentang "sertakan rencana diet",

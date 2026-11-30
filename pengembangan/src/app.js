@@ -1,12 +1,12 @@
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.1.0';
+const VER='6.2.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed'];
+const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback'];
 const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('pulih_'+k)}catch(e){}}};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let today=iso(new Date());
@@ -351,7 +351,7 @@ function renderWeights(){const all=weights.map((w,i)=>({...w,i})).sort((a,b)=>b.
  if(!pts.length){$('wChart').innerHTML='';return}
  const W=320,H=150,P=28,ys=pts.map(p=>p.kg),mn=Math.min(...ys)-1,mx=Math.max(...ys)+1,x=i=>P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)),y=v=>H-P-(v-mn)/(mx-mn)*(H-2*P);
  const sc=pts.map((p,i)=>({p,i})).filter(o=>o.p.src==='scale');
- $('wChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik berat badan ${pts.length} catatan terakhir. Titik penuh hasil timbang, belah ketupat kosong perkiraan."><line x1="${P}" y1="${H-P}" x2="${W-P/2}" y2="${H-P}" stroke="currentColor" opacity=".25"/>${sc.length>1?`<polyline points="${sc.map(o=>x(o.i)+','+y(o.p.kg)).join(' ')}" fill="none" stroke="#046670" stroke-width="3" stroke-linecap="round"/>`:''}${pts.map((p,i)=>p.src==='scale'?`<circle cx="${x(i)}" cy="${y(p.kg)}" r="5" fill="#046670"/>`:`<path d="M${x(i)} ${y(p.kg)-6}l6 6-6 6-6-6z" fill="none" stroke="#B3261E" stroke-width="2"/>`).join('')}<text x="${P}" y="14" font-size="11" fill="currentColor">${fmt(mx)} kg</text><text x="${P}" y="${H-8}" font-size="11" fill="currentColor">${fmt(mn)} kg</text></svg><p class="small"><span style="color:#046670">●</span> timbang langsung &nbsp; <span style="color:#B3261E">◇</span> perkiraan (tidak masuk perhitungan perubahan)</p>`}
+ $('wChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik berat badan ${pts.length} catatan terakhir. Titik penuh hasil timbang, belah ketupat kosong perkiraan."><line x1="${P}" y1="${H-P}" x2="${W-P/2}" y2="${H-P}" stroke="currentColor" opacity=".25"/>${sc.length>1?`<polyline points="${sc.map(o=>x(o.i)+','+y(o.p.kg)).join(' ')}" fill="none" style="stroke:var(--chart)" stroke-width="3" stroke-linecap="round"/>`:''}${pts.map((p,i)=>p.src==='scale'?`<circle cx="${x(i)}" cy="${y(p.kg)}" r="5" style="fill:var(--chart)"/>`:`<path d="M${x(i)} ${y(p.kg)-6}l6 6-6 6-6-6z" fill="none" stroke="#B3261E" stroke-width="2"/>`).join('')}<text x="${P}" y="14" font-size="11" fill="currentColor">${fmt(mx)} kg</text><text x="${P}" y="${H-8}" font-size="11" fill="currentColor">${fmt(mn)} kg</text></svg><p class="small"><span style="color:var(--chart)">●</span> timbang langsung &nbsp; <span style="color:#B3261E">◇</span> perkiraan (tidak masuk perhitungan perubahan)</p>`}
 /* Sisa makan */
 $('mDate').value=today;
 function mealToday(slot){return meals.find(m=>m.d===today&&m.t===slot)}
@@ -478,7 +478,7 @@ $('copy').addEventListener('click',()=>copyText($('sum').textContent,$('cpMsg'))
 $('sumPrint').addEventListener('click',()=>window.print());
 
 /* ===== DATA SAYA ===== */
-const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b'};
+const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a'};
 $('expBtn').addEventListener('click',()=>{const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});download('santap-cadangan-'+today+'.json',JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1),'application/json');flash($('expMsg'),'Cadangan diunduh. Kode akses server tidak ikut disimpan.')});
 function validImport(o){if(!o||o.app!=='SANTAP'||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'Bukan file cadangan SANTAP.';
  for(const[k,v]of Object.entries(o.data)){const s=SHAPE[k];if(!s)return 'Isi file tidak dikenali: '+k;if(s==='a'&&!Array.isArray(v))return 'Bagian '+k+' rusak.';if(s==='o'&&(typeof v!=='object'||v===null||Array.isArray(v)))return 'Bagian '+k+' rusak.';if(s==='b'&&typeof v!=='boolean')return 'Bagian '+k+' rusak.';if(s==='s'&&typeof v!=='string')return 'Bagian '+k+' rusak.'}return null}
@@ -496,7 +496,7 @@ let times=Object.assign({pagi:'07:00',siang:'12:00',malam:'18:00'},store.get('ti
 [['tmPagi','pagi'],['tmSiang','siang'],['tmMalam','malam']].forEach(([id,k])=>{$(id).value=times[k];$(id).addEventListener('change',()=>{if(/^\d\d:\d\d$/.test($(id).value)){times[k]=$(id).value;store.set('times',times);renderToday()}})});
 const plus30=t=>{const[h,m]=t.split(':').map(Number);const x=h*60+m+30;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const SISA=[[0,'Habis'],[25,'Sisa ¼'],[50,'Sisa ½'],[75,'Sisa ¾'],[100,'Tidak dimakan']];
-const glass=f=>`<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M5 4h24l-3 32H8z" ${f?'fill="#046670"':'fill="none" stroke="currentColor" stroke-width="2" opacity=".45"'}/></svg>`;
+const glass=f=>`<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M5 4h24l-3 32H8z" ${f?'style="fill:var(--chart)"':'fill="none" stroke="currentColor" stroke-width="2" opacity=".45"'}/></svg>`;
 function renderToday(){const npo=isNPO(),t=target(),c=drink[today]||0;
  $('tDate').textContent=longDate(today);
  const ch=[];if(npo)ch.push('<span class="pill bad">Tidak boleh lewat mulut</span>');
@@ -544,9 +544,19 @@ function go(id){let tgt=null;if(!PAGES.some(p=>p.id===id)){const el=id&&document
  if(tgt){if(tgt.tagName==='DETAILS')tgt.open=true;tgt.scrollIntoView()}else window.scrollTo(0,0);
  if(!firstNav)$('isi').focus({preventScroll:true});firstNav=false}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-function applyTheme(t){if(t)document.documentElement.dataset.theme=t;const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);$('themeLbl').textContent=dark?'Terang':'Gelap';return dark}
+/* Tema. Daftar tema dan tema bawaan diatur saat build (build.py); versi utama: Terang dan Gelap. */
+const TORDER=['light','dark'],TDEF=null;
+const THEMES={light:'Terang',dark:'Gelap',kayu:'Kayu'};
+const LOGO={light:['#046670','#FEF9C7','#EDE9E5','#046670','#0B3B40'],dark:['#046670','#FEF9C7','#EDE9E5','#046670','#0B3B40'],kayu:['#865D36','#F7F1EA','#D9C4AE','#3E362E','#3E362E']};
+function curTheme(){const t=document.documentElement.dataset.theme;return TORDER.includes(t)?t:(TDEF||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}
+function applyTheme(t){if(t&&TORDER.includes(t))document.documentElement.dataset.theme=t;else if(TDEF&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=TDEF;
+ const c=curTheme(),n=TORDER[(TORDER.indexOf(c)+1)%TORDER.length];
+ $('themeLbl').textContent=THEMES[n];$('themeBtn').setAttribute('aria-label',`Tema sekarang ${THEMES[c]}. Ketuk untuk ganti ke ${THEMES[n]}.`);
+ const L=LOGO[c],mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=L[4];
+ const fv=$('favi');if(fv&&TORDER.length>2)fv.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="${L[0]}"/><circle cx="31" cy="34" r="22" fill="${L[1]}"/><circle cx="31" cy="34" r="15.5" fill="${L[2]}"/><path d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="${L[3]}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+ return c}
 applyTheme(store.get('theme',null));
-$('themeBtn').addEventListener('click',()=>{const next=applyTheme()?'light':'dark';store.set('theme',next);applyTheme(next)});
+$('themeBtn').addEventListener('click',()=>{const c=curTheme(),next=TORDER[(TORDER.indexOf(c)+1)%TORDER.length];store.set('theme',next);applyTheme(next)});
 $('sosBtn').addEventListener('click',()=>{const o=$('sosPanel').hidden;$('sosPanel').hidden=!o;$('sosBtn').setAttribute('aria-expanded',String(o));if(o)window.scrollTo(0,0)});
 function net(){$('netChip').hidden=navigator.onLine}window.addEventListener('online',net);window.addEventListener('offline',net);net();
 let deferredPrompt=null;

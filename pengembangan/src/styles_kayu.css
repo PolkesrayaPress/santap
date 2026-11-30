@@ -1,0 +1,33 @@
+/* ===== Tema Kayu (edisi SANTAP 6.1.0). Palet unggahan: #3E362E #865D36 #93785B #AC8968 #A69080.
+   Warna palet dipakai untuk bidang dan aksen; teks memakai #3E362E di atas turunan terang palet agar kontras minimal 4,5:1. ===== */
+:root[data-theme=kayu]{color-scheme:light;
+ --teal-950:#2A241F;--teal-900:#3E362E;--teal-700:#865D36;--mint-200:#D9C4AE;--mint-100:#EFE4D7;--butter-50:#F7F1EA;--yolk-300:#CDB79C;--yolk-200:#E2D3C2;--stone-100:#E9DCCD;--tab6:#D8CABE;--tab7:#C8B3A2;
+ --bg:#F4ECE3;--surface:#FBF7F2;--surface-2:#E9DCCD;--paper:#FBF6EF;--rule:#EADFD2;
+ --ink:#3E362E;--ink-2:#5A4A3B;--line:#D9C4AE;
+ --pri:#865D36;--on-pri:#FFFFFF;--acc-ink:#6E4A29;--focus:#865D36;
+ --ok-bg:#E2D3C2;--ok-ink:#3E362E;--warn-bg:#F3E3C3;--warn-ink:#4A3800;--bad-bg:#F6DCD5;--bad-ink:#8C1D16;--ai-bg:#F3E6CF;
+ --chart:#865D36;--mod-ink:#3E362E}
+:root[data-theme=kayu] .lg-ky,:root[data-theme=kayu] .ky{display:inline}
+:root[data-theme=kayu] .top,:root[data-theme=kayu] footer{background:linear-gradient(100deg,#3E362E 0%,#3E362E 60%,#4F3F31 100%);border-color:#AC8968}
+:root[data-theme=kayu] .babnav a[aria-current=page]{box-shadow:inset 0 3px 0 #865D36}
+/* Logo: papan kayu cokelat, piring krem, cincin serat kayu, daun bergoyang pelan */
+:root[data-theme=kayu] .lg-bg{fill:#865D36}:root[data-theme=kayu] .lg-plate{fill:#F7F1EA}:root[data-theme=kayu] .lg-in{fill:#D9C4AE}:root[data-theme=kayu] .lg-line{stroke:#3E362E}
+:root[data-theme=kayu] .lg-leaf-f{fill:#AC8968}:root[data-theme=kayu] .lg-leaf-v{stroke:#3E362E}
+:root[data-theme=kayu] .lg-leaf{transform-box:view-box;transform-origin:47px 7px;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+:root[data-theme=kayu] .lg-ring{animation:ring 5s ease-in-out infinite}
+@keyframes ring{0%,100%{opacity:.35}50%{opacity:1}}
+/* Ilustrasi pembuka: ruang makan hangat, jendela bercahaya, lampu meja, meja kayu */
+:root[data-theme=kayu] .art{background:#A69080}
+:root[data-theme=kayu] .a-bg{fill:url(#kyWall)}
+:root[data-theme=kayu] .a-sun,:root[data-theme=kayu] .a-sun2{display:none}
+:root[data-theme=kayu] .a-hill{fill:#93785B;opacity:.6}:root[data-theme=kayu] .a-ground{fill:#865D36}
+:root[data-theme=kayu] .steam{stroke:#F7F1EA}:root[data-theme=kayu] .a-rim{fill:#CDB79C}:root[data-theme=kayu] .a-bowl{fill:#F7F1EA}:root[data-theme=kayu] .a-in{fill:#E9DCCD}
+:root[data-theme=kayu] .beat{stroke:#3E362E}
+.beam{animation:beam 7s ease-in-out infinite}
+@keyframes beam{0%,100%{opacity:.08}50%{opacity:.24}}
+.glow{transform-box:fill-box;transform-origin:center;animation:glow 3.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+.grain path{stroke-dasharray:14 10;animation:grain 14s linear infinite}
+@keyframes grain{to{stroke-dashoffset:-240}}
+@media(prefers-reduced-motion:reduce){.lg-leaf,.lg-ring,.beam,.glow,.grain path{animation:none!important}}

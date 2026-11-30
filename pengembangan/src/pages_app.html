@@ -3,30 +3,39 @@
 <div>
 <p class="eyebrow">Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</p>
 <h1>Pulih dimulai dari piring.</h1>
-<p class="lead">SANTAP adalah buku rawat di HP untuk keluarga yang merawat penyintas stroke di rumah. Catat minum, makan, dan perawatan mulut setiap hari, lalu bawa ringkasannya saat kontrol.</p>
-<ol class="steps">
+<fieldset class="rolepick" id="rolePick"><legend>Saya membuka SANTAP sebagai</legend><div class="rchips"><label class="rchip"><input type="radio" name="role" value="pengasuh"><span>Pengasuh</span></label><label class="rchip"><input type="radio" name="role" value="keluarga"><span>Keluarga pasien</span></label><label class="rchip"><input type="radio" name="role" value="perawat"><span>Perawat</span></label><label class="rchip"><input type="radio" name="role" value="gizi"><span>Ahli gizi</span></label><label class="rchip"><input type="radio" name="role" value="plp"><span>Tendik PLP Poltekkes</span></label></div></fieldset>
+<p class="lead" id="wlLead">SANTAP adalah buku rawat di HP untuk keluarga yang merawat penyintas stroke di rumah. Catat minum, makan, dan perawatan mulut setiap hari, lalu bawa ringkasannya saat kontrol.</p>
+<ol class="steps" id="wlSteps">
 <li><span><b>Salin rencana</b> dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam, pantangan.</span></li>
 <li><span><b>Catat setiap hari</b> di halaman Hari ini. Cukup ketuk, tidak perlu mengetik.</span></li>
 <li><span><b>Bawa ringkasan</b> saat kontrol agar rencana bisa dievaluasi.</span></li>
 </ol>
-<div class="btns"><a class="btn" href="#tekstur" data-welcome>Mulai: isi rencana dari tenaga kesehatan</a><a class="btn ghost" id="wlNext" href="#hari" data-welcome>Langsung ke Hari ini</a></div>
-<p class="small" style="margin-top:12px"><a href="#panduan" data-welcome>Baca panduan lengkap</a> &middot; Halaman ini muncul setiap kali SANTAP dibuka.</p>
+<div class="btns"><a class="btn" id="wlGo" href="#tekstur" data-welcome>Mulai: isi rencana dari tenaga kesehatan</a><button class="btn" type="button" id="wlDemo" hidden>Isi data contoh untuk latihan</button><a class="btn ghost" id="wlNext" href="#hari" data-welcome>Langsung ke Hari ini</a></div>
+<p class="small" id="wlNote" hidden></p>
+<p class="small" style="margin-top:12px"><a href="#panduan" data-welcome>Baca panduan lengkap</a> &middot; <a href="#masukan" data-welcome>Beri masukan</a> &middot; Halaman ini muncul setiap kali SANTAP dibuka.</p>
 </div>
 <div class="art" role="img" aria-label="Ilustrasi mangkuk hangat dengan garis denyut jantung melintas di atasnya">
 <svg viewBox="0 0 500 400" aria-hidden="true">
-<rect width="500" height="400" fill="#046670"/>
-<circle class="sun" cx="370" cy="112" r="66" fill="#F7E280"/>
-<circle class="sun" cx="370" cy="112" r="40" fill="#FEF9C7"/>
-<path d="M0 250 C70 210 120 230 180 200 S300 190 360 214 S460 200 500 226 V400 H0z" fill="#9FECDA" opacity=".55"/>
-<path d="M0 290 C90 258 170 284 260 256 S420 250 500 272 V400 H0z" fill="#0B3B40"/>
+<defs><linearGradient id="kyWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8987A"/><stop offset="1" stop-color="#A69080"/></linearGradient><radialGradient id="kyGlow"><stop offset="0" stop-color="#FFF4DF" stop-opacity=".85"/><stop offset="1" stop-color="#FFF4DF" stop-opacity="0"/></radialGradient></defs>
+<rect class="a-bg" width="500" height="400" fill="#046670"/>
+<g class="ky"><rect x="300" y="24" width="150" height="150" rx="6" fill="#C9AF95" opacity=".55"/><path d="M375 24v150M300 99h150" stroke="#93785B" stroke-width="4" opacity=".7"/>
+<path class="beam" d="M300 24h150L330 300H40z" fill="#FFF4DF" opacity=".16"/>
+<circle class="glow" cx="96" cy="118" r="78" fill="url(#kyGlow)"/>
+<path d="M96 132v128" stroke="#3E362E" stroke-width="5" stroke-linecap="round"/><path d="M72 262h48" stroke="#3E362E" stroke-width="6" stroke-linecap="round"/>
+<path d="M66 132h60l-12-44H78z" fill="#F7F1EA"/><path d="M66 132h60" stroke="#CDB79C" stroke-width="3"/></g>
+<circle class="sun a-sun" cx="370" cy="112" r="66" fill="#F7E280"/>
+<circle class="sun a-sun2" cx="370" cy="112" r="40" fill="#FEF9C7"/>
+<path class="a-hill" d="M0 250 C70 210 120 230 180 200 S300 190 360 214 S460 200 500 226 V400 H0z" fill="#9FECDA" opacity=".55"/>
+<path class="a-ground" d="M0 290 C90 258 170 284 260 256 S420 250 500 272 V400 H0z" fill="#0B3B40"/>
+<g class="ky grain" fill="none" stroke="#AC8968" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M0 318c80-10 160 8 250-6s170-10 250 0"/><path d="M0 346c90-8 180 10 270-4s150-6 230 2"/><path d="M0 374c70-6 150 6 240-2s180-6 260 0"/></g>
 <g transform="translate(250 300)">
 <path class="steam" d="M-40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
 <path class="steam s2" d="M0 -92c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
 <path class="steam s3" d="M40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
-<ellipse cx="0" cy="-58" rx="118" ry="16" fill="#F7E280"/>
-<path d="M-118 -58h236a118 92 0 0 1-236 0z" fill="#FEF9C7"/>
-<path d="M-112 -30h224a118 92 0 0 1-224 0z" fill="#EDE9E5"/>
-<rect x="-40" y="30" width="80" height="12" rx="6" fill="#FEF9C7"/>
+<ellipse class="a-rim" cx="0" cy="-58" rx="118" ry="16" fill="#F7E280"/>
+<path class="a-bowl" d="M-118 -58h236a118 92 0 0 1-236 0z" fill="#FEF9C7"/>
+<path class="a-in" d="M-112 -30h224a118 92 0 0 1-224 0z" fill="#EDE9E5"/>
+<rect class="a-bowl" x="-40" y="30" width="80" height="12" rx="6" fill="#FEF9C7"/>
 </g>
 <path class="beat" d="M0 238h120l18-34 26 70 22-52 14 20h80l16-40 24 62 18-30h162" fill="none" stroke="#F7E280" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -44,6 +53,7 @@
 <section id="hari" data-title="Hari ini" data-kind="today">
 <div class="pagehead"><p class="eyebrow" id="tDate">Hari ini</p><h1>Hari ini</h1>
 <div class="chips" id="tPlan" aria-live="polite"></div></div>
+<div class="note role" id="tRole" hidden></div>
 <div class="today">
 <div>
 <div class="note bad" id="tNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut (NPO atau lewat selang).</b> Jangan beri makanan, minuman, atau obat lewat mulut. Ikuti jadwal dan petunjuk tim kesehatan untuk makanan selang. Perawatan mulut tetap penting.</div>
@@ -75,13 +85,13 @@
 <section id="buku" data-title="Buku rawat" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Daftar isi</p><h1>Buku rawat</h1><p>Tujuh bab untuk belajar dan mengatur perawatan gizi. Untuk kegiatan harian, cukup buka <a href="#hari">Hari ini</a>.</p></div>
 <div class="grid3">
-<a class="mod t1" href="#ukur" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 1</span><h3>Ukur tubuh</h3><span>Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri.</span></a>
-<a class="mod t2" href="#tekstur" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 2</span><h3>Rencana tekstur</h3><span>Salin rencana dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam.</span></a>
-<a class="mod t3" href="#menu" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 3</span><h3>Menu</h3><span>Daftar menu yang disetujui ahli gizi dan rencana makan seminggu.</span></a>
-<a class="mod t4" href="#label" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 4</span><h3>Cek label</h3><span>Periksa garam, gula, alergen, dan bahan tambahan sebelum memberi makanan kemasan.</span></a>
-<a class="mod t5" href="#harian" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 5</span><h3>Catatan harian</h3><span>Minum, sisa makan, perawatan mulut, berat badan, dan vitamin K.</span></a>
-<a class="mod t6" href="#kelas" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.</span></a>
-<a class="mod t7" href="#tanya" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 7</span><h3>Tanya NutriBestie</h3><span>Tanya jawab seputar label pangan.</span></a>
+<a class="mod t1" href="#ukur" style="text-decoration:none"><span class="eyebrow">Bab 1</span><h3>Ukur tubuh</h3><span>Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri.</span></a>
+<a class="mod t2" href="#tekstur" style="text-decoration:none"><span class="eyebrow">Bab 2</span><h3>Rencana tekstur</h3><span>Salin rencana dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam.</span></a>
+<a class="mod t3" href="#menu" style="text-decoration:none"><span class="eyebrow">Bab 3</span><h3>Menu</h3><span>Daftar menu yang disetujui ahli gizi dan rencana makan seminggu.</span></a>
+<a class="mod t4" href="#label" style="text-decoration:none"><span class="eyebrow">Bab 4</span><h3>Cek label</h3><span>Periksa garam, gula, alergen, dan bahan tambahan sebelum memberi makanan kemasan.</span></a>
+<a class="mod t5" href="#harian" style="text-decoration:none"><span class="eyebrow">Bab 5</span><h3>Catatan harian</h3><span>Minum, sisa makan, perawatan mulut, berat badan, dan vitamin K.</span></a>
+<a class="mod t6" href="#kelas" style="text-decoration:none"><span class="eyebrow">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.</span></a>
+<a class="mod t7" href="#tanya" style="text-decoration:none"><span class="eyebrow">Bab 7</span><h3>Tanya NutriBestie</h3><span>Tanya jawab seputar label pangan.</span></a>
 </div>
 <h2 style="margin-top:28px">Lampiran</h2>
 <ul class="toc">
@@ -365,6 +375,9 @@
 <div class="card"><h2>Pulihkan cadangan</h2><p class="small">Pilih file cadangan SANTAP. Data di perangkat ini akan diganti isi file.</p><label for="impIn" class="btn" style="display:inline-flex">Pilih file cadangan</label><input id="impIn" type="file" accept="application/json,.json" class="vh"><p class="small" id="impMsg" role="status"></p></div>
 <div class="card"><h2>Hapus semua data</h2><p class="small">Menghapus semua catatan SANTAP di perangkat ini. Tidak bisa dibatalkan.</p><button class="btn hot" type="button" id="wipe">Hapus semua data di perangkat ini</button> <span class="small" id="wipeMsg" role="status"></span></div>
 </div>
+<div class="card" id="roleCard"><h2>Peran saya</h2><p class="small">Mengubah petunjuk di halaman pembuka dan Hari ini. Peran tidak mengubah wewenang: rencana tetap mengikuti tenaga kesehatan yang menangani pasien.</p>
+<label for="roleSel">Saya memakai SANTAP sebagai</label><select id="roleSel"><option value="">Belum dipilih</option><option value="pengasuh">Pengasuh</option><option value="keluarga">Keluarga pasien</option><option value="perawat">Perawat</option><option value="gizi">Ahli gizi</option><option value="plp">Tendik PLP Poltekkes</option></select>
+<p class="small" style="margin-top:10px"><a class="lbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan tentang SANTAP</a></p></div>
 <div class="card"><h2>Kode akses server</h2>
 <p class="small">Hanya bila pengelola situs memasang server opsional dan memberi Anda kode akses. Kode disimpan di perangkat ini saja dan dikirim bersama permintaan foto atau tanya otomatis.</p>
 <div class="row"><div><label for="accCode">Kode akses</label><input id="accCode" type="password" autocomplete="off"></div></div>

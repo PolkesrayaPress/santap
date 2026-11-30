@@ -19,6 +19,7 @@
 <li><a href="#pd-tidak">14. Yang tidak dilakukan SANTAP</a></li>
 <li><a href="#pd-faq">15. Tanya jawab</a></li>
 <li><a href="#pd-istilah">16. Daftar istilah</a></li>
+<li><a href="#pd-peran">17. Peran pengguna, mode latihan, dan masukan</a></li>
 </ul>
 
 <h2 id="pd-kenal">1. Kenalan dengan SANTAP</h2>
@@ -240,7 +241,7 @@
 
 <h2 id="pd-data">13. Menjaga data</h2>
 <ul>
-<li>Semua catatan tersimpan <b>hanya di HP atau komputer yang Anda pakai</b>. Tidak ada akun dan tidak ada server penyimpan data.</li>
+<li>Semua catatan tersimpan <b>hanya di HP atau komputer yang Anda pakai</b>. Tidak ada akun dan tidak ada server penyimpan data pasien.</li>
 <li>Pakai <b>satu perangkat yang sama</b> setiap hari.</li>
 <li>Buat <b>cadangan</b> seminggu sekali: buka <a href="#data">Data saya</a>, tekan <b>Unduh cadangan</b>. Simpan file itu di tempat aman, karena berisi data kesehatan.</li>
 <li>Ganti HP? Pasang SANTAP di HP baru, buka Data saya, tekan <b>Pilih file cadangan</b>, lalu pilih file cadangan tadi.</li>
@@ -294,6 +295,25 @@
 <dt>Luring</dt><dd>Tidak tersambung internet (offline).</dd>
 </dl>
 </div>
+
+<h2 id="pd-peran">17. Peran pengguna, mode latihan, dan masukan</h2>
+<p>Di halaman pembuka, pilih <b>Saya membuka SANTAP sebagai</b>: Pengasuh, Keluarga pasien, Perawat, Ahli gizi, atau Tendik PLP Poltekkes. Peran bisa diganti kapan saja di halaman pembuka atau di <a href="#data">Data saya</a>.</p>
+<ul>
+<li><b>Peran hanya mengubah petunjuk dan jalan pintas</b> di halaman pembuka dan Hari ini. Peran tidak mengubah wewenang: rencana tetap mengikuti tenaga kesehatan yang menangani pasien, dan SANTAP tetap tidak menentukan tekstur atau kekentalan.</li>
+<li><b>Pengasuh:</b> tampilan seperti biasa, dimulai dari menyalin rencana lalu mencatat setiap hari.</li>
+<li><b>Keluarga pasien:</b> diarahkan melihat Hari ini, membantu mencatat, dan mengenali tanda bahaya. Catatan tidak tersambung antar-HP, jadi sebaiknya memakai HP yang sama dengan pengasuh.</li>
+<li><b>Perawat:</b> diarahkan membantu mengisi Bab 2 dari rencana tertulis, mengajarkan cara mencatat, dan membaca ringkasan kontrol.</li>
+<li><b>Ahli gizi:</b> diarahkan mengisi rencana gizi di Bab 2, menyetujui menu di Bab 3, dan mengevaluasi dari ringkasan kontrol serta Bab 4.</li>
+<li><b>Tendik PLP Poltekkes:</b> untuk praktik, pelatihan, dan uji pengguna. Tombol <b>Isi data contoh untuk latihan</b> mengisi rencana contoh. Selama itu tampil bilah kuning <b>Mode latihan</b> di bagian atas. Tombol ini hanya bekerja pada perangkat yang belum berisi catatan, supaya data pasien sungguhan tidak tertimpa. Tekan <b>Hapus data latihan</b> (dua kali) setelah sesi selesai; peran dan rekap masukan tidak ikut terhapus.</li>
+</ul>
+<h3>Beri masukan</h3>
+<ol>
+<li>Buka <a href="#masukan">Beri masukan</a> dari kaki halaman atau dari halaman pembuka.</li>
+<li>Pilih peran, seberapa sering memakai SANTAP, lalu beri nilai 1 sampai 5 untuk enam pernyataan. Dua pernyataan menyesuaikan peran Anda.</li>
+<li>Pilih bagian yang paling membantu, tulis bagian yang membingungkan dan saran. <b>Jangan menulis nama, alamat, atau data pasien.</b></li>
+<li>Tekan <b>Simpan masukan</b>. Masukan tersimpan di perangkat dan bisa dikirim lewat <b>Bagikan</b>, <b>WhatsApp</b>, <b>Salin teks</b>, atau <b>Kirim ke server SANTAP</b> bila pengelola mengaktifkannya. Tidak ada yang terkirim otomatis.</li>
+<li>Saat satu perangkat dipakai bergantian (misalnya sesi uji di laboratorium), tekan <b>Unduh rekap (CSV)</b> untuk mengumpulkan semua masukan sekaligus.</li>
+</ol>
 </section>
 
 <section id="keamanan" data-title="Keamanan dan Privasi" data-kind="info" hidden>
@@ -374,9 +394,35 @@
 </div>
 </section>
 
+<section id="masukan" data-title="Beri masukan" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Beri masukan</h1><p>Masukan Anda membantu memperbaiki SANTAP. Isinya hanya tentang aplikasi. Jangan menulis nama, alamat, atau data pasien.</p></div>
+<form class="card" id="fbForm" novalidate>
+<fieldset><legend>1. Anda memakai SANTAP sebagai</legend><div class="rchips"><label class="rchip"><input type="radio" name="fbRole" value="pengasuh"><span>Pengasuh</span></label><label class="rchip"><input type="radio" name="fbRole" value="keluarga"><span>Keluarga pasien</span></label><label class="rchip"><input type="radio" name="fbRole" value="perawat"><span>Perawat</span></label><label class="rchip"><input type="radio" name="fbRole" value="gizi"><span>Ahli gizi</span></label><label class="rchip"><input type="radio" name="fbRole" value="plp"><span>Tendik PLP Poltekkes</span></label></div></fieldset>
+<fieldset><legend>2. Seberapa sering Anda memakai SANTAP</legend><div class="rchips"><label class="rchip"><input type="radio" name="fbUse" value="Baru pertama kali"><span>Baru pertama kali</span></label><label class="rchip"><input type="radio" name="fbUse" value="Beberapa kali"><span>Beberapa kali</span></label><label class="rchip"><input type="radio" name="fbUse" value="Rutin setiap hari atau minggu"><span>Rutin</span></label></div></fieldset>
+<p class="small" style="margin:14px 0 4px"><b>3. Penilaian.</b> 1 = sangat tidak setuju, 5 = sangat setuju.</p>
+<div id="fbQs"></div>
+<fieldset><legend>4. Bagian yang paling membantu (boleh lebih dari satu)</legend><div class="rchips"><label class="rchip"><input type="checkbox" name="fbHelp" value="Hari ini"><span>Hari ini</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 1 Ukur tubuh"><span>Bab 1 Ukur tubuh</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 2 Rencana tekstur"><span>Bab 2 Rencana tekstur</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 3 Menu"><span>Bab 3 Menu</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 4 Cek label"><span>Bab 4 Cek label</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 5 Catatan harian"><span>Bab 5 Catatan harian</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 6 Kelas pengasuh"><span>Bab 6 Kelas pengasuh</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 7 Tanya NutriBestie"><span>Bab 7 Tanya NutriBestie</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Ringkasan kontrol"><span>Ringkasan kontrol</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Panduan"><span>Panduan</span></label></div></fieldset>
+<label for="fbConfuse">5. Bagian yang membingungkan atau sulit</label><textarea id="fbConfuse" rows="3" maxlength="1000"></textarea>
+<label for="fbIdea">6. Saran perbaikan</label><textarea id="fbIdea" rows="3" maxlength="1000"></textarea>
+<label class="chk" style="margin-top:14px"><input type="checkbox" id="fbNoId"> <span>Saya tidak menuliskan nama, alamat, atau data pribadi pasien.</span></label>
+<div class="btns"><button class="btn" type="submit">Simpan masukan</button></div>
+<p class="err" id="fbErr" role="alert" hidden></p>
+</form>
+<div class="card" id="fbOut" hidden><h2>Masukan tersimpan di perangkat ini</h2>
+<p class="small">Kirim ke pengelola SANTAP lewat salah satu cara di bawah. Tidak ada yang terkirim otomatis.</p>
+<pre class="fbtext" id="fbText"></pre>
+<div class="btns"><button class="btn" type="button" id="fbShare">Bagikan</button><a class="btn ghost" id="fbWa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn ghost" type="button" id="fbCopy">Salin teks</button><button class="btn ghost" type="button" id="fbSrv" hidden>Kirim ke server SANTAP</button></div>
+<p class="small" id="fbMsg" role="status"></p></div>
+<div class="card"><h2>Rekap masukan di perangkat ini</h2>
+<p class="small">Berguna saat satu perangkat dipakai bergantian dalam sesi uji atau pelatihan (misalnya di laboratorium Poltekkes). Rekap tidak berisi data pasien.</p>
+<p id="fbCount">Belum ada masukan.</p>
+<div class="btns"><button class="btn ghost" type="button" id="fbCsv">Unduh rekap (CSV)</button><button class="btn ghost" type="button" id="fbClear">Hapus rekap</button></div>
+<p class="small" id="fbRekMsg" role="status"></p></div>
+</section>
 <section id="riwayat" data-title="Riwayat versi" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
 <div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>6.2.0</b></td><td>Pilihan peran pengguna: pengasuh, keluarga pasien, perawat, ahli gizi, dan tendik PLP Poltekkes, dengan petunjuk dan jalan pintas yang menyesuaikan. Mode latihan dengan data contoh untuk praktik dan uji pengguna. Halaman Beri masukan dengan penilaian sesuai peran, kirim lewat Bagikan, WhatsApp, salin, atau server opsional, serta rekap CSV per perangkat.</td></tr>
 <tr><td><b>6.1.0</b></td><td>Fungsi baca label NutriBestie dikembalikan lengkap. Prompt baca label versi 2 (santap-label-2) membaca seluruh tabel gizi termasuk vitamin, mineral, dan %AKG, karbohidrat, serat, lemak trans, kolesterol, pernyataan "mengandung" dan "dapat mengandung", klaim kemasan, cara penyimpanan, kedaluwarsa, dan izin edar, dengan empat status bacaan per bagian. Modul baru: gula dan pemanis, audit klaim kemasan, dan tingkat pengolahan NOVA. Pesan hasil baca kini tampil walau tanpa server.</td></tr>
 <tr><td><b>6.0.5</b></td><td>Halaman pembuka kini selalu tampil setiap kali SANTAP dibuka atau dimuat ulang, termasuk saat HP membuka kembali tab terakhir (misalnya alamat yang berakhiran #kelas) dan dari ikon aplikasi yang sudah terpasang. Bila dibuka dari halaman tertentu, tombol kedua menjadi "Lanjut ke halaman terakhir".</td></tr>
 <tr><td><b>6.0.4</b></td><td>Judul pertanyaan di kuis Kelas pengasuh dan di semua formulir kini berada utuh di dalam kotak, tidak lagi menempel di garis bingkai.</td></tr>

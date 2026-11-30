@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <title>SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" id="favi" href="icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -30,6 +30,7 @@
  --warn-bg:light-dark(#FBF1B8,#4A4316);--warn-ink:light-dark(#4A3E00,#FBF1B8);
  --bad-bg:light-dark(#F9DAD7,#4E2422);--bad-ink:light-dark(#8C1D16,#FFB4AB);
  --ai-bg:light-dark(#FEF9C7,#2E3A1A);
+ --chart:light-dark(#046670,#9FECDA);--mod-ink:#0B3B40;
  --r:20px;--ease:cubic-bezier(.2,.7,.2,1);--top:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -72,6 +73,7 @@ p{margin:0 0 .8em}a{color:var(--ink)}
 main{outline:none;min-height:60vh}
 main:focus,main:focus-visible{outline:none}
 section[hidden]{display:none!important}
+[hidden]{display:none!important}
 .babnav{display:none}
 body[data-kind=bab] .babnav{display:flex}
 .babnav{gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(4vw,14px)) 0;padding:0 max(4vw,14px);position:sticky;top:var(--top);z-index:15;background:var(--bg);padding-top:8px}
@@ -79,8 +81,8 @@ body[data-kind=bab] .babnav{display:flex}
 .babnav a{flex:none;display:flex;align-items:center;gap:6px;padding:10px 14px 12px;border-radius:14px 14px 0 0;color:var(--teal-900);text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
 .babnav a b{font-family:Fraunces,serif;font-size:17px}
 .babnav a[aria-current=page]{background:var(--paper);color:var(--acc-ink);box-shadow:inset 0 3px 0 var(--teal-700)}
-.t1,.mod.t1{background:var(--mint-200)}.t2,.mod.t2{background:var(--yolk-300)}.t3,.mod.t3{background:var(--stone-100)}.t4,.mod.t4{background:var(--yolk-200)}.t5,.mod.t5{background:var(--mint-100)}.t6,.mod.t6{background:#F3E3D3}.t7,.mod.t7{background:#E5EFC9}
-.mod[class*=" t"]{border-color:transparent;color:#0B3B40}.mod[class*=" t"] h3,.mod[class*=" t"] .eyebrow{color:#0B3B40}
+.t1,.mod.t1{background:var(--mint-200)}.t2,.mod.t2{background:var(--yolk-300)}.t3,.mod.t3{background:var(--stone-100)}.t4,.mod.t4{background:var(--yolk-200)}.t5,.mod.t5{background:var(--mint-100)}.t6,.mod.t6{background:var(--tab6,#F3E3D3)}.t7,.mod.t7{background:var(--tab7,#E5EFC9)}
+.mod[class*=" t"]{border-color:transparent;color:var(--mod-ink)}.mod[class*=" t"] h3,.mod[class*=" t"] .eyebrow{color:var(--mod-ink)}
 a.mod{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}a.mod:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px #062A2F}
 .paper{background:var(--paper);border-radius:0 0 26px 26px;padding:clamp(16px,3vw,36px);background-image:repeating-linear-gradient(var(--paper) 0 39px,var(--rule) 39px 40px)}
 body:not([data-kind=bab]) .paper{background:transparent;background-image:none;padding:0;border-radius:0;box-shadow:none}
@@ -246,6 +248,22 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 .claims li{margin-bottom:10px}table.stat td{padding:6px 8px}details.more,details.giz{margin:10px 0}
 #lbOut .pill{white-space:normal}#lbOut{overflow-wrap:anywhere}
 
+.lg-ky,.ky{display:none}
+
+/* 6.2.0: pilihan peran, mode latihan, masukan */
+.rolepick{border:0;padding:0;margin:14px 0 4px}.rolepick legend{font-weight:700;margin-bottom:8px}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{position:relative;display:inline-flex}.rchip input{position:absolute;opacity:0;width:1px;height:1px}
+.rchip span{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.rchip input:checked+span{background:var(--teal-900);border-color:var(--teal-900);color:var(--butter-50)}
+.rchip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-wrap:nowrap}fieldset.likert .rchip{flex:1 1 0}fieldset.likert .rchip span{width:100%;min-width:44px;padding:8px 0;justify-content:center}
+.demobar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:8px 14px;background:var(--warn-bg);color:var(--warn-ink);border-bottom:2px solid var(--yolk-300);font-size:16px}
+.demobar[hidden]{display:none}
+.demobar .btn{margin:0;min-height:44px;padding:6px 14px}
+.fbtext{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--surface-2);color:var(--ink);padding:12px 14px;border-radius:12px;max-height:320px;overflow:auto}
+.note.role{margin-top:10px}
+
 </style>
 </head>
 <body data-kind="today">
@@ -276,7 +294,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <header class="top">
 <div class="wrap">
 <a class="brand" href="#hari" aria-label="SANTAP, ke halaman Hari ini">
-<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="31" cy="34" r="22" fill="#FEF9C7"/><circle cx="31" cy="34" r="15.5" fill="#EDE9E5"/><path class="pulse" d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="#046670" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 6c7 0 11 4.5 11 11-7 0-11-4.5-11-11z" fill="#9FECDA"/><path d="M46.5 6.5l6 6" stroke="#046670" stroke-width="1.6" stroke-linecap="round"/></svg>
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect class="lg-bg" width="64" height="64" rx="18" fill="#046670"/><g class="lg-ky" fill="none" stroke="#93785B" stroke-width="1.4" stroke-linecap="round" opacity=".9"><path d="M4 50c10-3 18 3 30 0s20-4 26 0"/><path d="M4 57c12-3 22 2 34-1s16-2 22 0"/><path d="M6 10c8 2 14-1 20 1"/></g><circle class="lg-plate" cx="31" cy="34" r="22" fill="#FEF9C7"/><circle class="lg-in" cx="31" cy="34" r="15.5" fill="#EDE9E5"/><g class="lg-ky lg-ring" fill="none" stroke="#AC8968" stroke-width="1.2"><circle cx="31" cy="34" r="12"/><circle cx="31" cy="34" r="8.5"/></g><path class="pulse lg-line" d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="#046670" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g class="lg-leaf"><path class="lg-leaf-f" d="M46 6c7 0 11 4.5 11 11-7 0-11-4.5-11-11z" fill="#9FECDA"/><path class="lg-leaf-v" d="M46.5 6.5l6 6" stroke="#046670" stroke-width="1.6" stroke-linecap="round"/></g></svg>
 <span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span>
 </a>
 <nav class="topnav" aria-label="Menu utama">
@@ -303,6 +321,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <p style="margin:0"><b>Segera bawa ke rumah sakit (IGD) atau hubungi <a href="tel:119">119</a>.</b> Jangan menunggu, jangan memberi makan atau minum, dan jangan memakai aplikasi ini untuk keadaan darurat. Sesak napas atau tersedak berat juga keadaan darurat.</p>
 </div></div>
 <div class="bar" id="updBar" hidden><div class="wrap"><span>Versi baru SANTAP sudah siap.</span><button class="btn sm" id="updBtn" type="button">Muat ulang sekarang</button></div></div>
+<div class="demobar" id="demoBar" role="status" hidden><b>Mode latihan.</b> Isi aplikasi adalah data contoh, bukan pasien sungguhan. <button class="btn ghost" type="button" id="demoEnd">Hapus data latihan</button></div>
 <div class="book">
 <nav class="babnav" aria-label="Bab buku rawat">
 <a href="#ukur" class="t1"><b>1</b> Ukur</a>
@@ -319,30 +338,39 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <div>
 <p class="eyebrow">Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</p>
 <h1>Pulih dimulai dari piring.</h1>
-<p class="lead">SANTAP adalah buku rawat di HP untuk keluarga yang merawat penyintas stroke di rumah. Catat minum, makan, dan perawatan mulut setiap hari, lalu bawa ringkasannya saat kontrol.</p>
-<ol class="steps">
+<fieldset class="rolepick" id="rolePick"><legend>Saya membuka SANTAP sebagai</legend><div class="rchips"><label class="rchip"><input type="radio" name="role" value="pengasuh"><span>Pengasuh</span></label><label class="rchip"><input type="radio" name="role" value="keluarga"><span>Keluarga pasien</span></label><label class="rchip"><input type="radio" name="role" value="perawat"><span>Perawat</span></label><label class="rchip"><input type="radio" name="role" value="gizi"><span>Ahli gizi</span></label><label class="rchip"><input type="radio" name="role" value="plp"><span>Tendik PLP Poltekkes</span></label></div></fieldset>
+<p class="lead" id="wlLead">SANTAP adalah buku rawat di HP untuk keluarga yang merawat penyintas stroke di rumah. Catat minum, makan, dan perawatan mulut setiap hari, lalu bawa ringkasannya saat kontrol.</p>
+<ol class="steps" id="wlSteps">
 <li><span><b>Salin rencana</b> dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam, pantangan.</span></li>
 <li><span><b>Catat setiap hari</b> di halaman Hari ini. Cukup ketuk, tidak perlu mengetik.</span></li>
 <li><span><b>Bawa ringkasan</b> saat kontrol agar rencana bisa dievaluasi.</span></li>
 </ol>
-<div class="btns"><a class="btn" href="#tekstur" data-welcome>Mulai: isi rencana dari tenaga kesehatan</a><a class="btn ghost" id="wlNext" href="#hari" data-welcome>Langsung ke Hari ini</a></div>
-<p class="small" style="margin-top:12px"><a href="#panduan" data-welcome>Baca panduan lengkap</a> &middot; Halaman ini muncul setiap kali SANTAP dibuka.</p>
+<div class="btns"><a class="btn" id="wlGo" href="#tekstur" data-welcome>Mulai: isi rencana dari tenaga kesehatan</a><button class="btn" type="button" id="wlDemo" hidden>Isi data contoh untuk latihan</button><a class="btn ghost" id="wlNext" href="#hari" data-welcome>Langsung ke Hari ini</a></div>
+<p class="small" id="wlNote" hidden></p>
+<p class="small" style="margin-top:12px"><a href="#panduan" data-welcome>Baca panduan lengkap</a> &middot; <a href="#masukan" data-welcome>Beri masukan</a> &middot; Halaman ini muncul setiap kali SANTAP dibuka.</p>
 </div>
 <div class="art" role="img" aria-label="Ilustrasi mangkuk hangat dengan garis denyut jantung melintas di atasnya">
 <svg viewBox="0 0 500 400" aria-hidden="true">
-<rect width="500" height="400" fill="#046670"/>
-<circle class="sun" cx="370" cy="112" r="66" fill="#F7E280"/>
-<circle class="sun" cx="370" cy="112" r="40" fill="#FEF9C7"/>
-<path d="M0 250 C70 210 120 230 180 200 S300 190 360 214 S460 200 500 226 V400 H0z" fill="#9FECDA" opacity=".55"/>
-<path d="M0 290 C90 258 170 284 260 256 S420 250 500 272 V400 H0z" fill="#0B3B40"/>
+<defs><linearGradient id="kyWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8987A"/><stop offset="1" stop-color="#A69080"/></linearGradient><radialGradient id="kyGlow"><stop offset="0" stop-color="#FFF4DF" stop-opacity=".85"/><stop offset="1" stop-color="#FFF4DF" stop-opacity="0"/></radialGradient></defs>
+<rect class="a-bg" width="500" height="400" fill="#046670"/>
+<g class="ky"><rect x="300" y="24" width="150" height="150" rx="6" fill="#C9AF95" opacity=".55"/><path d="M375 24v150M300 99h150" stroke="#93785B" stroke-width="4" opacity=".7"/>
+<path class="beam" d="M300 24h150L330 300H40z" fill="#FFF4DF" opacity=".16"/>
+<circle class="glow" cx="96" cy="118" r="78" fill="url(#kyGlow)"/>
+<path d="M96 132v128" stroke="#3E362E" stroke-width="5" stroke-linecap="round"/><path d="M72 262h48" stroke="#3E362E" stroke-width="6" stroke-linecap="round"/>
+<path d="M66 132h60l-12-44H78z" fill="#F7F1EA"/><path d="M66 132h60" stroke="#CDB79C" stroke-width="3"/></g>
+<circle class="sun a-sun" cx="370" cy="112" r="66" fill="#F7E280"/>
+<circle class="sun a-sun2" cx="370" cy="112" r="40" fill="#FEF9C7"/>
+<path class="a-hill" d="M0 250 C70 210 120 230 180 200 S300 190 360 214 S460 200 500 226 V400 H0z" fill="#9FECDA" opacity=".55"/>
+<path class="a-ground" d="M0 290 C90 258 170 284 260 256 S420 250 500 272 V400 H0z" fill="#0B3B40"/>
+<g class="ky grain" fill="none" stroke="#AC8968" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M0 318c80-10 160 8 250-6s170-10 250 0"/><path d="M0 346c90-8 180 10 270-4s150-6 230 2"/><path d="M0 374c70-6 150 6 240-2s180-6 260 0"/></g>
 <g transform="translate(250 300)">
 <path class="steam" d="M-40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
 <path class="steam s2" d="M0 -92c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
 <path class="steam s3" d="M40 -88c-12-16 12-24 0-42" fill="none" stroke="#FEF9C7" stroke-width="6" stroke-linecap="round"/>
-<ellipse cx="0" cy="-58" rx="118" ry="16" fill="#F7E280"/>
-<path d="M-118 -58h236a118 92 0 0 1-236 0z" fill="#FEF9C7"/>
-<path d="M-112 -30h224a118 92 0 0 1-224 0z" fill="#EDE9E5"/>
-<rect x="-40" y="30" width="80" height="12" rx="6" fill="#FEF9C7"/>
+<ellipse class="a-rim" cx="0" cy="-58" rx="118" ry="16" fill="#F7E280"/>
+<path class="a-bowl" d="M-118 -58h236a118 92 0 0 1-236 0z" fill="#FEF9C7"/>
+<path class="a-in" d="M-112 -30h224a118 92 0 0 1-224 0z" fill="#EDE9E5"/>
+<rect class="a-bowl" x="-40" y="30" width="80" height="12" rx="6" fill="#FEF9C7"/>
 </g>
 <path class="beat" d="M0 238h120l18-34 26 70 22-52 14 20h80l16-40 24 62 18-30h162" fill="none" stroke="#F7E280" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -360,6 +388,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <section id="hari" data-title="Hari ini" data-kind="today">
 <div class="pagehead"><p class="eyebrow" id="tDate">Hari ini</p><h1>Hari ini</h1>
 <div class="chips" id="tPlan" aria-live="polite"></div></div>
+<div class="note role" id="tRole" hidden></div>
 <div class="today">
 <div>
 <div class="note bad" id="tNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut (NPO atau lewat selang).</b> Jangan beri makanan, minuman, atau obat lewat mulut. Ikuti jadwal dan petunjuk tim kesehatan untuk makanan selang. Perawatan mulut tetap penting.</div>
@@ -391,13 +420,13 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <section id="buku" data-title="Buku rawat" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Daftar isi</p><h1>Buku rawat</h1><p>Tujuh bab untuk belajar dan mengatur perawatan gizi. Untuk kegiatan harian, cukup buka <a href="#hari">Hari ini</a>.</p></div>
 <div class="grid3">
-<a class="mod t1" href="#ukur" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 1</span><h3>Ukur tubuh</h3><span>Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri.</span></a>
-<a class="mod t2" href="#tekstur" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 2</span><h3>Rencana tekstur</h3><span>Salin rencana dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam.</span></a>
-<a class="mod t3" href="#menu" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 3</span><h3>Menu</h3><span>Daftar menu yang disetujui ahli gizi dan rencana makan seminggu.</span></a>
-<a class="mod t4" href="#label" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 4</span><h3>Cek label</h3><span>Periksa garam, gula, alergen, dan bahan tambahan sebelum memberi makanan kemasan.</span></a>
-<a class="mod t5" href="#harian" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 5</span><h3>Catatan harian</h3><span>Minum, sisa makan, perawatan mulut, berat badan, dan vitamin K.</span></a>
-<a class="mod t6" href="#kelas" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.</span></a>
-<a class="mod t7" href="#tanya" style="text-decoration:none;color:#0B3B40"><span class="eyebrow" style="color:#0B3B40">Bab 7</span><h3>Tanya NutriBestie</h3><span>Tanya jawab seputar label pangan.</span></a>
+<a class="mod t1" href="#ukur" style="text-decoration:none"><span class="eyebrow">Bab 1</span><h3>Ukur tubuh</h3><span>Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri.</span></a>
+<a class="mod t2" href="#tekstur" style="text-decoration:none"><span class="eyebrow">Bab 2</span><h3>Rencana tekstur</h3><span>Salin rencana dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam.</span></a>
+<a class="mod t3" href="#menu" style="text-decoration:none"><span class="eyebrow">Bab 3</span><h3>Menu</h3><span>Daftar menu yang disetujui ahli gizi dan rencana makan seminggu.</span></a>
+<a class="mod t4" href="#label" style="text-decoration:none"><span class="eyebrow">Bab 4</span><h3>Cek label</h3><span>Periksa garam, gula, alergen, dan bahan tambahan sebelum memberi makanan kemasan.</span></a>
+<a class="mod t5" href="#harian" style="text-decoration:none"><span class="eyebrow">Bab 5</span><h3>Catatan harian</h3><span>Minum, sisa makan, perawatan mulut, berat badan, dan vitamin K.</span></a>
+<a class="mod t6" href="#kelas" style="text-decoration:none"><span class="eyebrow">Bab 6</span><h3>Kelas pengasuh</h3><span>Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.</span></a>
+<a class="mod t7" href="#tanya" style="text-decoration:none"><span class="eyebrow">Bab 7</span><h3>Tanya NutriBestie</h3><span>Tanya jawab seputar label pangan.</span></a>
 </div>
 <h2 style="margin-top:28px">Lampiran</h2>
 <ul class="toc">
@@ -503,7 +532,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 </section>
 
 <section id="label" data-bab data-title="Bab 4 Cek label" hidden>
-<div class="babhead"><span class="num" aria-hidden="true">04</span><div><p class="eyebrow">Bab Empat</p><h1>Cek label</h1></div><p class="intro">Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, dan bahan tambahan pangan.</p></div>
+<div class="babhead"><span class="num" aria-hidden="true">04</span><div><p class="eyebrow">Bab Empat</p><h1>Cek label</h1></div><p class="intro">Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, gula dan pemanis, bahan tambahan pangan, klaim kemasan, dan tingkat pengolahan.</p></div>
 <div class="note bad" id="lbNpo" hidden><b>Pasien tidak boleh makan atau minum lewat mulut.</b> Produk kemasan jangan diberikan lewat mulut. Cek label tetap bisa dipakai untuk belajar.</div>
 <div class="grid">
 <div class="card"><h2>Cek label sebelum diberikan</h2>
@@ -695,6 +724,9 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <div class="card"><h2>Pulihkan cadangan</h2><p class="small">Pilih file cadangan SANTAP. Data di perangkat ini akan diganti isi file.</p><label for="impIn" class="btn" style="display:inline-flex">Pilih file cadangan</label><input id="impIn" type="file" accept="application/json,.json" class="vh"><p class="small" id="impMsg" role="status"></p></div>
 <div class="card"><h2>Hapus semua data</h2><p class="small">Menghapus semua catatan SANTAP di perangkat ini. Tidak bisa dibatalkan.</p><button class="btn hot" type="button" id="wipe">Hapus semua data di perangkat ini</button> <span class="small" id="wipeMsg" role="status"></span></div>
 </div>
+<div class="card" id="roleCard"><h2>Peran saya</h2><p class="small">Mengubah petunjuk di halaman pembuka dan Hari ini. Peran tidak mengubah wewenang: rencana tetap mengikuti tenaga kesehatan yang menangani pasien.</p>
+<label for="roleSel">Saya memakai SANTAP sebagai</label><select id="roleSel"><option value="">Belum dipilih</option><option value="pengasuh">Pengasuh</option><option value="keluarga">Keluarga pasien</option><option value="perawat">Perawat</option><option value="gizi">Ahli gizi</option><option value="plp">Tendik PLP Poltekkes</option></select>
+<p class="small" style="margin-top:10px"><a class="lbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan tentang SANTAP</a></p></div>
 <div class="card"><h2>Kode akses server</h2>
 <p class="small">Hanya bila pengelola situs memasang server opsional dan memberi Anda kode akses. Kode disimpan di perangkat ini saja dan dikirim bersama permintaan foto atau tanya otomatis.</p>
 <div class="row"><div><label for="accCode">Kode akses</label><input id="accCode" type="password" autocomplete="off"></div></div>
@@ -723,6 +755,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <li><a href="#pd-tidak">14. Yang tidak dilakukan SANTAP</a></li>
 <li><a href="#pd-faq">15. Tanya jawab</a></li>
 <li><a href="#pd-istilah">16. Daftar istilah</a></li>
+<li><a href="#pd-peran">17. Peran pengguna, mode latihan, dan masukan</a></li>
 </ul>
 
 <h2 id="pd-kenal">1. Kenalan dengan SANTAP</h2>
@@ -944,7 +977,7 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 
 <h2 id="pd-data">13. Menjaga data</h2>
 <ul>
-<li>Semua catatan tersimpan <b>hanya di HP atau komputer yang Anda pakai</b>. Tidak ada akun dan tidak ada server penyimpan data.</li>
+<li>Semua catatan tersimpan <b>hanya di HP atau komputer yang Anda pakai</b>. Tidak ada akun dan tidak ada server penyimpan data pasien.</li>
 <li>Pakai <b>satu perangkat yang sama</b> setiap hari.</li>
 <li>Buat <b>cadangan</b> seminggu sekali: buka <a href="#data">Data saya</a>, tekan <b>Unduh cadangan</b>. Simpan file itu di tempat aman, karena berisi data kesehatan.</li>
 <li>Ganti HP? Pasang SANTAP di HP baru, buka Data saya, tekan <b>Pilih file cadangan</b>, lalu pilih file cadangan tadi.</li>
@@ -998,6 +1031,25 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 <dt>Luring</dt><dd>Tidak tersambung internet (offline).</dd>
 </dl>
 </div>
+
+<h2 id="pd-peran">17. Peran pengguna, mode latihan, dan masukan</h2>
+<p>Di halaman pembuka, pilih <b>Saya membuka SANTAP sebagai</b>: Pengasuh, Keluarga pasien, Perawat, Ahli gizi, atau Tendik PLP Poltekkes. Peran bisa diganti kapan saja di halaman pembuka atau di <a href="#data">Data saya</a>.</p>
+<ul>
+<li><b>Peran hanya mengubah petunjuk dan jalan pintas</b> di halaman pembuka dan Hari ini. Peran tidak mengubah wewenang: rencana tetap mengikuti tenaga kesehatan yang menangani pasien, dan SANTAP tetap tidak menentukan tekstur atau kekentalan.</li>
+<li><b>Pengasuh:</b> tampilan seperti biasa, dimulai dari menyalin rencana lalu mencatat setiap hari.</li>
+<li><b>Keluarga pasien:</b> diarahkan melihat Hari ini, membantu mencatat, dan mengenali tanda bahaya. Catatan tidak tersambung antar-HP, jadi sebaiknya memakai HP yang sama dengan pengasuh.</li>
+<li><b>Perawat:</b> diarahkan membantu mengisi Bab 2 dari rencana tertulis, mengajarkan cara mencatat, dan membaca ringkasan kontrol.</li>
+<li><b>Ahli gizi:</b> diarahkan mengisi rencana gizi di Bab 2, menyetujui menu di Bab 3, dan mengevaluasi dari ringkasan kontrol serta Bab 4.</li>
+<li><b>Tendik PLP Poltekkes:</b> untuk praktik, pelatihan, dan uji pengguna. Tombol <b>Isi data contoh untuk latihan</b> mengisi rencana contoh. Selama itu tampil bilah kuning <b>Mode latihan</b> di bagian atas. Tombol ini hanya bekerja pada perangkat yang belum berisi catatan, supaya data pasien sungguhan tidak tertimpa. Tekan <b>Hapus data latihan</b> (dua kali) setelah sesi selesai; peran dan rekap masukan tidak ikut terhapus.</li>
+</ul>
+<h3>Beri masukan</h3>
+<ol>
+<li>Buka <a href="#masukan">Beri masukan</a> dari kaki halaman atau dari halaman pembuka.</li>
+<li>Pilih peran, seberapa sering memakai SANTAP, lalu beri nilai 1 sampai 5 untuk enam pernyataan. Dua pernyataan menyesuaikan peran Anda.</li>
+<li>Pilih bagian yang paling membantu, tulis bagian yang membingungkan dan saran. <b>Jangan menulis nama, alamat, atau data pasien.</b></li>
+<li>Tekan <b>Simpan masukan</b>. Masukan tersimpan di perangkat dan bisa dikirim lewat <b>Bagikan</b>, <b>WhatsApp</b>, <b>Salin teks</b>, atau <b>Kirim ke server SANTAP</b> bila pengelola mengaktifkannya. Tidak ada yang terkirim otomatis.</li>
+<li>Saat satu perangkat dipakai bergantian (misalnya sesi uji di laboratorium), tekan <b>Unduh rekap (CSV)</b> untuk mengumpulkan semua masukan sekaligus.</li>
+</ol>
 </section>
 
 <section id="keamanan" data-title="Keamanan dan Privasi" data-kind="info" hidden>
@@ -1078,9 +1130,35 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 </div>
 </section>
 
+<section id="masukan" data-title="Beri masukan" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Beri masukan</h1><p>Masukan Anda membantu memperbaiki SANTAP. Isinya hanya tentang aplikasi. Jangan menulis nama, alamat, atau data pasien.</p></div>
+<form class="card" id="fbForm" novalidate>
+<fieldset><legend>1. Anda memakai SANTAP sebagai</legend><div class="rchips"><label class="rchip"><input type="radio" name="fbRole" value="pengasuh"><span>Pengasuh</span></label><label class="rchip"><input type="radio" name="fbRole" value="keluarga"><span>Keluarga pasien</span></label><label class="rchip"><input type="radio" name="fbRole" value="perawat"><span>Perawat</span></label><label class="rchip"><input type="radio" name="fbRole" value="gizi"><span>Ahli gizi</span></label><label class="rchip"><input type="radio" name="fbRole" value="plp"><span>Tendik PLP Poltekkes</span></label></div></fieldset>
+<fieldset><legend>2. Seberapa sering Anda memakai SANTAP</legend><div class="rchips"><label class="rchip"><input type="radio" name="fbUse" value="Baru pertama kali"><span>Baru pertama kali</span></label><label class="rchip"><input type="radio" name="fbUse" value="Beberapa kali"><span>Beberapa kali</span></label><label class="rchip"><input type="radio" name="fbUse" value="Rutin setiap hari atau minggu"><span>Rutin</span></label></div></fieldset>
+<p class="small" style="margin:14px 0 4px"><b>3. Penilaian.</b> 1 = sangat tidak setuju, 5 = sangat setuju.</p>
+<div id="fbQs"></div>
+<fieldset><legend>4. Bagian yang paling membantu (boleh lebih dari satu)</legend><div class="rchips"><label class="rchip"><input type="checkbox" name="fbHelp" value="Hari ini"><span>Hari ini</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 1 Ukur tubuh"><span>Bab 1 Ukur tubuh</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 2 Rencana tekstur"><span>Bab 2 Rencana tekstur</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 3 Menu"><span>Bab 3 Menu</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 4 Cek label"><span>Bab 4 Cek label</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 5 Catatan harian"><span>Bab 5 Catatan harian</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 6 Kelas pengasuh"><span>Bab 6 Kelas pengasuh</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Bab 7 Tanya NutriBestie"><span>Bab 7 Tanya NutriBestie</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Ringkasan kontrol"><span>Ringkasan kontrol</span></label><label class="rchip"><input type="checkbox" name="fbHelp" value="Panduan"><span>Panduan</span></label></div></fieldset>
+<label for="fbConfuse">5. Bagian yang membingungkan atau sulit</label><textarea id="fbConfuse" rows="3" maxlength="1000"></textarea>
+<label for="fbIdea">6. Saran perbaikan</label><textarea id="fbIdea" rows="3" maxlength="1000"></textarea>
+<label class="chk" style="margin-top:14px"><input type="checkbox" id="fbNoId"> <span>Saya tidak menuliskan nama, alamat, atau data pribadi pasien.</span></label>
+<div class="btns"><button class="btn" type="submit">Simpan masukan</button></div>
+<p class="err" id="fbErr" role="alert" hidden></p>
+</form>
+<div class="card" id="fbOut" hidden><h2>Masukan tersimpan di perangkat ini</h2>
+<p class="small">Kirim ke pengelola SANTAP lewat salah satu cara di bawah. Tidak ada yang terkirim otomatis.</p>
+<pre class="fbtext" id="fbText"></pre>
+<div class="btns"><button class="btn" type="button" id="fbShare">Bagikan</button><a class="btn ghost" id="fbWa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn ghost" type="button" id="fbCopy">Salin teks</button><button class="btn ghost" type="button" id="fbSrv" hidden>Kirim ke server SANTAP</button></div>
+<p class="small" id="fbMsg" role="status"></p></div>
+<div class="card"><h2>Rekap masukan di perangkat ini</h2>
+<p class="small">Berguna saat satu perangkat dipakai bergantian dalam sesi uji atau pelatihan (misalnya di laboratorium Poltekkes). Rekap tidak berisi data pasien.</p>
+<p id="fbCount">Belum ada masukan.</p>
+<div class="btns"><button class="btn ghost" type="button" id="fbCsv">Unduh rekap (CSV)</button><button class="btn ghost" type="button" id="fbClear">Hapus rekap</button></div>
+<p class="small" id="fbRekMsg" role="status"></p></div>
+</section>
 <section id="riwayat" data-title="Riwayat versi" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
 <div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>6.2.0</b></td><td>Pilihan peran pengguna: pengasuh, keluarga pasien, perawat, ahli gizi, dan tendik PLP Poltekkes, dengan petunjuk dan jalan pintas yang menyesuaikan. Mode latihan dengan data contoh untuk praktik dan uji pengguna. Halaman Beri masukan dengan penilaian sesuai peran, kirim lewat Bagikan, WhatsApp, salin, atau server opsional, serta rekap CSV per perangkat.</td></tr>
 <tr><td><b>6.1.0</b></td><td>Fungsi baca label NutriBestie dikembalikan lengkap. Prompt baca label versi 2 (santap-label-2) membaca seluruh tabel gizi termasuk vitamin, mineral, dan %AKG, karbohidrat, serat, lemak trans, kolesterol, pernyataan "mengandung" dan "dapat mengandung", klaim kemasan, cara penyimpanan, kedaluwarsa, dan izin edar, dengan empat status bacaan per bagian. Modul baru: gula dan pemanis, audit klaim kemasan, dan tingkat pengolahan NOVA. Pesan hasil baca kini tampil walau tanpa server.</td></tr>
 <tr><td><b>6.0.5</b></td><td>Halaman pembuka kini selalu tampil setiap kali SANTAP dibuka atau dimuat ulang, termasuk saat HP membuka kembali tab terakhir (misalnya alamat yang berakhiran #kelas) dan dari ikon aplikasi yang sudah terpasang. Bila dibuka dari halaman tertentu, tombol kedua menjadi "Lanjut ke halaman terakhir".</td></tr>
 <tr><td><b>6.0.4</b></td><td>Judul pertanyaan di kuis Kelas pengasuh dan di semua formulir kini berada utuh di dalam kotak, tidak lagi menempel di garis bingkai.</td></tr>
@@ -1103,12 +1181,12 @@ footer h3{font-size:17px;color:var(--mint-200)}footer p{font-size:15px}
 </div></main>
 </div>
 <footer><div class="wrap">
-<div><a class="brand" href="#hari" style="margin-bottom:12px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#046670"/><circle cx="31" cy="34" r="22" fill="#FEF9C7"/><circle cx="31" cy="34" r="15.5" fill="#EDE9E5"/><path d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="#046670" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 6c7 0 11 4.5 11 11-7 0-11-4.5-11-11z" fill="#9FECDA"/><path d="M46.5 6.5l6 6" stroke="#046670" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span></a>
+<div><a class="brand" href="#hari" style="margin-bottom:12px"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect class="lg-bg" width="64" height="64" rx="18" fill="#046670"/><g class="lg-ky" fill="none" stroke="#93785B" stroke-width="1.4" stroke-linecap="round" opacity=".9"><path d="M4 50c10-3 18 3 30 0s20-4 26 0"/><path d="M4 57c12-3 22 2 34-1s16-2 22 0"/><path d="M6 10c8 2 14-1 20 1"/></g><circle class="lg-plate" cx="31" cy="34" r="22" fill="#FEF9C7"/><circle class="lg-in" cx="31" cy="34" r="15.5" fill="#EDE9E5"/><g class="lg-ky lg-ring" fill="none" stroke="#AC8968" stroke-width="1.2"><circle cx="31" cy="34" r="12"/><circle cx="31" cy="34" r="8.5"/></g><path class="pulse lg-line" d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="#046670" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g class="lg-leaf"><path class="lg-leaf-f" d="M46 6c7 0 11 4.5 11 11-7 0-11-4.5-11-11z" fill="#9FECDA"/><path class="lg-leaf-v" d="M46.5 6.5l6 6" stroke="#046670" stroke-width="1.6" stroke-linecap="round"/></g></svg><span><b>SANTAP</b><small>Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke</small></span></a>
 <p><b>Penafian.</b> SANTAP adalah alat bantu pengasuh. Hasilnya bukan diagnosis, terapi, atau pengganti penilaian tenaga kesehatan. Untuk tanda stroke mendadak, segera ke IGD atau hubungi 119.</p>
 <p><b>Dikembangkan oleh:</b><br>Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)<br>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)<br>Poltekkes Kemenkes Palangka Raya</p>
 <p>Tekstur dan cairan mengacu pada kerangka IDDSI.</p></div>
 <div><h3>Buku rawat</h3><ul class="flinks"><li><a class="fbtn" href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>1 Ukur tubuh</a></li><li><a class="fbtn" href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>2 Rencana tekstur</a></li><li><a class="fbtn" href="#menu"><svg aria-hidden="true"><use href="#i-menu"/></svg>3 Menu</a></li><li><a class="fbtn" href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>4 Cek label</a></li><li><a class="fbtn" href="#harian"><svg aria-hidden="true"><use href="#i-catat"/></svg>5 Catatan harian</a></li><li><a class="fbtn" href="#kelas"><svg aria-hidden="true"><use href="#i-kelas"/></svg>6 Kelas pengasuh</a></li><li><a class="fbtn" href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>7 Tanya NutriBestie</a></li></ul></div>
-<div><h3>Informasi</h3><ul class="flinks"><li><a class="fbtn" href="#panduan"><svg aria-hidden="true"><use href="#i-panduan"/></svg>Panduan</a></li><li><a class="fbtn" href="#keamanan"><svg aria-hidden="true"><use href="#i-shield"/></svg>Keamanan dan Privasi</a></li><li><a class="fbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Kontrol dan ringkasan</a></li><li><a class="fbtn" href="#data"><svg aria-hidden="true"><use href="#i-data"/></svg>Data saya</a></li><li><a class="fbtn" href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li><li><a class="fbtn" href="#riwayat"><svg aria-hidden="true"><use href="#i-riwayat"/></svg>Riwayat versi</a></li><li><a class="fbtn" href="#tentang"><svg aria-hidden="true"><use href="#i-info"/></svg>Tentang</a></li></ul><p style="margin-top:14px">Versi 6.1.0 &middot; 2026</p></div>
+<div><h3>Informasi</h3><ul class="flinks"><li><a class="fbtn" href="#panduan"><svg aria-hidden="true"><use href="#i-panduan"/></svg>Panduan</a></li><li><a class="fbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan</a></li><li><a class="fbtn" href="#keamanan"><svg aria-hidden="true"><use href="#i-shield"/></svg>Keamanan dan Privasi</a></li><li><a class="fbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Kontrol dan ringkasan</a></li><li><a class="fbtn" href="#data"><svg aria-hidden="true"><use href="#i-data"/></svg>Data saya</a></li><li><a class="fbtn" href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li><li><a class="fbtn" href="#riwayat"><svg aria-hidden="true"><use href="#i-riwayat"/></svg>Riwayat versi</a></li><li><a class="fbtn" href="#tentang"><svg aria-hidden="true"><use href="#i-info"/></svg>Tentang</a></li></ul><p style="margin-top:14px">Versi 6.2.0 &middot; 2026</p></div>
 </div></footer>
 <nav class="tabbar" aria-label="Menu cepat">
 <a href="#hari"><svg aria-hidden="true"><use href="#i-home"/></svg>Hari ini</a>
@@ -1421,12 +1499,12 @@ function claimCheck(claims,v,sug){const out=[];const liquid=v.form==='cair',soli
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.1.0';
+const VER='6.2.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed'];
+const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback'];
 const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('pulih_'+k)}catch(e){}}};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let today=iso(new Date());
@@ -1771,7 +1849,7 @@ function renderWeights(){const all=weights.map((w,i)=>({...w,i})).sort((a,b)=>b.
  if(!pts.length){$('wChart').innerHTML='';return}
  const W=320,H=150,P=28,ys=pts.map(p=>p.kg),mn=Math.min(...ys)-1,mx=Math.max(...ys)+1,x=i=>P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)),y=v=>H-P-(v-mn)/(mx-mn)*(H-2*P);
  const sc=pts.map((p,i)=>({p,i})).filter(o=>o.p.src==='scale');
- $('wChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik berat badan ${pts.length} catatan terakhir. Titik penuh hasil timbang, belah ketupat kosong perkiraan."><line x1="${P}" y1="${H-P}" x2="${W-P/2}" y2="${H-P}" stroke="currentColor" opacity=".25"/>${sc.length>1?`<polyline points="${sc.map(o=>x(o.i)+','+y(o.p.kg)).join(' ')}" fill="none" stroke="#046670" stroke-width="3" stroke-linecap="round"/>`:''}${pts.map((p,i)=>p.src==='scale'?`<circle cx="${x(i)}" cy="${y(p.kg)}" r="5" fill="#046670"/>`:`<path d="M${x(i)} ${y(p.kg)-6}l6 6-6 6-6-6z" fill="none" stroke="#B3261E" stroke-width="2"/>`).join('')}<text x="${P}" y="14" font-size="11" fill="currentColor">${fmt(mx)} kg</text><text x="${P}" y="${H-8}" font-size="11" fill="currentColor">${fmt(mn)} kg</text></svg><p class="small"><span style="color:#046670">●</span> timbang langsung &nbsp; <span style="color:#B3261E">◇</span> perkiraan (tidak masuk perhitungan perubahan)</p>`}
+ $('wChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik berat badan ${pts.length} catatan terakhir. Titik penuh hasil timbang, belah ketupat kosong perkiraan."><line x1="${P}" y1="${H-P}" x2="${W-P/2}" y2="${H-P}" stroke="currentColor" opacity=".25"/>${sc.length>1?`<polyline points="${sc.map(o=>x(o.i)+','+y(o.p.kg)).join(' ')}" fill="none" style="stroke:var(--chart)" stroke-width="3" stroke-linecap="round"/>`:''}${pts.map((p,i)=>p.src==='scale'?`<circle cx="${x(i)}" cy="${y(p.kg)}" r="5" style="fill:var(--chart)"/>`:`<path d="M${x(i)} ${y(p.kg)-6}l6 6-6 6-6-6z" fill="none" stroke="#B3261E" stroke-width="2"/>`).join('')}<text x="${P}" y="14" font-size="11" fill="currentColor">${fmt(mx)} kg</text><text x="${P}" y="${H-8}" font-size="11" fill="currentColor">${fmt(mn)} kg</text></svg><p class="small"><span style="color:var(--chart)">●</span> timbang langsung &nbsp; <span style="color:#B3261E">◇</span> perkiraan (tidak masuk perhitungan perubahan)</p>`}
 /* Sisa makan */
 $('mDate').value=today;
 function mealToday(slot){return meals.find(m=>m.d===today&&m.t===slot)}
@@ -1898,7 +1976,7 @@ $('copy').addEventListener('click',()=>copyText($('sum').textContent,$('cpMsg'))
 $('sumPrint').addEventListener('click',()=>window.print());
 
 /* ===== DATA SAYA ===== */
-const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b'};
+const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a'};
 $('expBtn').addEventListener('click',()=>{const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});download('santap-cadangan-'+today+'.json',JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1),'application/json');flash($('expMsg'),'Cadangan diunduh. Kode akses server tidak ikut disimpan.')});
 function validImport(o){if(!o||o.app!=='SANTAP'||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'Bukan file cadangan SANTAP.';
  for(const[k,v]of Object.entries(o.data)){const s=SHAPE[k];if(!s)return 'Isi file tidak dikenali: '+k;if(s==='a'&&!Array.isArray(v))return 'Bagian '+k+' rusak.';if(s==='o'&&(typeof v!=='object'||v===null||Array.isArray(v)))return 'Bagian '+k+' rusak.';if(s==='b'&&typeof v!=='boolean')return 'Bagian '+k+' rusak.';if(s==='s'&&typeof v!=='string')return 'Bagian '+k+' rusak.'}return null}
@@ -1916,7 +1994,7 @@ let times=Object.assign({pagi:'07:00',siang:'12:00',malam:'18:00'},store.get('ti
 [['tmPagi','pagi'],['tmSiang','siang'],['tmMalam','malam']].forEach(([id,k])=>{$(id).value=times[k];$(id).addEventListener('change',()=>{if(/^\d\d:\d\d$/.test($(id).value)){times[k]=$(id).value;store.set('times',times);renderToday()}})});
 const plus30=t=>{const[h,m]=t.split(':').map(Number);const x=h*60+m+30;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const SISA=[[0,'Habis'],[25,'Sisa ¼'],[50,'Sisa ½'],[75,'Sisa ¾'],[100,'Tidak dimakan']];
-const glass=f=>`<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M5 4h24l-3 32H8z" ${f?'fill="#046670"':'fill="none" stroke="currentColor" stroke-width="2" opacity=".45"'}/></svg>`;
+const glass=f=>`<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M5 4h24l-3 32H8z" ${f?'style="fill:var(--chart)"':'fill="none" stroke="currentColor" stroke-width="2" opacity=".45"'}/></svg>`;
 function renderToday(){const npo=isNPO(),t=target(),c=drink[today]||0;
  $('tDate').textContent=longDate(today);
  const ch=[];if(npo)ch.push('<span class="pill bad">Tidak boleh lewat mulut</span>');
@@ -1964,9 +2042,19 @@ function go(id){let tgt=null;if(!PAGES.some(p=>p.id===id)){const el=id&&document
  if(tgt){if(tgt.tagName==='DETAILS')tgt.open=true;tgt.scrollIntoView()}else window.scrollTo(0,0);
  if(!firstNav)$('isi').focus({preventScroll:true});firstNav=false}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-function applyTheme(t){if(t)document.documentElement.dataset.theme=t;const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);$('themeLbl').textContent=dark?'Terang':'Gelap';return dark}
+/* Tema. Daftar tema dan tema bawaan diatur saat build (build.py); versi utama: Terang dan Gelap. */
+const TORDER=['light','dark'],TDEF=null;
+const THEMES={light:'Terang',dark:'Gelap',kayu:'Kayu'};
+const LOGO={light:['#046670','#FEF9C7','#EDE9E5','#046670','#0B3B40'],dark:['#046670','#FEF9C7','#EDE9E5','#046670','#0B3B40'],kayu:['#865D36','#F7F1EA','#D9C4AE','#3E362E','#3E362E']};
+function curTheme(){const t=document.documentElement.dataset.theme;return TORDER.includes(t)?t:(TDEF||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}
+function applyTheme(t){if(t&&TORDER.includes(t))document.documentElement.dataset.theme=t;else if(TDEF&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=TDEF;
+ const c=curTheme(),n=TORDER[(TORDER.indexOf(c)+1)%TORDER.length];
+ $('themeLbl').textContent=THEMES[n];$('themeBtn').setAttribute('aria-label',`Tema sekarang ${THEMES[c]}. Ketuk untuk ganti ke ${THEMES[n]}.`);
+ const L=LOGO[c],mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=L[4];
+ const fv=$('favi');if(fv&&TORDER.length>2)fv.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="${L[0]}"/><circle cx="31" cy="34" r="22" fill="${L[1]}"/><circle cx="31" cy="34" r="15.5" fill="${L[2]}"/><path d="M13 35h8l3.5-7 5.5 14 4.5-11 3 5h12" fill="none" stroke="${L[3]}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+ return c}
 applyTheme(store.get('theme',null));
-$('themeBtn').addEventListener('click',()=>{const next=applyTheme()?'light':'dark';store.set('theme',next);applyTheme(next)});
+$('themeBtn').addEventListener('click',()=>{const c=curTheme(),next=TORDER[(TORDER.indexOf(c)+1)%TORDER.length];store.set('theme',next);applyTheme(next)});
 $('sosBtn').addEventListener('click',()=>{const o=$('sosPanel').hidden;$('sosPanel').hidden=!o;$('sosBtn').setAttribute('aria-expanded',String(o));if(o)window.scrollTo(0,0)});
 function net(){$('netChip').hidden=navigator.onLine}window.addEventListener('online',net);window.addEventListener('offline',net);net();
 let deferredPrompt=null;
@@ -1988,6 +2076,101 @@ const h0=location.hash.slice(1);if(h0&&h0!=='mulai'&&h0!=='hari'&&document.getEl
 try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 go('mulai');
 window.__santap={MODS,sugarCheck,allergenSplit,novaCheck,claimCheck,TB,BB,REG,usable,imt,kemenkes,asiapas,nutriLevel,findTerms,validateRx,makeICS,weightStats,summary,sosCheck,cleanLabel,validImport,vkWeeks,get rx(){return rx},get est(){return est},VER};
+
+/* ===== PERAN PENGGUNA, MODE LATIHAN, DAN MASUKAN (6.2.0) =====
+   Peran hanya mengubah petunjuk dan jalan pintas. Peran tidak mengubah wewenang klinis: rencana tetap mengikuti
+   tenaga kesehatan yang menangani pasien, dan aplikasi tetap tidak menentukan tekstur atau kekentalan. */
+const ROLES={pengasuh:'Pengasuh',keluarga:'Keluarga pasien',perawat:'Perawat',gizi:'Ahli gizi',plp:'Tendik PLP Poltekkes'};
+const ROLE_TXT={
+ pengasuh:{lead:'SANTAP adalah buku rawat di HP untuk keluarga yang merawat penyintas stroke di rumah. Catat minum, makan, dan perawatan mulut setiap hari, lalu bawa ringkasannya saat kontrol.',
+  steps:['<b>Salin rencana</b> dari tenaga kesehatan: tekstur makanan, kekentalan minuman, batas garam, pantangan.','<b>Catat setiap hari</b> di halaman Hari ini. Cukup ketuk, tidak perlu mengetik.','<b>Bawa ringkasan</b> saat kontrol agar rencana bisa dievaluasi.'],
+  go:['#tekstur','Mulai: isi rencana dari tenaga kesehatan'],alt:['#hari','Langsung ke Hari ini'],today:null},
+ keluarga:{lead:'SANTAP membantu keluarga ikut memantau perawatan penyintas stroke di rumah. Lihat catatan hari ini, bantu mencatat saat Anda yang menyuapi atau memberi minum, dan kenali tanda bahaya.',
+  steps:['<b>Lihat Hari ini</b>: minum, makan, dan perawatan mulut yang sudah dicatat.','<b>Bantu mencatat</b> saat Anda yang merawat. Pakai HP yang sama dengan pengasuh agar catatan tidak terpisah.','<b>Kenali tanda stroke</b> di Kelas pengasuh materi 1, lalu ikuti Darurat bila perlu.'],
+  go:['#hari','Lihat Hari ini'],alt:['#kelas','Pelajari tanda bahaya'],
+  note:'Catatan tersimpan di HP masing-masing dan tidak tersambung otomatis. Bila Anda memakai HP berbeda, minta pengasuh menunjukkan ringkasan kontrol atau mengirim file cadangan.',
+  today:'<b>Untuk keluarga:</b> catat hanya yang Anda lakukan sendiri agar tidak tercatat dua kali. Bila melihat batuk saat makan, suara basah, atau pasien tampak lemas, sampaikan ke pengasuh dan tenaga kesehatan. <a class="lbtn" href="#kelas"><svg aria-hidden="true"><use href="#i-kelas"/></svg>Tanda bahaya</a>'},
+ perawat:{lead:'Pakai SANTAP bersama keluarga saat pulang rawat atau kunjungan rumah: bantu menyalin rencana tertulis, ajarkan cara mencatat, lalu baca catatan minum, perawatan mulut, tersedak, dan berat badan.',
+  steps:['<b>Bantu keluarga mengisi Bab 2</b> dari rencana tertulis, lengkap dengan nama penetap dan tanggal.','<b>Ajarkan Hari ini dan Kelas pengasuh</b>: mencatat minum, sisa makan, dan tanda tersedak.','<b>Baca ringkasan kontrol</b> untuk menilai kepatuhan dan masalah yang muncul.'],
+  go:['#tekstur','Bantu isi rencana'],alt:['#kontrol','Lihat ringkasan kontrol'],
+  note:'SANTAP tidak menggantikan penilaian menelan dan tidak menentukan level IDDSI. Isi Bab 2 hanya dari rencana yang sudah ditetapkan.',
+  today:'<b>Untuk perawat:</b> periksa catatan tersedak dan sisa makan di Bab 5, kepatuhan minum terhadap target, dan perawatan mulut. Ringkasan siap dicetak di halaman Kontrol. <a class="lbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Ringkasan kontrol</a>',
+  by:'Nama Anda, Perawat'},
+ gizi:{lead:'Salin rencana gizi ke HP keluarga: tekstur, kekentalan minuman, batas natrium, pantangan, dan target minum. Setujui menu, lalu evaluasi asupan dari ringkasan kontrol.',
+  steps:['<b>Isi Bab 2</b> sesuai rencana yang Anda tetapkan, lengkap dengan nama dan tanggal.','<b>Setujui ide menu</b> di Bab 3 agar keluarga tahu menu mana yang boleh dipakai.','<b>Evaluasi</b> sisa makan, minum, berat badan, dan produk kemasan dari ringkasan kontrol dan Bab 4.'],
+  go:['#tekstur','Isi rencana gizi'],alt:['#menu','Buka menu'],
+  note:'Angka formula di Bab 1 adalah perkiraan dengan status yang tercantum. Keputusan tetap berdasarkan penilaian Anda.',
+  today:'<b>Untuk ahli gizi:</b> pastikan batas natrium dan target minum terisi agar perhitungan cek label dan catatan minum bermakna. Menu yang Anda setujui tampil di Bab 3. <a class="lbtn" href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>Rencana di Bab 2</a>',
+  by:'Nama Anda, Ahli Gizi'},
+ plp:{lead:'Untuk praktik, pelatihan, dan uji pengguna di laboratorium Poltekkes. Pakai data contoh, jangan memakai data pasien sungguhan, dan hapus data setelah sesi selesai.',
+  steps:['<b>Isi data contoh</b> dengan tombol di bawah. Bilah "Mode latihan" akan tampil selama data contoh dipakai.','<b>Jalankan skenario</b> dari lembar uji pengguna, lalu minta peserta mengisi Beri masukan.','<b>Unduh rekap masukan</b> (CSV), lalu hapus data latihan sebelum perangkat dipakai peserta berikutnya.'],
+  go:null,alt:['#masukan','Rekap masukan'],
+  note:'Data contoh hanya bisa diisi pada perangkat yang belum berisi catatan, agar data pasien sungguhan tidak tertimpa.',
+  today:'<b>Untuk tendik PLP:</b> perangkat ini untuk latihan. Sesudah sesi, unduh rekap masukan lalu hapus data latihan dari bilah di atas atau di Data saya. <a class="lbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Rekap masukan</a>'}};
+let role=store.get('role','');if(!ROLES[role])role='';
+function applyRole(r){role=ROLES[r]?r:'';const T=ROLE_TXT[role||'pengasuh'];
+ document.querySelectorAll('input[name=role]').forEach(i=>i.checked=i.value===role);$('roleSel').value=role;
+ $('wlLead').textContent=T.lead;$('wlSteps').innerHTML=T.steps.map(x=>`<li><span>${x}</span></li>`).join('');
+ const g=$('wlGo');if(T.go){g.hidden=false;g.href=T.go[0];g.textContent=T.go[1]}else g.hidden=true;$('wlDemo').hidden=role!=='plp';
+ const n=$('wlNext');if(!n.dataset.fixed){n.href=T.alt[0];n.textContent=T.alt[1]}
+ $('wlNote').hidden=!T.note;$('wlNote').textContent=T.note||'';
+ $('tRole').hidden=!T.today;$('tRole').innerHTML=T.today||'';
+ $('lvBy').placeholder=T.by||'Nama dan profesi';
+ document.querySelectorAll('input[name=fbRole]').forEach(i=>i.checked=i.value===role);renderFbQs()}
+function setRole(r){if(ROLES[r])store.set('role',r);else store.del('role');applyRole(r)}
+document.querySelectorAll('input[name=role]').forEach(i=>i.addEventListener('change',()=>setRole(i.value)));
+$('roleSel').addEventListener('change',()=>setRole($('roleSel').value));
+/* Tombol kedua halaman pembuka bisa sudah diubah menjadi "Lanjut ke halaman terakhir"; jangan ditimpa peran */
+if($('wlNext').getAttribute('href')!=='#hari')$('wlNext').dataset.fixed='1';
+
+/* Mode latihan: data contoh untuk praktik dan uji pengguna */
+/* Catatan nyata: rencana, atau isian yang tidak kosong. vals dan plan dibuat otomatis saat aplikasi dibuka, jadi tidak dihitung. */
+const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class'].some(k=>Object.keys(store.get(k,{})||{}).length);
+$('demoBar').hidden=!store.get('demo',false);
+$('wlDemo').addEventListener('click',()=>{if(hasReal()&&!store.get('demo',false)){$('wlNote').hidden=false;$('wlNote').innerHTML='<b>Perangkat ini sudah berisi catatan.</b> Data contoh tidak diisi agar catatan yang ada tidak tertimpa. Bila ini perangkat latihan, hapus data dulu di <a href="#data">Data saya</a>.';return}
+ store.set('rx',Object.assign({},RX0,{oral:'oral',status:'recorded',lv:'5',cair:'2',by:'Ahli Gizi Contoh (data latihan)',date:today,naLim:'1500',alg:'susu',minTarget:'8',gelasMl:'200',menu:'Bubur nasi saring dengan ayam cincang lembap (disetujui Ahli Gizi Contoh, data latihan)'}));
+ store.set('drink',{[today]:2});store.set('demo',true);store.set('role','plp');location.hash='hari';setTimeout(()=>location.reload(),50)});
+let demoArm=false;$('demoEnd').addEventListener('click',()=>{if(!demoArm){demoArm=true;$('demoEnd').textContent='Tekan sekali lagi untuk menghapus';setTimeout(()=>{demoArm=false;$('demoEnd').textContent='Hapus data latihan'},6000);return}
+ KEYS.filter(k=>!['role','feedback','theme','code'].includes(k)).forEach(k=>store.del(k));location.hash='';setTimeout(()=>location.reload(),50)});
+
+/* Masukan pengguna */
+const FB_COMMON=['Huruf dan tombol cukup besar untuk saya.','Saya mudah menemukan bagian yang saya perlukan.','Bahasa di SANTAP mudah dipahami.'];
+const FB_ROLE={pengasuh:['Mencatat setiap hari tidak memberatkan.','Saya tahu kapan harus menghubungi tenaga kesehatan.'],keluarga:['Mencatat setiap hari tidak memberatkan.','Saya tahu kapan harus menghubungi tenaga kesehatan.'],
+ perawat:['Ringkasan kontrol membantu saya mengevaluasi perawatan.','Isi SANTAP sesuai dengan praktik yang saya jalankan.'],gizi:['Ringkasan kontrol membantu saya mengevaluasi rencana gizi.','Isi SANTAP sesuai dengan praktik yang saya jalankan.'],
+ plp:['SANTAP mudah disiapkan untuk praktik atau pelatihan.','Data latihan mudah diisi dan dihapus kembali.']};
+const fbStatements=r=>[...FB_COMMON,...(FB_ROLE[r]||FB_ROLE.pengasuh),'Saya akan menyarankan SANTAP kepada orang lain.'];
+let fbList=store.get('feedback',[]);if(!Array.isArray(fbList))fbList=[];
+function fbRoleNow(){const c=document.querySelector('input[name=fbRole]:checked');return c?c.value:''}
+function renderFbQs(){const keep={};document.querySelectorAll('#fbQs input:checked').forEach(i=>keep[i.name]=i.value);
+ $('fbQs').innerHTML=fbStatements(fbRoleNow()).map((q,i)=>`<fieldset class="likert"><legend>${esc(q)}</legend><div class="rchips">${[1,2,3,4,5].map(v=>`<label class="rchip"><input type="radio" name="fbQ${i}" value="${v}"${keep['fbQ'+i]==v?' checked':''}><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}
+document.querySelectorAll('input[name=fbRole]').forEach(i=>i.addEventListener('change',renderFbQs));
+function fbCollect(){const r=fbRoleNow(),use=document.querySelector('input[name=fbUse]:checked');
+ return{waktu:new Date().toISOString(),versi:VER,peran:r,pemakaian:use?use.value:'',nilai:fbStatements(r).map((p,i)=>{const c=document.querySelector(`input[name=fbQ${i}]:checked`);return{p,v:c?+c.value:null}}),
+  membantu:[...document.querySelectorAll('input[name=fbHelp]:checked')].map(i=>i.value),membingungkan:$('fbConfuse').value.trim().slice(0,1000),saran:$('fbIdea').value.trim().slice(0,1000)}}
+function fbTextOf(f){return[`Masukan SANTAP ${f.versi}`,`Tanggal: ${dm(f.waktu.slice(0,10))}`,`Peran: ${ROLES[f.peran]}`,`Pemakaian: ${f.pemakaian||'-'}`,'Penilaian (1 sangat tidak setuju, 5 sangat setuju):',...f.nilai.map(q=>`- ${q.p} ${q.v??'-'}`),`Paling membantu: ${f.membantu.join(', ')||'-'}`,`Membingungkan: ${f.membingungkan||'-'}`,`Saran: ${f.saran||'-'}`].join('\n')}
+let fbLast=null;
+$('fbForm').addEventListener('submit',e=>{e.preventDefault();const f=fbCollect(),err=[];
+ if(!f.peran)err.push('pilih peran Anda');if(f.nilai.some(q=>q.v==null))err.push('isi semua penilaian 1 sampai 5');if(!$('fbNoId').checked)err.push('centang pernyataan tidak menulis data pasien');
+ if(err.length){$('fbErr').hidden=false;$('fbErr').textContent='Belum bisa disimpan: '+err.join(', ')+'.';return}
+ $('fbErr').hidden=true;fbList.push(f);store.set('feedback',fbList);fbLast=f;const t=fbTextOf(f);
+ $('fbText').textContent=t;$('fbWa').href='https://wa.me/?text='+encodeURIComponent(t);$('fbShare').hidden=!navigator.share;$('fbOut').hidden=false;$('fbMsg').textContent='';
+ $('fbForm').reset();document.querySelectorAll('input[name=fbRole]').forEach(i=>i.checked=i.value===role);renderFbQs();renderFbCount();$('fbOut').scrollIntoView({block:'start'})});
+$('fbShare').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Masukan SANTAP',text:$('fbText').textContent}).catch(()=>{})});
+$('fbCopy').addEventListener('click',()=>{const t=$('fbText').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>flash($('fbMsg'),'Teks disalin.')).catch(()=>flash($('fbMsg'),'Gagal menyalin. Tekan lama pada teks untuk menyalin manual.'))});
+if(navigator.onLine)fetch('api/masukan.php',{method:'GET',cache:'no-store'}).then(r=>{if(r.status===405)$('fbSrv').hidden=false}).catch(()=>{});
+$('fbSrv').addEventListener('click',()=>{if(!fbLast||!navigator.onLine){flash($('fbMsg'),'Perlu internet untuk mengirim ke server.');return}
+ const h={'Content-Type':'application/json'},code=store.get('code','');if(code)h['X-Santap-Code']=code;
+ fetch('api/masukan.php',{method:'POST',headers:h,body:JSON.stringify(fbLast)}).then(r=>r.json().then(j=>[r.ok,j])).then(([ok,j])=>flash($('fbMsg'),ok?'Terkirim ke server SANTAP. Terima kasih.':(j.error||'Gagal mengirim.'))).catch(()=>flash($('fbMsg'),'Gagal mengirim. Coba lagi nanti.'))});
+function renderFbCount(){$('fbCount').textContent=fbList.length?`Ada ${fbList.length} masukan tersimpan di perangkat ini (${Object.entries(fbList.reduce((a,f)=>(a[f.peran]=(a[f.peran]||0)+1,a),{})).map(([k,n])=>ROLES[k]+' '+n).join(', ')}).`:'Belum ada masukan.'}
+renderFbCount();
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+$('fbCsv').addEventListener('click',()=>{if(!fbList.length){flash($('fbRekMsg'),'Belum ada masukan untuk diunduh.');return}
+ const head=['waktu','versi','peran','pemakaian','p1','n1','p2','n2','p3','n3','p4','n4','p5','n5','p6','n6','membantu','membingungkan','saran'];
+ const rows=fbList.map(f=>[f.waktu,f.versi,ROLES[f.peran]||f.peran,f.pemakaian,...[0,1,2,3,4,5].flatMap(i=>f.nilai[i]?[f.nilai[i].p,f.nilai[i].v]:['','']),f.membantu.join('; '),f.membingungkan,f.saran]);
+ download('santap-masukan-'+today+'.csv','﻿'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv');flash($('fbRekMsg'),'Rekap diunduh.')});
+let fbArm=false;$('fbClear').addEventListener('click',()=>{if(!fbList.length)return;if(!fbArm){fbArm=true;$('fbClear').textContent='Tekan sekali lagi untuk menghapus rekap';setTimeout(()=>{fbArm=false;$('fbClear').textContent='Hapus rekap'},6000);return}
+ fbList=[];store.del('feedback');renderFbCount();$('fbClear').textContent='Hapus rekap';fbArm=false;flash($('fbRekMsg'),'Rekap dihapus.')});
+applyRole(role);
 
 })();
 </script>

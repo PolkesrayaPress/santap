@@ -2,11 +2,11 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 112 dari 112 uji otomatis lulus (versi 6.1.0).**
+**Ringkasan: 130 dari 130 uji otomatis lulus (versi 6.2.0).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
-Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dibuka ulang dengan internet, dan tanpa internet versi tersimpan tetap terbuka (diuji dengan mengubah index.html di server lokal). Selain itu, label.php dengan penyedia mock mengembalikan data versi 2 (santap-label-2) lengkap dengan status bacaan. Server opsional juga dijalankan dengan PHP 8 bawaan dan penyedia `mock`. Hasil: permintaan GET dijawab 405 (deteksi server berjalan), POST tanpa kode akses dijawab 401, POST dengan kode benar dijawab 200, dan dari peramban kotak "Baca foto otomatis" serta "Tanya otomatis" muncul dan berfungsi setelah kode diisi di halaman Data saya.
+Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dibuka ulang dengan internet, dan tanpa internet versi tersimpan tetap terbuka (diuji dengan mengubah index.html di server lokal). Selain itu, masukan.php diuji dengan server PHP lokal: GET menjawab 405, kiriman sah tersimpan satu baris, nilai di luar 1 sampai 5 dan karakter kendali dibuang, peran tidak dikenal ditolak. label.php dengan penyedia mock mengembalikan data versi 2 (santap-label-2) lengkap dengan status bacaan. Server opsional juga dijalankan dengan PHP 8 bawaan dan penyedia `mock`. Hasil: permintaan GET dijawab 405 (deteksi server berjalan), POST tanpa kode akses dijawab 401, POST dengan kode benar dijawab 200, dan dari peramban kotak "Baca foto otomatis" serta "Tanya otomatis" muncul dan berfungsi setelah kode diisi di halaman Data saya.
 
 | Modul | Uji | Hasil |
 |---|---|---|
@@ -101,7 +101,7 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Audit-2 | Kembali ke lewat mulut tersimpan | Lulus |
 | Layout | Tab bab tampil di halaman bab | Lulus |
 | Layout | Tab bab tersembunyi di halaman informasi | Lulus |
-| Panduan | Panduan memuat daftar isi, 16 bagian, dan istilah | Lulus |
+| Panduan | Panduan memuat daftar isi, 17 bagian, dan istilah | Lulus |
 | Layout | Tautan ke subbagian membuka halaman induknya | Lulus |
 | Layout | Tautan Cek diri membuka Bab 6 | Lulus |
 | Layout | HP 390: tidak ada geser ke samping | Lulus |
@@ -121,6 +121,24 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Tema | Mode gelap mengikuti sistem | Lulus |
 | Tema | Gerak dikurangi: animasi dimatikan | Lulus |
 | Layout | Desktop: tab bab di kanan seperti buku | Lulus |
+| Peran | Halaman pembuka menampilkan lima pilihan peran | Lulus |
+| Peran | Pilih Ahli gizi: teks, langkah, dan tombol menyesuaikan | Lulus |
+| Peran | Hari ini menampilkan petunjuk untuk ahli gizi | Lulus |
+| Peran | Kolom "Ditetapkan oleh" memberi contoh sesuai peran | Lulus |
+| Peran | Ganti peran dari Data saya tersimpan (Keluarga pasien) | Lulus |
+| Peran | Peran pengasuh tidak menampilkan petunjuk tambahan di Hari ini | Lulus |
+| PLP | Peran PLP menampilkan tombol Isi data contoh | Lulus |
+| PLP | Data contoh terisi dan bilah Mode latihan tampil | Lulus |
+| PLP | Hari ini memakai rencana contoh (target 8 gelas, 2 tercatat) | Lulus |
+| PLP | Hapus data latihan: catatan hilang, peran tetap | Lulus |
+| PLP | Data contoh menolak mengisi bila perangkat sudah berisi catatan | Lulus |
+| Masukan | Halaman Beri masukan: peran terisi otomatis, enam pernyataan | Lulus |
+| Masukan | Tanpa penilaian dan pernyataan data pasien, masukan ditolak | Lulus |
+| Masukan | Ganti peran ke Perawat: pernyataan ikut berubah | Lulus |
+| Masukan | Masukan tersimpan dan teks siap dikirim | Lulus |
+| Masukan | Rekap di perangkat menghitung masukan per peran | Lulus |
+| Masukan | Rekap CSV terunduh, isi teks aman dari rumus spreadsheet | Lulus |
+| Masukan | Tanpa server, tombol kirim ke server tidak tampil | Lulus |
 | Umum | Tidak ada galat JavaScript | Lulus |
 
 ## Yang belum diuji

@@ -26,4 +26,8 @@ return [
   // Kode akses opsional. Bila diisi, pengguna harus mengetik kode yang sama di halaman Data saya.
   // Ini perlindungan dasar, bukan sistem login: siapa pun yang tahu kodenya bisa memakai server.
   'access_code' => '',
+
+  // Terima masukan pengguna dari halaman Beri masukan (true/false). Masukan disimpan di api/data/masukan.jsonl,
+  // folder yang tertutup dari akses web. Isinya hanya tentang aplikasi, tanpa data pasien.
+  'masukan' => false,
 ];

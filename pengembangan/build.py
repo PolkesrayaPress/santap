@@ -1,13 +1,18 @@
-"""Bangun SANTAP v6: src/ -> dist/ (index.html, sw.js, manifest.webmanifest)."""
-import hashlib, json, re, pathlib
+"""Bangun SANTAP v6: src/ -> dist/ (index.html, sw.js, manifest.webmanifest).
+Repo ini bawaan TEMA='' (tema asli). Edisi lain: TEMA=kayu python3 build.py (tema Kayu bawaan, tetap bisa ganti ke Terang dan Gelap); TEMA= python3 build.py untuk tema asli."""
+import hashlib, json, re, os, shutil, pathlib
 R = pathlib.Path(__file__).parent
-S, D = R / 'src', R.parent  # hasil langsung ke akar repo
-VER = '6.1.0'
+S = R / 'src'
+VER = '6.2.0'
+TEMA = os.environ.get('TEMA', '').strip().lower()
+EDISI = {'kayu': {'nama': 'Kayu', 'bg': '#F4ECE3', 'theme': '#3E362E'}}
+assert TEMA in ('', *EDISI), 'Tema tidak dikenal: ' + TEMA
+D = R.parent  # hasil langsung ke akar repo
 BAB = [
  ('ukur', 'Satu', 'Ukur tubuh', 'Perkiraan tinggi dan berat badan untuk pasien yang tidak bisa berdiri. Setiap hasil menampilkan status formula dan ketidakpastiannya.'),
  ('tekstur', 'Dua', 'Rencana tekstur', 'Salin rencana dari tenaga kesehatan: cara makan, tekstur makanan, kekentalan minuman, batas garam, dan target minum. Aplikasi tidak menentukan level.'),
  ('menu', 'Tiga', 'Menu', 'Daftar menu yang disetujui ahli gizi dan rencana makan seminggu. Ide hidangan berstatus draf sampai disetujui.'),
- ('label', 'Empat', 'Cek label', 'Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, dan bahan tambahan pangan.'),
+ ('label', 'Empat', 'Cek label', 'Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, gula dan pemanis, bahan tambahan pangan, klaim kemasan, dan tingkat pengolahan.'),
  ('harian', 'Lima', 'Catatan harian', 'Minum, perawatan mulut, berat badan, sisa makan, dan vitamin K. Semua ikut tercetak di ringkasan kontrol.'),
  ('kelas', 'Enam', 'Kelas pengasuh', 'Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.'),
  ('tanya', 'Tujuh', 'Tanya NutriBestie', 'Tanya jawab santai seputar label pangan. Untuk keputusan diet pasien, tetap tanyakan ke ahli gizi.'),
@@ -27,8 +32,18 @@ for i, (sid, word, title, intro) in enumerate(BAB):
     foot = f'<nav class="babfoot" aria-label="Pindah bab">{prev}<span class="small">Bab {n} dari {len(BAB)}</span>{nxt}</nav>\n'
     pages = pages[:b] + foot + pages[b + len('<!--/bab-->'):]
 assert '<!--/bab-->' not in pages
-js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'nb_label.js', 'app.js']) + '\n})();'
-html = (S / 'layout.html').read_text().replace('{{CSS}}', (S / 'styles.css').read_text()).replace('{{PAGES}}', pages).replace('{{JS}}', js).replace('{{VER}}', VER)
+js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'nb_label.js', 'app.js', 'peran.js']) + '\n})();'
+css = (S / 'styles.css').read_text()
+VERLBL = VER
+if TEMA:
+    css += '\n' + (S / f'styles_{TEMA}.css').read_text()
+    old = "const TORDER=['light','dark'],TDEF=null;"
+    assert old in js
+    js = js.replace(old, f"const TORDER=['{TEMA}','light','dark'],TDEF='{TEMA}';")
+    VERLBL = VER + ' edisi ' + EDISI[TEMA]['nama']
+html = (S / 'layout.html').read_text().replace('{{CSS}}', css).replace('{{PAGES}}', pages).replace('{{JS}}', js).replace('{{VER}}', VERLBL)
+if TEMA:
+    html = html.replace('<meta name="theme-color" content="#0B3B40">', f'<meta name="theme-color" content="{EDISI[TEMA]["theme"]}">').replace('<html lang="id">', f'<html lang="id" data-theme="{TEMA}">', 1)
 for bad in ['\u2014', 'fonts.googleapis', 'fonts.gstatic', '{{']:
     assert bad not in html, bad
 ids = re.findall(r'\bid="([^"]+)"', html)
@@ -39,10 +54,10 @@ assets = ['./', 'index.html', 'manifest.webmanifest'] + sorted('fonts/' + p.name
 h = hashlib.sha256(html.encode()).hexdigest()[:10]
 (D / 'manifest.webmanifest').write_text(json.dumps({
  'name': 'SANTAP: Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke', 'short_name': 'SANTAP', 'description': 'Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke. Buku rawat digital untuk pengasuh penyintas stroke di rumah.',
- 'lang': 'id', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#F6F3EE', 'theme_color': '#0B3B40',
+ 'lang': 'id', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': EDISI[TEMA]['bg'] if TEMA else '#F6F3EE', 'theme_color': EDISI[TEMA]['theme'] if TEMA else '#0B3B40',
  'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1))
 sw = f"""/* SANTAP service worker {VER}. Menyimpan aplikasi agar bisa dibuka tanpa internet. Tidak pernah menyimpan api/ atau data pengguna. */
-const CACHE='santap-{VER}-{h}';
+const CACHE='santap-{VER}{('-' + TEMA) if TEMA else ''}-{h}';
 const ASSETS={json.dumps(assets)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('santap-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
