@@ -2,7 +2,7 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 168 dari 168 uji otomatis lulus (versi 6.5.0).**
+**Ringkasan: 212 dari 212 uji otomatis lulus (versi 6.10.0).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
@@ -121,6 +121,50 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Tema | Mode gelap mengikuti sistem | Lulus |
 | Tema | Gerak dikurangi: animasi dimatikan | Lulus |
 | Layout | Desktop: tab bab di kanan seperti buku | Lulus |
+| Lompat | Bab 5 punya tombol Lompat ke tiap bagian (Vitamin K tersembunyi bila tidak dipakai) | Lulus |
+| Lompat | Ketuk tombol menggulir ke bagian itu dan memindahkan fokus | Lulus |
+| Lompat | Tombol Ke atas muncul setelah menggulir jauh | Lulus |
+| Lompat | Ke atas kembali ke judul halaman | Lulus |
+| Lompat | Kontrol dan Data saya juga punya Lompat ke | Lulus |
+| Lompat | Halaman pembuka tidak menampilkan tombol Ke atas | Lulus |
+| Cadangan | Ada catatan tetapi belum pernah dicadangkan: pengingat tampil | Lulus |
+| Cadangan | Ingatkan besok menyembunyikan pengingat hari ini | Lulus |
+| Riwayat | Rencana yang sudah ada jadi versi pertama riwayat | Lulus |
+| Riwayat | Simpan tanpa perubahan tidak menambah versi | Lulus |
+| Riwayat | Ubah level dan batas natrium menambah versi | Lulus |
+| Riwayat | Ringkasan menulis perubahan rencana | Lulus |
+| Cadangan | Setelah unduh cadangan, pengingat hilang | Lulus |
+| PLP | Data latihan lengkap: tren, kartu darurat, dan catatan harian terisi | Lulus |
+| PLP | Mode latihan tidak menampilkan pengingat cadangan | Lulus |
+| Minggu ini | Kartu Minggu ini merangkum minum, makan, mulut, dan batuk | Lulus |
+| Cari | Cari "tersedak" menemukan materi kelas dan bagian lain | Lulus |
+| Cari | Cari dua kata menemukan bagian cadangan | Lulus |
+| Cari | Ketuk hasil membuka halaman yang tepat | Lulus |
+| Cari | Materi kelas IDDSI ada di hasil | Lulus |
+| Cari | Ketuk hasil materi membuka materi itu | Lulus |
+| Cari | Tidak ada hasil memberi saran kata lain | Lulus |
+| Pulang | Daftar persiapan pulang berisi 15 butir | Lulus |
+| Pulang | Centang menghitung kemajuan dan tersimpan | Lulus |
+| Pulang | Butir yang belum dicentang masuk ringkasan sebagai pertanyaan | Lulus |
+| Lab | Hasil angka tanpa satuan ditolak | Lulus |
+| Lab | Hasil lab tersimpan dengan satuan dan rujukan dari kertas | Lulus |
+| Jurnal | Catatan kosong ditolak | Lulus |
+| Jurnal | Catatan dan pertanyaan untuk kontrol tersimpan | Lulus |
+| Ringkasan | Ringkasan memuat pertanyaan keluarga, catatan harian, dan hasil lab | Lulus |
+| Istilah | Istilah di materi kelas bisa diketuk | Lulus |
+| Istilah | Ketuk istilah menampilkan artinya dari Daftar istilah | Lulus |
+| Istilah | Tutup dengan Esc dan fokus kembali ke istilah | Lulus |
+| Istilah | Istilah tidak ditandai di dalam soal kuis dan tombol | Lulus |
+| Istilah | Daftar istilah sendiri tidak ditandai | Lulus |
+| Minum | Hari ini menampilkan jumlah minum dalam ml | Lulus |
+| Kunjungan | Catatan tanpa nama petugas ditolak | Lulus |
+| Kunjungan | Catatan kunjungan tersimpan dan tampil | Lulus |
+| Kunjungan | Catatan kunjungan masuk ringkasan | Lulus |
+| Kunjungan | Hapus perlu dua kali tekan | Lulus |
+| Lembar | Lembar kertas 7 hari memuat nama, rencana, obat, dan 7 baris | Lulus |
+| CSV | Unduh semua catatan: minum dan kunjungan dalam satu CSV | Lulus |
+| Hari ini ringkas | Kartu obat dan buang air bisa disembunyikan | Lulus |
+| Hari ini ringkas | Pilihan sembunyikan tersimpan | Lulus |
 | Vital | Tekanan atas tidak lebih besar dari bawah ditolak | Lulus |
 | Vital | Angka salah ketik ditolak (tekanan 1300) | Lulus |
 | Vital | Gula darah tanpa jenis pemeriksaan ditolak | Lulus |

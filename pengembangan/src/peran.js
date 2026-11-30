@@ -46,11 +46,13 @@ if($('wlNext').getAttribute('href')!=='#hari')$('wlNext').dataset.fixed='1';
 
 /* Mode latihan: data contoh untuk praktik dan uji pengguna */
 /* Catatan nyata: rencana, atau isian yang tidak kosong. vals dan plan dibuat otomatis saat aplikasi dibuka, jadi tidak dihitung. */
-const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits','vitals'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class','bowel','meds','card'].some(k=>Object.keys(store.get(k,{})||{}).length);
+const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits','vitals','hv','labs','jurnal'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class','bowel','meds','card'].some(k=>Object.keys(store.get(k,{})||{}).length);
 $('demoBar').hidden=!store.get('demo',false);
 $('wlDemo').addEventListener('click',()=>{if(hasReal()&&!store.get('demo',false)){$('wlNote').hidden=false;$('wlNote').innerHTML='<b>Perangkat ini sudah berisi catatan.</b> Data contoh tidak diisi agar catatan yang ada tidak tertimpa. Bila ini perangkat latihan, hapus data dulu di <a href="#data">Data saya</a>.';return}
  store.set('rx',Object.assign({},RX0,{oral:'oral',status:'recorded',lv:'5',cair:'2',by:'Ahli Gizi Contoh (data latihan)',date:today,naLim:'1500',alg:'susu',minTarget:'8',gelasMl:'200',menu:'Bubur nasi saring dengan ayam cincang lembap (disetujui Ahli Gizi Contoh, data latihan)'}));
- store.set('drink',{[today]:2});store.set('demo',true);store.set('role','plp');location.hash='hari';setTimeout(()=>location.reload(),50)});
+ const dd=n=>addDays(today,-n),dr={},orl={},ml=[],vt=[];for(let i=1;i<7;i++){dr[dd(i)]=4+(i%3);orl[dd(i)]={p:true,...(i%2?{s:true}:{}),m:true};ml.push({d:dd(i),t:'Siang',s:[0,25,50][i%3],n:'',...(i===3?{c:1}:{})});if(i%2)vt.push({d:dd(i),t:'07:00',sys:130+i,dia:82,pulse:76})}dr[today]=2;
+ store.set('drink',dr);store.set('oral',orl);store.set('meals',ml);store.set('vitals',vt);store.set('weights',[{d:dd(14),kg:58.9,src:'scale',n:'data latihan'},{d:dd(7),kg:58.6,src:'scale',n:'data latihan'}]);
+ store.set('card',{kNama:'Pasien Contoh (data latihan)',kObat:'Obat Contoh A, sesuai resep\nObat Contoh B, sesuai resep',kAlergi:'tidak diketahui',kCn1:'Keluarga Contoh',kCt1:'081200000000'});store.set('jurnal',[{id:'demo1',d:dd(2),t:'Pasien lebih lama menghabiskan makan siang (data latihan)'},{id:'demo2',d:dd(1),t:'Apakah minuman boleh dibuat lebih encer? (data latihan)',q:1}]);store.set('demo',true);store.set('role','plp');location.hash='hari';setTimeout(()=>location.reload(),50)});
 let demoArm=false;$('demoEnd').addEventListener('click',()=>{if(!demoArm){demoArm=true;$('demoEnd').textContent='Tekan sekali lagi untuk menghapus';setTimeout(()=>{demoArm=false;$('demoEnd').textContent='Hapus data latihan'},6000);return}
  KEYS.filter(k=>!['role','feedback','theme','code'].includes(k)).forEach(k=>store.del(k));location.hash='';setTimeout(()=>location.reload(),50)});
 

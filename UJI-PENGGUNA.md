@@ -1,4 +1,4 @@
-# Lembar uji pengguna SANTAP 6.5.0 (Gerbang 4)
+# Lembar uji pengguna SANTAP 6.10.0 (Gerbang 4)
 
 Tujuan: melihat apakah setiap kelompok pengguna bisa memakai SANTAP **tanpa bingung** dan apakah isinya **sesuai praktik**. Yang diuji adalah aplikasinya, bukan pesertanya.
 
@@ -54,6 +54,8 @@ Di akhir sesi, minta peserta membuka **Beri masukan** (kaki halaman) dan mengisi
 | A15 | "Buat pengingat minum dan perawatan mulut, lalu masukkan ke kalender HP." | | | | | |
 | A16 | "Huruf terasa kecil. Perbesar tampilan." | | | | | |
 | A17 | "Pasien baru minum obat A dan sudah buang air besar. Catat keduanya." | | | | | |
+| A19 | "Di materi kelas 3, cari arti kata IDDSI tanpa membuka panduan." | | | | | |
+| A20 | "Tulis pertanyaan untuk dokter yang ingin Anda tanyakan saat kontrol." | | | | | |
 | A18 | "Tekanan darah 135/85 dan gula darah sewaktu 160. Catat." | | | | | |
 
 Ukuran keberhasilan: tugas A3 sampai A6 dan A11 minimal **4 dari 5 peserta berhasil sendiri**. Tidak ada peserta yang salah memahami tombol **Darurat** atau mengira aplikasi menentukan level tekstur.
@@ -70,6 +72,9 @@ Ukuran keberhasilan: tugas A3 sampai A6 dan A11 minimal **4 dari 5 peserta berha
 | B6 | "Pasien batuk setiap kali disuapi. Apa yang Anda lakukan dan di mana mencatatnya?" | | | | | |
 | B7 | "Tunjukkan tombol untuk keadaan darurat." | | | | | |
 | B8 | "Pengasuh mengirim file cadangan. Pulihkan di HP ini." (berikan file cadangan contoh) | | | | | |
+| B10 | "Anda tidak memakai HP. Cetak lembar catatan kertas dan isi untuk satu hari." | | | | | |
+| B11 | "Pasien akan pulang besok. Buka daftar persiapan pulang dan tandai yang sudah dijelaskan." | | | | | |
+| B12 | "Cari cara membuat cadangan lewat kotak Cari di SANTAP." | | | | | |
 | B9 | "Pasien dibawa ke IGD. Tunjukkan kartu darurat kepada petugas." | | | | | |
 
 Ukuran keberhasilan: B2, B3, B6, dan B7 minimal **3 dari 4 peserta berhasil sendiri**. Peserta paham bahwa catatan **tidak tersambung otomatis** antar-HP (tanyakan langsung setelah B8).
@@ -88,6 +93,8 @@ Kelompok ini menilai **ketepatan isi** di samping kemudahan pakai. Mintalah pese
 | C6 | "Perkirakan tinggi dan berat badan pasien yang tidak bisa berdiri di Bab 1. Jelaskan status formulanya." | Ahli gizi | | | | | |
 | C7 | "Tunjukkan catatan tersedak, sisa makan, dan perawatan mulut minggu ini, lalu buka tren 30 hari dan jelaskan apa yang Anda lihat." | Perawat | | | | | |
 | C8 | "Buka ringkasan kontrol dan cetak atau simpan sebagai PDF." | Semua | | | | | |
+| C11 | "Ubah level makanan di Bab 2 dari 4 ke 5, lalu tunjukkan riwayat rencana dan bagian perubahan di ringkasan." | Semua | | | | | |
+| C10 | "Tulis catatan kunjungan rumah: temuan, edukasi, tindak lanjut. Lalu unduh semua catatan (CSV) dan buka di lembar kerja." | Semua | | | | | |
 | C9 | "Tinjau satu materi Kelas pengasuh dan 10 soalnya. Tandai soal yang keliru atau ambigu." | Semua | | | | | |
 
 ### Daftar periksa ketepatan isi (diisi peserta kelompok C)
@@ -106,6 +113,8 @@ Beri tanda: **Sesuai / Perlu diperbaiki / Tidak tahu**. Tulis alasannya bila per
 | K8 | Bab 6 | Isi 6 materi dan 60 soal kelas pengasuh | | |
 | K9 | Darurat | Isi SeGeRa Ke RS dan nomor 119 | | |
 | K10 | Ringkasan kontrol | Kelengkapan untuk evaluasi saat kontrol | | |
+| K14 | Persiapan pulang | 15 butir daftar persiapan pulang lengkap dan sesuai praktik pemulangan pasien stroke | | |
+| K13 | Hasil lab dan daftar istilah | Pencatatan hasil lab tanpa penilaian aplikasi; arti 24 istilah benar dan mudah dipahami | | |
 | K12 | Tekanan darah, gula darah, obat | Pencatatan tanpa penilaian aplikasi sudah tepat; kolom yang perlu ditambah | | |
 | K11 | Tren catatan | Grafik 14 dan 30 hari mudah dibaca dan tidak menyesatkan (hari tanpa catatan, batang pucat di bawah target) | | |
 

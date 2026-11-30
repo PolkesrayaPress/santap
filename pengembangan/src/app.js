@@ -1,12 +1,12 @@
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.5.0';
+const VER='6.10.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback','card','remind','fs','vitals','bowel','meds'];
+const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback','card','remind','fs','vitals','bowel','meds','hv','todayHide','labs','jurnal','pulang','rxHist','lastBak','bakSnooze'];
 const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('pulih_'+k)}catch(e){}}};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let today=iso(new Date());
@@ -473,13 +473,17 @@ function summary(){const ds=days7(),t=target(),lines=[];const L=(...a)=>lines.pu
  L('Produk kemasan yang dicek (NutriBestie)',...(prods.length?prods.slice(0,10).map(p=>`  ${p.nm}: natrium ${p.na==null?'-':Math.round(p.na)+' mg'}, gula ${p.s==null?'-':fmt(p.s)+' g'}${(p.f||[]).length?'; '+[...new Set(p.f)].join('; '):''}`):['  Belum ada']),'');
  const nv=nextVisit();if(nv)L('Kontrol berikutnya: '+nv.d+(nv.t?' '+nv.t:'')+(nv.place?', '+nv.place:''),...nv.qs.map((q,i)=>`  ${i+1}. ${q}`),'');
  try{if(typeof sumExtra==='function')sumExtra(L,ds)}catch(e){}
+ try{if(typeof sumVisitNotes==='function')sumVisitNotes(L)}catch(e){}
+ try{if(typeof sumLabJournal==='function')sumLabJournal(L,ds)}catch(e){}
+ try{if(typeof sumPulang==='function')sumPulang(L)}catch(e){}
+ try{if(typeof sumRxHist==='function')sumRxHist(L)}catch(e){}
  L('Dibuat dengan SANTAP '+VER+'. Catatan pengasuh, bukan diagnosis. Angka ukur tubuh adalah perkiraan formula.');
  const txt=lines.join('\n');$('sum').textContent=txt;$('sumWa').href='https://wa.me/?text='+encodeURIComponent(txt);return txt}
 $('copy').addEventListener('click',()=>copyText($('sum').textContent,$('cpMsg')));
 $('sumPrint').addEventListener('click',()=>window.print());
 
 /* ===== DATA SAYA ===== */
-const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a',card:'o',remind:'o',fs:'s',vitals:'a',bowel:'o',meds:'o'};
+const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a',card:'o',remind:'o',fs:'s',vitals:'a',bowel:'o',meds:'o',hv:'a',todayHide:'o',labs:'a',jurnal:'a',pulang:'o',rxHist:'a',lastBak:'s',bakSnooze:'s'};
 $('expBtn').addEventListener('click',()=>{const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});download('santap-cadangan-'+today+'.json',JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1),'application/json');flash($('expMsg'),'Cadangan diunduh. Kode akses server tidak ikut disimpan.')});
 function validImport(o){if(!o||o.app!=='SANTAP'||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'Bukan file cadangan SANTAP.';
  for(const[k,v]of Object.entries(o.data)){const s=SHAPE[k];if(!s)return 'Isi file tidak dikenali: '+k;if(s==='a'&&!Array.isArray(v))return 'Bagian '+k+' rusak.';if(s==='o'&&(typeof v!=='object'||v===null||Array.isArray(v)))return 'Bagian '+k+' rusak.';if(s==='b'&&typeof v!=='boolean')return 'Bagian '+k+' rusak.';if(s==='s'&&typeof v!=='string')return 'Bagian '+k+' rusak.'}return null}
@@ -507,7 +511,7 @@ function renderToday(){const npo=isNPO(),t=target(),c=drink[today]||0;
  $('tNpo').hidden=!npo;$('tDrinkCard').hidden=npo;
  $('tDrinkNum').innerHTML=`${c}<small> ${t?'/ '+t+' gelas':'gelas'}</small>`;
  const n=Math.min(12,Math.max(t||6,c));$('tGlasses').innerHTML=[...Array(n)].map((_,i)=>glass(i<c)).join('');$('tGlasses').setAttribute('aria-label',`${c} gelas${t?' dari target '+t:''}`);
- $('tDrinkNote').textContent=t?(c>=t?'Target hari ini tercapai.':`Kurang ${t-c} gelas dari target tenaga kesehatan.`):'Target minum belum diisi tenaga kesehatan (Bab 2). Tetap catat setiap gelas.';
+ $('tDrinkNote').textContent=(t?(c>=t?'Target hari ini tercapai.':`Kurang ${t-c} gelas dari target tenaga kesehatan.`):'Target minum belum diisi tenaga kesehatan (Bab 2). Tetap catat setiap gelas.')+(num(rx.gelasMl)>0&&c?` Sekitar ${(c*num(rx.gelasMl)).toLocaleString('id-ID')} ml (${c} x ${num(rx.gelasMl)} ml).`:'');
  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),o=oral[today]||{};
  const slots=[];[['pagi','Pagi','p'],['siang','Siang','s'],['malam','Malam','m']].forEach(([k,nm,ok])=>{slots.push({tm:times[k],type:'meal',slot:nm});slots.push({tm:plus30(times[k]),type:'oral',key:ok,slot:nm})});
  const ws=weightStats(),weighed=!!(ws&&ws.last.d>addDays(today,-7));

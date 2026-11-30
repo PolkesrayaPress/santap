@@ -320,6 +320,137 @@ for (const h of ['hari', 'ukur', 'menu', 'kelas', 'buku']) { await dp.evaluate(h
 await dp.evaluate(() => { location.hash = 'menu' }); await dp.waitForTimeout(150);
 const babRight = await dp.evaluate(() => { const n = document.querySelector('.babnav').getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect(); return n.left >= m.right - 5 });
 ok('Layout', 'Desktop: tab bab di kanan seperti buku', babRight);
+/* ---- 6.10: lompat ke bagian, ke atas ---- */
+{ const jc = await b.newContext({ viewport: { width: 390, height: 844 } }); const j = await jc.newPage();
+  j.on('pageerror', e => errs.push('lompat: ' + e.message));
+  await j.goto(URL0); await j.waitForTimeout(300); await j.click('#wlNext'); await j.evaluate(() => location.hash = 'harian'); await j.waitForTimeout(200);
+  const chips = await j.$$eval('#harian nav.jump .jchip', a => a.filter(x => !x.hidden).map(x => x.textContent));
+  ok('Lompat', 'Bab 5 punya tombol Lompat ke tiap bagian (Vitamin K tersembunyi bila tidak dipakai)', chips.length >= 7 && chips.includes('Hasil laboratorium') && !chips.some(c => c.startsWith('Vitamin K')), chips.join(' | '));
+  await j.click('#harian nav.jump .jchip:has-text("Catatan harian pengasuh")'); await j.waitForTimeout(150);
+  ok('Lompat', 'Ketuk tombol menggulir ke bagian itu dan memindahkan fokus', await j.evaluate(() => { const r = document.getElementById('hrJournal').getBoundingClientRect(); return r.top < 300 && document.activeElement.closest('#hrJournal') !== null }) && (await j.evaluate(() => location.hash)) === '#harian');
+  ok('Lompat', 'Tombol Ke atas muncul setelah menggulir jauh', await j.isVisible('#toTop'));
+  await j.click('#toTop'); await j.waitForTimeout(150);
+  ok('Lompat', 'Ke atas kembali ke judul halaman', await j.evaluate(() => window.scrollY < 50 && document.activeElement.tagName === 'H1'));
+  ok('Lompat', 'Kontrol dan Data saya juga punya Lompat ke', (await j.$$('#kontrol nav.jump')).length === 1 && (await j.$$('#data nav.jump')).length === 1);
+  await j.evaluate(() => location.hash = 'data'); await j.waitForTimeout(150); await j.click('#thCard label:has(input[value=tWeek])'); await j.waitForTimeout(80);
+  ok('Lompat', 'Halaman pembuka tidak menampilkan tombol Ke atas', await j.evaluate(() => { location.hash = ''; return true }) && (await j.reload(), await j.waitForTimeout(400), await j.isHidden('#toTop')));
+  await jc.close() }
+/* ---- 6.9: riwayat rencana, pengingat cadangan, data latihan lengkap ---- */
+{ const rc9 = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true }); const z = await rc9.newPage();
+  z.on('pageerror', e => errs.push('riwayat: ' + e.message));
+  await z.goto(URL0); await z.waitForTimeout(300);
+  await z.evaluate(() => localStorage.setItem('pulih_rx', JSON.stringify({ oral: 'oral', status: 'recorded', lv: '4', cair: '3', by: 'Ahli Gizi Uji', date: '2026-11-01', naLim: '1500', alg: '', menu: '', warfarin: false, minTarget: '6', gelasMl: '200' })));
+  await z.reload(); await z.waitForTimeout(400); await z.click('#wlNext'); await z.waitForTimeout(200);
+  ok('Cadangan', 'Ada catatan tetapi belum pernah dicadangkan: pengingat tampil', await z.isVisible('#tBak') && (await z.textContent('#tBak')).includes('belum pernah dicadangkan'));
+  await z.click('#bakLater'); await z.waitForTimeout(80);
+  ok('Cadangan', 'Ingatkan besok menyembunyikan pengingat hari ini', await z.isHidden('#tBak'));
+  await z.evaluate(() => location.hash = 'tekstur'); await z.waitForTimeout(200);
+  ok('Riwayat', 'Rencana yang sudah ada jadi versi pertama riwayat', await z.isVisible('#rxHistBox') && (await z.textContent('#rxHistSum')).includes('1 versi'));
+  await z.click('#saveLv'); await z.waitForTimeout(100);
+  ok('Riwayat', 'Simpan tanpa perubahan tidak menambah versi', (await z.textContent('#rxHistSum')).includes('1 versi'));
+  await z.selectOption('#lv', '5'); await z.fill('#naLim', '1200'); await z.click('#saveLv'); await z.waitForTimeout(150);
+  ok('Riwayat', 'Ubah level dan batas natrium menambah versi', (await z.textContent('#rxHistSum')).includes('2 versi') && (await z.textContent('#rxHistRows')).includes('Level 5'));
+  await z.evaluate(() => location.hash = 'kontrol'); await z.waitForTimeout(250);
+  const sr = await z.textContent('#sum');
+  ok('Riwayat', 'Ringkasan menulis perubahan rencana', sr.includes('Perubahan rencana 30 hari terakhir') && sr.includes('makanan Level 4 menjadi Level 5') && sr.includes('batas natrium 1500 menjadi 1200 mg'));
+  await z.evaluate(() => { localStorage.removeItem('pulih_bakSnooze') }); await z.evaluate(() => location.hash = 'data'); await z.waitForTimeout(150);
+  const [dl9] = await Promise.all([z.waitForEvent('download'), z.click('#expBtn')]); await dl9.path();
+  await z.evaluate(() => location.hash = 'hari'); await z.waitForTimeout(150);
+  ok('Cadangan', 'Setelah unduh cadangan, pengingat hilang', await z.isHidden('#tBak') && await z.evaluate(() => localStorage.getItem('pulih_lastBak') !== null));
+  await rc9.close() }
+{ const dc = await b.newContext({ viewport: { width: 390, height: 844 } }); const y = await dc.newPage();
+  await y.goto(URL0); await y.waitForTimeout(300); await y.click('#rolePick label:has(input[value=plp])'); await y.click('#wlDemo'); await y.waitForTimeout(1200);
+  await y.click('#wlNext'); await y.evaluate(() => location.hash = 'kontrol'); await y.waitForTimeout(300);
+  ok('PLP', 'Data latihan lengkap: tren, kartu darurat, dan catatan harian terisi', (await y.$$('#trend figure.tr')).length >= 5 && (await y.textContent('#sum')).includes('Pasien lebih lama menghabiskan makan siang (data latihan)') && await y.evaluate(() => JSON.parse(localStorage.getItem('pulih_card')).kNama.includes('data latihan')));
+  ok('PLP', 'Mode latihan tidak menampilkan pengingat cadangan', await y.evaluate(() => { location.hash = 'hari'; return true }) && await y.isHidden('#tBak'));
+  await dc.close() }
+/* ---- 6.8: persiapan pulang, minggu ini, cari di SANTAP ---- */
+{ const pc = await b.newContext({ viewport: { width: 390, height: 844 } }); const g = await pc.newPage();
+  g.on('pageerror', e => errs.push('pulang: ' + e.message));
+  await g.goto(URL0); await g.waitForTimeout(300);
+  await g.evaluate(() => { const d = n => { const x = new Date(); x.setDate(x.getDate() - n); return x.toISOString().slice(0, 10) };
+    localStorage.setItem('pulih_rx', JSON.stringify({ oral: 'oral', status: 'recorded', lv: '5', cair: '2', by: 'Uji', date: d(20), naLim: '', alg: '', menu: '', warfarin: false, minTarget: '6', gelasMl: '200' }));
+    localStorage.setItem('pulih_drink', JSON.stringify({ [d(0)]: 6, [d(1)]: 4 })); localStorage.setItem('pulih_meals', JSON.stringify([{ d: d(0), t: 'Siang', s: 50, n: '', c: 1 }, { d: d(1), t: 'Pagi', s: 0, n: '' }])); localStorage.setItem('pulih_oral', JSON.stringify({ [d(0)]: { p: true, s: true, m: true } })) });
+  await g.reload(); await g.waitForTimeout(400); await g.click('#wlNext'); await g.waitForTimeout(200);
+  const wk = await g.textContent('#tWeek');
+  ok('Minggu ini', 'Kartu Minggu ini merangkum minum, makan, mulut, dan batuk', wk.includes('Minum rata-rata 5 gelas') && wk.includes('target tercapai 1 dari 7 hari') && wk.includes('rata-rata 75%') && wk.includes('1 dari 7 hari') && wk.includes('tersedak, atau suara basah 1 kali'));
+  await g.evaluate(() => location.hash = 'buku'); await g.waitForTimeout(200);
+  await g.fill('#gQ', 'tersedak'); await g.waitForTimeout(150);
+  const gr = await g.textContent('#gRes');
+  ok('Cari', 'Cari "tersedak" menemukan materi kelas dan bagian lain', (await g.$$('#gRes li')).length >= 3 && gr.includes('Kelas pengasuh'));
+  await g.fill('#gQ', 'pulihkan cadangan'); await g.waitForTimeout(150);
+  ok('Cari', 'Cari dua kata menemukan bagian cadangan', (await g.textContent('#gRes')).toLowerCase().includes('cadangan'));
+  await g.click('#gRes li a'); await g.waitForTimeout(300);
+  ok('Cari', 'Ketuk hasil membuka halaman yang tepat', ['#data', '#panduan'].includes(await g.evaluate(() => location.hash)));
+  await g.evaluate(() => location.hash = 'buku'); await g.waitForTimeout(150); await g.fill('#gQ', 'IDDSI level'); await g.waitForTimeout(150);
+  const mod = g.locator('#gRes a[data-gmod="m3"]');
+  ok('Cari', 'Materi kelas IDDSI ada di hasil', await mod.count() === 1);
+  await mod.click(); await g.waitForTimeout(300);
+  ok('Cari', 'Ketuk hasil materi membuka materi itu', await g.evaluate(() => document.querySelector('#clsMods details[data-mod="m3"]').open));
+  await g.evaluate(() => location.hash = 'buku'); await g.waitForTimeout(150); await g.fill('#gQ', 'zzqqx'); await g.waitForTimeout(120);
+  ok('Cari', 'Tidak ada hasil memberi saran kata lain', (await g.textContent('#gMsg')).includes('Tidak ada hasil'));
+  await g.evaluate(() => location.hash = 'pulang'); await g.waitForTimeout(200);
+  ok('Pulang', 'Daftar persiapan pulang berisi 15 butir', (await g.$$('#pulang input[name=pl]')).length === 15 && (await g.textContent('#plProg')).includes('0 dari 15'));
+  await g.check('#pulang input[value=lvTekstur]'); await g.check('#pulang input[value=obat]'); await g.waitForTimeout(100);
+  ok('Pulang', 'Centang menghitung kemajuan dan tersimpan', (await g.textContent('#plProg')).includes('2 dari 15') && await g.evaluate(() => JSON.parse(localStorage.getItem('pulih_pulang')).obat === true));
+  await g.evaluate(() => location.hash = 'kontrol'); await g.waitForTimeout(250);
+  const sp = await g.textContent('#sum');
+  ok('Pulang', 'Butir yang belum dicentang masuk ringkasan sebagai pertanyaan', sp.includes('Persiapan pulang: 2 dari 15 sudah siap') && sp.includes('Jadwal kontrol berikutnya sudah diketahui.') && !sp.includes('Daftar obat dan aturan pakai sudah tertulis.'));
+  await pc.close() }
+/* ---- 6.7: hasil lab, catatan harian, istilah ---- */
+{ const ic = await b.newContext({ viewport: { width: 390, height: 844 } }); const q = await ic.newPage();
+  q.on('pageerror', e => errs.push('istilah: ' + e.message));
+  await q.goto(URL0); await q.waitForTimeout(400); await q.click('#wlNext'); await q.evaluate(() => location.hash = 'harian'); await q.waitForTimeout(200);
+  await q.fill('#lbName2', 'Albumin'); await q.fill('#lbVal2', '3,2'); await q.click('#labAdd'); await q.waitForTimeout(60);
+  ok('Lab', 'Hasil angka tanpa satuan ditolak', (await q.textContent('#labMsg')).includes('Isi satuan'));
+  await q.fill('#lbUnit2', 'g/dL'); await q.fill('#lbRef2', '3,5 - 5,2'); await q.click('#labAdd'); await q.waitForTimeout(120);
+  ok('Lab', 'Hasil lab tersimpan dengan satuan dan rujukan dari kertas', (await q.textContent('#labRows')).includes('Albumin') && (await q.textContent('#labRows')).includes('3,2 g/dL') && (await q.textContent('#labRows')).includes('3,5 - 5,2'));
+  await q.click('#jrAdd'); await q.waitForTimeout(60);
+  ok('Jurnal', 'Catatan kosong ditolak', (await q.textContent('#jrMsg')).includes('Tulis catatannya'));
+  await q.fill('#jrText', 'Pasien lebih banyak tidur siang ini'); await q.click('#jrAdd'); await q.waitForTimeout(80);
+  await q.fill('#jrText', 'Apakah boleh mulai minum air biasa?'); await q.check('#jrAsk'); await q.click('#jrAdd'); await q.waitForTimeout(120);
+  ok('Jurnal', 'Catatan dan pertanyaan untuk kontrol tersimpan', (await q.textContent('#jrList')).includes('Pertanyaan untuk kontrol') && (await q.$$('#jrList .hvnote')).length === 2);
+  await q.evaluate(() => location.hash = 'kontrol'); await q.waitForTimeout(250);
+  const sj = await q.textContent('#sum');
+  ok('Ringkasan', 'Ringkasan memuat pertanyaan keluarga, catatan harian, dan hasil lab', sj.includes('Pertanyaan keluarga untuk kontrol') && sj.includes('Apakah boleh mulai minum air biasa?') && sj.includes('Pasien lebih banyak tidur siang ini') && sj.includes('Albumin: 3,2 g/dL (rujukan di kertas: 3,5 - 5,2)'));
+  await q.evaluate(() => location.hash = 'kelas'); await q.waitForTimeout(200); await q.click('details[data-mod="m3"] summary'); await q.waitForTimeout(250);
+  const tb = q.locator('details[data-mod="m3"] .prose .term').first();
+  ok('Istilah', 'Istilah di materi kelas bisa diketuk', await tb.count() > 0);
+  const tw = await tb.textContent(); await tb.click(); await q.waitForTimeout(100);
+  ok('Istilah', 'Ketuk istilah menampilkan artinya dari Daftar istilah', await q.isVisible('#termPop') && (await q.textContent('#termPopT')) .toLowerCase() === tw.toLowerCase() && (await q.textContent('#termPopD')).length > 10);
+  await q.keyboard.press('Escape'); await q.waitForTimeout(80);
+  ok('Istilah', 'Tutup dengan Esc dan fokus kembali ke istilah', await q.isHidden('#termPop') && await q.evaluate(() => document.activeElement.classList.contains('term')));
+  ok('Istilah', 'Istilah tidak ditandai di dalam soal kuis dan tombol', (await q.$$('form.quiz .term, button .term, label .term')).length === 0);
+  await q.evaluate(() => location.hash = 'panduan'); await q.waitForTimeout(200);
+  ok('Istilah', 'Daftar istilah sendiri tidak ditandai', (await q.$$('#panduan dl.glossary .term')).length === 0);
+  await ic.close() }
+/* ---- 6.6: kunjungan, Hari ini ringkas, CSV, lembar kertas, ml ---- */
+{ const hc = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true }); const h = await hc.newPage();
+  h.on('pageerror', e => errs.push('kunjungan: ' + e.message));
+  await h.goto(URL0); await h.waitForTimeout(300);
+  await h.evaluate(() => { const t = new Date().toISOString().slice(0, 10); localStorage.setItem('pulih_rx', JSON.stringify({ oral: 'oral', status: 'recorded', lv: '5', cair: '2', by: 'Uji', date: '2026-01-01', naLim: '', alg: 'udang', menu: '', warfarin: false, minTarget: '6', gelasMl: '200' })); localStorage.setItem('pulih_drink', JSON.stringify({ [t]: 3 })); localStorage.setItem('pulih_card', JSON.stringify({ kNama: 'Pak Darto', kObat: 'Obat A, sesuai resep' })) });
+  await h.reload(); await h.waitForTimeout(400); await h.click('#wlNext'); await h.waitForTimeout(200);
+  ok('Minum', 'Hari ini menampilkan jumlah minum dalam ml', (await h.textContent('#tDrinkNote')).includes('Sekitar 600 ml (3 x 200 ml)'));
+  await h.evaluate(() => location.hash = 'kontrol'); await h.waitForTimeout(200);
+  await h.click('#hvAdd'); await h.waitForTimeout(80);
+  ok('Kunjungan', 'Catatan tanpa nama petugas ditolak', (await h.textContent('#hvMsg')).includes('nama dan profesi'));
+  await h.fill('#hvBy', 'Ns. Sari, perawat'); await h.fill('#hvFind', 'Batuk saat minum air biasa'); await h.fill('#hvNext', 'Pakai minuman level 2 sesuai rencana'); await h.click('#hvAdd'); await h.waitForTimeout(150);
+  ok('Kunjungan', 'Catatan kunjungan tersimpan dan tampil', (await h.textContent('#hvList')).includes('Ns. Sari, perawat') && (await h.textContent('#hvList')).includes('Tindak lanjut: Pakai minuman level 2'));
+  ok('Kunjungan', 'Catatan kunjungan masuk ringkasan', (await h.textContent('#sum')).includes('Catatan kunjungan tenaga kesehatan') && (await h.textContent('#sum')).includes('Temuan: Batuk saat minum air biasa'));
+  await h.click('#hvList [data-hvdel]'); await h.waitForTimeout(50);
+  ok('Kunjungan', 'Hapus perlu dua kali tekan', (await h.textContent('#hvList')).includes('Tekan lagi untuk menghapus') && (await h.evaluate(() => JSON.parse(localStorage.getItem('pulih_hv')).length)) === 1);
+  await h.click('#sheetCard a'); await h.waitForTimeout(200);
+  const sh = await h.textContent('#sheet');
+  ok('Lembar', 'Lembar kertas 7 hari memuat nama, rencana, obat, dan 7 baris', sh.includes('Pak Darto') && sh.includes('level 5') && sh.includes('pantangan: udang') && sh.includes('Obat A') && (await h.$$('#sheet tbody tr')).length === 7);
+  await h.evaluate(() => location.hash = 'data'); await h.waitForTimeout(150);
+  const [dl] = await Promise.all([h.waitForEvent('download'), h.click('#csvAll')]); const csv = fs.readFileSync(await dl.path(), 'utf8');
+  ok('CSV', 'Unduh semua catatan: minum dan kunjungan dalam satu CSV', csv.startsWith('\ufefftanggal,jam,jenis') && csv.includes('minum,3,gelas,sekitar 600 ml') && csv.includes('kunjungan,"Ns. Sari, perawat"'));
+  await h.click('#thCard label:has(input[value=tBowel])'); await h.click('#thCard label:has(input[value=tMeds])'); await h.waitForTimeout(80);
+  await h.evaluate(() => location.hash = 'hari'); await h.waitForTimeout(150);
+  ok('Hari ini ringkas', 'Kartu obat dan buang air bisa disembunyikan', await h.isHidden('#tBowel') && await h.isHidden('#tMeds') && await h.isVisible('#tDrinkCard'));
+  await h.reload(); await h.waitForTimeout(400); await h.click('#wlNext'); await h.waitForTimeout(200);
+  ok('Hari ini ringkas', 'Pilihan sembunyikan tersimpan', await h.isHidden('#tBowel') && await h.evaluate(() => JSON.parse(localStorage.getItem('pulih_todayHide')).tBowel === true));
+  await hc.close() }
 /* ---- 6.5: tekanan darah dan gula, buang air, obat hari ini, cari panduan ---- */
 { const vc = await b.newContext({ viewport: { width: 390, height: 844 } }); const v = await vc.newPage();
   v.on('pageerror', e => errs.push('catatan: ' + e.message));

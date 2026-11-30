@@ -270,3 +270,33 @@ html[data-fs=l] body{zoom:1.12}html[data-fs=xl] body{zoom:1.25}
 .tr-l2.tr-line{stroke:var(--acc-ink);stroke-dasharray:8 6}.tr-l2.tr-dot{stroke:var(--acc-ink)}
 .lg{display:inline-block;width:18px;height:4px;background:var(--chart);vertical-align:middle;margin:0 4px 0 8px}.lg.l2{background:var(--acc-ink)}
 .pdhide{display:none!important}.pdsearch{margin-bottom:14px}
+/* 6.6.0 */
+.thide{display:none!important}
+.hvnote{border-top:1px solid var(--rule);padding:12px 0}.hvnote:first-child{border-top:0}.hvnote p{margin:6px 0}
+.sheet{background:#fff;color:#000;padding:12px;border-radius:12px;overflow-x:auto}
+.shead{margin-bottom:8px;line-height:1.5}
+.stbl{width:100%;border-collapse:collapse;font-size:14px}.stbl th,.stbl td{border:1px solid #333;padding:6px;vertical-align:top;color:#000;background:#fff}
+.sbox{display:inline-block;width:14px;height:14px;border:1.5px solid #000;margin:2px 3px 2px 0;border-radius:2px}
+@page lembar{size:A4 landscape;margin:10mm}
+@media print{#lembar .sheet{page:lembar;padding:0}.stbl{font-size:11pt}.stbl td{height:16mm}}
+.stbl td:last-child{width:22%}
+/* 6.7.0: istilah */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;border-bottom:2px dotted var(--acc-ink);display:inline;line-height:inherit;min-height:0}
+.term:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.termpop{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px;display:flex;justify-content:center}
+.termpop[hidden]{display:none}
+.termbox{max-width:560px;width:100%;background:var(--surface);color:var(--ink);border:2px solid var(--acc-ink);border-radius:18px;padding:16px 18px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+@media print{.termpop{display:none!important}.term{border:0}}
+/* 6.8.0 */
+.gres{padding-left:22px;margin:8px 0 0}.gres li{margin:10px 0}.gres a{font-size:17px}
+.wk{margin:6px 0 10px;padding-left:20px}.wk li{margin:4px 0}
+label.pl{align-items:flex-start;margin:10px 0}
+/* 6.9.0 */
+details.rxhist{margin-top:16px}details.rxhist tr.cur td{font-weight:700}
+/* 6.10.0: lompat ke bagian */
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+.jchip{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700;border:1px solid var(--line)}
+.jchip:hover{border-color:var(--acc-ink)}.jchip[hidden]{display:none}
+.totop{position:fixed;right:14px;bottom:96px;z-index:40;min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--teal-900);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.totop[hidden]{display:none}
+@media(min-width:900px){.totop{bottom:24px}}

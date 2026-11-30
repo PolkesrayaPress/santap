@@ -1,4 +1,4 @@
-# SANTAP 6.5.0
+# SANTAP 6.10.0
 
 **Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke**
 
@@ -21,12 +21,17 @@ Tata letak **Buku Rawat + Hari ini**: halaman Hari ini untuk kegiatan harian, tu
 | Bab 2 Rencana tekstur | Salin rencana tenaga kesehatan: lewat mulut atau NPO, status rencana, level IDDSI, batas natrium, pantangan, target minum, warfarin |
 | Bab 3 Menu | Daftar menu disetujui ahli gizi, ide hidangan draf yang perlu persetujuan, rencana makan mingguan yang bisa dicetak |
 | Bab 4 Cek label | Mesin NutriBestie v4.1: natrium terhadap batas pasien, pantangan, alergen (mengandung dan dapat mengandung), gula dan pemanis, tabel gizi lengkap dengan %AKG, BTP, klaim kemasan, tingkat pengolahan NOVA, Nutri-Level minuman |
-| Bab 5 Catatan harian | Minum, perawatan mulut, berat badan (timbang dibedakan dari perkiraan), sisa makan dengan tanda batuk atau tersedak dan suara basah, tekanan darah dan gula darah (tanpa penilaian aplikasi), vitamin K |
+| Bab 5 Catatan harian | Minum, perawatan mulut, berat badan (timbang dibedakan dari perkiraan), sisa makan dengan tanda batuk atau tersedak dan suara basah, tekanan darah dan gula darah, hasil laboratorium (tanpa penilaian aplikasi), catatan harian dan pertanyaan untuk kontrol, vitamin K |
 | Bab 6 Kelas pengasuh | Enam materi, masing-masing 10 soal (lulus minimal 8), ditambah cek diri pengasuh tanpa skor |
 | Bab 7 Tanya NutriBestie | Tanya jawab seputar label. Tanda darurat tidak dikirim ke AI |
 | Lampiran | Jadwal kontrol (file kalender .ics), ringkasan untuk tenaga kesehatan (salin, bagikan, WhatsApp, cetak), tren catatan 14 atau 30 hari, cadangan dan hapus data, status formula, Beri masukan dengan rekap CSV |
+| Untuk tenaga kesehatan | Catatan kunjungan (temuan, edukasi, tindak lanjut), unduh semua catatan dalam satu CSV, lembar catatan kertas 7 hari untuk dicetak |
 | Kartu darurat | Obat, alergi, rencana makan, dan kontak keluarga dalam satu kartu untuk dicetak atau dibagikan, dibuka dari tombol Darurat |
 | Pengingat dan tampilan | Pengingat harian minum, perawatan mulut, dan timbang lewat file kalender HP (.ics, 90 hari); ukuran tampilan Besar dan Sangat besar; tombol Bacakan materi kelas bila HP punya suara bahasa Indonesia |
+| Navigasi | Cari di SANTAP, tombol Lompat ke bagian di halaman panjang, tombol Ke atas |
+| Riwayat dan cadangan | Riwayat versi rencana Bab 2 dan perubahannya di ringkasan; pengingat cadangan mingguan di Hari ini |
+| Persiapan pulang dan pencarian | Daftar periksa 15 butir sebelum pulang dari rumah sakit; kartu Minggu ini di Hari ini; Cari di SANTAP di halaman Buku rawat |
+| Istilah | Istilah seperti IDDSI, NPO, aspirasi bergaris titik-titik dan bisa diketuk untuk melihat artinya |
 | Peran pengguna | Pengasuh, keluarga pasien, perawat, ahli gizi, dan tendik PLP Poltekkes. Peran mengubah petunjuk dan jalan pintas, bukan wewenang. Peran PLP punya mode latihan dengan data contoh |
 
 Panduan lengkap untuk orang awam ada di dalam aplikasi (menu **Panduan**).
@@ -51,7 +56,7 @@ Folder `server-opsional` dan `pengembangan` boleh ikut terunggah. GitHub tidak m
 
 ## Server opsional (baca foto dan tanya otomatis)
 
-Untuk hosting cPanel dengan PHP 8: pakai paket terpisah **santap-hosting-php-v6.5.0.zip** yang sudah berisi folder `api` di samping `index.html`. Bila memakai repo ini, **salin folder `server-opsional/api` ke samping `index.html`** sehingga alamatnya menjadi `situs-anda/api/label.php`, `situs-anda/api/chat.php`, dan `situs-anda/api/masukan.php`. Aplikasi mendeteksi server otomatis.
+Untuk hosting cPanel dengan PHP 8: pakai paket terpisah **santap-hosting-php-v6.10.0.zip** yang sudah berisi folder `api` di samping `index.html`. Bila memakai repo ini, **salin folder `server-opsional/api` ke samping `index.html`** sehingga alamatnya menjadi `situs-anda/api/label.php`, `situs-anda/api/chat.php`, dan `situs-anda/api/masukan.php`. Aplikasi mendeteksi server otomatis.
 
 Petunjuk lengkap, termasuk kode akses dan OpenRouter: `server-opsional/BACA-SAYA-SERVER.txt`.
 
@@ -64,7 +69,7 @@ Petunjuk lengkap, termasuk kode akses dan OpenRouter: `server-opsional/BACA-SAYA
 
 | File | Isi |
 |---|---|
-| `TESTING.md` | Hasil 168 uji otomatis dan daftar yang belum diuji |
+| `TESTING.md` | Hasil 212 uji otomatis dan daftar yang belum diuji |
 | `UJI-PENGGUNA.md` | Lembar uji untuk empat kelompok: pengasuh, keluarga pasien, perawat dan ahli gizi, tendik PLP Poltekkes (Gerbang 4) |
 | `docs/AUDIT-v6.md` | Status setiap temuan audit v5.4: ditutup atau masih terbuka |
 | `design-system/MASTER.md` | Palet, token, tipografi, kontras, dan tata letak |

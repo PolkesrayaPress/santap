@@ -3,7 +3,7 @@ Repo ini bawaan TEMA='' (tema asli). Edisi lain: TEMA=kayu python3 build.py (tem
 import hashlib, json, re, os, shutil, pathlib
 R = pathlib.Path(__file__).parent
 S = R / 'src'
-VER = '6.5.0'
+VER = '6.10.0'
 TEMA = os.environ.get('TEMA', '').strip().lower()
 EDISI = {'kayu': {'nama': 'Kayu', 'bg': '#F4ECE3', 'theme': '#3E362E'}}
 assert TEMA in ('', *EDISI), 'Tema tidak dikenal: ' + TEMA
@@ -13,7 +13,7 @@ BAB = [
  ('tekstur', 'Dua', 'Rencana tekstur', 'Salin rencana dari tenaga kesehatan: cara makan, tekstur makanan, kekentalan minuman, batas garam, dan target minum. Aplikasi tidak menentukan level.'),
  ('menu', 'Tiga', 'Menu', 'Daftar menu yang disetujui ahli gizi dan rencana makan seminggu. Ide hidangan berstatus draf sampai disetujui.'),
  ('label', 'Empat', 'Cek label', 'Periksa makanan kemasan sebelum diberikan: natrium terhadap batas pasien, pantangan, alergen, gula dan pemanis, bahan tambahan pangan, klaim kemasan, dan tingkat pengolahan.'),
- ('harian', 'Lima', 'Catatan harian', 'Minum, perawatan mulut, berat badan, sisa makan, dan vitamin K. Semua ikut tercetak di ringkasan kontrol.'),
+ ('harian', 'Lima', 'Catatan harian', 'Minum, sisa makan, perawatan mulut, berat badan, tekanan darah, hasil lab, catatan harian, dan vitamin K. Semua ikut masuk ringkasan kontrol.'),
  ('kelas', 'Enam', 'Kelas pengasuh', 'Enam materi, masing-masing 10 soal, ditambah cek diri untuk pengasuh.'),
  ('tanya', 'Tujuh', 'Tanya NutriBestie', 'Tanya jawab santai seputar label pangan. Untuk keputusan diet pasien, tetap tanyakan ke ahli gizi.'),
 ]
@@ -32,7 +32,7 @@ for i, (sid, word, title, intro) in enumerate(BAB):
     foot = f'<nav class="babfoot" aria-label="Pindah bab">{prev}<span class="small">Bab {n} dari {len(BAB)}</span>{nxt}</nav>\n'
     pages = pages[:b] + foot + pages[b + len('<!--/bab-->'):]
 assert '<!--/bab-->' not in pages
-js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'nb_label.js', 'app.js', 'peran.js', 'tren.js', 'kartu.js', 'catatan.js']) + '\n})();'
+js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'nb_label.js', 'app.js', 'peran.js', 'tren.js', 'kartu.js', 'catatan.js', 'kunjungan.js', 'istilah.js', 'pulang.js', 'riwayat.js', 'lompat.js']) + '\n})();'
 css = (S / 'styles.css').read_text()
 VERLBL = VER
 if TEMA:
