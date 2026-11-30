@@ -1,12 +1,12 @@
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.2.0';
+const VER='6.5.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback'];
+const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback','card','remind','fs','vitals','bowel','meds'];
 const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('pulih_'+k)}catch(e){}}};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let today=iso(new Date());
@@ -356,11 +356,11 @@ function renderWeights(){const all=weights.map((w,i)=>({...w,i})).sort((a,b)=>b.
 $('mDate').value=today;
 function mealToday(slot){return meals.find(m=>m.d===today&&m.t===slot)}
 function renderMeals(){meals.sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
- $('mRows').innerHTML=meals.length?meals.map((m,i)=>`<tr><td>${esc(m.d)}</td><td>${esc(m.t)}</td><td>${100-m.s}%</td><td>${esc(m.n||'')}</td><td><button class="btn ghost sm" type="button" data-del="${i}" aria-label="Hapus catatan makan">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada catatan.</td></tr>';
+ $('mRows').innerHTML=meals.length?meals.map((m,i)=>`<tr><td>${esc(m.d)}</td><td>${esc(m.t)}</td><td>${100-m.s}%</td><td>${m.c?'<span class="pill bad">Batuk/tersedak</span> ':''}${m.w?'<span class="pill warn">Suara basah</span> ':''}${esc(m.n||'')}</td><td><button class="btn ghost sm" type="button" data-del="${i}" aria-label="Hapus catatan makan">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada catatan.</td></tr>';
  const ds=days7();let low=0;
  $('mBars').innerHTML=ds.map(d=>{const x=meals.filter(m=>m.d===d);if(!x.length)return `<div class="b"><span>${dm(d)}</span><div class="t"></div><span class="small">kosong</span></div>`;const avg=x.reduce((s,m)=>s+100-m.s,0)/x.length;if(avg<50)low++;return `<div class="b"><span>${dm(d)}</span><div class="t"><div class="f" style="width:${avg}%"></div></div><span>${Math.round(avg)}%</span></div>`}).join('');
  $('mFlag').innerHTML=low>=3?`<span class="err">${low} hari dengan asupan di bawah separuh porsi.</span> Hubungi ahli gizi atau fasilitas kesehatan lebih awal dari jadwal kontrol.`:'Persentase adalah bagian porsi yang dimakan, bukan kecukupan energi.'}
-$('addMeal').addEventListener('click',()=>{if(!$('mDate').value||isNPO())return;if($('mDate').value>today){flash($('mFlag'),'Tanggal tidak boleh di masa depan.');return}meals.push({d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim().slice(0,200)});store.set('meals',meals);$('mNote').value='';changed()});
+$('addMeal').addEventListener('click',()=>{if(!$('mDate').value||isNPO())return;if($('mDate').value>today){flash($('mFlag'),'Tanggal tidak boleh di masa depan.');return}meals.push({d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim().slice(0,200),...($('mCough').checked?{c:1}:{}),...($('mWet').checked?{w:1}:{})});store.set('meals',meals);$('mNote').value='';$('mCough').checked=false;$('mWet').checked=false;changed()});
 $('mRows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){meals.splice(+i,1);store.set('meals',meals);changed()}});
 /* Vitamin K (P3) */
 $('vkDate').value=today;
@@ -377,7 +377,7 @@ function renderClass(){const done=MODS.filter(m=>cls[m.id]&&cls[m.id].done).leng
  $('clsBar').innerHTML=`<div class="b"><span>Selesai</span><div class="t"><div class="f" style="width:${done/MODS.length*100}%"></div></div><span>${done}/${MODS.length}</span></div>`;
  $('clsSum').textContent=done===MODS.length?'Semua materi selesai. Ulangi kapan saja untuk menyegarkan ingatan.':`${MODS.length-done} materi lagi. Satu materi sekitar 10 menit: baca, lalu jawab 10 soal. Lulus bila minimal 8 benar.`;
  const open=[...document.querySelectorAll('#clsMods details[open]')].map(d=>d.dataset.mod);
- $('clsMods').innerHTML=MODS.map((m,mi)=>{const s=cls[m.id];return `<details class="card" data-mod="${m.id}"${open.includes(m.id)?' open':''}><summary>Materi ${mi+1}: ${esc(m.t)} ${s&&s.done?'<span class="pill" style="margin-left:8px">Selesai</span>':''}</summary><div class="prose">${m.b}</div><form class="quiz" data-quiz="${m.id}"><h3>Kuis ${m.q.length} soal (lulus bila minimal ${Math.ceil(m.q.length*0.8)} benar)</h3>${m.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="${m.id}_${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<p class="small" data-fb="${qi}" aria-live="polite"></p></fieldset>`).join('')}<button class="btn" type="submit">Periksa jawaban</button><p class="small" data-res aria-live="polite"></p></form></details>`}).join('')}
+ $('clsMods').innerHTML=MODS.map((m,mi)=>{const s=cls[m.id];return `<details class="card" data-mod="${m.id}"${open.includes(m.id)?' open':''}><summary>Materi ${mi+1}: ${esc(m.t)} ${s&&s.done?'<span class="pill" style="margin-left:8px">Selesai</span>':''}</summary><div class="noprint tts" hidden><button class="btn ghost sm" type="button" data-say="${m.id}">Bacakan materi</button></div><div class="prose">${m.b}</div><form class="quiz" data-quiz="${m.id}"><h3>Kuis ${m.q.length} soal (lulus bila minimal ${Math.ceil(m.q.length*0.8)} benar)</h3>${m.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="${m.id}_${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<p class="small" data-fb="${qi}" aria-live="polite"></p></fieldset>`).join('')}<button class="btn" type="submit">Periksa jawaban</button><p class="small" data-res aria-live="polite"></p></form></details>`}).join('')}
 $('clsMods').addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.dataset.quiz,m=MODS.find(x=>x.id===id);if(!m)return;let ok=0,ans=0;const picks={};
  m.q.forEach((q,qi)=>{const sel=f.querySelector(`input[name=${id}_${qi}]:checked`);if(sel){ans++;picks[qi]=sel.value;if(+sel.value===q[2])ok++}});
  const fill=form=>{m.q.forEach((q,qi)=>{const fb=form.querySelector(`[data-fb="${qi}"]`);if(picks[qi]===undefined){fb.textContent='Belum dijawab.';return}const r=form.querySelector(`input[name=${id}_${qi}][value="${picks[qi]}"]`);if(r)r.checked=true;fb.innerHTML=+picks[qi]===q[2]?'<b>Benar.</b> '+esc(q[3]):'<b>Belum tepat.</b> Jawaban yang benar: '+esc(q[1][q[2]])+'. '+esc(q[3])})};
@@ -462,7 +462,7 @@ function summary(){const ds=days7(),t=target(),lines=[];const L=(...a)=>lines.pu
  L('');
  if(!isNPO())L('Minum 7 hari terakhir (gelas)','  '+ds.map(d=>dm(d)+': '+(drink[d]||0)+(t?'/'+t:'')).join('; '),'');
  const oc=ds.reduce((s,d)=>s+ORAL.filter(([k])=>(oral[d]||{})[k]).length,0);L('Perawatan mulut 7 hari terakhir: '+oc+' dari 21 kali tercatat','');
- if(!isNPO()){const last=meals.filter(m=>ds.includes(m.d)),avg=last.length?Math.round(last.reduce((s,m)=>s+100-m.s,0)/last.length):null;L('Sisa makan 7 hari terakhir',avg===null?'  Belum ada catatan':`  ${last.length} kali makan tercatat, rata-rata ${avg}% porsi dimakan`,...last.filter(m=>m.n).map(m=>`  ${m.d} ${m.t}: ${m.n}`),'')}
+ if(!isNPO()){const last=meals.filter(m=>ds.includes(m.d)),avg=last.length?Math.round(last.reduce((s,m)=>s+100-m.s,0)/last.length):null;const nc=last.filter(m=>m.c).length,nw=last.filter(m=>m.w).length;L('Sisa makan 7 hari terakhir',avg===null?'  Belum ada catatan':`  ${last.length} kali makan tercatat, rata-rata ${avg}% porsi dimakan`,...(last.length?[`  Batuk atau tersedak: ${nc} kali; suara basah setelah menelan: ${nw} kali`]:[]),...last.filter(m=>m.n||m.c||m.w).map(m=>`  ${m.d} ${m.t}: ${[m.c?'batuk/tersedak':'',m.w?'suara basah':'',m.n||''].filter(Boolean).join('; ')}`),'')}
  const sc=weights.filter(w=>w.src==='scale').sort((a,b)=>a.d.localeCompare(b.d)),es=weights.filter(w=>w.src==='est').sort((a,b)=>a.d.localeCompare(b.d)),ws=weightStats();
  L('Berat badan hasil timbang',...(sc.length?sc.slice(-6).map(w=>`  ${w.d}: ${fmt(w.kg)} kg${w.n?' ('+w.n+')':''}`):['  Belum ada']));
  if(ws&&ws.n>1)L(`  Perubahan sejak ${ws.first.d}: ${sgn(ws.dFirst)} kg (${sgn(ws.pFirst)}%)`);
@@ -472,13 +472,14 @@ function summary(){const ds=days7(),t=target(),lines=[];const L=(...a)=>lines.pu
  if(rx.warfarin){const w=vkWeeks();L('Porsi sayur hijau per minggu (vitamin K)','  '+w.map((x,i)=>(i===3?'minggu ini':'mulai '+x.s)+': '+x.tot+' porsi ('+x.n+' hari tercatat)').join('; '),'')}
  L('Produk kemasan yang dicek (NutriBestie)',...(prods.length?prods.slice(0,10).map(p=>`  ${p.nm}: natrium ${p.na==null?'-':Math.round(p.na)+' mg'}, gula ${p.s==null?'-':fmt(p.s)+' g'}${(p.f||[]).length?'; '+[...new Set(p.f)].join('; '):''}`):['  Belum ada']),'');
  const nv=nextVisit();if(nv)L('Kontrol berikutnya: '+nv.d+(nv.t?' '+nv.t:'')+(nv.place?', '+nv.place:''),...nv.qs.map((q,i)=>`  ${i+1}. ${q}`),'');
+ try{if(typeof sumExtra==='function')sumExtra(L,ds)}catch(e){}
  L('Dibuat dengan SANTAP '+VER+'. Catatan pengasuh, bukan diagnosis. Angka ukur tubuh adalah perkiraan formula.');
- const txt=lines.join('\n');$('sum').textContent=txt;return txt}
+ const txt=lines.join('\n');$('sum').textContent=txt;$('sumWa').href='https://wa.me/?text='+encodeURIComponent(txt);return txt}
 $('copy').addEventListener('click',()=>copyText($('sum').textContent,$('cpMsg')));
 $('sumPrint').addEventListener('click',()=>window.print());
 
 /* ===== DATA SAYA ===== */
-const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a'};
+const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a',card:'o',remind:'o',fs:'s',vitals:'a',bowel:'o',meds:'o'};
 $('expBtn').addEventListener('click',()=>{const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});download('santap-cadangan-'+today+'.json',JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1),'application/json');flash($('expMsg'),'Cadangan diunduh. Kode akses server tidak ikut disimpan.')});
 function validImport(o){if(!o||o.app!=='SANTAP'||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'Bukan file cadangan SANTAP.';
  for(const[k,v]of Object.entries(o.data)){const s=SHAPE[k];if(!s)return 'Isi file tidak dikenali: '+k;if(s==='a'&&!Array.isArray(v))return 'Bagian '+k+' rusak.';if(s==='o'&&(typeof v!=='object'||v===null||Array.isArray(v)))return 'Bagian '+k+' rusak.';if(s==='b'&&typeof v!=='boolean')return 'Bagian '+k+' rusak.';if(s==='s'&&typeof v!=='string')return 'Bagian '+k+' rusak.'}return null}
@@ -540,7 +541,7 @@ function go(id){let tgt=null;if(!PAGES.some(p=>p.id===id)){const el=id&&document
  document.querySelectorAll('.topnav a').forEach(a=>{const h=a.getAttribute('href').slice(1);const cur=h===id||(a.dataset.group==='buku'&&(kind==='bab'||id==='buku'));cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(id!=='mulai'&&!store.get('welcomed',false))store.set('welcomed',true);
  document.title=(id==='hari'?'SANTAP: Hari ini':(pg.dataset.title||id)+' | SANTAP');
- if(id==='kontrol')summary();if(id==='hari')renderToday();if(id==='menu')renderPlan();
+ if(id==='kontrol'){summary();renderTrend()}if(id==='hari')renderToday();if(id==='menu')renderPlan();
  if(tgt){if(tgt.tagName==='DETAILS')tgt.open=true;tgt.scrollIntoView()}else window.scrollTo(0,0);
  if(!firstNav)$('isi').focus({preventScroll:true});firstNav=false}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));

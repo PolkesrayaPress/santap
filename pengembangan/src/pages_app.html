@@ -70,6 +70,14 @@
 <div class="row"><div><label for="tmPagi">Makan pagi</label><input id="tmPagi" type="time"></div><div><label for="tmSiang">Makan siang</label><input id="tmSiang" type="time"></div><div><label for="tmMalam">Makan malam</label><input id="tmMalam" type="time"></div></div>
 <p class="small">Jam hanya pengingat urutan. Sesuaikan dengan kebiasaan di rumah.</p></details>
 </div>
+<div class="card" id="tMeds" hidden><h2>Obat hari ini</h2>
+<p class="small">Daftar dari kartu darurat. Ketuk setiap kali obat diberikan sesuai resep. SANTAP tidak mengatur jadwal atau dosis.</p>
+<div id="tMedList"></div>
+<p class="small"><a href="#kartu">Ubah daftar obat di kartu darurat</a></p></div>
+<div class="card" id="tBowel"><h2>Buang air hari ini</h2>
+<p class="small">Membantu tenaga kesehatan melihat tanda sembelit dan kurang minum.</p>
+<div class="btns"><button class="btn ghost tog" type="button" id="tBab" aria-pressed="false">Sudah buang air besar</button><button class="btn ghost tog" type="button" id="tUrin" aria-pressed="false">Air kencing sedikit atau pekat</button></div>
+<p class="small" id="tBowelNote"></p></div>
 </div>
 <aside>
 <a class="ctacam" href="#label"><svg aria-hidden="true"><use href="#i-cam"/></svg><span><b>Cek label kemasan</b><span class="small" style="color:inherit">Sebelum memberi makanan atau minuman kemasan</span></span></a>
@@ -295,10 +303,21 @@
 <div class="row"><div><label for="mDate">Tanggal</label><input id="mDate" type="date"></div>
 <div><label for="mTime">Waktu makan</label><select id="mTime"><option>Pagi</option><option>Selingan pagi</option><option>Siang</option><option>Selingan sore</option><option>Malam</option></select></div>
 <div><label for="mSisa">Sisa di piring</label><select id="mSisa"><option value="0">Habis</option><option value="25">Sisa seperempat</option><option value="50">Sisa setengah</option><option value="75">Sisa tiga perempat</option><option value="100">Tidak dimakan</option></select></div></div>
-<label for="mNote">Catatan (batuk saat makan, tersedak, menolak)</label><input id="mNote" autocomplete="off">
+<fieldset class="flags"><legend>Tanda saat menelan (centang bila terjadi)</legend><label class="chk"><input type="checkbox" id="mCough"> <span>Batuk atau tersedak saat atau setelah makan</span></label><label class="chk"><input type="checkbox" id="mWet"> <span>Suara basah atau serak setelah menelan</span></label></fieldset>
+<label for="mNote">Catatan lain (menolak makan, makan sangat lama, dan sebagainya)</label><input id="mNote" autocomplete="off">
 <button class="btn" id="addMeal" type="button">Tambah catatan</button>
 </div><div><h3>Rata-rata porsi dimakan, 7 hari</h3><div class="bars" id="mBars"></div><p class="small" id="mFlag"></p></div></div>
 <table class="stack"><thead><tr><th>Tanggal</th><th>Waktu</th><th>Dimakan</th><th>Catatan</th><th></th></tr></thead><tbody id="mRows"></tbody></table>
+</div>
+<div class="card" id="hrVital"><h2>Tekanan darah dan gula darah</h2>
+<p class="small">Catat bila diukur di rumah atau di fasilitas kesehatan. SANTAP <b>tidak menilai</b> angka ini; ikuti batas dan arahan dari dokter. Angka di luar rentang yang masuk akal ditolak karena kemungkinan salah ketik.</p>
+<div class="grid"><div>
+<div class="row"><div><label for="vtDate">Tanggal</label><input id="vtDate" type="date"></div><div><label for="vtTime">Jam</label><input id="vtTime" type="time"></div></div>
+<div class="row"><div><label for="vtSys">Tekanan atas (mmHg)</label><input id="vtSys" type="number" inputmode="numeric" placeholder="Contoh 130"></div><div><label for="vtDia">Tekanan bawah (mmHg)</label><input id="vtDia" type="number" inputmode="numeric" placeholder="Contoh 80"></div><div><label for="vtPulse">Nadi (kali/menit)</label><input id="vtPulse" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label for="vtGd">Gula darah (mg/dL)</label><input id="vtGd" type="number" inputmode="numeric"></div><div><label for="vtGdK">Jenis pemeriksaan gula</label><select id="vtGdK"><option value="">Pilih</option><option value="puasa">Puasa</option><option value="sewaktu">Sewaktu</option><option value="2 jam setelah makan">2 jam setelah makan</option></select></div></div>
+<label for="vtNote">Catatan (alat, posisi, keluhan)</label><input id="vtNote" maxlength="160" autocomplete="off">
+<button class="btn" type="button" id="vtAdd">Simpan pengukuran</button> <span class="small" id="vtMsg" role="status"></span>
+</div><div><h3>Pengukuran terakhir</h3><div style="overflow-x:auto"><table><thead><tr><th>Waktu</th><th>Tekanan</th><th>Nadi</th><th>Gula</th><th></th></tr></thead><tbody id="vtRows"></tbody></table></div></div></div>
 </div>
 <div class="card" id="hrVitK" hidden><h2>Vitamin K (untuk pengguna warfarin)</h2>
 <p>Warfarin bekerja melawan vitamin K. <b>Sayuran hijau tidak perlu dihindari.</b> Yang penting jumlahnya <b>kurang lebih sama setiap hari dan setiap minggu</b>, tanpa perubahan mendadak.</p>
@@ -357,7 +376,24 @@
 <div class="card" id="sumCard"><h2>Ringkasan untuk tenaga kesehatan</h2>
 <p class="small noprint">Salin lalu kirim lewat WhatsApp, cetak, atau tunjukkan layar ini saat kontrol.</p>
 <pre id="sum"></pre>
-<div class="btns noprint"><button class="btn" id="copy" type="button">Salin ringkasan</button><button class="btn ghost" id="sumPrint" type="button">Cetak ringkasan</button> <span class="small" id="cpMsg" role="status"></span></div>
+<div class="btns noprint"><button class="btn" id="copy" type="button">Salin ringkasan</button><button class="btn ghost" id="sumShare" type="button" hidden>Bagikan</button><a class="btn ghost" id="sumWa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn ghost" id="sumPrint" type="button">Cetak ringkasan</button> <span class="small" id="cpMsg" role="status"></span></div>
+</div>
+<div class="card" id="trendCard"><h2>Tren catatan</h2>
+<p class="small">Gambaran catatan harian untuk dibahas bersama perawat atau ahli gizi. Hari tanpa catatan bukan berarti tidak dilakukan. Grafik ini bukan penilaian klinis.</p>
+<div class="rchips noprint" role="radiogroup" aria-label="Rentang waktu"><label class="rchip"><input type="radio" name="trRange" value="14" checked><span>14 hari</span></label><label class="rchip"><input type="radio" name="trRange" value="30"><span>30 hari</span></label></div>
+<div id="trend"></div>
+</div>
+<div class="card noprint" id="remCard"><h2>Pengingat di kalender HP</h2>
+<p class="small">SANTAP tidak bisa membunyikan alarm sendiri. Buat file kalender berisi pengingat harian, lalu buka file itu di HP. Kalender HP yang akan membunyikan pengingat, walau SANTAP tertutup. Berlaku 90 hari; buat lagi setelah itu.</p>
+<fieldset class="flags"><legend>Pilih pengingat</legend>
+<label class="chk"><input type="checkbox" id="rmDrink" checked> <span>Minum</span></label><label for="rmDrinkT" class="small">Jam minum (pisahkan dengan koma)</label><input id="rmDrinkT" value="07:00, 10:00, 13:00, 16:00, 19:00" autocomplete="off">
+<label class="chk"><input type="checkbox" id="rmOral" checked> <span>Perawatan mulut</span></label><label for="rmOralT" class="small">Jam perawatan mulut</label><input id="rmOralT" value="06:30, 12:30, 20:00" autocomplete="off">
+<label class="chk"><input type="checkbox" id="rmWeigh"> <span>Timbang berat badan seminggu sekali</span></label>
+<div class="row"><div><label for="rmWeighD" class="small">Hari</label><select id="rmWeighD"><option value="MO">Senin</option><option value="TU">Selasa</option><option value="WE">Rabu</option><option value="TH">Kamis</option><option value="FR">Jumat</option><option value="SA">Sabtu</option><option value="SU">Minggu</option></select></div><div><label for="rmWeighT" class="small">Jam</label><input id="rmWeighT" type="time" value="07:00"></div></div>
+</fieldset>
+<div class="btns"><button class="btn" type="button" id="rmMake">Buat file pengingat (.ics)</button></div>
+<p class="small" id="rmMsg" role="status"></p>
+<p class="small">Setelah file terunduh, ketuk file itu dan pilih kalender (Google Kalender atau Kalender iPhone). Untuk menghapus pengingat, hapus acaranya di kalender HP.</p>
 </div>
 </section>
 
@@ -371,10 +407,12 @@
 <div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Data saya</h1><p>Semua catatan tersimpan di peramban perangkat ini saja. Buat cadangan secara berkala.</p></div>
 <div class="note"><b>Perangkat dipakai bersama?</b> Siapa pun yang membuka peramban ini dapat melihat catatan pasien. Kunci layar HP, jangan memakai mode tamu bersama orang lain, dan hapus data sebelum meminjamkan atau menjual perangkat.</div>
 <div class="grid3">
-<div class="card"><h2>Buat cadangan</h2><p class="small">Mengunduh satu file berisi semua catatan. Simpan di tempat aman. File ini berisi data kesehatan.</p><button class="btn" type="button" id="expBtn">Unduh cadangan</button> <span class="small" id="expMsg" role="status"></span></div>
+<div class="card"><h2>Buat cadangan</h2><p class="small">Mengunduh satu file berisi semua catatan. Simpan di tempat aman. File ini berisi data kesehatan.</p><button class="btn" type="button" id="expBtn">Unduh cadangan</button> <button class="btn ghost" type="button" id="expShare" hidden>Kirim cadangan ke HP lain</button> <span class="small" id="expMsg" role="status"></span><p class="small" id="expShareTip" hidden>Kirim hanya ke anggota keluarga atau tenaga kesehatan yang merawat pasien. Penerima membuka SANTAP, lalu memakai <b>Pulihkan cadangan</b>. Data di HP penerima akan diganti isi file.</p></div>
 <div class="card"><h2>Pulihkan cadangan</h2><p class="small">Pilih file cadangan SANTAP. Data di perangkat ini akan diganti isi file.</p><label for="impIn" class="btn" style="display:inline-flex">Pilih file cadangan</label><input id="impIn" type="file" accept="application/json,.json" class="vh"><p class="small" id="impMsg" role="status"></p></div>
 <div class="card"><h2>Hapus semua data</h2><p class="small">Menghapus semua catatan SANTAP di perangkat ini. Tidak bisa dibatalkan.</p><button class="btn hot" type="button" id="wipe">Hapus semua data di perangkat ini</button> <span class="small" id="wipeMsg" role="status"></span></div>
 </div>
+<div class="card" id="fsCard"><h2>Ukuran tampilan</h2><p class="small">Perbesar huruf dan tombol bila sulit membaca. Berlaku di seluruh aplikasi pada perangkat ini.</p>
+<div class="rchips" role="radiogroup" aria-label="Ukuran tampilan"><label class="rchip"><input type="radio" name="fs" value=""><span>Biasa</span></label><label class="rchip"><input type="radio" name="fs" value="l"><span style="font-size:1.1em">Besar</span></label><label class="rchip"><input type="radio" name="fs" value="xl"><span style="font-size:1.2em">Sangat besar</span></label></div></div>
 <div class="card" id="roleCard"><h2>Peran saya</h2><p class="small">Mengubah petunjuk di halaman pembuka dan Hari ini. Peran tidak mengubah wewenang: rencana tetap mengikuti tenaga kesehatan yang menangani pasien.</p>
 <label for="roleSel">Saya memakai SANTAP sebagai</label><select id="roleSel"><option value="">Belum dipilih</option><option value="pengasuh">Pengasuh</option><option value="keluarga">Keluarga pasien</option><option value="perawat">Perawat</option><option value="gizi">Ahli gizi</option><option value="plp">Tendik PLP Poltekkes</option></select>
 <p class="small" style="margin-top:10px"><a class="lbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan tentang SANTAP</a></p></div>

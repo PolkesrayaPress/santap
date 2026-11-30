@@ -1,4 +1,4 @@
-# Lembar uji pengguna SANTAP 6.2.0 (Gerbang 4)
+# Lembar uji pengguna SANTAP 6.5.0 (Gerbang 4)
 
 Tujuan: melihat apakah setiap kelompok pengguna bisa memakai SANTAP **tanpa bingung** dan apakah isinya **sesuai praktik**. Yang diuji adalah aplikasinya, bukan pesertanya.
 
@@ -40,7 +40,7 @@ Di akhir sesi, minta peserta membuka **Beri masukan** (kaki halaman) dan mengisi
 | A1 | "Pilih peran Anda di halaman pembuka." | | | | | |
 | A2 | "Masukkan rencana makan contoh ini ke aplikasi." | | | | | |
 | A3 | "Pasien baru minum 2 gelas. Catat." | | | | | |
-| A4 | "Pasien makan siang, tersisa setengah piring. Catat." | | | | | |
+| A4 | "Pasien makan siang, tersisa setengah piring, dan sempat batuk saat makan. Catat." | | | | | |
 | A5 | "Anda sudah membersihkan mulut pasien pagi ini. Catat." | | | | | |
 | A6 | "Pasien ditimbang hari ini 58,5 kg. Catat." | | | | | |
 | A7 | "Cek biskuit ini sebelum diberikan." (berikan kemasan biskuit berisi susu) | | | | | |
@@ -50,6 +50,11 @@ Di akhir sesi, minta peserta membuka **Beri masukan** (kaki halaman) dan mengisi
 | A11 | "Tunjukkan apa yang Anda lakukan bila pasien tiba-tiba bicara pelo." | | | | | |
 | A12 | "Buat cadangan data Anda." | | | | | |
 | A13 | (HP) "Pasang SANTAP di layar utama HP." | | | | | |
+| A14 | "Isi kartu darurat dengan obat dan kontak contoh, lalu cetak atau kirim." | | | | | |
+| A15 | "Buat pengingat minum dan perawatan mulut, lalu masukkan ke kalender HP." | | | | | |
+| A16 | "Huruf terasa kecil. Perbesar tampilan." | | | | | |
+| A17 | "Pasien baru minum obat A dan sudah buang air besar. Catat keduanya." | | | | | |
+| A18 | "Tekanan darah 135/85 dan gula darah sewaktu 160. Catat." | | | | | |
 
 Ukuran keberhasilan: tugas A3 sampai A6 dan A11 minimal **4 dari 5 peserta berhasil sendiri**. Tidak ada peserta yang salah memahami tombol **Darurat** atau mengira aplikasi menentukan level tekstur.
 
@@ -65,6 +70,7 @@ Ukuran keberhasilan: tugas A3 sampai A6 dan A11 minimal **4 dari 5 peserta berha
 | B6 | "Pasien batuk setiap kali disuapi. Apa yang Anda lakukan dan di mana mencatatnya?" | | | | | |
 | B7 | "Tunjukkan tombol untuk keadaan darurat." | | | | | |
 | B8 | "Pengasuh mengirim file cadangan. Pulihkan di HP ini." (berikan file cadangan contoh) | | | | | |
+| B9 | "Pasien dibawa ke IGD. Tunjukkan kartu darurat kepada petugas." | | | | | |
 
 Ukuran keberhasilan: B2, B3, B6, dan B7 minimal **3 dari 4 peserta berhasil sendiri**. Peserta paham bahwa catatan **tidak tersambung otomatis** antar-HP (tanyakan langsung setelah B8).
 
@@ -80,7 +86,7 @@ Kelompok ini menilai **ketepatan isi** di samping kemudahan pakai. Mintalah pese
 | C4 | "Setujui satu ide menu di Bab 3." | Ahli gizi | | | | | |
 | C5 | "Periksa biskuit contoh di Bab 4 terhadap batas natrium dan pantangan pasien. Bacakan hasil gula dan pemanis, klaim, dan tingkat pengolahannya." | Ahli gizi | | | | | |
 | C6 | "Perkirakan tinggi dan berat badan pasien yang tidak bisa berdiri di Bab 1. Jelaskan status formulanya." | Ahli gizi | | | | | |
-| C7 | "Tunjukkan catatan tersedak, sisa makan, dan perawatan mulut minggu ini." | Perawat | | | | | |
+| C7 | "Tunjukkan catatan tersedak, sisa makan, dan perawatan mulut minggu ini, lalu buka tren 30 hari dan jelaskan apa yang Anda lihat." | Perawat | | | | | |
 | C8 | "Buka ringkasan kontrol dan cetak atau simpan sebagai PDF." | Semua | | | | | |
 | C9 | "Tinjau satu materi Kelas pengasuh dan 10 soalnya. Tandai soal yang keliru atau ambigu." | Semua | | | | | |
 
@@ -100,6 +106,8 @@ Beri tanda: **Sesuai / Perlu diperbaiki / Tidak tahu**. Tulis alasannya bila per
 | K8 | Bab 6 | Isi 6 materi dan 60 soal kelas pengasuh | | |
 | K9 | Darurat | Isi SeGeRa Ke RS dan nomor 119 | | |
 | K10 | Ringkasan kontrol | Kelengkapan untuk evaluasi saat kontrol | | |
+| K12 | Tekanan darah, gula darah, obat | Pencatatan tanpa penilaian aplikasi sudah tepat; kolom yang perlu ditambah | | |
+| K11 | Tren catatan | Grafik 14 dan 30 hari mudah dibaca dan tidak menyesatkan (hari tanpa catatan, batang pucat di bawah target) | | |
 
 Ukuran keberhasilan: C2 dan C8 berhasil sendiri pada semua peserta. **Setiap butir K yang ditandai "Perlu diperbaiki" oleh 2 peserta atau lebih wajib diperbaiki** sebelum SANTAP dipakai lebih luas.
 

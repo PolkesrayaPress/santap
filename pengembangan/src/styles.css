@@ -249,3 +249,24 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 .demobar .btn{margin:0;min-height:44px;padding:6px 14px}
 .fbtext{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--surface-2);color:var(--ink);padding:12px 14px;border-radius:12px;max-height:320px;overflow:auto}
 .note.role{margin-top:10px}
+/* 6.3.0: tren catatan dan tanda menelan */
+.tr{margin:18px 0 6px}.tr figcaption{margin-bottom:6px}.tr svg{width:100%;height:auto;display:block}
+.tr-grid{stroke:var(--line);stroke-width:1.5}.tr-ax{fill:var(--ink-2);font-size:20px;font-family:inherit}
+.tr-bar{fill:var(--chart)}.tr-bar.tr-low{fill-opacity:.4}.tr-bar.tr-bad{fill:var(--bad-ink)}.tr-none{fill:var(--line)}
+.tr-target{stroke:var(--acc-ink);stroke-width:3;stroke-dasharray:8 6}
+.tr-line{fill:none;stroke:var(--chart);stroke-width:4;stroke-linejoin:round}.tr-dot{fill:var(--surface);stroke:var(--chart);stroke-width:3}
+.tr details table{margin-top:6px}
+fieldset.flags{border:1px solid var(--line);border-radius:14px;margin:12px 0}
+@media print{#trendCard{break-inside:avoid-page}.tr{break-inside:avoid}}
+/* 6.4.0: ukuran tampilan, kartu darurat, bacakan */
+html[data-fs=l] body{zoom:1.12}html[data-fs=xl] body{zoom:1.25}
+.kcard{border:2px solid var(--bad-ink)}.kcard h3{margin:16px 0 4px;font-size:17px}.kcard ul{margin:4px 0;padding-left:22px}.kct li{margin:6px 0}
+.tts{margin:4px 0 10px}
+@media print{.kcard{border:2px solid #000;font-size:13pt}#kartu .grid{display:block}}
+/* 6.5.0 */
+.tog[aria-pressed=true]{background:var(--teal-900);border-color:var(--teal-900);color:var(--butter-50)}
+.medrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--rule)}
+.medrow:first-child{border-top:0}
+.tr-l2.tr-line{stroke:var(--acc-ink);stroke-dasharray:8 6}.tr-l2.tr-dot{stroke:var(--acc-ink)}
+.lg{display:inline-block;width:18px;height:4px;background:var(--chart);vertical-align:middle;margin:0 4px 0 8px}.lg.l2{background:var(--acc-ink)}
+.pdhide{display:none!important}.pdsearch{margin-bottom:14px}

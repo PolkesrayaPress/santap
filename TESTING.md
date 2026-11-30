@@ -2,7 +2,7 @@
 
 Tanggal uji: 29 November 2026. Alat: Playwright dengan Google Chrome, server lokal. Skrip: `pengembangan/tests/run.mjs`.
 
-**Ringkasan: 130 dari 130 uji otomatis lulus (versi 6.2.0).**
+**Ringkasan: 168 dari 168 uji otomatis lulus (versi 6.5.0).**
 
 Lingkungan yang diuji: HP 390 x 844 (tema terang), desktop 1280 x 860 (tema gelap mengikuti sistem dan gerak dikurangi), mode luring setelah service worker terpasang.
 
@@ -121,6 +121,44 @@ Uji tambahan di luar skrip: pembaruan di server langsung tampil saat halaman dib
 | Tema | Mode gelap mengikuti sistem | Lulus |
 | Tema | Gerak dikurangi: animasi dimatikan | Lulus |
 | Layout | Desktop: tab bab di kanan seperti buku | Lulus |
+| Vital | Tekanan atas tidak lebih besar dari bawah ditolak | Lulus |
+| Vital | Angka salah ketik ditolak (tekanan 1300) | Lulus |
+| Vital | Gula darah tanpa jenis pemeriksaan ditolak | Lulus |
+| Vital | Hanya satu angka tekanan ditolak | Lulus |
+| Vital | Pengukuran sah tersimpan dan tampil di tabel | Lulus |
+| Buang air | Kartu buang air tampil di Hari ini | Lulus |
+| Buang air | Ketuk mencatat dan tombol menunjukkan status | Lulus |
+| Obat | Tanpa daftar obat di kartu, kartu Obat hari ini tersembunyi | Lulus |
+| Obat | Obat dari kartu darurat tampil di Hari ini | Lulus |
+| Obat | Ketuk + dan Batal menghitung pemberian obat | Lulus |
+| Ringkasan | Ringkasan memuat tekanan darah, gula, buang air, dan obat | Lulus |
+| Tren | Tren memuat grafik tekanan darah dan gula darah | Lulus |
+| Panduan | Cari "kartu darurat" menyaring bagian panduan | Lulus |
+| Panduan | Kata yang tidak ada memberi pesan jelas | Lulus |
+| Panduan | Kosongkan pencarian menampilkan semua bagian | Lulus |
+| Kartu | Tombol Darurat menampilkan tautan kartu darurat | Lulus |
+| Kartu | Membuka kartu menutup panel darurat | Lulus |
+| Kartu | Kartu memuat nama, obat, alergi, dan rencana dari Bab 2 | Lulus |
+| Kartu | Nomor HP valid jadi tautan telepon, nomor rusak ditandai | Lulus |
+| Kartu | Isi kartu tersimpan dan teks WhatsApp siap | Lulus |
+| Kartu | Pasien NPO: kartu menulis tidak boleh lewat mulut, isian tetap ada | Lulus |
+| Pengingat | Pasien NPO: pengingat minum dilewati, perawatan mulut tetap | Lulus |
+| Pengingat | File kalender: minum 2, mulut 3, timbang mingguan Sabtu | Lulus |
+| Pengingat | Jam tidak valid ditolak | Lulus |
+| Pengingat | Pilihan pengingat tersimpan | Lulus |
+| Tampilan | Ukuran Sangat besar memperbesar tampilan dan tersimpan | Lulus |
+| Tampilan | Kembali ke Biasa | Lulus |
+| Bacakan | Tombol Bacakan hanya tampil bila ada suara bahasa Indonesia | Lulus |
+| Kartu | Cadangan menyertakan kartu darurat dan pengingat | Lulus |
+| Tren | Catat makan dengan tanda batuk atau tersedak | Lulus |
+| Tren | Ringkasan menghitung batuk atau tersedak 7 hari | Lulus |
+| Tren | Tren 14 hari menampilkan 5 grafik | Lulus |
+| Tren | Grafik batuk mengajak menyampaikan ke tenaga kesehatan | Lulus |
+| Tren | Berat badan hanya hasil timbang (perkiraan tidak masuk) | Lulus |
+| Tren | Rentang 30 hari: hitungan target ikut berubah | Lulus |
+| Tren | Grafik punya tabel angka sebagai alternatif teks | Lulus |
+| Berbagi | Tautan WhatsApp ringkasan berisi isi ringkasan | Lulus |
+| Tren | Pasien tidak lewat mulut: grafik minum dan makan disembunyikan | Lulus |
 | Peran | Halaman pembuka menampilkan lima pilihan peran | Lulus |
 | Peran | Pilih Ahli gizi: teks, langkah, dan tombol menyesuaikan | Lulus |
 | Peran | Hari ini menampilkan petunjuk untuk ahli gizi | Lulus |
@@ -157,3 +195,10 @@ python3 build.py          # menulis index.html, sw.js, manifest di akar repo
 cd .. && python3 -m http.server 8765 --bind 127.0.0.1
 node pengembangan/tests/run.mjs   # butuh Playwright dan Chrome
 ```
+
+
+## Belum diuji di perangkat nyata (6.4.0)
+
+- Bacakan materi belum diuji dengan suara bahasa Indonesia sungguhan (peramban uji tidak punya suara). Uji di Android dan iPhone.
+- File pengingat .ics belum diuji impor di Google Kalender Android dan Kalender iPhone.
+- Ukuran tampilan memakai CSS zoom; periksa di Safari iPhone dan Firefox Android.

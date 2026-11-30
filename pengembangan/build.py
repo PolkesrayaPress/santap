@@ -3,7 +3,7 @@ Repo ini bawaan TEMA='' (tema asli). Edisi lain: TEMA=kayu python3 build.py (tem
 import hashlib, json, re, os, shutil, pathlib
 R = pathlib.Path(__file__).parent
 S = R / 'src'
-VER = '6.2.0'
+VER = '6.5.0'
 TEMA = os.environ.get('TEMA', '').strip().lower()
 EDISI = {'kayu': {'nama': 'Kayu', 'bg': '#F4ECE3', 'theme': '#3E362E'}}
 assert TEMA in ('', *EDISI), 'Tema tidak dikenal: ' + TEMA
@@ -32,7 +32,7 @@ for i, (sid, word, title, intro) in enumerate(BAB):
     foot = f'<nav class="babfoot" aria-label="Pindah bab">{prev}<span class="small">Bab {n} dari {len(BAB)}</span>{nxt}</nav>\n'
     pages = pages[:b] + foot + pages[b + len('<!--/bab-->'):]
 assert '<!--/bab-->' not in pages
-js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'nb_label.js', 'app.js', 'peran.js']) + '\n})();'
+js = '(()=>{"use strict";\n' + '\n'.join((S / f).read_text() for f in ['db.js', 'label_prompt.js', 'nb_rules.js', 'kelas.js', 'nb_label.js', 'app.js', 'peran.js', 'tren.js', 'kartu.js', 'catatan.js']) + '\n})();'
 css = (S / 'styles.css').read_text()
 VERLBL = VER
 if TEMA:

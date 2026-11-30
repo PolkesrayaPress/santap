@@ -15,7 +15,7 @@ const ROLE_TXT={
   steps:['<b>Bantu keluarga mengisi Bab 2</b> dari rencana tertulis, lengkap dengan nama penetap dan tanggal.','<b>Ajarkan Hari ini dan Kelas pengasuh</b>: mencatat minum, sisa makan, dan tanda tersedak.','<b>Baca ringkasan kontrol</b> untuk menilai kepatuhan dan masalah yang muncul.'],
   go:['#tekstur','Bantu isi rencana'],alt:['#kontrol','Lihat ringkasan kontrol'],
   note:'SANTAP tidak menggantikan penilaian menelan dan tidak menentukan level IDDSI. Isi Bab 2 hanya dari rencana yang sudah ditetapkan.',
-  today:'<b>Untuk perawat:</b> periksa catatan tersedak dan sisa makan di Bab 5, kepatuhan minum terhadap target, dan perawatan mulut. Ringkasan siap dicetak di halaman Kontrol. <a class="lbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Ringkasan kontrol</a>',
+  today:'<b>Untuk perawat:</b> periksa catatan tersedak dan sisa makan di Bab 5, kepatuhan minum terhadap target, dan perawatan mulut. Ringkasan dan tren 14 atau 30 hari ada di halaman Kontrol. <a class="lbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Ringkasan kontrol</a>',
   by:'Nama Anda, Perawat'},
  gizi:{lead:'Salin rencana gizi ke HP keluarga: tekstur, kekentalan minuman, batas natrium, pantangan, dan target minum. Setujui menu, lalu evaluasi asupan dari ringkasan kontrol.',
   steps:['<b>Isi Bab 2</b> sesuai rencana yang Anda tetapkan, lengkap dengan nama dan tanggal.','<b>Setujui ide menu</b> di Bab 3 agar keluarga tahu menu mana yang boleh dipakai.','<b>Evaluasi</b> sisa makan, minum, berat badan, dan produk kemasan dari ringkasan kontrol dan Bab 4.'],
@@ -46,7 +46,7 @@ if($('wlNext').getAttribute('href')!=='#hari')$('wlNext').dataset.fixed='1';
 
 /* Mode latihan: data contoh untuk praktik dan uji pengguna */
 /* Catatan nyata: rencana, atau isian yang tidak kosong. vals dan plan dibuat otomatis saat aplikasi dibuka, jadi tidak dihitung. */
-const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class'].some(k=>Object.keys(store.get(k,{})||{}).length);
+const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits','vitals'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class','bowel','meds','card'].some(k=>Object.keys(store.get(k,{})||{}).length);
 $('demoBar').hidden=!store.get('demo',false);
 $('wlDemo').addEventListener('click',()=>{if(hasReal()&&!store.get('demo',false)){$('wlNote').hidden=false;$('wlNote').innerHTML='<b>Perangkat ini sudah berisi catatan.</b> Data contoh tidak diisi agar catatan yang ada tidak tertimpa. Bila ini perangkat latihan, hapus data dulu di <a href="#data">Data saya</a>.';return}
  store.set('rx',Object.assign({},RX0,{oral:'oral',status:'recorded',lv:'5',cair:'2',by:'Ahli Gizi Contoh (data latihan)',date:today,naLim:'1500',alg:'susu',minTarget:'8',gelasMl:'200',menu:'Bubur nasi saring dengan ayam cincang lembap (disetujui Ahli Gizi Contoh, data latihan)'}));

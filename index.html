@@ -263,6 +263,27 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 .demobar .btn{margin:0;min-height:44px;padding:6px 14px}
 .fbtext{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--surface-2);color:var(--ink);padding:12px 14px;border-radius:12px;max-height:320px;overflow:auto}
 .note.role{margin-top:10px}
+/* 6.3.0: tren catatan dan tanda menelan */
+.tr{margin:18px 0 6px}.tr figcaption{margin-bottom:6px}.tr svg{width:100%;height:auto;display:block}
+.tr-grid{stroke:var(--line);stroke-width:1.5}.tr-ax{fill:var(--ink-2);font-size:20px;font-family:inherit}
+.tr-bar{fill:var(--chart)}.tr-bar.tr-low{fill-opacity:.4}.tr-bar.tr-bad{fill:var(--bad-ink)}.tr-none{fill:var(--line)}
+.tr-target{stroke:var(--acc-ink);stroke-width:3;stroke-dasharray:8 6}
+.tr-line{fill:none;stroke:var(--chart);stroke-width:4;stroke-linejoin:round}.tr-dot{fill:var(--surface);stroke:var(--chart);stroke-width:3}
+.tr details table{margin-top:6px}
+fieldset.flags{border:1px solid var(--line);border-radius:14px;margin:12px 0}
+@media print{#trendCard{break-inside:avoid-page}.tr{break-inside:avoid}}
+/* 6.4.0: ukuran tampilan, kartu darurat, bacakan */
+html[data-fs=l] body{zoom:1.12}html[data-fs=xl] body{zoom:1.25}
+.kcard{border:2px solid var(--bad-ink)}.kcard h3{margin:16px 0 4px;font-size:17px}.kcard ul{margin:4px 0;padding-left:22px}.kct li{margin:6px 0}
+.tts{margin:4px 0 10px}
+@media print{.kcard{border:2px solid #000;font-size:13pt}#kartu .grid{display:block}}
+/* 6.5.0 */
+.tog[aria-pressed=true]{background:var(--teal-900);border-color:var(--teal-900);color:var(--butter-50)}
+.medrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--rule)}
+.medrow:first-child{border-top:0}
+.tr-l2.tr-line{stroke:var(--acc-ink);stroke-dasharray:8 6}.tr-l2.tr-dot{stroke:var(--acc-ink)}
+.lg{display:inline-block;width:18px;height:4px;background:var(--chart);vertical-align:middle;margin:0 4px 0 8px}.lg.l2{background:var(--acc-ink)}
+.pdhide{display:none!important}.pdsearch{margin-bottom:14px}
 
 </style>
 </head>
@@ -319,6 +340,7 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <li><b>R</b>abun pada satu mata, atau <b>S</b>akit kepala hebat mendadak</li>
 </ul>
 <p style="margin:0"><b>Segera bawa ke rumah sakit (IGD) atau hubungi <a href="tel:119">119</a>.</b> Jangan menunggu, jangan memberi makan atau minum, dan jangan memakai aplikasi ini untuk keadaan darurat. Sesak napas atau tersedak berat juga keadaan darurat.</p>
+<p style="margin:10px 0 0"><a class="lbtn" href="#kartu" id="sosCard"><svg aria-hidden="true"><use href="#i-shield"/></svg>Buka kartu darurat pasien (obat, alergi, kontak)</a></p>
 </div></div>
 <div class="bar" id="updBar" hidden><div class="wrap"><span>Versi baru SANTAP sudah siap.</span><button class="btn sm" id="updBtn" type="button">Muat ulang sekarang</button></div></div>
 <div class="demobar" id="demoBar" role="status" hidden><b>Mode latihan.</b> Isi aplikasi adalah data contoh, bukan pasien sungguhan. <button class="btn ghost" type="button" id="demoEnd">Hapus data latihan</button></div>
@@ -405,6 +427,14 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <div class="row"><div><label for="tmPagi">Makan pagi</label><input id="tmPagi" type="time"></div><div><label for="tmSiang">Makan siang</label><input id="tmSiang" type="time"></div><div><label for="tmMalam">Makan malam</label><input id="tmMalam" type="time"></div></div>
 <p class="small">Jam hanya pengingat urutan. Sesuaikan dengan kebiasaan di rumah.</p></details>
 </div>
+<div class="card" id="tMeds" hidden><h2>Obat hari ini</h2>
+<p class="small">Daftar dari kartu darurat. Ketuk setiap kali obat diberikan sesuai resep. SANTAP tidak mengatur jadwal atau dosis.</p>
+<div id="tMedList"></div>
+<p class="small"><a href="#kartu">Ubah daftar obat di kartu darurat</a></p></div>
+<div class="card" id="tBowel"><h2>Buang air hari ini</h2>
+<p class="small">Membantu tenaga kesehatan melihat tanda sembelit dan kurang minum.</p>
+<div class="btns"><button class="btn ghost tog" type="button" id="tBab" aria-pressed="false">Sudah buang air besar</button><button class="btn ghost tog" type="button" id="tUrin" aria-pressed="false">Air kencing sedikit atau pekat</button></div>
+<p class="small" id="tBowelNote"></p></div>
 </div>
 <aside>
 <a class="ctacam" href="#label"><svg aria-hidden="true"><use href="#i-cam"/></svg><span><b>Cek label kemasan</b><span class="small" style="color:inherit">Sebelum memberi makanan atau minuman kemasan</span></span></a>
@@ -639,10 +669,21 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <div class="row"><div><label for="mDate">Tanggal</label><input id="mDate" type="date"></div>
 <div><label for="mTime">Waktu makan</label><select id="mTime"><option>Pagi</option><option>Selingan pagi</option><option>Siang</option><option>Selingan sore</option><option>Malam</option></select></div>
 <div><label for="mSisa">Sisa di piring</label><select id="mSisa"><option value="0">Habis</option><option value="25">Sisa seperempat</option><option value="50">Sisa setengah</option><option value="75">Sisa tiga perempat</option><option value="100">Tidak dimakan</option></select></div></div>
-<label for="mNote">Catatan (batuk saat makan, tersedak, menolak)</label><input id="mNote" autocomplete="off">
+<fieldset class="flags"><legend>Tanda saat menelan (centang bila terjadi)</legend><label class="chk"><input type="checkbox" id="mCough"> <span>Batuk atau tersedak saat atau setelah makan</span></label><label class="chk"><input type="checkbox" id="mWet"> <span>Suara basah atau serak setelah menelan</span></label></fieldset>
+<label for="mNote">Catatan lain (menolak makan, makan sangat lama, dan sebagainya)</label><input id="mNote" autocomplete="off">
 <button class="btn" id="addMeal" type="button">Tambah catatan</button>
 </div><div><h3>Rata-rata porsi dimakan, 7 hari</h3><div class="bars" id="mBars"></div><p class="small" id="mFlag"></p></div></div>
 <table class="stack"><thead><tr><th>Tanggal</th><th>Waktu</th><th>Dimakan</th><th>Catatan</th><th></th></tr></thead><tbody id="mRows"></tbody></table>
+</div>
+<div class="card" id="hrVital"><h2>Tekanan darah dan gula darah</h2>
+<p class="small">Catat bila diukur di rumah atau di fasilitas kesehatan. SANTAP <b>tidak menilai</b> angka ini; ikuti batas dan arahan dari dokter. Angka di luar rentang yang masuk akal ditolak karena kemungkinan salah ketik.</p>
+<div class="grid"><div>
+<div class="row"><div><label for="vtDate">Tanggal</label><input id="vtDate" type="date"></div><div><label for="vtTime">Jam</label><input id="vtTime" type="time"></div></div>
+<div class="row"><div><label for="vtSys">Tekanan atas (mmHg)</label><input id="vtSys" type="number" inputmode="numeric" placeholder="Contoh 130"></div><div><label for="vtDia">Tekanan bawah (mmHg)</label><input id="vtDia" type="number" inputmode="numeric" placeholder="Contoh 80"></div><div><label for="vtPulse">Nadi (kali/menit)</label><input id="vtPulse" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label for="vtGd">Gula darah (mg/dL)</label><input id="vtGd" type="number" inputmode="numeric"></div><div><label for="vtGdK">Jenis pemeriksaan gula</label><select id="vtGdK"><option value="">Pilih</option><option value="puasa">Puasa</option><option value="sewaktu">Sewaktu</option><option value="2 jam setelah makan">2 jam setelah makan</option></select></div></div>
+<label for="vtNote">Catatan (alat, posisi, keluhan)</label><input id="vtNote" maxlength="160" autocomplete="off">
+<button class="btn" type="button" id="vtAdd">Simpan pengukuran</button> <span class="small" id="vtMsg" role="status"></span>
+</div><div><h3>Pengukuran terakhir</h3><div style="overflow-x:auto"><table><thead><tr><th>Waktu</th><th>Tekanan</th><th>Nadi</th><th>Gula</th><th></th></tr></thead><tbody id="vtRows"></tbody></table></div></div></div>
 </div>
 <div class="card" id="hrVitK" hidden><h2>Vitamin K (untuk pengguna warfarin)</h2>
 <p>Warfarin bekerja melawan vitamin K. <b>Sayuran hijau tidak perlu dihindari.</b> Yang penting jumlahnya <b>kurang lebih sama setiap hari dan setiap minggu</b>, tanpa perubahan mendadak.</p>
@@ -706,7 +747,24 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <div class="card" id="sumCard"><h2>Ringkasan untuk tenaga kesehatan</h2>
 <p class="small noprint">Salin lalu kirim lewat WhatsApp, cetak, atau tunjukkan layar ini saat kontrol.</p>
 <pre id="sum"></pre>
-<div class="btns noprint"><button class="btn" id="copy" type="button">Salin ringkasan</button><button class="btn ghost" id="sumPrint" type="button">Cetak ringkasan</button> <span class="small" id="cpMsg" role="status"></span></div>
+<div class="btns noprint"><button class="btn" id="copy" type="button">Salin ringkasan</button><button class="btn ghost" id="sumShare" type="button" hidden>Bagikan</button><a class="btn ghost" id="sumWa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn ghost" id="sumPrint" type="button">Cetak ringkasan</button> <span class="small" id="cpMsg" role="status"></span></div>
+</div>
+<div class="card" id="trendCard"><h2>Tren catatan</h2>
+<p class="small">Gambaran catatan harian untuk dibahas bersama perawat atau ahli gizi. Hari tanpa catatan bukan berarti tidak dilakukan. Grafik ini bukan penilaian klinis.</p>
+<div class="rchips noprint" role="radiogroup" aria-label="Rentang waktu"><label class="rchip"><input type="radio" name="trRange" value="14" checked><span>14 hari</span></label><label class="rchip"><input type="radio" name="trRange" value="30"><span>30 hari</span></label></div>
+<div id="trend"></div>
+</div>
+<div class="card noprint" id="remCard"><h2>Pengingat di kalender HP</h2>
+<p class="small">SANTAP tidak bisa membunyikan alarm sendiri. Buat file kalender berisi pengingat harian, lalu buka file itu di HP. Kalender HP yang akan membunyikan pengingat, walau SANTAP tertutup. Berlaku 90 hari; buat lagi setelah itu.</p>
+<fieldset class="flags"><legend>Pilih pengingat</legend>
+<label class="chk"><input type="checkbox" id="rmDrink" checked> <span>Minum</span></label><label for="rmDrinkT" class="small">Jam minum (pisahkan dengan koma)</label><input id="rmDrinkT" value="07:00, 10:00, 13:00, 16:00, 19:00" autocomplete="off">
+<label class="chk"><input type="checkbox" id="rmOral" checked> <span>Perawatan mulut</span></label><label for="rmOralT" class="small">Jam perawatan mulut</label><input id="rmOralT" value="06:30, 12:30, 20:00" autocomplete="off">
+<label class="chk"><input type="checkbox" id="rmWeigh"> <span>Timbang berat badan seminggu sekali</span></label>
+<div class="row"><div><label for="rmWeighD" class="small">Hari</label><select id="rmWeighD"><option value="MO">Senin</option><option value="TU">Selasa</option><option value="WE">Rabu</option><option value="TH">Kamis</option><option value="FR">Jumat</option><option value="SA">Sabtu</option><option value="SU">Minggu</option></select></div><div><label for="rmWeighT" class="small">Jam</label><input id="rmWeighT" type="time" value="07:00"></div></div>
+</fieldset>
+<div class="btns"><button class="btn" type="button" id="rmMake">Buat file pengingat (.ics)</button></div>
+<p class="small" id="rmMsg" role="status"></p>
+<p class="small">Setelah file terunduh, ketuk file itu dan pilih kalender (Google Kalender atau Kalender iPhone). Untuk menghapus pengingat, hapus acaranya di kalender HP.</p>
 </div>
 </section>
 
@@ -720,10 +778,12 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Data saya</h1><p>Semua catatan tersimpan di peramban perangkat ini saja. Buat cadangan secara berkala.</p></div>
 <div class="note"><b>Perangkat dipakai bersama?</b> Siapa pun yang membuka peramban ini dapat melihat catatan pasien. Kunci layar HP, jangan memakai mode tamu bersama orang lain, dan hapus data sebelum meminjamkan atau menjual perangkat.</div>
 <div class="grid3">
-<div class="card"><h2>Buat cadangan</h2><p class="small">Mengunduh satu file berisi semua catatan. Simpan di tempat aman. File ini berisi data kesehatan.</p><button class="btn" type="button" id="expBtn">Unduh cadangan</button> <span class="small" id="expMsg" role="status"></span></div>
+<div class="card"><h2>Buat cadangan</h2><p class="small">Mengunduh satu file berisi semua catatan. Simpan di tempat aman. File ini berisi data kesehatan.</p><button class="btn" type="button" id="expBtn">Unduh cadangan</button> <button class="btn ghost" type="button" id="expShare" hidden>Kirim cadangan ke HP lain</button> <span class="small" id="expMsg" role="status"></span><p class="small" id="expShareTip" hidden>Kirim hanya ke anggota keluarga atau tenaga kesehatan yang merawat pasien. Penerima membuka SANTAP, lalu memakai <b>Pulihkan cadangan</b>. Data di HP penerima akan diganti isi file.</p></div>
 <div class="card"><h2>Pulihkan cadangan</h2><p class="small">Pilih file cadangan SANTAP. Data di perangkat ini akan diganti isi file.</p><label for="impIn" class="btn" style="display:inline-flex">Pilih file cadangan</label><input id="impIn" type="file" accept="application/json,.json" class="vh"><p class="small" id="impMsg" role="status"></p></div>
 <div class="card"><h2>Hapus semua data</h2><p class="small">Menghapus semua catatan SANTAP di perangkat ini. Tidak bisa dibatalkan.</p><button class="btn hot" type="button" id="wipe">Hapus semua data di perangkat ini</button> <span class="small" id="wipeMsg" role="status"></span></div>
 </div>
+<div class="card" id="fsCard"><h2>Ukuran tampilan</h2><p class="small">Perbesar huruf dan tombol bila sulit membaca. Berlaku di seluruh aplikasi pada perangkat ini.</p>
+<div class="rchips" role="radiogroup" aria-label="Ukuran tampilan"><label class="rchip"><input type="radio" name="fs" value=""><span>Biasa</span></label><label class="rchip"><input type="radio" name="fs" value="l"><span style="font-size:1.1em">Besar</span></label><label class="rchip"><input type="radio" name="fs" value="xl"><span style="font-size:1.2em">Sangat besar</span></label></div></div>
 <div class="card" id="roleCard"><h2>Peran saya</h2><p class="small">Mengubah petunjuk di halaman pembuka dan Hari ini. Peran tidak mengubah wewenang: rencana tetap mengikuti tenaga kesehatan yang menangani pasien.</p>
 <label for="roleSel">Saya memakai SANTAP sebagai</label><select id="roleSel"><option value="">Belum dipilih</option><option value="pengasuh">Pengasuh</option><option value="keluarga">Keluarga pasien</option><option value="perawat">Perawat</option><option value="gizi">Ahli gizi</option><option value="plp">Tendik PLP Poltekkes</option></select>
 <p class="small" style="margin-top:10px"><a class="lbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan tentang SANTAP</a></p></div>
@@ -816,6 +876,8 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <li>Setelah membersihkan mulut pasien, tekan <b>Tandai sudah</b>.</li>
 <li>Baris <b>Timbang berat badan</b> mengingatkan timbang seminggu sekali.</li>
 <li>Jam makan bisa diubah lewat <b>Atur jam makan</b> di bawah daftar.</li>
+<li><b>Obat hari ini</b> muncul bila daftar obat di kartu darurat sudah diisi. Tekan <b>+ Diberikan</b> setiap kali satu obat diberikan sesuai resep; salah tekan, tekan <b>Batal</b>. SANTAP tidak mengatur jadwal atau dosis.</li>
+<li><b>Buang air hari ini:</b> tekan <b>Sudah buang air besar</b> bila pasien buang air besar, dan <b>Air kencing sedikit atau pekat</b> bila terlihat begitu. Tekan lagi untuk membatalkan.</li>
 <li>Di samping atau di bawah ada kartu <b>kontrol berikutnya</b>, <b>berat badan</b>, <b>kelas</b>, dan <b>cek label</b>.</li>
 </ol>
 
@@ -927,7 +989,7 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <h3>Sisa makan</h3>
 <ol class="howto">
 <li>Biasanya cukup dari halaman Hari ini. Di sini Anda bisa menambah catatan untuk selingan atau tanggal lain.</li>
-<li>Tulis kendala di kolom catatan: batuk, tersedak, suara basah, atau menolak makan.</li>
+<li>Bila terjadi, centang <b>Batuk atau tersedak saat atau setelah makan</b> dan <b>Suara basah atau serak setelah menelan</b>. Keduanya dihitung di ringkasan dan tren untuk tenaga kesehatan. Kendala lain, misalnya menolak makan, tulis di kolom catatan.</li>
 <li>Bila 3 hari atau lebih dalam seminggu pasien makan kurang dari setengah porsi, muncul tanda merah. Hubungi ahli gizi lebih awal.</li>
 </ol>
 <h3>Vitamin K (hanya bila pasien minum warfarin)</h3>
@@ -938,10 +1000,17 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <li>Bila pola makan berubah banyak, misalnya karena sakit, beri tahu dokter. Jangan mengubah dosis obat sendiri.</li>
 </ol>
 
+<h3>Tekanan darah dan gula darah</h3>
+<ol class="howto">
+<li>Di Bab 5, bagian <b>Tekanan darah dan gula darah</b>, isi tanggal, jam, dan angka yang diukur. Tekanan darah perlu dua angka (atas dan bawah). Gula darah perlu jenis pemeriksaannya: puasa, sewaktu, atau 2 jam setelah makan.</li>
+<li>Angka yang sangat tidak wajar (misalnya tekanan 1300) ditolak karena kemungkinan salah ketik.</li>
+<li>SANTAP <b>tidak menilai</b> angka ini tinggi atau rendah. Angka masuk ke ringkasan dan tren untuk dinilai dokter. Ikuti batas dan arahan dari dokter.</li>
+</ol>
 <h2 id="pd-b6">10. Bab 6 Kelas pengasuh dan cek diri</h2>
 <ol class="howto">
 <li>Ada 6 materi singkat: tanda stroke, posisi makan, tekstur IDDSI, tanda tersedak, perawatan mulut, serta cukup minum dan membaca label.</li>
 <li>Ketuk judul materi untuk membuka. Baca, lalu jawab 10 soal di bawahnya dan tekan <b>Periksa jawaban</b>.</li>
+<li>Lebih mudah mendengar? Tekan <b>Bacakan materi</b>. Tombol ini hanya muncul bila HP punya suara bahasa Indonesia (biasanya ada di Android dan iPhone). Tekan lagi untuk berhenti.</li>
 <li>Bila minimal 8 dari 10 jawaban benar, materi ditandai <span class="pill">Selesai</span>. Bila belum, baca lagi lalu coba ulang.</li>
 <li><b>Cek diri pengasuh:</b> lima pertanyaan tentang keadaan Anda sendiri. Pilih jawaban, lalu tekan <b>Lihat saran</b>. Ini bukan tes, tidak ada skor, dan jawaban tidak disimpan.</li>
 <li>Butuh teman bicara? Hubungi <b>Healing119</b>: telepon 119 lalu tekan 8, atau buka healing119.id.</li>
@@ -971,7 +1040,8 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <li>Tekan <b>Simpan jadwal</b>.</li>
 <li>Tekan <b>Tambah ke kalender</b> untuk mengunduh file kalender. Buka file itu, lalu pilih aplikasi kalender di HP. Kalender akan mengingatkan sehari sebelumnya.</li>
 <li>Sebelum berangkat, lihat <b>Ringkasan untuk tenaga kesehatan</b>. Isinya: rencana, minum, perawatan mulut, sisa makan, berat badan, produk yang dicek, dan pertanyaan Anda.</li>
-<li>Tekan <b>Salin ringkasan</b> lalu kirim lewat WhatsApp, atau <b>Cetak ringkasan</b>, atau tunjukkan layar saat kontrol.</li>
+<li>Tekan <b>Salin ringkasan</b>, <b>Bagikan</b>, atau <b>Kirim lewat WhatsApp</b>, atau <b>Cetak ringkasan</b>, atau tunjukkan layar saat kontrol.</li>
+<li>Di bawah ringkasan ada <b>Tren catatan</b> 14 atau 30 hari: minum per hari terhadap target, porsi yang dimakan, batuk atau tersedak, perawatan mulut, dan berat badan hasil timbang 90 hari. Batang pucat berarti di bawah target. Hari tanpa catatan tampil kosong, bukan nol. Tekan <b>Lihat angka</b> untuk melihat angkanya dalam tabel. Tren ini bahan diskusi, bukan penilaian klinis.</li>
 <li>Setelah kontrol, tekan <b>Tandai selesai</b>. Bila rencana berubah, perbarui Bab 2.</li>
 </ol>
 
@@ -979,11 +1049,26 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <ul>
 <li>Semua catatan tersimpan <b>hanya di HP atau komputer yang Anda pakai</b>. Tidak ada akun dan tidak ada server penyimpan data pasien.</li>
 <li>Pakai <b>satu perangkat yang sama</b> setiap hari.</li>
-<li>Buat <b>cadangan</b> seminggu sekali: buka <a href="#data">Data saya</a>, tekan <b>Unduh cadangan</b>. Simpan file itu di tempat aman, karena berisi data kesehatan.</li>
+<li>Buat <b>cadangan</b> seminggu sekali: buka <a href="#data">Data saya</a>, tekan <b>Unduh cadangan</b>. Simpan file itu di tempat aman, karena berisi data kesehatan. Di HP yang mendukung, ada tombol <b>Kirim cadangan ke HP lain</b> untuk mengirim file itu langsung (misalnya lewat WhatsApp) ke anggota keluarga atau tenaga kesehatan yang ikut merawat. Penerima memakai <b>Pulihkan cadangan</b>; data di HP penerima akan diganti.</li>
 <li>Ganti HP? Pasang SANTAP di HP baru, buka Data saya, tekan <b>Pilih file cadangan</b>, lalu pilih file cadangan tadi.</li>
 <li>Menghapus riwayat atau data situs di peramban akan <b>menghapus semua catatan</b>. Buat cadangan dulu.</li>
 <li>Sebelum meminjamkan atau menjual perangkat, tekan <b>Hapus semua data di perangkat ini</b> (dua kali tekan).</li>
+<li>Huruf terlalu kecil? Di Data saya, bagian <b>Ukuran tampilan</b>, pilih <b>Besar</b> atau <b>Sangat besar</b>.</li>
 </ul>
+<h3>Kartu darurat pasien</h3>
+<ol class="howto">
+<li>Tekan tombol merah <b>Darurat</b>, lalu <b>Buka kartu darurat pasien</b>. Bisa juga dari kaki halaman.</li>
+<li>Isi nama, obat yang sedang diminum (salin persis dari resep), alergi, dan sampai tiga kontak keluarga. Rencana makan, pantangan, dan warfarin diambil otomatis dari Bab 2.</li>
+<li>Tekan <b>Cetak kartu</b> lalu simpan di dompet atau tas obat, atau kirim ke keluarga lewat <b>Bagikan</b> atau WhatsApp. Bawa saat ke IGD.</li>
+<li>Perbarui kartu setiap kali obat berubah. Isinya catatan keluarga, bukan rekam medis.</li>
+</ol>
+<h3>Pengingat di kalender HP</h3>
+<ol class="howto">
+<li>Buka <a href="#kontrol">Kontrol dan ringkasan</a>, bagian <b>Pengingat di kalender HP</b>.</li>
+<li>Pilih pengingat minum, perawatan mulut, dan timbang mingguan, lalu ubah jamnya bila perlu (tulis seperti 07:00, 13:30).</li>
+<li>Tekan <b>Buat file pengingat</b>, lalu ketuk file yang terunduh dan pilih kalender HP. Kalender yang membunyikan pengingat, walau SANTAP tertutup.</li>
+<li>Pengingat berlaku 90 hari. Buat lagi setelah itu. Bila pasien tidak boleh lewat mulut, pengingat minum tidak dibuat.</li>
+</ol>
 
 <h2 id="pd-tidak">14. Yang tidak dilakukan SANTAP</h2>
 <ul>
@@ -1130,6 +1215,26 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 </div>
 </section>
 
+<section id="kartu" data-title="Kartu darurat" data-kind="info" hidden>
+<div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Kartu darurat pasien</h1><p>Satu halaman berisi obat, alergi, rencana makan, dan kontak keluarga untuk dibawa ke IGD atau ditunjukkan ke petugas. Isinya hanya tersimpan di perangkat ini.</p></div>
+<div class="grid">
+<form class="card noprint" id="kForm" autocomplete="off"><h2>Isi kartu</h2>
+<p class="small">Semua kolom boleh kosong. Salin obat dan aturan pakainya persis dari resep atau label obat. SANTAP tidak memberi saran obat.</p>
+<label for="kNama">Nama pasien atau nama panggilan</label><input id="kNama" maxlength="80">
+<div class="row"><div><label for="kLahir">Tahun lahir</label><input id="kLahir" type="number" inputmode="numeric" min="1900" max="2100"></div><div><label for="kStroke">Tanggal stroke terakhir</label><input id="kStroke" type="date"></div></div>
+<label for="kRS">Rumah sakit atau tempat kontrol</label><input id="kRS" maxlength="120" placeholder="Contoh: RSUD, Poli Saraf">
+<label for="kDok">Dokter atau tenaga kesehatan penanggung jawab</label><input id="kDok" maxlength="120">
+<div class="row"><div><label for="kCn1">Kontak 1: nama dan hubungan</label><input id="kCn1" placeholder="Contoh: Rina, anak" autocomplete="off" maxlength="80"></div><div><label for="kCt1">Nomor HP</label><input id="kCt1" type="tel" inputmode="tel" autocomplete="off" maxlength="20"></div></div><div class="row"><div><label for="kCn2">Kontak 2: nama dan hubungan</label><input id="kCn2" placeholder="Contoh: Budi, menantu" autocomplete="off" maxlength="80"></div><div><label for="kCt2">Nomor HP</label><input id="kCt2" type="tel" inputmode="tel" autocomplete="off" maxlength="20"></div></div><div class="row"><div><label for="kCn3">Kontak 3: nama dan hubungan</label><input id="kCn3" placeholder="" autocomplete="off" maxlength="80"></div><div><label for="kCt3">Nomor HP</label><input id="kCt3" type="tel" inputmode="tel" autocomplete="off" maxlength="20"></div></div>
+<label for="kObat">Obat yang sedang diminum (satu per baris, salin dari resep)</label><textarea id="kObat" rows="5" maxlength="1500" placeholder="Contoh: Nama obat, aturan pakai sesuai resep"></textarea>
+<label for="kAlergi">Alergi obat atau makanan</label><input id="kAlergi" maxlength="200" placeholder="Kosongkan bila tidak tahu">
+<label for="kCat">Catatan penting lain</label><textarea id="kCat" rows="2" maxlength="400" placeholder="Contoh: memakai gigi palsu, sulit bicara"></textarea>
+<p class="small" id="kMsg" role="status"></p>
+</form>
+<div class="card kcard" id="kView"></div>
+</div>
+<div class="btns noprint"><button class="btn" type="button" id="kPrint">Cetak kartu</button><button class="btn ghost" type="button" id="kShare" hidden>Bagikan</button><button class="btn ghost" type="button" id="kCopy">Salin teks kartu</button><a class="btn ghost" id="kWa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></div>
+<p class="small noprint">Kartu ini ikut tersimpan di cadangan. Hati-hati membagikannya karena berisi data kesehatan.</p>
+</section>
 <section id="masukan" data-title="Beri masukan" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Lampiran</p><h1>Beri masukan</h1><p>Masukan Anda membantu memperbaiki SANTAP. Isinya hanya tentang aplikasi. Jangan menulis nama, alamat, atau data pasien.</p></div>
 <form class="card" id="fbForm" novalidate>
@@ -1158,6 +1263,9 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <section id="riwayat" data-title="Riwayat versi" data-kind="info" hidden>
 <div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
 <div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>6.5.0</b></td><td>Catatan tekanan darah, nadi, dan gula darah di Bab 5 (tanpa penilaian aplikasi), lengkap dengan tren. Kartu Obat hari ini dari daftar obat kartu darurat, dan kartu Buang air hari ini di halaman Hari ini. Semuanya masuk ringkasan kontrol. Kotak Cari di panduan.</td></tr>
+<tr><td><b>6.4.0</b></td><td>Kartu darurat pasien (obat, alergi, rencana makan, kontak keluarga) yang bisa dicetak atau dibagikan, dibuka dari tombol Darurat. Pengingat harian minum, perawatan mulut, dan timbang lewat file kalender HP. Pilihan ukuran tampilan Besar dan Sangat besar. Tombol Bacakan materi di Kelas pengasuh.</td></tr>
+<tr><td><b>6.3.0</b></td><td>Tanda saat menelan (batuk atau tersedak, suara basah) bisa dicentang di catatan makan dan dihitung di ringkasan. Tren catatan 14 atau 30 hari di halaman Kontrol: minum terhadap target, porsi dimakan, batuk atau tersedak, perawatan mulut, dan berat badan timbang 90 hari, lengkap dengan tabel angka. Ringkasan bisa dibagikan atau dikirim lewat WhatsApp, dan cadangan bisa dikirim langsung ke HP keluarga.</td></tr>
 <tr><td><b>6.2.0</b></td><td>Pilihan peran pengguna: pengasuh, keluarga pasien, perawat, ahli gizi, dan tendik PLP Poltekkes, dengan petunjuk dan jalan pintas yang menyesuaikan. Mode latihan dengan data contoh untuk praktik dan uji pengguna. Halaman Beri masukan dengan penilaian sesuai peran, kirim lewat Bagikan, WhatsApp, salin, atau server opsional, serta rekap CSV per perangkat.</td></tr>
 <tr><td><b>6.1.0</b></td><td>Fungsi baca label NutriBestie dikembalikan lengkap. Prompt baca label versi 2 (santap-label-2) membaca seluruh tabel gizi termasuk vitamin, mineral, dan %AKG, karbohidrat, serat, lemak trans, kolesterol, pernyataan "mengandung" dan "dapat mengandung", klaim kemasan, cara penyimpanan, kedaluwarsa, dan izin edar, dengan empat status bacaan per bagian. Modul baru: gula dan pemanis, audit klaim kemasan, dan tingkat pengolahan NOVA. Pesan hasil baca kini tampil walau tanpa server.</td></tr>
 <tr><td><b>6.0.5</b></td><td>Halaman pembuka kini selalu tampil setiap kali SANTAP dibuka atau dimuat ulang, termasuk saat HP membuka kembali tab terakhir (misalnya alamat yang berakhiran #kelas) dan dari ikon aplikasi yang sudah terpasang. Bila dibuka dari halaman tertentu, tombol kedua menjadi "Lanjut ke halaman terakhir".</td></tr>
@@ -1186,7 +1294,7 @@ fieldset.likert{margin:10px 0;padding:12px}fieldset.likert .rchips{gap:6px;flex-
 <p><b>Dikembangkan oleh:</b><br>Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)<br>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)<br>Poltekkes Kemenkes Palangka Raya</p>
 <p>Tekstur dan cairan mengacu pada kerangka IDDSI.</p></div>
 <div><h3>Buku rawat</h3><ul class="flinks"><li><a class="fbtn" href="#ukur"><svg aria-hidden="true"><use href="#i-ukur"/></svg>1 Ukur tubuh</a></li><li><a class="fbtn" href="#tekstur"><svg aria-hidden="true"><use href="#i-tekstur"/></svg>2 Rencana tekstur</a></li><li><a class="fbtn" href="#menu"><svg aria-hidden="true"><use href="#i-menu"/></svg>3 Menu</a></li><li><a class="fbtn" href="#label"><svg aria-hidden="true"><use href="#i-label"/></svg>4 Cek label</a></li><li><a class="fbtn" href="#harian"><svg aria-hidden="true"><use href="#i-catat"/></svg>5 Catatan harian</a></li><li><a class="fbtn" href="#kelas"><svg aria-hidden="true"><use href="#i-kelas"/></svg>6 Kelas pengasuh</a></li><li><a class="fbtn" href="#tanya"><svg aria-hidden="true"><use href="#i-tanya"/></svg>7 Tanya NutriBestie</a></li></ul></div>
-<div><h3>Informasi</h3><ul class="flinks"><li><a class="fbtn" href="#panduan"><svg aria-hidden="true"><use href="#i-panduan"/></svg>Panduan</a></li><li><a class="fbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan</a></li><li><a class="fbtn" href="#keamanan"><svg aria-hidden="true"><use href="#i-shield"/></svg>Keamanan dan Privasi</a></li><li><a class="fbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Kontrol dan ringkasan</a></li><li><a class="fbtn" href="#data"><svg aria-hidden="true"><use href="#i-data"/></svg>Data saya</a></li><li><a class="fbtn" href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li><li><a class="fbtn" href="#riwayat"><svg aria-hidden="true"><use href="#i-riwayat"/></svg>Riwayat versi</a></li><li><a class="fbtn" href="#tentang"><svg aria-hidden="true"><use href="#i-info"/></svg>Tentang</a></li></ul><p style="margin-top:14px">Versi 6.2.0 &middot; 2026</p></div>
+<div><h3>Informasi</h3><ul class="flinks"><li><a class="fbtn" href="#panduan"><svg aria-hidden="true"><use href="#i-panduan"/></svg>Panduan</a></li><li><a class="fbtn" href="#kartu"><svg aria-hidden="true"><use href="#i-shield"/></svg>Kartu darurat</a></li><li><a class="fbtn" href="#masukan"><svg aria-hidden="true"><use href="#i-catat"/></svg>Beri masukan</a></li><li><a class="fbtn" href="#keamanan"><svg aria-hidden="true"><use href="#i-shield"/></svg>Keamanan dan Privasi</a></li><li><a class="fbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Kontrol dan ringkasan</a></li><li><a class="fbtn" href="#data"><svg aria-hidden="true"><use href="#i-data"/></svg>Data saya</a></li><li><a class="fbtn" href="#formula"><svg aria-hidden="true"><use href="#i-formula"/></svg>Status formula</a></li><li><a class="fbtn" href="#riwayat"><svg aria-hidden="true"><use href="#i-riwayat"/></svg>Riwayat versi</a></li><li><a class="fbtn" href="#tentang"><svg aria-hidden="true"><use href="#i-info"/></svg>Tentang</a></li></ul><p style="margin-top:14px">Versi 6.5.0 &middot; 2026</p></div>
 </div></footer>
 <nav class="tabbar" aria-label="Menu cepat">
 <a href="#hari"><svg aria-hidden="true"><use href="#i-home"/></svg>Hari ini</a>
@@ -1499,12 +1607,12 @@ function claimCheck(claims,v,sug){const out=[];const liquid=v.form==='cair',soli
 /* ===== SANTAP v6: logika aplikasi =====
    Semua data hanya di localStorage perangkat (awalan pulih_). Tidak ada angka yang ditebak.
    Aplikasi tidak menentukan level IDDSI, tidak mendiagnosis, dan tidak mengatur obat. */
-const VER='6.2.0';
+const VER='6.5.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>r1(x).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback'];
+const KEYS=['vals','rx','meals','prods','drink','weights','oral','vitk','visits','plan','class','times','code','expert','theme','welcomed','role','demo','feedback','card','remind','fs','vitals','bowel','meds'];
 const store={get(k,d){try{const v=localStorage.getItem('pulih_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulih_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('pulih_'+k)}catch(e){}}};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let today=iso(new Date());
@@ -1854,11 +1962,11 @@ function renderWeights(){const all=weights.map((w,i)=>({...w,i})).sort((a,b)=>b.
 $('mDate').value=today;
 function mealToday(slot){return meals.find(m=>m.d===today&&m.t===slot)}
 function renderMeals(){meals.sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
- $('mRows').innerHTML=meals.length?meals.map((m,i)=>`<tr><td>${esc(m.d)}</td><td>${esc(m.t)}</td><td>${100-m.s}%</td><td>${esc(m.n||'')}</td><td><button class="btn ghost sm" type="button" data-del="${i}" aria-label="Hapus catatan makan">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada catatan.</td></tr>';
+ $('mRows').innerHTML=meals.length?meals.map((m,i)=>`<tr><td>${esc(m.d)}</td><td>${esc(m.t)}</td><td>${100-m.s}%</td><td>${m.c?'<span class="pill bad">Batuk/tersedak</span> ':''}${m.w?'<span class="pill warn">Suara basah</span> ':''}${esc(m.n||'')}</td><td><button class="btn ghost sm" type="button" data-del="${i}" aria-label="Hapus catatan makan">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada catatan.</td></tr>';
  const ds=days7();let low=0;
  $('mBars').innerHTML=ds.map(d=>{const x=meals.filter(m=>m.d===d);if(!x.length)return `<div class="b"><span>${dm(d)}</span><div class="t"></div><span class="small">kosong</span></div>`;const avg=x.reduce((s,m)=>s+100-m.s,0)/x.length;if(avg<50)low++;return `<div class="b"><span>${dm(d)}</span><div class="t"><div class="f" style="width:${avg}%"></div></div><span>${Math.round(avg)}%</span></div>`}).join('');
  $('mFlag').innerHTML=low>=3?`<span class="err">${low} hari dengan asupan di bawah separuh porsi.</span> Hubungi ahli gizi atau fasilitas kesehatan lebih awal dari jadwal kontrol.`:'Persentase adalah bagian porsi yang dimakan, bukan kecukupan energi.'}
-$('addMeal').addEventListener('click',()=>{if(!$('mDate').value||isNPO())return;if($('mDate').value>today){flash($('mFlag'),'Tanggal tidak boleh di masa depan.');return}meals.push({d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim().slice(0,200)});store.set('meals',meals);$('mNote').value='';changed()});
+$('addMeal').addEventListener('click',()=>{if(!$('mDate').value||isNPO())return;if($('mDate').value>today){flash($('mFlag'),'Tanggal tidak boleh di masa depan.');return}meals.push({d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim().slice(0,200),...($('mCough').checked?{c:1}:{}),...($('mWet').checked?{w:1}:{})});store.set('meals',meals);$('mNote').value='';$('mCough').checked=false;$('mWet').checked=false;changed()});
 $('mRows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){meals.splice(+i,1);store.set('meals',meals);changed()}});
 /* Vitamin K (P3) */
 $('vkDate').value=today;
@@ -1875,7 +1983,7 @@ function renderClass(){const done=MODS.filter(m=>cls[m.id]&&cls[m.id].done).leng
  $('clsBar').innerHTML=`<div class="b"><span>Selesai</span><div class="t"><div class="f" style="width:${done/MODS.length*100}%"></div></div><span>${done}/${MODS.length}</span></div>`;
  $('clsSum').textContent=done===MODS.length?'Semua materi selesai. Ulangi kapan saja untuk menyegarkan ingatan.':`${MODS.length-done} materi lagi. Satu materi sekitar 10 menit: baca, lalu jawab 10 soal. Lulus bila minimal 8 benar.`;
  const open=[...document.querySelectorAll('#clsMods details[open]')].map(d=>d.dataset.mod);
- $('clsMods').innerHTML=MODS.map((m,mi)=>{const s=cls[m.id];return `<details class="card" data-mod="${m.id}"${open.includes(m.id)?' open':''}><summary>Materi ${mi+1}: ${esc(m.t)} ${s&&s.done?'<span class="pill" style="margin-left:8px">Selesai</span>':''}</summary><div class="prose">${m.b}</div><form class="quiz" data-quiz="${m.id}"><h3>Kuis ${m.q.length} soal (lulus bila minimal ${Math.ceil(m.q.length*0.8)} benar)</h3>${m.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="${m.id}_${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<p class="small" data-fb="${qi}" aria-live="polite"></p></fieldset>`).join('')}<button class="btn" type="submit">Periksa jawaban</button><p class="small" data-res aria-live="polite"></p></form></details>`}).join('')}
+ $('clsMods').innerHTML=MODS.map((m,mi)=>{const s=cls[m.id];return `<details class="card" data-mod="${m.id}"${open.includes(m.id)?' open':''}><summary>Materi ${mi+1}: ${esc(m.t)} ${s&&s.done?'<span class="pill" style="margin-left:8px">Selesai</span>':''}</summary><div class="noprint tts" hidden><button class="btn ghost sm" type="button" data-say="${m.id}">Bacakan materi</button></div><div class="prose">${m.b}</div><form class="quiz" data-quiz="${m.id}"><h3>Kuis ${m.q.length} soal (lulus bila minimal ${Math.ceil(m.q.length*0.8)} benar)</h3>${m.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="${m.id}_${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<p class="small" data-fb="${qi}" aria-live="polite"></p></fieldset>`).join('')}<button class="btn" type="submit">Periksa jawaban</button><p class="small" data-res aria-live="polite"></p></form></details>`}).join('')}
 $('clsMods').addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.dataset.quiz,m=MODS.find(x=>x.id===id);if(!m)return;let ok=0,ans=0;const picks={};
  m.q.forEach((q,qi)=>{const sel=f.querySelector(`input[name=${id}_${qi}]:checked`);if(sel){ans++;picks[qi]=sel.value;if(+sel.value===q[2])ok++}});
  const fill=form=>{m.q.forEach((q,qi)=>{const fb=form.querySelector(`[data-fb="${qi}"]`);if(picks[qi]===undefined){fb.textContent='Belum dijawab.';return}const r=form.querySelector(`input[name=${id}_${qi}][value="${picks[qi]}"]`);if(r)r.checked=true;fb.innerHTML=+picks[qi]===q[2]?'<b>Benar.</b> '+esc(q[3]):'<b>Belum tepat.</b> Jawaban yang benar: '+esc(q[1][q[2]])+'. '+esc(q[3])})};
@@ -1960,7 +2068,7 @@ function summary(){const ds=days7(),t=target(),lines=[];const L=(...a)=>lines.pu
  L('');
  if(!isNPO())L('Minum 7 hari terakhir (gelas)','  '+ds.map(d=>dm(d)+': '+(drink[d]||0)+(t?'/'+t:'')).join('; '),'');
  const oc=ds.reduce((s,d)=>s+ORAL.filter(([k])=>(oral[d]||{})[k]).length,0);L('Perawatan mulut 7 hari terakhir: '+oc+' dari 21 kali tercatat','');
- if(!isNPO()){const last=meals.filter(m=>ds.includes(m.d)),avg=last.length?Math.round(last.reduce((s,m)=>s+100-m.s,0)/last.length):null;L('Sisa makan 7 hari terakhir',avg===null?'  Belum ada catatan':`  ${last.length} kali makan tercatat, rata-rata ${avg}% porsi dimakan`,...last.filter(m=>m.n).map(m=>`  ${m.d} ${m.t}: ${m.n}`),'')}
+ if(!isNPO()){const last=meals.filter(m=>ds.includes(m.d)),avg=last.length?Math.round(last.reduce((s,m)=>s+100-m.s,0)/last.length):null;const nc=last.filter(m=>m.c).length,nw=last.filter(m=>m.w).length;L('Sisa makan 7 hari terakhir',avg===null?'  Belum ada catatan':`  ${last.length} kali makan tercatat, rata-rata ${avg}% porsi dimakan`,...(last.length?[`  Batuk atau tersedak: ${nc} kali; suara basah setelah menelan: ${nw} kali`]:[]),...last.filter(m=>m.n||m.c||m.w).map(m=>`  ${m.d} ${m.t}: ${[m.c?'batuk/tersedak':'',m.w?'suara basah':'',m.n||''].filter(Boolean).join('; ')}`),'')}
  const sc=weights.filter(w=>w.src==='scale').sort((a,b)=>a.d.localeCompare(b.d)),es=weights.filter(w=>w.src==='est').sort((a,b)=>a.d.localeCompare(b.d)),ws=weightStats();
  L('Berat badan hasil timbang',...(sc.length?sc.slice(-6).map(w=>`  ${w.d}: ${fmt(w.kg)} kg${w.n?' ('+w.n+')':''}`):['  Belum ada']));
  if(ws&&ws.n>1)L(`  Perubahan sejak ${ws.first.d}: ${sgn(ws.dFirst)} kg (${sgn(ws.pFirst)}%)`);
@@ -1970,13 +2078,14 @@ function summary(){const ds=days7(),t=target(),lines=[];const L=(...a)=>lines.pu
  if(rx.warfarin){const w=vkWeeks();L('Porsi sayur hijau per minggu (vitamin K)','  '+w.map((x,i)=>(i===3?'minggu ini':'mulai '+x.s)+': '+x.tot+' porsi ('+x.n+' hari tercatat)').join('; '),'')}
  L('Produk kemasan yang dicek (NutriBestie)',...(prods.length?prods.slice(0,10).map(p=>`  ${p.nm}: natrium ${p.na==null?'-':Math.round(p.na)+' mg'}, gula ${p.s==null?'-':fmt(p.s)+' g'}${(p.f||[]).length?'; '+[...new Set(p.f)].join('; '):''}`):['  Belum ada']),'');
  const nv=nextVisit();if(nv)L('Kontrol berikutnya: '+nv.d+(nv.t?' '+nv.t:'')+(nv.place?', '+nv.place:''),...nv.qs.map((q,i)=>`  ${i+1}. ${q}`),'');
+ try{if(typeof sumExtra==='function')sumExtra(L,ds)}catch(e){}
  L('Dibuat dengan SANTAP '+VER+'. Catatan pengasuh, bukan diagnosis. Angka ukur tubuh adalah perkiraan formula.');
- const txt=lines.join('\n');$('sum').textContent=txt;return txt}
+ const txt=lines.join('\n');$('sum').textContent=txt;$('sumWa').href='https://wa.me/?text='+encodeURIComponent(txt);return txt}
 $('copy').addEventListener('click',()=>copyText($('sum').textContent,$('cpMsg')));
 $('sumPrint').addEventListener('click',()=>window.print());
 
 /* ===== DATA SAYA ===== */
-const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a'};
+const SHAPE={vals:'o',rx:'o',meals:'a',prods:'a',drink:'o',weights:'a',oral:'o',vitk:'o',visits:'a',plan:'o',class:'o',times:'o',expert:'b',theme:'s',welcomed:'b',role:'s',demo:'b',feedback:'a',card:'o',remind:'o',fs:'s',vitals:'a',bowel:'o',meds:'o'};
 $('expBtn').addEventListener('click',()=>{const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});download('santap-cadangan-'+today+'.json',JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1),'application/json');flash($('expMsg'),'Cadangan diunduh. Kode akses server tidak ikut disimpan.')});
 function validImport(o){if(!o||o.app!=='SANTAP'||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'Bukan file cadangan SANTAP.';
  for(const[k,v]of Object.entries(o.data)){const s=SHAPE[k];if(!s)return 'Isi file tidak dikenali: '+k;if(s==='a'&&!Array.isArray(v))return 'Bagian '+k+' rusak.';if(s==='o'&&(typeof v!=='object'||v===null||Array.isArray(v)))return 'Bagian '+k+' rusak.';if(s==='b'&&typeof v!=='boolean')return 'Bagian '+k+' rusak.';if(s==='s'&&typeof v!=='string')return 'Bagian '+k+' rusak.'}return null}
@@ -2038,7 +2147,7 @@ function go(id){let tgt=null;if(!PAGES.some(p=>p.id===id)){const el=id&&document
  document.querySelectorAll('.topnav a').forEach(a=>{const h=a.getAttribute('href').slice(1);const cur=h===id||(a.dataset.group==='buku'&&(kind==='bab'||id==='buku'));cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(id!=='mulai'&&!store.get('welcomed',false))store.set('welcomed',true);
  document.title=(id==='hari'?'SANTAP: Hari ini':(pg.dataset.title||id)+' | SANTAP');
- if(id==='kontrol')summary();if(id==='hari')renderToday();if(id==='menu')renderPlan();
+ if(id==='kontrol'){summary();renderTrend()}if(id==='hari')renderToday();if(id==='menu')renderPlan();
  if(tgt){if(tgt.tagName==='DETAILS')tgt.open=true;tgt.scrollIntoView()}else window.scrollTo(0,0);
  if(!firstNav)$('isi').focus({preventScroll:true});firstNav=false}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -2094,7 +2203,7 @@ const ROLE_TXT={
   steps:['<b>Bantu keluarga mengisi Bab 2</b> dari rencana tertulis, lengkap dengan nama penetap dan tanggal.','<b>Ajarkan Hari ini dan Kelas pengasuh</b>: mencatat minum, sisa makan, dan tanda tersedak.','<b>Baca ringkasan kontrol</b> untuk menilai kepatuhan dan masalah yang muncul.'],
   go:['#tekstur','Bantu isi rencana'],alt:['#kontrol','Lihat ringkasan kontrol'],
   note:'SANTAP tidak menggantikan penilaian menelan dan tidak menentukan level IDDSI. Isi Bab 2 hanya dari rencana yang sudah ditetapkan.',
-  today:'<b>Untuk perawat:</b> periksa catatan tersedak dan sisa makan di Bab 5, kepatuhan minum terhadap target, dan perawatan mulut. Ringkasan siap dicetak di halaman Kontrol. <a class="lbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Ringkasan kontrol</a>',
+  today:'<b>Untuk perawat:</b> periksa catatan tersedak dan sisa makan di Bab 5, kepatuhan minum terhadap target, dan perawatan mulut. Ringkasan dan tren 14 atau 30 hari ada di halaman Kontrol. <a class="lbtn" href="#kontrol"><svg aria-hidden="true"><use href="#i-kal"/></svg>Ringkasan kontrol</a>',
   by:'Nama Anda, Perawat'},
  gizi:{lead:'Salin rencana gizi ke HP keluarga: tekstur, kekentalan minuman, batas natrium, pantangan, dan target minum. Setujui menu, lalu evaluasi asupan dari ringkasan kontrol.',
   steps:['<b>Isi Bab 2</b> sesuai rencana yang Anda tetapkan, lengkap dengan nama dan tanggal.','<b>Setujui ide menu</b> di Bab 3 agar keluarga tahu menu mana yang boleh dipakai.','<b>Evaluasi</b> sisa makan, minum, berat badan, dan produk kemasan dari ringkasan kontrol dan Bab 4.'],
@@ -2125,7 +2234,7 @@ if($('wlNext').getAttribute('href')!=='#hari')$('wlNext').dataset.fixed='1';
 
 /* Mode latihan: data contoh untuk praktik dan uji pengguna */
 /* Catatan nyata: rencana, atau isian yang tidak kosong. vals dan plan dibuat otomatis saat aplikasi dibuka, jadi tidak dihitung. */
-const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class'].some(k=>Object.keys(store.get(k,{})||{}).length);
+const hasReal=()=>store.get('rx',null)!=null||['meals','prods','weights','visits','vitals'].some(k=>(store.get(k,[])||[]).length)||['drink','oral','vitk','class','bowel','meds','card'].some(k=>Object.keys(store.get(k,{})||{}).length);
 $('demoBar').hidden=!store.get('demo',false);
 $('wlDemo').addEventListener('click',()=>{if(hasReal()&&!store.get('demo',false)){$('wlNote').hidden=false;$('wlNote').innerHTML='<b>Perangkat ini sudah berisi catatan.</b> Data contoh tidak diisi agar catatan yang ada tidak tertimpa. Bila ini perangkat latihan, hapus data dulu di <a href="#data">Data saya</a>.';return}
  store.set('rx',Object.assign({},RX0,{oral:'oral',status:'recorded',lv:'5',cair:'2',by:'Ahli Gizi Contoh (data latihan)',date:today,naLim:'1500',alg:'susu',minTarget:'8',gelasMl:'200',menu:'Bubur nasi saring dengan ayam cincang lembap (disetujui Ahli Gizi Contoh, data latihan)'}));
@@ -2171,6 +2280,193 @@ $('fbCsv').addEventListener('click',()=>{if(!fbList.length){flash($('fbRekMsg'),
 let fbArm=false;$('fbClear').addEventListener('click',()=>{if(!fbList.length)return;if(!fbArm){fbArm=true;$('fbClear').textContent='Tekan sekali lagi untuk menghapus rekap';setTimeout(()=>{fbArm=false;$('fbClear').textContent='Hapus rekap'},6000);return}
  fbList=[];store.del('feedback');renderFbCount();$('fbClear').textContent='Hapus rekap';fbArm=false;flash($('fbRekMsg'),'Rekap dihapus.')});
 applyRole(role);
+
+/* ===== TREN CATATAN (6.3.0) dan BERBAGI =====
+   Grafik sederhana untuk dibahas bersama tenaga kesehatan. Data diambil dari catatan yang sudah ada,
+   tidak ada angka yang ditebak. Hari tanpa catatan ditampilkan kosong, bukan nol. */
+function rangeDays(n){return[...Array(n)].map((_,i)=>addDays(today,i-n+1))}
+function barChart(title,days,vals,opt){const W=480,H=210,pl=46,pr=8,pt=22,pb=34,bw=(W-pl-pr)/days.length;
+ const max=Math.ceil(Math.max(opt.max||0,...vals.filter(v=>v!=null),opt.target||0,1)),y=v=>pt+(H-pt-pb)*(1-v/max);
+ const ticks=(opt.unit==='%'?[0,50,100]:[0,Math.ceil(max/2),Math.ceil(max)]).filter((v,i,a)=>a.indexOf(v)===i);
+ let g=ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="tr-grid"/><text x="${pl-6}" y="${y(v)+4}" class="tr-ax" text-anchor="end">${fmt0(v)}</text>`).join('');
+ g+=vals.map((v,i)=>v==null?`<rect x="${pl+i*bw+bw*.18}" y="${H-pb-2}" width="${bw*.64}" height="2" class="tr-none"/>`:`<rect x="${pl+i*bw+bw*.18}" y="${y(v)}" width="${bw*.64}" height="${Math.max(H-pb-y(v),v>0?2:0)}" class="${opt.cls||'tr-bar'}${opt.good&&v<opt.good?' tr-low':''}"><title>${dm(days[i])}: ${v==null?'tidak ada catatan':fmt0(v)+' '+opt.unit}</title></rect>`).join('');
+ if(opt.target)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(opt.target)}" y2="${y(opt.target)}" class="tr-target"/><text x="${W-pr}" y="${y(opt.target)-5}" class="tr-ax" text-anchor="end">target ${opt.target}</text>`;
+ const step=days.length>14?7:3;g+=days.map((d,i)=>i%step===(days.length-1)%step?`<text x="${pl+i*bw+bw/2}" y="${H-6}" class="tr-ax" text-anchor="middle">${d.slice(8)}/${d.slice(5,7)}</text>`:'').join('');
+ const rows=days.map((d,i)=>`<tr><td>${dm(d)}</td><td class="n">${vals[i]==null?'-':fmt0(vals[i])}</td></tr>`).join('');
+ return `<figure class="tr"><figcaption><b>${title}</b>${opt.sub?` <span class="small">${opt.sub}</span>`:''}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}</svg><details class="noprint"><summary>Lihat angka</summary><table><thead><tr><th>Tanggal</th><th class="n">${esc(opt.unit)}</th></tr></thead><tbody>${rows}</tbody></table></details></figure>`}
+const fmt0=v=>(Math.round(v*10)/10).toLocaleString('id-ID');
+function lineChart(title,pts,unit){if(pts.length<2)return `<figure class="tr"><figcaption><b>${title}</b></figcaption><p class="small">${pts.length?'Baru satu catatan timbang. Grafik tampil setelah ada dua catatan atau lebih.':'Belum ada catatan timbang.'}</p></figure>`;
+ const W=480,H=210,pl=56,pr=14,pt=22,pb=34,t0=new Date(pts[0].d).getTime(),t1=new Date(pts[pts.length-1].d).getTime(),span=Math.max(t1-t0,1);
+ const vs=pts.map(p=>p.kg),lo=Math.floor(Math.min(...vs)-1),hi=Math.ceil(Math.max(...vs)+1),x=d=>pl+(W-pl-pr)*((new Date(d).getTime()-t0)/span),y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+ let g=[lo,(lo+hi)/2,hi].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="tr-grid"/><text x="${pl-6}" y="${y(v)+4}" class="tr-ax" text-anchor="end">${fmt0(v)}</text>`).join('');
+ g+=`<polyline class="tr-line" points="${pts.map(p=>x(p.d)+','+y(p.kg)).join(' ')}"/>`+pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="7" class="tr-dot"><title>${dm(p.d)}: ${fmt0(p.kg)} ${unit}</title></circle>`).join('');
+ g+=`<text x="${pl}" y="${H-6}" class="tr-ax">${dm(pts[0].d)}</text><text x="${W-pr}" y="${H-6}" class="tr-ax" text-anchor="end">${dm(pts[pts.length-1].d)}</text>`;
+ return `<figure class="tr"><figcaption><b>${title}</b> <span class="small">hasil timbang saja, bukan perkiraan</span></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}</svg><details class="noprint"><summary>Lihat angka</summary><table><tbody>${pts.map(p=>`<tr><td>${dm(p.d)}</td><td class="n">${fmt0(p.kg)} ${unit}</td></tr>`).join('')}</tbody></table></details></figure>`}
+function renderTrend(){const n=+(document.querySelector('input[name=trRange]:checked')||{value:14}).value,days=rangeDays(n),t=target(),out=[];
+ if(!isNPO()){const dv=days.map(d=>drink[d]!=null?drink[d]:null),hit=t?dv.filter(v=>v!=null&&v>=t).length:null;
+  out.push(barChart('Minum per hari',days,dv,{unit:'gelas',target:t,good:t,sub:t?`${hit} dari ${n} hari mencapai target. Batang pucat: di bawah target.`:'target minum belum diisi di Bab 2'}));
+  const md=days.map(d=>{const m=meals.filter(x=>x.d===d);return m.length?Math.round(m.reduce((s,x)=>s+100-x.s,0)/m.length):null});
+  out.push(barChart('Porsi dimakan, rata-rata per hari',days,md,{unit:'%',max:100,sub:'100% berarti habis'}));
+  const cw=days.map(d=>{const m=meals.filter(x=>x.d===d);return m.length?m.filter(x=>x.c||x.w).length:null}),tot=cw.reduce((s,v)=>s+(v||0),0);
+  out.push(barChart('Batuk, tersedak, atau suara basah saat makan',days,cw,{unit:'kali',cls:'tr-bar tr-bad',sub:tot?`${tot} kali dalam ${n} hari. Sampaikan ke tenaga kesehatan.`:'tidak ada yang dicatat'}))}
+ const ov=days.map(d=>oral[d]?ORAL.filter(([k])=>oral[d][k]).length:null);out.push(barChart('Perawatan mulut per hari',days,ov,{unit:'kali',max:3,good:3,sub:'pagi, siang, dan malam. Batang pucat: kurang dari 3 kali.'}));
+ try{if(typeof trendExtra==='function')out.push(...trendExtra(days,n))}catch(e){}
+ const since=addDays(today,-89);out.push(lineChart('Berat badan 90 hari terakhir',weights.filter(w=>w.src==='scale'&&w.d>=since).sort((a,b)=>a.d.localeCompare(b.d)),'kg'));
+ $('trend').innerHTML=out.join('')}
+document.querySelectorAll('input[name=trRange]').forEach(i=>i.addEventListener('change',renderTrend));
+onChange(()=>{if(!$('kontrol').hidden)renderTrend()});
+
+/* Berbagi ringkasan dan cadangan */
+if(navigator.share)$('sumShare').hidden=false;
+$('sumShare').addEventListener('click',()=>navigator.share({title:'Ringkasan SANTAP',text:summary()}).catch(()=>{}));
+function backupFile(){const data={};Object.keys(SHAPE).forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)data[k]=v});return new File([JSON.stringify({app:'SANTAP',versi:VER,dibuat:new Date().toISOString(),data},null,1)],'santap-cadangan-'+today+'.json',{type:'application/json'})}
+try{if(navigator.canShare&&navigator.canShare({files:[backupFile()]})){$('expShare').hidden=false;$('expShareTip').hidden=false}}catch(e){}
+$('expShare').addEventListener('click',()=>navigator.share({title:'Cadangan SANTAP',files:[backupFile()]}).then(()=>flash($('expMsg'),'Cadangan dikirim.')).catch(()=>{}));
+
+/* ===== KARTU DARURAT, PENGINGAT KALENDER, UKURAN TAMPILAN, BACAKAN MATERI (6.4.0) ===== */
+/* Kartu darurat: hanya menyalin yang diisi keluarga dan rencana yang sudah dicatat. Tidak ada saran obat. */
+const KF=['kNama','kLahir','kStroke','kRS','kDok','kCn1','kCt1','kCn2','kCt2','kCn3','kCt3','kObat','kAlergi','kCat'];
+let card=store.get('card',{});if(!card||typeof card!=='object'||Array.isArray(card))card={};
+KF.forEach(id=>{if(typeof card[id]==='string')$(id).value=card[id]});
+const telOk=t=>/^\+?[0-9 ()-]{6,20}$/.test(t)&&t.replace(/\D/g,'').length>=6;
+function cardData(){const c={};KF.forEach(id=>c[id]=($(id).value||'').trim());return c}
+function cardText(c){const out=[],L=(...x)=>out.push(...x);const add=(k,v)=>{if(v)L(k+': '+v)};
+ L('KARTU DARURAT PASIEN (SANTAP)');add('Nama',c.kNama);add('Tahun lahir',c.kLahir);add('Stroke terakhir',c.kStroke?longDate(c.kStroke):'');add('RS atau tempat kontrol',c.kRS);add('Penanggung jawab',c.kDok);
+ L('');L('Rencana makan dan minum');
+ if(isNPO())L('  TIDAK BOLEH MAKAN ATAU MINUM LEWAT MULUT (NPO atau selang)');
+ else if(rx.status==='none'||(!rx.lv&&!rx.cair))L('  Belum ada rencana tertulis');
+ else L(`  Makanan: ${rx.lv?'level IDDSI '+rx.lv+' ('+LV[rx.lv][0]+')':'tidak tercatat'}; minuman: ${rx.cair?'level '+rx.cair+' ('+CAIR[rx.cair]+')':'tidak tercatat'}${rx.status==='confirm'?' (perlu konfirmasi)':''}`);
+ if(rx.alg)L('  Pantangan makanan: '+rx.alg);if(rx.warfarin)L('  Memakai warfarin (tercatat di resep)');
+ L('');L('Obat yang sedang diminum (disalin keluarga dari resep)');const ob=c.kObat.split('\n').map(x=>x.trim()).filter(Boolean);L(...(ob.length?ob.map(o=>'  - '+o):['  Belum diisi']));
+ L('Alergi: '+(c.kAlergi||'belum diisi'));if(c.kCat)L('Catatan: '+c.kCat);
+ const ct=[1,2,3].map(i=>[c['kCn'+i],c['kCt'+i]]).filter(x=>x[0]||x[1]);L('');L('Kontak keluarga');L(...(ct.length?ct.map(x=>'  '+[x[0],x[1]].filter(Boolean).join(': ')):['  Belum diisi']));
+ L('');L('Dibuat '+longDate(today)+'. Data dari keluarga, bukan rekam medis.');return out.join('\n')}
+function renderCard(){const c=cardData(),ob=c.kObat.split('\n').map(x=>x.trim()).filter(Boolean),ct=[1,2,3].map(i=>[c['kCn'+i],c['kCt'+i]]).filter(x=>x[0]||x[1]);
+ const plan=isNPO()?'<p class="err" style="margin:0"><b>Tidak boleh makan atau minum lewat mulut.</b></p>':(rx.status==='none'||(!rx.lv&&!rx.cair))?'<p style="margin:0">Belum ada rencana tertulis.</p>':`<p style="margin:0">Makanan: <b>${rx.lv?'level '+esc(rx.lv)+' '+esc(LV[rx.lv][0]):'tidak tercatat'}</b>. Minuman: <b>${rx.cair?'level '+esc(rx.cair)+' '+esc(CAIR[rx.cair]):'tidak tercatat'}</b>${rx.status==='confirm'?' <span class="pill warn">perlu konfirmasi</span>':''}</p>`;
+ $('kView').innerHTML=`<p class="eyebrow">Kartu darurat pasien</p><h2 style="margin-top:2px">${esc(c.kNama||'Nama belum diisi')}</h2>
+ <p class="small" style="margin:0">${[c.kLahir?'Lahir '+esc(c.kLahir):'',c.kStroke?'Stroke terakhir '+esc(longDate(c.kStroke)):''].filter(Boolean).join(' · ')||'&nbsp;'}</p>
+ <h3>Rencana makan dan minum</h3>${plan}${rx.alg?`<p style="margin:6px 0 0">Pantangan: <b>${esc(rx.alg)}</b></p>`:''}${rx.warfarin?'<p style="margin:6px 0 0"><b>Memakai warfarin</b> (tercatat di resep)</p>':''}
+ <h3>Obat yang sedang diminum</h3>${ob.length?'<ul>'+ob.map(o=>`<li>${esc(o)}</li>`).join('')+'</ul>':'<p class="small">Belum diisi.</p>'}
+ <h3>Alergi</h3><p style="margin:0">${esc(c.kAlergi||'Belum diisi')}</p>${c.kCat?`<h3>Catatan</h3><p style="margin:0">${esc(c.kCat)}</p>`:''}
+ <h3>Kontak keluarga</h3>${ct.length?'<ul class="kct">'+ct.map(x=>`<li>${esc(x[0]||'Kontak')}${x[1]?(telOk(x[1])?` <a class="lbtn" href="tel:${esc(x[1].replace(/[^\d+]/g,''))}">${esc(x[1])}</a>`:` <span class="err">${esc(x[1])} (nomor tidak valid)</span>`):''}</li>`).join('')+'</ul>':'<p class="small">Belum diisi.</p>'}
+ ${c.kRS||c.kDok?`<h3>Tempat kontrol</h3><p style="margin:0">${esc([c.kRS,c.kDok].filter(Boolean).join(', '))}</p>`:''}
+ <p class="small" style="margin-top:12px">Data dari keluarga, bukan rekam medis. Tanda stroke mendadak: segera ke IGD atau hubungi 119.</p>`;
+ const t=cardText(c);$('kWa').href='https://wa.me/?text='+encodeURIComponent(t);return t}
+$('kForm').addEventListener('input',()=>{card=cardData();store.set('card',card);renderCard()});
+$('kPrint').addEventListener('click',()=>window.print());
+$('kCopy').addEventListener('click',()=>copyText(renderCard(),$('kMsg')));
+if(navigator.share)$('kShare').hidden=false;$('kShare').addEventListener('click',()=>navigator.share({title:'Kartu darurat pasien',text:renderCard()}).catch(()=>{}));
+onChange(()=>{if(!$('kartu').hidden)renderCard()});renderCard();
+$('sosCard').addEventListener('click',()=>{$('sosPanel').hidden=true;const b=document.querySelector('[aria-controls=sosPanel]');if(b)b.setAttribute('aria-expanded','false')});
+
+/* Pengingat lewat kalender HP (.ics berulang 90 hari) */
+let remind=store.get('remind',{});if(!remind||typeof remind!=='object')remind={};
+['rmDrinkT','rmOralT','rmWeighT','rmWeighD'].forEach(id=>{if(typeof remind[id]==='string')$(id).value=remind[id]});['rmDrink','rmOral','rmWeigh'].forEach(id=>{if(typeof remind[id]==='boolean')$(id).checked=remind[id]});
+$('remCard').addEventListener('change',()=>{remind={};['rmDrinkT','rmOralT','rmWeighT','rmWeighD'].forEach(id=>remind[id]=$(id).value);['rmDrink','rmOral','rmWeigh'].forEach(id=>remind[id]=$(id).checked);store.set('remind',remind)});
+const parseTimes=s=>[...new Set(String(s).split(/[,;\s]+/).map(x=>x.trim().replace('.',':')).filter(Boolean))];
+const validTime=t=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(t);
+function remindICS(){const ev=[],bad=[],stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',ymd=today.replace(/-/g,'');
+ const add=(title,desc,t,rule)=>{const[h,m]=t.split(':').map(Number),hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0'),eh=String(h).padStart(2,'0'),em=String(Math.min(m+15,59)).padStart(2,'0');
+  ev.push(['BEGIN:VEVENT','UID:santap-'+title.replace(/\W/g,'').toLowerCase()+'-'+hh+mm+'-'+ymd+'@santap','DTSTAMP:'+stamp,`DTSTART:${ymd}T${hh}${mm}00`,`DTEND:${ymd}T${eh}${em}00`,rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n'))};
+ const daily='RRULE:FREQ=DAILY;COUNT=90';
+ if($('rmDrink').checked&&!isNPO()){const ts=parseTimes($('rmDrinkT').value);ts.forEach(t=>validTime(t)?add('SANTAP: waktunya minum','Beri minum sesuai level kekentalan dari tenaga kesehatan, lalu catat di SANTAP.',t,daily):bad.push(t))}
+ if($('rmOral').checked){const ts=parseTimes($('rmOralT').value);ts.forEach(t=>validTime(t)?add('SANTAP: perawatan mulut','Bersihkan gigi, gusi, dan lidah pasien, lalu centang di SANTAP.',t,daily):bad.push(t))}
+ if($('rmWeigh').checked){const t=$('rmWeighT').value||'07:00';validTime(t)?add('SANTAP: timbang berat badan','Timbang dengan timbangan yang sama, lalu catat di Bab 5.',t,'RRULE:FREQ=WEEKLY;BYDAY='+$('rmWeighD').value+';COUNT=13'):bad.push(t)}
+ return{ev,bad}}
+$('rmMake').addEventListener('click',()=>{const{ev,bad}=remindICS();
+ if(bad.length){flash($('rmMsg'),'Jam tidak valid: '+bad.join(', ')+'. Tulis seperti 07:00, 13:30.');return}
+ if(!ev.length){flash($('rmMsg'),isNPO()&&$('rmDrink').checked&&!$('rmOral').checked&&!$('rmWeigh').checked?'Pengingat minum tidak dibuat karena pasien tidak boleh lewat mulut.':'Pilih minimal satu pengingat.');return}
+ download('santap-pengingat-'+today+'.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SANTAP//Pengingat//ID','CALSCALE:GREGORIAN','X-WR-TIMEZONE:Asia/Jakarta',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n','text/calendar;charset=utf-8');
+ flash($('rmMsg'),`${ev.length} pengingat dibuat${isNPO()&&$('rmDrink').checked?' (pengingat minum dilewati karena pasien tidak boleh lewat mulut)':''}. Buka file di HP untuk memasukkannya ke kalender.`)});
+
+/* Ukuran tampilan */
+function applyFs(v){document.documentElement.dataset.fs=v||'';document.querySelectorAll('input[name=fs]').forEach(i=>i.checked=i.value===(v||''))}
+applyFs(store.get('fs',''));document.querySelectorAll('input[name=fs]').forEach(i=>i.addEventListener('change',()=>{if(i.value)store.set('fs',i.value);else store.del('fs');applyFs(i.value)}));
+
+/* Bacakan materi kelas dengan suara bawaan perangkat (bila ada suara bahasa Indonesia) */
+const synth=window.speechSynthesis;let idVoice=null,speaking=null;
+function pickVoice(){if(!synth)return;idVoice=synth.getVoices().find(v=>/^id(-|_|$)/i.test(v.lang))||null;document.querySelectorAll('.tts').forEach(e=>e.hidden=!idVoice)}
+if(synth){pickVoice();synth.addEventListener?synth.addEventListener('voiceschanged',pickVoice):(synth.onvoiceschanged=pickVoice)}
+onChange(pickVoice);
+$('clsMods').addEventListener('click',e=>{const id=e.target.dataset.say;if(!id||!synth||!idVoice)return;
+ if(speaking===id){synth.cancel();speaking=null;e.target.textContent='Bacakan materi';return}
+ synth.cancel();document.querySelectorAll('[data-say]').forEach(b=>b.textContent='Bacakan materi');
+ const box=e.target.closest('details').querySelector('.prose'),u=new SpeechSynthesisUtterance(box.innerText);u.voice=idVoice;u.lang=idVoice.lang;u.rate=.9;
+ u.onend=u.onerror=()=>{speaking=null;e.target.textContent='Bacakan materi'};speaking=id;e.target.textContent='Berhenti membacakan';synth.speak(u)});
+window.addEventListener('hashchange',()=>{if(synth&&speaking){synth.cancel();speaking=null}});
+
+/* ===== CATATAN TAMBAHAN (6.5.0): tekanan darah dan gula darah, buang air, obat hari ini, cari di panduan =====
+   SANTAP hanya mencatat. Tidak ada penilaian tinggi atau rendah; batas mengikuti dokter. */
+let vitals=store.get('vitals',[]);if(!Array.isArray(vitals))vitals=[];
+let bowel=store.get('bowel',{});if(!bowel||typeof bowel!=='object'||Array.isArray(bowel))bowel={};
+let meds=store.get('meds',{});if(!meds||typeof meds!=='object'||Array.isArray(meds))meds={};
+$('vtDate').value=today;$('vtDate').max=today;
+/* Rentang masuk akal hanya untuk menangkap salah ketik, bukan batas klinis */
+const VT_RANGE={sys:[50,260,'Tekanan atas'],dia:[30,160,'Tekanan bawah'],pulse:[30,220,'Nadi'],gd:[20,700,'Gula darah']};
+$('vtAdd').addEventListener('click',()=>{const d=$('vtDate').value,g=id=>{const v=$(id).value.trim();return v===''?null:num(v)};
+ const v={d,t:$('vtTime').value,sys:g('vtSys'),dia:g('vtDia'),pulse:g('vtPulse'),gd:g('vtGd'),gk:$('vtGdK').value,n:$('vtNote').value.trim().slice(0,160)};
+ if(!d){flash($('vtMsg'),'Isi tanggal.');return}if(d>today){flash($('vtMsg'),'Tanggal tidak boleh di masa depan.');return}
+ if(v.sys==null&&v.dia==null&&v.pulse==null&&v.gd==null){flash($('vtMsg'),'Isi minimal satu angka.');return}
+ if((v.sys==null)!==(v.dia==null)){flash($('vtMsg'),'Tekanan darah perlu dua angka: atas dan bawah.');return}
+ for(const[k,[lo,hi,nm]]of Object.entries(VT_RANGE))if(v[k]!=null&&(!isFinite(v[k])||v[k]<lo||v[k]>hi)){flash($('vtMsg'),`${nm} ${$(k==='pulse'?'vtPulse':k==='gd'?'vtGd':k==='sys'?'vtSys':'vtDia').value} tidak masuk akal. Periksa lagi angkanya.`);return}
+ if(v.sys!=null&&v.sys<=v.dia){flash($('vtMsg'),'Tekanan atas harus lebih besar dari tekanan bawah.');return}
+ if(v.gd!=null&&!v.gk){flash($('vtMsg'),'Pilih jenis pemeriksaan gula darah.');return}
+ Object.keys(v).forEach(k=>{if(v[k]==null||v[k]==='')delete v[k]});v.d=d;vitals.push(v);store.set('vitals',vitals);
+ ['vtSys','vtDia','vtPulse','vtGd','vtNote','vtTime'].forEach(id=>$(id).value='');$('vtGdK').value='';flash($('vtMsg'),'Pengukuran tersimpan.');changed()});
+function renderVitals(){vitals.sort((a,b)=>(b.d+(b.t||'')).localeCompare(a.d+(a.t||'')));
+ $('vtRows').innerHTML=vitals.length?vitals.slice(0,20).map((v,i)=>`<tr><td>${esc(dm(v.d))}${v.t?' '+esc(v.t):''}</td><td>${v.sys!=null?v.sys+'/'+v.dia:'-'}</td><td>${v.pulse??'-'}</td><td>${v.gd!=null?v.gd+' <span class="small">('+esc(v.gk||'')+')</span>':'-'}${v.n?'<br><span class="small">'+esc(v.n)+'</span>':''}</td><td><button class="btn ghost sm" type="button" data-vdel="${i}" aria-label="Hapus pengukuran">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada pengukuran.</td></tr>'}
+$('vtRows').addEventListener('click',e=>{const i=e.target.dataset.vdel;if(i!==undefined){vitals.splice(+i,1);store.set('vitals',vitals);changed()}});
+
+/* Buang air hari ini */
+function toggleBowel(k){const o=bowel[today]||{};o[k]=!o[k];if(!o[k])delete o[k];if(Object.keys(o).length)bowel[today]=o;else delete bowel[today];store.set('bowel',bowel);changed()}
+$('tBab').addEventListener('click',()=>toggleBowel('b'));$('tUrin').addEventListener('click',()=>toggleBowel('u'));
+function renderBowel(){const o=bowel[today]||{};$('tBab').setAttribute('aria-pressed',String(!!o.b));$('tUrin').setAttribute('aria-pressed',String(!!o.u));
+ $('tBab').textContent=o.b?'Sudah buang air besar (tercatat)':'Sudah buang air besar';$('tUrin').textContent=o.u?'Air kencing sedikit atau pekat (tercatat)':'Air kencing sedikit atau pekat';
+ const ds=days7(),nb=ds.filter(d=>(bowel[d]||{}).b).length,nu=ds.filter(d=>(bowel[d]||{}).u).length;
+ let lastB=null;for(let i=0;i<60;i++){const d=addDays(today,-i);if((bowel[d]||{}).b){lastB=i;break}}
+ $('tBowelNote').innerHTML=`7 hari terakhir: buang air besar tercatat ${nb} hari${nu?`, air kencing sedikit atau pekat ${nu} hari`:''}.${lastB!=null&&lastB>0?` Terakhir buang air besar tercatat ${lastB} hari lalu.`:''}${nu?' Sampaikan ke tenaga kesehatan, terutama bila pasien memakai minuman kental.':''}`}
+
+/* Obat hari ini: dari daftar obat di kartu darurat */
+const medLines=()=>String((store.get('card',{})||{}).kObat||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,15);
+function renderMeds(){const L=medLines();$('tMeds').hidden=!L.length;if(!L.length)return;const m=meds[today]||{};
+ $('tMedList').innerHTML=L.map((o,i)=>{const c=m[o]||0;return `<div class="medrow"><span><b>${esc(o)}</b><br><span class="small">${c?'Diberikan '+c+' kali hari ini':'Belum dicatat hari ini'}</span></span><span class="btns" style="margin:0"><button class="btn sm" type="button" data-med="${i}" aria-label="Catat ${esc(o)} diberikan">+ Diberikan</button>${c?`<button class="btn ghost sm" type="button" data-medun="${i}" aria-label="Batalkan satu catatan ${esc(o)}">Batal</button>`:''}</span></div>`}).join('')}
+$('tMedList').addEventListener('click',e=>{const L=medLines(),i=e.target.dataset.med??e.target.dataset.medun;if(i===undefined||!L[+i])return;const o=L[+i],m=meds[today]||{};
+ m[o]=Math.max(0,Math.min(12,(m[o]||0)+(e.target.dataset.med!==undefined?1:-1)));if(!m[o])delete m[o];if(Object.keys(m).length)meds[today]=m;else delete meds[today];store.set('meds',meds);changed()});
+$('kForm').addEventListener('input',()=>renderMeds());
+
+/* Tambahan ringkasan dan tren */
+function sumExtra(L,ds){const vs=vitals.filter(v=>ds.includes(v.d)).sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||'')));
+ L('Tekanan darah dan gula darah 7 hari terakhir (dicatat keluarga, tidak dinilai aplikasi)',...(vs.length?vs.map(v=>`  ${v.d}${v.t?' '+v.t:''}: ${[v.sys!=null?'TD '+v.sys+'/'+v.dia+' mmHg':'',v.pulse!=null?'nadi '+v.pulse:'',v.gd!=null?'gula '+v.gd+' mg/dL ('+v.gk+')':'',v.n||''].filter(Boolean).join('; ')}`):['  Belum ada']),'');
+ const nb=ds.filter(d=>(bowel[d]||{}).b).length,nu=ds.filter(d=>(bowel[d]||{}).u).length;
+ L('Buang air 7 hari terakhir',`  Buang air besar tercatat ${nb} hari; air kencing sedikit atau pekat ${nu} hari`,'');
+ const ML=medLines();if(ML.length)L('Obat dari kartu darurat, 7 hari terakhir (hari yang tercatat diberikan)',...ML.map(o=>`  ${o}: ${ds.filter(d=>(meds[d]||{})[o]).length} dari 7 hari`),'')}
+function vitalChart(days,title,series,unit){const W=480,H=210,pl=50,pr=10,pt=22,pb=34,all=series.flatMap(s=>s.pts.map(p=>p.v));
+ if(!all.length)return `<figure class="tr"><figcaption><b>${title}</b></figcaption><p class="small">Belum ada catatan dalam rentang ini.</p></figure>`;
+ const lo=Math.floor(Math.min(...all)/10)*10-10,hi=Math.ceil(Math.max(...all)/10)*10+10,i0=new Date(days[0]).getTime(),sp=Math.max(new Date(days[days.length-1]).getTime()-i0,1);
+ const x=d=>pl+(W-pl-pr)*((new Date(d).getTime()-i0)/sp),y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+ let g=[lo,Math.round((lo+hi)/2),hi].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="tr-grid"/><text x="${pl-6}" y="${y(v)+6}" class="tr-ax" text-anchor="end">${v}</text>`).join('');
+ series.forEach((s,si)=>{const pts=s.pts;if(pts.length>1)g+=`<polyline class="tr-line${si?' tr-l2':''}" points="${pts.map(p=>x(p.d)+','+y(p.v)).join(' ')}"/>`;g+=pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.v)}" r="6" class="tr-dot${si?' tr-l2':''}"><title>${dm(p.d)}: ${p.v} ${unit} (${s.nm})</title></circle>`).join('')});
+ g+=`<text x="${pl}" y="${H-6}" class="tr-ax">${dm(days[0])}</text><text x="${W-pr}" y="${H-6}" class="tr-ax" text-anchor="end">${dm(days[days.length-1])}</text>`;
+ const leg=series.length>1?' <span class="small">'+series.map((s,i)=>`<span class="lg${i?' l2':''}"></span>${s.nm}`).join(' ')+'</span>':'';
+ const rows=[...new Set(series.flatMap(s=>s.pts.map(p=>p.d+'|'+(p.t||''))))].sort().map(k=>{const[d,t]=k.split('|');return `<tr><td>${dm(d)}${t?' '+t:''}</td>${series.map(s=>{const p=s.pts.find(q=>q.d===d&&(q.t||'')===t);return `<td class="n">${p?p.v:'-'}</td>`}).join('')}</tr>`}).join('');
+ return `<figure class="tr"><figcaption><b>${title}</b>${leg} <span class="small">tidak dinilai aplikasi</span></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}</svg><details class="noprint"><summary>Lihat angka</summary><table><thead><tr><th>Waktu</th>${series.map(s=>`<th class="n">${esc(s.nm)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></details></figure>`}
+function trendExtra(days,n){const vs=vitals.filter(v=>v.d>=days[0]).sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||'')));const out=[];
+ const bp=vs.filter(v=>v.sys!=null);if(bp.length||vs.length)out.push(vitalChart(days,'Tekanan darah (mmHg)',[{nm:'atas',pts:bp.map(v=>({d:v.d,t:v.t,v:v.sys}))},{nm:'bawah',pts:bp.map(v=>({d:v.d,t:v.t,v:v.dia}))}],'mmHg'));
+ const gd=vs.filter(v=>v.gd!=null);if(gd.length)out.push(vitalChart(days,'Gula darah (mg/dL)',[{nm:'gula',pts:gd.map(v=>({d:v.d,t:v.t,v:v.gd}))}],'mg/dL'));
+ const bb=days.map(d=>bowel[d]?(bowel[d].b?1:0):null);if(bb.some(v=>v!=null))out.push(barChart('Buang air besar',days,bb,{unit:'hari',max:1,sub:'batang penuh: tercatat buang air besar'}));
+ return out}
+
+/* Cari di panduan */
+(function(){const pd=$('panduan');if(!pd)return;const heads=[...pd.querySelectorAll('h2[id^="pd-"]')].filter(h=>h.id!=='pd-isi');
+ const groups=heads.map(h=>{const els=[h];let n=h.nextElementSibling;while(n&&!(n.tagName==='H2'&&n.id.startsWith('pd-'))&&!n.matches('.babfoot')){els.push(n);n=n.nextElementSibling}return els});
+ const box=document.createElement('div');box.className='card noprint pdsearch';box.innerHTML='<label for="pdQ">Cari di panduan</label><input id="pdQ" type="search" placeholder="Contoh: kartu darurat, IDDSI, cadangan" autocomplete="off"><p class="small" id="pdQMsg" role="status"></p>';
+ const isi=$('pd-isi');(isi||pd.querySelector('.pagehead')).before(box);
+ $('pdQ').addEventListener('input',()=>{const q=norm($('pdQ').value).trim();let hit=0;
+  groups.forEach(g=>{const m=!q||q.split(/\s+/).every(w=>norm(g.map(e=>e.textContent).join(' ')).includes(w));g.forEach(e=>e.classList.toggle('pdhide',!m));if(m)hit++});
+  if(isi){isi.classList.toggle('pdhide',!!q);if(isi.nextElementSibling)isi.nextElementSibling.classList.toggle('pdhide',!!q)}
+  $('pdQMsg').textContent=q?(hit?`${hit} bagian cocok.`:'Tidak ada bagian yang cocok. Coba kata lain.'):''})})();
+
+onChange(renderVitals);onChange(renderBowel);onChange(renderMeds);renderVitals();renderBowel();renderMeds();
 
 })();
 </script>
