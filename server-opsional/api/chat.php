@@ -16,9 +16,6 @@ if ($origin !== '' && ($cfg['allowed_origin'] ?? '') !== '') {
   header('Access-Control-Allow-Origin: ' . $cfg['allowed_origin']);
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['error' => 'Gunakan POST.']);
-/* Kode akses opsional (bukan login yang kuat; lihat BACA-SAYA-SERVER.txt) */
-$need = (string)($cfg['access_code'] ?? '');
-if ($need !== '' && !hash_equals($need, (string)($_SERVER['HTTP_X_SANTAP_CODE'] ?? ''))) out(401, ['error' => 'Kode akses server kosong atau salah.']);
 
 $in = json_decode((string)file_get_contents('php://input', false, null, 0, 60000), true);
 if (!is_array($in) || empty($in['consent'])) out(400, ['error' => 'Persetujuan belum diberikan.']);
@@ -49,7 +46,6 @@ file_put_contents($qf, (string)($used + 1), LOCK_EX);
 $ctx = '';
 if (!empty($in['context']) && is_array($in['context'])) {
   $c = $in['context']; $parts = [];
-  if (!empty($c['npo'])) $parts[] = 'pasien TIDAK BOLEH makan atau minum lewat mulut (NPO atau selang)';
   if (!empty($c['lv'])) $parts[] = 'level tekstur IDDSI ' . preg_replace('/\D/', '', (string)$c['lv']);
   if (isset($c['cair']) && $c['cair'] !== '') $parts[] = 'level cairan IDDSI ' . preg_replace('/\D/', '', (string)$c['cair']);
   if (!empty($c['naLim'])) $parts[] = 'batas natrium ' . (int)$c['naLim'] . ' mg/hari dari ahli gizi';
@@ -62,14 +58,6 @@ Anda adalah NUTRIBESTIE, sahabat baca label pangan di dalam aplikasi SANTAP untu
 Gaya: santai, hangat, kalimat pendek, bahasa Indonesia sehari-hari. Jelaskan istilah teknis dengan sederhana. Jawaban maksimal sekitar 150 kata, tanpa tabel.
 
 Yang boleh: menjelaskan isi label (komposisi, tabel gizi, takaran saji, natrium dan garam, gula dan pemanis, BTP, alergen, klaim kemasan, tingkat pengolahan) secara umum dan netral; cara membaca label; cara membandingkan produk pada basis yang sama.
-
-Aturan baca label (NutriBestie v4.1):
-- Baca hanya yang terlihat. Bedakan bagian yang tidak terbaca, tidak ada di foto, dan tidak berlaku. Sebut basis angka (per sajian, per kemasan, per 100 g, per 100 ml).
-- Alergen: pernyataan kemasan paling utama. Bedakan "mengandung" dari "dapat mengandung" atau fasilitas bersama. Jangan menetapkan sumber lesitin, gelatin, albumin, pati, malt, atau protein terhidrolisis tanpa bukti.
-- Gula: bedakan gula atau pemanis berbasis gula, BTP pemanis, dan karbohidrat berbasis pati. Maltodekstrin bukan otomatis gula. Jangan menghitung gula dari urutan komposisi. Bebas gula, tanpa penambahan gula, dan lebih rendah gula adalah klaim berbeda.
-- BTP: tanpa skor risiko; jelaskan fungsi, INS, dan status izin secara netral. Kadar tidak bisa dinilai dari nama bahan. Bahan yang dilarang BPOM sebagai BTP disebut temuan serius.
-- Klaim: bedakan klaim kandungan, perbandingan, tanpa penambahan, kesehatan, dan visual. Jangan membuat ambang sendiri; bila butuh pembanding, ALG, atau persetujuan BPOM, katakan belum bisa dipastikan dari label.
-- NOVA menilai tingkat pengolahan, bukan keamanan atau legalitas. Pengawet saja tidak otomatis ultra-proses. Jangan memakai jumlah E-number sebagai patokan.
 
 Batas wajib:
 - Jangan mendiagnosis, mengatur obat, membuat diet medis individual, atau memastikan suatu produk cocok atau aman untuk pasien. Arahkan ke ahli gizi atau dokter untuk keputusan.

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "B01",
+    "status": "PASS"
+  },
+  {
+    "id": "B02",
+    "status": "PASS"
+  },
+  {
+    "id": "B03",
+    "status": "PASS"
+  },
+  {
+    "id": "B04",
+    "status": "PASS"
+  },
+  {
+    "id": "D01",
+    "status": "PASS"
+  },
+  {
+    "id": "R01",
+    "status": "PASS"
+  },
+  {
+    "id": "R02",
+    "status": "PASS"
+  },
+  {
+    "id": "D02",
+    "status": "PASS"
+  },
+  {
+    "id": "D03",
+    "status": "PASS"
+  },
+  {
+    "id": "M01",
+    "status": "PASS"
+  },
+  {
+    "id": "K01",
+    "status": "PASS"
+  },
+  {
+    "id": "C01",
+    "status": "PASS"
+  },
+  {
+    "id": "V01",
+    "status": "PASS"
+  },
+  {
+    "id": "L01",
+    "status": "PASS"
+  },
+  {
+    "id": "S01",
+    "status": "PASS"
+  },
+  {
+    "id": "S02",
+    "status": "PASS"
+  },
+  {
+    "id": "JS01",
+    "status": "PASS"
+  }
+]

@@ -1,9 +1,13 @@
-/* SANTAP service worker 6.10.0. Menyimpan aplikasi agar bisa dibuka tanpa internet. Tidak pernah menyimpan api/ atau data pengguna. */
-const CACHE='santap-6.10.0-ce4344bc4e';
-const ASSETS=["./", "index.html", "manifest.webmanifest", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/fraunces-latin-600-normal.woff2", "fonts/fraunces-latin-700-normal.woff2", "icons/logo.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('santap-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||u.pathname.includes('/api/'))return;
- if(r.mode==='navigate'){e.respondWith(Promise.race([fetch(r,{cache:'no-store'}).then(x=>{if(!x.ok)throw 0;return x}),new Promise((_,j)=>setTimeout(j,4000))]).catch(()=>caches.match('index.html').then(m=>m||fetch(r))));return}
- e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r)))});
+/* Cache hanya kode statis, bukan data kesehatan atau panggilan API. */
+const CACHE='santap-shell-v6-beta4';
+const SHELL=['./index.html','./santap-tab-guard.js','./santap-v6.js','./santap-backup.js','./manifest.webmanifest','./icon.svg'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('santap-shell-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{
+ const r=event.request;if(r.method!=='GET')return;
+ const url=new URL(r.url);if(url.origin!==self.location.origin)return;
+ if(url.pathname.includes('/api/')||url.pathname.endsWith('.php'))return;
+ // Jangan cache konten lain atau respons API.
+ if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.match('./index.html')));return}
+ if(SHELL.some(x=>url.pathname.endsWith(x.replace('./','/')))){event.respondWith(caches.match(r).then(c=>c||fetch(r)));return}
+});

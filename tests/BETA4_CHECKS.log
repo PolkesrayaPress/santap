@@ -1,0 +1,37 @@
+SANTAP beta4 final candidate checks
+TAB-01 PASS guard initialized without blocking normal use
+TAB-02 PASS theme change does not block edits
+TAB-03 PASS other-tab health-data change locks controls
+TAB-04 PASS reload remains available, sensitive actions blocked
+TAB-05 PASS old inline save refuses to overwrite new records
+TAB-06 PASS restore rejects stale-tab overwrite
+TAB-07 PASS new dynamic controls remain locked without hiding text
+TAB-10 PASS existing text fields remain readable/selectable for copy
+TAB-08 PASS no runtime exceptions
+TAB-09 PASS external localStorage clear triggers lock
+TOTAL 10 / 10
+backup unit 15/15
+UI-01 PASS backup UI available
+UI-02 PASS developer credit unchanged
+UI-03 PASS 7 chapters available
+UI-04 PASS reload button initially hidden
+UI-05 PASS exported mock-encrypted blob with proper extension
+UI-06 PASS no password retained in input
+UI-07 PASS unchecked import blocks overwrite
+UI-08 PASS cancelled confirmation preserves data
+UI-09 PASS confirmed restore replaces data and requires reload
+UI-10 PASS []
+REG-01 PASS P1 and menu controls preserved
+REG-02 PASS P5 and P7 controls preserved
+UI-11 PASS 390px no horizontal overflow
+REG-03 PASS blocked fluid without liquid level
+REG-04 PASS blocked menu without food level
+REG-05 PASS allowed prescribed drink
+REG-06 PASS NPO blocks new food and drinks
+REG-07 PASS []
+UI-12 PASS 1440px no horizontal overflow
+BROWSER 19 / 19
+SW 4/4
+No syntax errors detected in server-opsional/api/chat.php
+No syntax errors detected in server-opsional/api/label.php
+INLINE JAVASCRIPT: 5 PASS

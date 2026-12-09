@@ -1,0 +1,77 @@
+[
+  {
+    "id": "CRYPT-01",
+    "status": "PASS",
+    "detail": "ciphertext hides synthetic values"
+  },
+  {
+    "id": "CRYPT-02",
+    "status": "PASS",
+    "detail": "real AES-GCM/PBKDF2 roundtrip"
+  },
+  {
+    "id": "CRYPT-03",
+    "status": "PASS",
+    "detail": "reject wrong passphrase"
+  },
+  {
+    "id": "CRYPT-04",
+    "status": "PASS",
+    "detail": "tamper detect"
+  },
+  {
+    "id": "CRYPT-05",
+    "status": "PASS",
+    "detail": "minimum password"
+  },
+  {
+    "id": "RESTORE-01",
+    "status": "PASS",
+    "detail": "replace owned keys, preserve other apps"
+  },
+  {
+    "id": "RESTORE-02",
+    "status": "PASS",
+    "detail": "rollback on storage error"
+  },
+  {
+    "id": "VALID-01",
+    "status": "PASS",
+    "detail": "reject non-IDDSI level"
+  },
+  {
+    "id": "VALID-02",
+    "status": "PASS",
+    "detail": "reject invalid weight"
+  },
+  {
+    "id": "VALID-03",
+    "status": "PASS",
+    "detail": "reject unknown category"
+  },
+  {
+    "id": "VALID-04",
+    "status": "PASS",
+    "detail": "reject prototype key"
+  },
+  {
+    "id": "VALID-06",
+    "status": "PASS",
+    "detail": "reject malformed products that would break rendering"
+  },
+  {
+    "id": "BACKUP-01",
+    "status": "PASS",
+    "detail": "exports only SANTAP allowlist"
+  },
+  {
+    "id": "BACKUP-02",
+    "status": "PASS",
+    "detail": "corrupted live storage not silently exported"
+  },
+  {
+    "id": "VALID-05",
+    "status": "PASS",
+    "detail": "reject oversized file before crypto"
+  }
+]

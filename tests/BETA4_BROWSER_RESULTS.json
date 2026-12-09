@@ -1,0 +1,97 @@
+[
+  {
+    "id": "UI-01",
+    "status": "PASS",
+    "detail": "backup UI available"
+  },
+  {
+    "id": "UI-02",
+    "status": "PASS",
+    "detail": "developer credit unchanged"
+  },
+  {
+    "id": "UI-03",
+    "status": "PASS",
+    "detail": "7 chapters available"
+  },
+  {
+    "id": "UI-04",
+    "status": "PASS",
+    "detail": "reload button initially hidden"
+  },
+  {
+    "id": "UI-05",
+    "status": "PASS",
+    "detail": "exported mock-encrypted blob with proper extension"
+  },
+  {
+    "id": "UI-06",
+    "status": "PASS",
+    "detail": "no password retained in input"
+  },
+  {
+    "id": "UI-07",
+    "status": "PASS",
+    "detail": "unchecked import blocks overwrite"
+  },
+  {
+    "id": "UI-08",
+    "status": "PASS",
+    "detail": "cancelled confirmation preserves data"
+  },
+  {
+    "id": "UI-09",
+    "status": "PASS",
+    "detail": "confirmed restore replaces data and requires reload"
+  },
+  {
+    "id": "UI-10",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "id": "REG-01",
+    "status": "PASS",
+    "detail": "P1 and menu controls preserved"
+  },
+  {
+    "id": "REG-02",
+    "status": "PASS",
+    "detail": "P5 and P7 controls preserved"
+  },
+  {
+    "id": "UI-11",
+    "status": "PASS",
+    "detail": "390px no horizontal overflow"
+  },
+  {
+    "id": "REG-03",
+    "status": "PASS",
+    "detail": "blocked fluid without liquid level"
+  },
+  {
+    "id": "REG-04",
+    "status": "PASS",
+    "detail": "blocked menu without food level"
+  },
+  {
+    "id": "REG-05",
+    "status": "PASS",
+    "detail": "allowed prescribed drink"
+  },
+  {
+    "id": "REG-06",
+    "status": "PASS",
+    "detail": "NPO blocks new food and drinks"
+  },
+  {
+    "id": "REG-07",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "id": "UI-12",
+    "status": "PASS",
+    "detail": "1440px no horizontal overflow"
+  }
+]

@@ -1,88 +1,95 @@
-# SANTAP 6.10.0
+# SANTAP v6.0-beta4
 
 **Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke**
 
-Buku rawat digital untuk keluarga yang merawat penyintas stroke di rumah. SANTAP membantu menjalankan dan mencatat rencana gizi dari tenaga kesehatan, lalu membawa ringkasannya saat kontrol.
+SANTAP adalah **prototipe beta** pendamping pengasuh keluarga untuk mencatat pelaksanaan rencana gizi dari tenaga kesehatan. **Bukan** pengganti pemeriksaan disfagia, diet klinis, diagnosis stroke, atau keputusan pengobatan. Versi ini **belum mendapat validasi klinis pengguna/pasien**. Untuk gejala stroke mendadak, segera ke IGD atau hubungi 119.
+
+## Pengembang dan pengguna
 
 Dikembangkan oleh:
 - Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)
 - Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)
 
-Poltekkes Kemenkes Palangka Raya
+Poltekkes Kemenkes Palangka Raya.
 
-## Isi aplikasi
+**Pengguna aplikasi:** pengasuh keluarga; tenaga kesehatan dapat menelaah ringkasan. Tidak ada pilihan role, modul, atau hak akses **PLP/tendik sebagai pengguna**. Penyebutan PLP pada daftar pengembang tetap dipertahankan sebagai atribusi.
 
-Tata letak **Buku Rawat + Hari ini**: halaman Hari ini untuk kegiatan harian, tujuh bab bernomor untuk belajar dan mengatur, serta lampiran.
+## Fitur
 
-| Bagian | Fungsi |
-|---|---|
-| Hari ini | Minum per gelas, urutan makan dan perawatan mulut, obat hari ini (dari kartu darurat), buang air, pengingat timbang, kontrol berikutnya |
-| Bab 1 Ukur tubuh | Perkiraan tinggi dan berat (AntroGizi). Formula belum diverifikasi hanya muncul di mode peneliti sebagai pembanding |
-| Bab 2 Rencana tekstur | Salin rencana tenaga kesehatan: lewat mulut atau NPO, status rencana, level IDDSI, batas natrium, pantangan, target minum, warfarin |
-| Bab 3 Menu | Daftar menu disetujui ahli gizi, ide hidangan draf yang perlu persetujuan, rencana makan mingguan yang bisa dicetak |
-| Bab 4 Cek label | Mesin NutriBestie v4.1: natrium terhadap batas pasien, pantangan, alergen (mengandung dan dapat mengandung), gula dan pemanis, tabel gizi lengkap dengan %AKG, BTP, klaim kemasan, tingkat pengolahan NOVA, Nutri-Level minuman |
-| Bab 5 Catatan harian | Minum, perawatan mulut, berat badan (timbang dibedakan dari perkiraan), sisa makan dengan tanda batuk atau tersedak dan suara basah, tekanan darah dan gula darah, hasil laboratorium (tanpa penilaian aplikasi), catatan harian dan pertanyaan untuk kontrol, vitamin K |
-| Bab 6 Kelas pengasuh | Enam materi, masing-masing 10 soal (lulus minimal 8), ditambah cek diri pengasuh tanpa skor |
-| Bab 7 Tanya NutriBestie | Tanya jawab seputar label. Tanda darurat tidak dikirim ke AI |
-| Lampiran | Jadwal kontrol (file kalender .ics), ringkasan untuk tenaga kesehatan (salin, bagikan, WhatsApp, cetak), tren catatan 14 atau 30 hari, cadangan dan hapus data, status formula, Beri masukan dengan rekap CSV |
-| Untuk tenaga kesehatan | Catatan kunjungan (temuan, edukasi, tindak lanjut), unduh semua catatan dalam satu CSV, lembar catatan kertas 7 hari untuk dicetak |
-| Kartu darurat | Obat, alergi, rencana makan, dan kontak keluarga dalam satu kartu untuk dicetak atau dibagikan, dibuka dari tombol Darurat |
-| Pengingat dan tampilan | Pengingat harian minum, perawatan mulut, dan timbang lewat file kalender HP (.ics, 90 hari); ukuran tampilan Besar dan Sangat besar; tombol Bacakan materi kelas bila HP punya suara bahasa Indonesia |
-| Navigasi | Cari di SANTAP, tombol Lompat ke bagian di halaman panjang, tombol Ke atas |
-| Riwayat dan cadangan | Riwayat versi rencana Bab 2 dan perubahannya di ringkasan; pengingat cadangan mingguan di Hari ini |
-| Persiapan pulang dan pencarian | Daftar periksa 15 butir sebelum pulang dari rumah sakit; kartu Minggu ini di Hari ini; Cari di SANTAP di halaman Buku rawat |
-| Istilah | Istilah seperti IDDSI, NPO, aspirasi bergaris titik-titik dan bisa diketuk untuk melihat artinya |
-| Peran pengguna | Pengasuh, keluarga pasien, perawat, ahli gizi, dan tendik PLP Poltekkes. Peran mengubah petunjuk dan jalan pintas, bukan wewenang. Peran PLP punya mode latihan dengan data contoh |
+### Tujuh bab Buku Rawat
 
-Panduan lengkap untuk orang awam ada di dalam aplikasi (menu **Panduan**).
+1. **Ukur**: estimasi antropometri untuk bahan pembelajaran. Formula yang belum memenuhi verifikasi tidak dirata-ratakan menjadi berat badan pasien, dan tidak dipakai menghitung IMT klinis.
+2. **Tekstur**: mencatat **status boleh/tidak boleh lewat mulut** sesuai rencana, level IDDSI yang sudah diberikan, penetap dan tanggal. Sistem **tidak menentukan** level.
+3. **Menu**: memilih *hanya* menu dari daftar yang telah dicatat berdasarkan rencana tenaga kesehatan. Belum ada perhitungan zat gizi TKPI atau resep generatif.
+4. **Label**: pemeriksaan label NutriBestie dengan isian manual atau AI milik pengguna; hasil AI harus diverifikasi terhadap kemasan.
+5. **Harian**: catat jumlah cairan yang diminum, target cairan **jika ditetapkan tenaga kesehatan**, perawatan mulut, berat terukur, dan tautan ke catatan makan.
+6. **Kelas**: tiga topik pengenalan dan kuis singkat nonsertifikasi; materi memerlukan review klinis.
+7. **Tanya**: asisten edukasi label NutriBestie. Mode AI mandiri (salin prompt) tidak membutuhkan API berbayar.
 
-## Cara kerja
+### Pengamanan alur makan dan minum pada beta2
 
-- Semua data tersimpan di peramban perangkat pengguna (localStorage, awalan `pulih_`). Tidak ada akun dan tidak ada basis data.
-- Huruf dan ikon disimpan di repo ini. Aplikasi tidak memuat apa pun dari Google atau layanan pihak ketiga.
-- Bisa dipasang di HP dan dipakai tanpa internet (PWA: `manifest.webmanifest` dan `sw.js`).
-- AI dipakai lewat dua cara: **AI milik pengguna sendiri** (salin prompt, tempel jawaban JSON) yang jalan di GitHub Pages, atau **server opsional PHP** bila dipasang di hosting.
-- Semua perhitungan gizi, Nutri-Level, alergen, dan BTP dikerjakan mesin aturan di peramban, bukan oleh AI.
+- **Pencatatan cairan** hanya menerima entri baru bila rencana yang tercatat mengizinkan pemberian melalui mulut dan menyebut level cairan IDDSI, penetap, serta tanggal. Level makanan saja tidak cukup.
+- **Rencana menu oral** hanya menerima entri baru bila rencana yang tercatat menyebut level tekstur makanan, penetap, tanggal, dan daftar menu. Level cairan saja tidak cukup.
+- Setelah level, penetap, tanggal, atau daftar menu berubah, rencana menu tersimpan sebelumnya diberi label **riwayat saja, tidak aktif**. Catatan lama tidak dihapus. Menu dari beta1 tanpa informasi pengaitan resep juga ditandai sebagai riwayat sampai dicatat ulang dari dokumen petugas.
+- Pembatasan ini adalah pemeriksaan kelengkapan entri, **bukan verifikasi klinis** bahwa makanan atau minuman aman ditelan.
+- Perintah **Hapus semua data** sekarang membersihkan ulang nilai antropometri bawaan yang sempat tertulis saat halaman diinisialisasi ulang, dan memberikan peringatan bila penyimpanan tidak berhasil dihapus.
 
-## Memasang di GitHub Pages
+### Cadangan dan pemulihan terenkripsi pada beta3
 
-1. Buat repositori baru di GitHub, misalnya `santap`.
-2. Unggah **seluruh isi** folder ini ke cabang `main` (Add file, lalu Upload files). Pastikan folder `fonts` dan `icons`, serta file `sw.js`, `manifest.webmanifest`, dan `.nojekyll` ikut terunggah.
-3. Buka Settings, lalu Pages. Source: **Deploy from a branch**, cabang `main`, folder `/ (root)`. Simpan.
-4. Tunggu 1 sampai 3 menit. Situs aktif di `https://NAMA-AKUN.github.io/santap/`.
-5. Opsional: domain sendiri lewat Settings, Pages, Custom domain. Centang Enforce HTTPS. Mode luring dan pemasangan di HP hanya bekerja di HTTPS.
+- **Kegunaan:** pindahkan seluruh catatan lokal `pulih_*` SANTAP antarperangkat, atau simpan cadangan sendiri ketika mengganti browser/HP. Ini bukan sinkronisasi otomatis dan tidak menggunakan server.
+- **Ekspor:** di Ringkasan > Cadangkan dan pindahkan catatan, buat kata sandi kuat minimal 12 karakter, lalu unduh file `.santap`. Ekspor mencakup rencana diet, catatan makan/minum, data antropometri, kontrol dan informasi lain yang tersimpan. Data terenkripsi di browser menggunakan **AES-256-GCM**, dan kunci diturunkan melalui **PBKDF2-SHA256 250.000 iterasi** dengan salt acak.
+- **Impor:** buat cadangan data tujuan lebih dulu. Pilih file `.santap`, masukkan kata sandi yang benar, centang persetujuan, tinjau dialog konfirmasi, lalu pulihkan dan **Muat ulang**. Seluruh catatan SANTAP pada browser tujuan akan **diganti**, bukan digabung. Aplikasi menolak format tidak dikenal, level IDDSI tidak sah, rentang nilai yang tidak sesuai, dan ukuran file di atas 2 MB.
+- **Peringatan:** kata sandi tidak disimpan atau dikirim; bila lupa, berkas tidak dapat dipulihkan. Penyimpanan asal `localStorage` **tetap tidak dienkripsi**, jadi kunci layar perangkat wajib digunakan. Data kesehatan tidak otomatis hilang dari perangkat lama. Hindari perangkat bersama, dan jangan mengirim file/kata sandi melalui kanal yang tidak aman.
+- Fitur memerlukan browser yang mendukung Web Crypto pada origin aman (HTTPS atau localhost). Pengujian pada hosting HTTPS nyata masih tertunda. Jangan gunakan data pasien nyata selama kandidat beta.
 
-Folder `server-opsional` dan `pengembangan` boleh ikut terunggah. GitHub tidak menjalankan PHP, dan tidak ada kunci di dalamnya.
+### Pengaman dua tab pada beta4
 
-## Server opsional (baca foto dan tanya otomatis)
+- Apabila tab SANTAP lain mengubah atau menghapus catatan, **tab yang sedang Anda baca akan dikunci untuk penyuntingan** (teks yang belum disimpan tetap dapat dipilih dan disalin) dan muncul peringatan. Ini mengurangi kemungkinan catatan lama menimpa hasil pemulihan yang lebih baru.
+- **Cara melanjutkan:** salin dahulu tulisan dalam formulir yang belum disimpan bila diperlukan, kemudian tekan **Muat ulang agar catatan terbaru tampil**. Jangan menggunakan dua tab SANTAP secara bersamaan untuk mencatat pasien.
+- Perubahan **tema terang/gelap** tidak memicu penguncian; perubahan kategori catatan kesehatan SANTAP atau penghapusan seluruh penyimpanan browser akan memicunya.
+- Mekanisme ini memakai event `storage` dan penguncian UI. **Bukan sinkronisasi otomatis, database lock, atau perlindungan atomik dari dua perubahan yang terjadi persis bersamaan**. Tidak mencegah penghapusan `localStorage` oleh pengaturan browser maupun perangkat lain. Jangan menganggapnya sebagai jaminan integritas data klinis.
 
-Untuk hosting cPanel dengan PHP 8: pakai paket terpisah **santap-hosting-php-v6.10.0.zip** yang sudah berisi folder `api` di samping `index.html`. Bila memakai repo ini, **salin folder `server-opsional/api` ke samping `index.html`** sehingga alamatnya menjadi `situs-anda/api/label.php`, `situs-anda/api/chat.php`, dan `situs-anda/api/masukan.php`. Aplikasi mendeteksi server otomatis.
+### Menu pendukung
 
-Petunjuk lengkap, termasuk kode akses dan OpenRouter: `server-opsional/BACA-SAYA-SERVER.txt`.
+- Vitamin K: catatan pangan *opsional*, aktif setelah pengasuh mengonfirmasi resep warfarin; tanpa perubahan dosis.
+- Cek diri pengasuh: lima pertanyaan refleksi tanpa skor diagnosis.
+- Jadwal kontrol: kalender lokal dan ekspor `.ics` tanpa nama pasien dan tanpa notifikasi server.
+- Ringkasan untuk tenaga kesehatan: catatan rencana, makan, minum, timbang, dan jadwal; dapat disalin.
+- Progressive Web App (PWA): service worker hanya menyimpan **berkas statis** untuk penggunaan luring setelah kunjungan online pertama. Data pasien tetap di `localStorage`; AI otomatis dan font web memerlukan koneksi. Pengujian offline penuh **belum dilaksanakan** pada lingkungan deployment.
 
-## Jangan pernah
+## Instalasi untuk uji lokal atau GitHub Pages
 
-- Mengunggah `config.php`, kunci API, atau kode akses ke GitHub. Repositori publik dapat dibaca siapa saja.
-- Menambahkan data pasien atau file cadangan pengguna ke repositori.
+1. Buka folder `santap/` di dalam arsip. Untuk GitHub Pages, **unggah isi folder** (`index.html`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `sw.js`, `icon.svg`, `manifest.webmanifest`, `.nojekyll`, dan file dokumen). Jangan unggah ZIP mentah sebagai halaman. **Untuk GitHub Pages unggah hanya aset aplikasi statis** (`index.html`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `sw.js`, `icon.svg`, `manifest.webmanifest`, `.nojekyll`); jangan unggah `server-opsional/`, `tests/`, atau dokumen internal ke website publik.
+2. Pada GitHub: buat repo, unggah file ke root branch `main`, lalu Settings > Pages > Deploy from a branch > `main` > `/ (root)`. Setelah HTTPS aktif, akses URL tersebut.
+3. PWA: buka aplikasi online terlebih dahulu, lalu gunakan opsi browser **Instal aplikasi** atau **Tambahkan ke layar utama** bila tersedia. Tidak semua browser menampilkan opsi install.
+4. Jangan mengunggah data pasien, kunci API, atau `server-opsional/api/config.php` ke GitHub. Folder `server-opsional/` adalah contoh untuk hosting PHP dan **tidak diperlukan** untuk GitHub Pages.
+5. **Mode AI server opsional tidak disarankan diaktifkan pada publik** sampai endpoint dilindungi dengan autentikasi dan pembatasan akses yang diuji. Pembatasan IP pada baseline belum setara autentikasi.
+6. Gunakan data sintetis saja selama beta. Sebelum penggunaan nyata wajib validasi ahli gizi, tenaga yang kompeten dalam disfagia, dan tata kelola data kesehatan.
 
-## Dokumen lain
+## Panduan singkat pengguna
 
-| File | Isi |
-|---|---|
-| `TESTING.md` | Hasil 212 uji otomatis dan daftar yang belum diuji |
-| `UJI-PENGGUNA.md` | Lembar uji untuk empat kelompok: pengasuh, keluarga pasien, perawat dan ahli gizi, tendik PLP Poltekkes (Gerbang 4) |
-| `docs/AUDIT-v6.md` | Status setiap temuan audit v5.4: ditutup atau masih terbuka |
-| `design-system/MASTER.md` | Palet, token, tipografi, kontras, dan tata letak |
-| `pengembangan/` | Kode sumber, skrip build, dan skrip uji |
+- Mulai dari **Tekstur (Bab 2)**. Pilih status izin lewat mulut sesuai instruksi tenaga kesehatan. Masukkan nama/profesi penetap, tanggal, dan level yang tertulis. Jika tidak tahu, jangan menebak.
+- Buka **Harian (Bab 5)** untuk mengisi jumlah yang *sudah benar-benar diminum*, berat hasil penimbangan langsung, dan centang perawatan mulut bila sudah dilakukan. Target cairan tidak boleh ditentukan aplikasi atau pengasuh sendiri.
+- Buka **Menu (Bab 3)** untuk menuliskan jadwal pemberian dari daftar menu yang sudah dicatat dan disetujui tenaga kesehatan. Aplikasi tidak menilai apakah tekstur makanan siap ditelan.
+- Catat sisa makan melalui halaman **Catatan Makan** (tautan di Harian).
+- Bila pasien mendapat warfarin, buka **Vitamin K**. Jangan mengubah obat atau menghindari semua sayur hijau berdasarkan catatan aplikasi.
+- Tambahkan jadwal kontrol; unduh `.ics` untuk disimpan di kalender lokal.
+- Sebelum kontrol, buka **Ringkasan**, periksa data, dan pilih salin. Jangan memasukkan data identitas pasien saat menggunakan AI publik.
+- Bila ingin membuat cadangan, buka **Ringkasan > Cadangkan dan pindahkan catatan**. Gunakan kata sandi minimal 12 karakter, unduh `.santap` dan simpan kata sandi secara terpisah. Untuk pemulihan, cadangkan data tujuan lebih dulu, impor file, setujui penggantian data, kemudian muat ulang aplikasi.
+- Untuk menghapus data, buka **Ringkasan** lalu tekan **Hapus semua data di perangkat ini** dua kali. Ini tindakan lokal yang tidak dapat dibatalkan.
 
-## Mengubah aplikasi
+## Privasi, perangkat dan keterbatasan
 
-Ubah file di `pengembangan/src/`, lalu jalankan `python3 pengembangan/build.py`. Skrip menulis ulang `index.html`, `sw.js`, dan `manifest.webmanifest` di akar repo dan memeriksa bahwa tidak ada em-dash, tidak ada pemanggilan Google Fonts, dan tidak ada id ganda. Nama cache service worker berubah otomatis, sehingga pengguna mendapat pita "Versi baru".
+- Tidak ada akun pasien atau database server dalam paket statis. Catatan disimpan di `localStorage` browser, tidak terenkripsi secara terpisah. Jangan gunakan browser/perangkat bersama untuk data kesehatan.
+- Cache PWA menyimpan kode, bukan data pasien. Browser dapat menghapus `localStorage` kapan saja. Cadangan terenkripsi disimpan dalam file yang diunduh ke perangkat dan hanya dapat dibuka menggunakan kata sandi yang benar.
+- Google Fonts dimuat dari pihak ketiga jika perangkat online. Saat offline font sistem dipakai sebagai fallback.
+- Mode AI otomatis pada server opsional bisa mengirim data kepada penyedia AI pihak ketiga setelah persetujuan terpisah. Hindari data identitas pasien.
+- Laporan kelayakan teknis pada kandidat ini tidak sama dengan validasi klinis, aksesibilitas lengkap, keamanan produksi, atau uji lapangan.
 
-## Huruf
+## Status dan rollback
 
-Fraunces dan Atkinson Hyperlegible berlisensi SIL Open Font License 1.1. Lisensi ada di folder `fonts`.
+**v6.0-beta4: CANDIDATE / BETA, belum STABLE.**
 
-## Penafian
+Untuk rollback kode statis, unggah kembali seluruh aset ZIP `santap-github-v6.0-beta3.zip` dari salinan aman, termasuk `sw.js`, lalu pastikan cache service worker diperbarui. Data `pulih_*` tidak otomatis terhapus bila file aplikasi diganti. Sebelum rollback, unduh dan uji cadangan terenkripsi yang diperlukan. Beta3 dapat membaca format `.santap` v1 dari beta4, tetapi tidak memiliki peringatan perubahan lintas tab. Jangan gunakan rollback untuk melewati peninjauan klinis atau privasi. Menu historis tetap harus diperiksa terhadap rencana tenaga kesehatan. Jangan menghapus data pasien tanpa izin. Tidak dilakukan deployment produksi pada batch ini.
 
-SANTAP adalah alat bantu pengasuh. Hasilnya bukan diagnosis, terapi, atau pengganti penilaian tenaga kesehatan. Untuk tanda stroke mendadak, segera ke IGD atau hubungi 119.
+Baca juga `CHANGELOG.md`, `TEST_REPORT.md`, dan `SANTAP_PROJECT_STATE.md` di dalam paket. Sistem desain asli tetap di `design-system/MASTER.md`.

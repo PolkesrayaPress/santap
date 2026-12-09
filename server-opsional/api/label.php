@@ -19,9 +19,6 @@ if ($origin !== '' && ($cfg['allowed_origin'] ?? '') !== '') {
   header('Access-Control-Allow-Origin: ' . $cfg['allowed_origin']);
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['error' => 'Gunakan POST.']);
-/* Kode akses opsional (bukan login yang kuat; lihat BACA-SAYA-SERVER.txt) */
-$need = (string)($cfg['access_code'] ?? '');
-if ($need !== '' && !hash_equals($need, (string)($_SERVER['HTTP_X_SANTAP_CODE'] ?? ''))) out(401, ['error' => 'Kode akses server kosong atau salah.']);
 
 /* Batas laju sederhana per IP, disimpan di folder sementara tanpa data pribadi selain hash IP */
 $ip = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '0') . __DIR__);
@@ -46,30 +43,18 @@ $img = (string)$in['image'];
 if (strlen($img) > 5_500_000 || base64_decode($img, true) === false) out(413, ['error' => 'Foto terlalu besar atau rusak.']);
 
 $PROMPT = <<<TXT
-Anda adalah pembaca label pangan olahan Indonesia untuk aplikasi SANTAP (mesin baca NutriBestie). Tugas Anda MENYALIN semua yang terlihat pada foto label yang saya lampirkan (boleh lebih dari satu foto). Jangan menilai, jangan memberi saran, jangan menyebut aman atau berbahaya.
-
-ATURAN UMUM
-1. Jangan menebak atau mengarang. Salin angka dan teks persis seperti di label. Gunakan titik sebagai pemisah desimal.
-2. Setiap bagian dan setiap zat gizi inti WAJIB diberi status di objek "status", memakai salah satu dari empat nilai:
-   "terbaca" = terlihat dan jelas; "tidak_terbaca" = terlihat tetapi buram, terpotong, atau silau; "tidak_terlihat" = bagian itu tidak ada di foto; "tidak_relevan" = tidak berlaku untuk produk ini (misalnya volume ml untuk makanan padat).
-   Nilai null hanya boleh jika statusnya bukan "terbaca". Null bukan berarti gagal membaca.
-3. Bila ada bagian yang belum terlihat, tulis di "foto_tambahan" bagian kemasan mana yang perlu difoto (misalnya "komposisi", "pernyataan alergen", "bagian depan kemasan").
-
-TABEL INFORMASI NILAI GIZI
-4. "basis" adalah dasar angka di tabel: "per_sajian", "per_100g", "per_100ml", atau "per_kemasan". Bila tabel punya kolom per sajian, isi "inti" dari kolom per sajian.
-5. "gizi" berisi SEMUA baris tabel gizi apa adanya, termasuk energi dari lemak, karbohidrat, serat, vitamin, dan mineral. Tiap baris: {"zat":"nama persis","nilai":angka atau null,"satuan":"kkal/g/mg/mcg/IU","akg_persen":angka atau null}.
-6. "inti" diisi dari tabel yang sama untuk zat berikut. Natrium dalam mg. Jika label hanya mencantumkan garam (g), isi "garam_g" dan biarkan "natrium_mg" null; jangan mengonversi. "gula_g" adalah gula total; jangan menghitung dari komposisi.
-7. "nutri_level_tercantum": huruf Nutri-Level (A, B, C, atau D) bila tercetak di kemasan; jika tidak ada, null.
-
-BAGIAN LAIN
-8. "komposisi": salin lengkap persis, termasuk kode INS dan persentase bahan bila ada.
-9. "alergen.mengandung": salin kalimat "Mengandung ..." persis. "alergen.dapat_mengandung": salin kalimat "Dapat mengandung ...", "Diproduksi di fasilitas yang juga mengolah ...", atau sejenisnya persis.
-10. "klaim": salin setiap tulisan klaim di kemasan apa adanya, satu klaim satu item (misalnya "Rendah gula", "Tinggi kalsium", "Tanpa pengawet", "Dengan buah asli"). Jangan menilai klaimnya.
-11. "petunjuk_penyajian", "petunjuk_penyimpanan", "kedaluwarsa" (tanggal persis), "izin_edar" (misalnya "BPOM RI MD ..."), "berat_bersih" disalin bila ada.
-12. "jenis": "minuman_siap_minum", "minuman_bubuk_konsentrat", "pangan_padat", atau "pangan_lain", hanya jika jelas.
-
-Balas HANYA dengan satu blok JSON berikut, tanpa penjelasan lain:
-{"versi":"santap-label-2","nama_produk":null,"jenis":null,"basis":null,"takaran_saji":null,"satuan_takaran":null,"sajian_per_kemasan":null,"berat_bersih":null,"volume_saji_ml":null,"inti":{"energi_kkal":null,"energi_dari_lemak_kkal":null,"lemak_total_g":null,"lemak_jenuh_g":null,"lemak_trans_g":null,"kolesterol_mg":null,"protein_g":null,"karbohidrat_total_g":null,"serat_pangan_g":null,"gula_g":null,"natrium_mg":null,"garam_g":null},"gizi":[],"nutri_level_tercantum":null,"komposisi":null,"alergen":{"mengandung":null,"dapat_mengandung":null},"klaim":[],"petunjuk_penyajian":null,"petunjuk_penyimpanan":null,"kedaluwarsa":null,"izin_edar":null,"status":{"nama_produk":null,"takaran_saji":null,"tabel_gizi":null,"energi_kkal":null,"energi_dari_lemak_kkal":null,"lemak_total_g":null,"lemak_jenuh_g":null,"lemak_trans_g":null,"kolesterol_mg":null,"protein_g":null,"karbohidrat_total_g":null,"serat_pangan_g":null,"gula_g":null,"natrium_mg":null,"garam_g":null,"volume_saji_ml":null,"komposisi":null,"alergen":null,"klaim":null,"petunjuk_penyajian":null,"kedaluwarsa":null,"izin_edar":null},"foto_tambahan":[],"catatan":null}
+Anda adalah penyalin label pangan olahan Indonesia. Tugas Anda HANYA menyalin apa yang terlihat pada foto, bukan menilai.
+Aturan:
+- Jangan menebak. Jika suatu angka atau teks tidak terlihat jelas, isi null dan sebutkan di "tidak_terbaca".
+- Salin angka persis seperti di label. Gunakan titik sebagai pemisah desimal pada JSON.
+- "basis" adalah dasar angka zat gizi pada tabel: "per_sajian", "per_100g", atau "per_100ml". Jika tabel punya keduanya, ambil kolom per sajian.
+- Natrium dalam miligram. Jika label hanya mencantumkan garam (g), isi "garam_g" dan biarkan "natrium_mg" null. Jangan mengonversi.
+- "gula_g" adalah gula total pada tabel gizi. Jangan menghitung dari komposisi.
+- "komposisi" disalin lengkap persis, termasuk kode INS. "pernyataan_alergen" disalin persis (misalnya "Mengandung ...", "Dapat mengandung ...").
+- "petunjuk_penyajian" disalin bila ada (misalnya "seduh 1 sachet dengan 200 ml air").
+- "jenis": "minuman_siap_minum", "minuman_bubuk_konsentrat", atau "pangan_lain", hanya jika jelas dari label; jika tidak, null.
+Kembalikan HANYA JSON dengan kunci berikut:
+{"nama_produk":null,"jenis":null,"basis":null,"takaran_saji":null,"satuan_takaran":null,"sajian_per_kemasan":null,"volume_saji_ml":null,"energi_kkal":null,"lemak_total_g":null,"lemak_jenuh_g":null,"protein_g":null,"gula_g":null,"natrium_mg":null,"garam_g":null,"komposisi":null,"pernyataan_alergen":null,"petunjuk_penyajian":null,"tidak_terbaca":[]}
 TXT;
 
 $provider = (string)($cfg['provider'] ?? 'mock');
@@ -89,7 +74,10 @@ function post(string $url, array $headers, array $body): array {
 }
 
 if ($provider === 'mock') {
-  $text = json_encode(json_decode('{"versi": "santap-label-2", "nama_produk": "Contoh biskuit", "jenis": "pangan_padat", "basis": "per_sajian", "takaran_saji": 30, "satuan_takaran": "g", "sajian_per_kemasan": 4, "berat_bersih": "120 g", "volume_saji_ml": null, "inti": {"energi_kkal": 140, "energi_dari_lemak_kkal": 50, "lemak_total_g": 6, "lemak_jenuh_g": 3, "lemak_trans_g": null, "kolesterol_mg": null, "protein_g": 2, "karbohidrat_total_g": 20, "serat_pangan_g": 1, "gula_g": 8, "natrium_mg": 95, "garam_g": null}, "gizi": [{"zat": "Energi total", "nilai": 140, "satuan": "kkal", "akg_persen": 7}, {"zat": "Lemak total", "nilai": 6, "satuan": "g", "akg_persen": 9}, {"zat": "Vitamin B1", "nilai": null, "satuan": null, "akg_persen": 20}], "nutri_level_tercantum": null, "komposisi": "Tepung terigu, gula, minyak nabati, susu bubuk, garam, pengembang natrium bikarbonat (INS 500(ii)), lesitin kedelai, perisa vanili.", "alergen": {"mengandung": "Mengandung gandum, susu, dan kedelai.", "dapat_mengandung": "Dapat mengandung kacang tanah."}, "klaim": ["Tinggi kalsium"], "petunjuk_penyajian": null, "petunjuk_penyimpanan": "Simpan di tempat sejuk dan kering.", "kedaluwarsa": null, "izin_edar": null, "status": {"nama_produk": "terbaca", "takaran_saji": "terbaca", "tabel_gizi": "terbaca", "lemak_trans_g": "tidak_terbaca", "kolesterol_mg": "tidak_terlihat", "volume_saji_ml": "tidak_relevan", "komposisi": "terbaca", "alergen": "terbaca", "klaim": "terbaca", "petunjuk_penyajian": "tidak_terlihat", "kedaluwarsa": "tidak_terlihat", "izin_edar": "tidak_terlihat"}, "foto_tambahan": ["tanggal kedaluwarsa"], "catatan": null}', true), JSON_UNESCAPED_UNICODE);
+  $text = json_encode(['nama_produk' => 'Contoh biskuit', 'jenis' => 'pangan_lain', 'basis' => 'per_sajian', 'takaran_saji' => 30, 'satuan_takaran' => 'g',
+    'sajian_per_kemasan' => 4, 'volume_saji_ml' => null, 'energi_kkal' => 140, 'lemak_total_g' => 6, 'lemak_jenuh_g' => 3, 'protein_g' => 2, 'gula_g' => 8,
+    'natrium_mg' => 95, 'garam_g' => null, 'komposisi' => 'Tepung terigu, gula, minyak nabati, susu bubuk, garam, pengembang natrium bikarbonat (INS 500(ii)), lesitin kedelai.',
+    'pernyataan_alergen' => 'Mengandung gandum, susu, dan kedelai.', 'petunjuk_penyajian' => null, 'tidak_terbaca' => ['lemak trans']]);
 } elseif ($provider === 'gemini') {
   $j = post('https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent', ['x-goog-api-key: ' . $key], [
     'contents' => [['parts' => [['text' => $PROMPT], ['inline_data' => ['mime_type' => $mime, 'data' => $img]]]]],
@@ -108,7 +96,7 @@ if ($provider === 'mock') {
   $text = $j['choices'][0]['message']['content'] ?? '';
 } elseif ($provider === 'anthropic') {
   $j = post('https://api.anthropic.com/v1/messages', ['x-api-key: ' . $key, 'anthropic-version: 2023-06-01'], [
-    'model' => $model, 'max_tokens' => 4000,
+    'model' => $model, 'max_tokens' => 2000,
     'messages' => [['role' => 'user', 'content' => [['type' => 'image', 'source' => ['type' => 'base64', 'media_type' => $mime, 'data' => $img]], ['type' => 'text', 'text' => $PROMPT]]]]]);
   $text = $j['content'][0]['text'] ?? '';
 } else out(500, ['error' => 'Penyedia AI tidak dikenal di config.php.']);
@@ -117,13 +105,12 @@ if ($provider === 'mock') {
 if (preg_match('/\{.*\}/s', (string)$text, $m) !== 1) out(502, ['error' => 'Jawaban AI tidak berbentuk data label.']);
 $d = json_decode($m[0], true);
 if (!is_array($d)) out(502, ['error' => 'Jawaban AI tidak dapat dibaca.']);
-/* Data dikirim ke aplikasi; pembersihan dan validasi lengkap dilakukan oleh cleanLabel() di aplikasi. */
-function lim($v, int $depth = 0) {
-  if ($depth > 4) return null;
-  if (is_string($v)) return mb_substr($v, 0, 4000);
-  if (is_int($v) || is_float($v) || is_bool($v) || $v === null) return $v;
-  if (is_array($v)) { $o = []; $n = 0; foreach ($v as $k => $x) { if (++$n > 60) break; $o[is_int($k) ? $k : mb_substr((string)$k, 0, 40)] = lim($x, $depth + 1); } return $o; }
-  return null;
-}
-$clean = lim($d);
+$num = ['takaran_saji','sajian_per_kemasan','volume_saji_ml','energi_kkal','lemak_total_g','lemak_jenuh_g','protein_g','gula_g','natrium_mg','garam_g'];
+$str = ['nama_produk','jenis','basis','satuan_takaran','komposisi','pernyataan_alergen','petunjuk_penyajian'];
+$clean = [];
+foreach ($num as $k) { $v = $d[$k] ?? null; $clean[$k] = is_numeric($v) ? (float)$v : null; }
+foreach ($str as $k) { $v = $d[$k] ?? null; $clean[$k] = is_string($v) ? mb_substr(trim($v), 0, 4000) : null; }
+if (!in_array($clean['basis'], ['per_sajian','per_100g','per_100ml'], true)) $clean['basis'] = null;
+if (!in_array($clean['jenis'], ['minuman_siap_minum','minuman_bubuk_konsentrat','pangan_lain'], true)) $clean['jenis'] = null;
+$clean['tidak_terbaca'] = array_values(array_map(fn($x) => mb_substr((string)$x, 0, 120), array_filter((array)($d['tidak_terbaca'] ?? []), 'is_string')));
 out(200, ['data' => $clean]);

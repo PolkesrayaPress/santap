@@ -1,0 +1,52 @@
+# SANTAP changelog
+
+## 6.0-beta4, 2026-12-09
+
+- Menambahkan pengaman **perubahan data lintas tab** pada browser yang sama: mendengarkan perubahan `pulih_*` dan `localStorage.clear()`, menampilkan peringatan aksesibel, membekukan isian (teks tetap dapat dipilih/disalin), dan menyediakan tombol muat ulang.
+- Perubahan preferensi tema tidak dianggap perubahan catatan pasien.
+- Memblokir fungsi penyimpanan catatan utama, modul v6, serta pemulihan cadangan bila tab sudah tertinggal. Kontrol baru yang dirender setelah peringatan ikut dinonaktifkan.
+- Memperbarui cache statis PWA agar memuat `santap-tab-guard.js` dan menghapus cache shell versi lama.
+- Tidak ada perubahan rumus klinis, IDDSI, database, API PHP, palet, identitas dan atribusi pengembang, maupun pilihan role PLP/tendik pengguna.
+- Uji browser sintetis serta WebCrypto nyata dan simulasi service worker telah dijalankan. Browser lingkungan pengujian **memblokir localhost**, sehingga uji dua tab pada origin sungguhan dan offline hosting tetap BLOCKED.
+- Status **CANDIDATE/BETA**, belum untuk keputusan klinis, data pasien nyata, atau deployment produksi.
+
+
+## 6.0-beta3, 2026-12-09
+
+- Menambahkan cadangan data lokal **terenkripsi AES-256-GCM**, derivasi kunci PBKDF2-SHA256 (250.000 iterasi), salt dan IV acak melalui Web Crypto. Kata sandi tidak disimpan.
+- Memungkinkan impor berkas `.santap` pada browser lain dengan validasi format, ukuran, tipe data, batas klinis dasar, persetujuan eksplisit, dan percobaan pemulihan transaksi bila penyimpanan gagal. Data lama tidak digabung otomatis.
+- Setelah impor berhasil, kontrol pengubahan data dikunci sampai aplikasi dimuat ulang, untuk mencegah pengubahan catatan lama di layar yang belum disegarkan.
+- Memperbarui panduan awam, keamanan/privasi, FAQ pindah ponsel, serta cache PWA agar memasukkan `santap-backup.js`.
+- Menjaga tata letak, palet, footer, dua atribusi pengembang, P1 sampai P7, serta tidak menambahkan peran PLP/tendik sebagai pengguna.
+- Tidak ada server baru, akses data pasien, pengujian klinis, atau deployment produksi.
+- Status **CANDIDATE / BETA**. Pengujian interoperabilitas offline pada hosting HTTPS nyata belum dijalankan.
+
+## 6.0-beta2, 2026-12-09
+
+- Memisahkan kelengkapan rencana **makanan** dan **cairan**: pencatatan minum memerlukan level cairan, perencana menu memerlukan level makanan, keduanya harus disertai izin oral, penetap dan tanggal yang tercatat.
+- Mempertahankan rencana menu lama saat resep berubah atau status NPO; seluruh rencana lama ditandai **riwayat saja / tidak aktif** sampai diperiksa ulang. Menu beta1 tanpa pengaitan ke rencana saat ini ditandai historis, tanpa menghapus data.
+- Mengoreksi proses **Hapus semua data** agar nilai antropometri yang dibentuk ulang setelah reset tidak tertinggal di penyimpanan. Bila penghapusan gagal, UI memberikan peringatan.
+- Menaikkan kunci cache service worker ke `santap-shell-v6-beta2`; pengujian unit simulasi cache dilakukan, tetapi pengujian HTTPS offline sungguhan masih tertunda.
+- Mempertahankan 7 bab, P1 sampai P7, semua aset desain dan atribusi pengembang, serta tidak menambahkan akses pengguna PLP/tendik.
+- Status tetap **BETA**: konten/formula klinis dan endpoint AI opsional belum dinyatakan aman untuk produksi.
+
+## 6.0-beta1, 2026-12-09
+
+- Peralihan tata letak ke **Buku Rawat + Teman Harian** dengan tujuh bab, akses cepat ponsel, dan desain token/palet tetap dari v5.4.
+- P1: pencatatan minum, berat timbang langsung, dan checklist perawatan mulut (semua tersimpan secara lokal).
+- P2: berkas PWA (`sw.js`, `manifest.webmanifest`, `icon.svg`) yang melakukan cache sumber statis saja.
+- P3: pencatatan pangan terkait warfarin yang opsional dan tidak memberi dosis.
+- P4: lima pertanyaan refleksi untuk pengasuh tanpa skor diagnosis.
+- P5: jadwal kontrol dan ekspor kalender `.ics` tanpa identitas pasien.
+- P6: perencana pelaksanaan menu dari daftar yang sudah dicatat dari rencana tenaga kesehatan, bukan generator resep atau kalkulator TKPI.
+- P7: tiga pelajaran dan kuis pengantar yang masih berstatus draf untuk review klinis.
+- Penguatan pengisian rencana IDDSI: status izin makan lewat mulut, penetap dan tanggal wajib sebelum disimpan; rencana lama tidak dihapus dan perlu konfirmasi ulang.
+- Tidak menjumlah/rata-ratakan formula berat badan antropometri yang berstatus uji; tidak membuat IMT klinis dari estimasi tersebut.
+- Memperbarui panduan dan matriks keterbatasan; menambahkan data v6 ke fungsi hapus data lokal.
+- Tidak menambahkan peran **PLP/tendik sebagai pengguna**. Identitas dan gelar pengembang tetap seperti v5.4.
+
+Status: **beta untuk pengujian dengan data sintetis**, bukan rekomendasi klinis atau rilis publik produksi.
+
+## 5.4, historis
+
+- Nama SANTAP dan fitur dasar sesuai paket sumber yang diterima.

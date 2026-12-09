@@ -1,0 +1,102 @@
+[
+  {
+    "id": "B01-BASIC",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "id": "B02-ROLE",
+    "status": "PASS",
+    "detail": "PLP developer only"
+  },
+  {
+    "id": "SAFE-FLUID-NO-LEVEL",
+    "status": "PASS",
+    "detail": "Belum disimpan. Perlu izin melalui mulut, level cairan, nama penetap, dan tanggal rencana dari tenaga kesehatan.; stored None"
+  },
+  {
+    "id": "SAFE-MENU-NO-LEVEL",
+    "status": "PASS",
+    "detail": "planAdd.disabled True"
+  },
+  {
+    "id": "REG-FLUID-ALLOW",
+    "status": "PASS",
+    "detail": "[{'d': '2026-10-15', 'ml': 120}]"
+  },
+  {
+    "id": "REG-MENU-ALLOW",
+    "status": "PASS",
+    "detail": "[{'d': '2026-10-20', 'meal': 'Pagi', 'food': 'Bubur halus', 'note': '', 'rxKey': '[\"oral\",\"Terapis wicara (uji sintetis)\",\"2026-10-15\",\"4\",\"Bubur halus\"]'}]"
+  },
+  {
+    "id": "SAFE-PLAN-STALE",
+    "status": "PASS",
+    "detail": "2026-10-20 · PagiBubur halusRiwayat saja, tidak aktif sebagai rencana saat ini. Perlu konfirmasi ulang dengan tenaga kesehatan.Hapus"
+  },
+  {
+    "id": "SAFE-NPO-BLOCK-PLAN",
+    "status": "PASS",
+    "detail": "NPO disabled"
+  },
+  {
+    "id": "SAFE-NPO-BLOCK-FLUID",
+    "status": "PASS",
+    "detail": "Belum disimpan. Perlu izin melalui mulut, level cairan, nama penetap, dan tanggal rencana dari tenaga kesehatan."
+  },
+  {
+    "id": "SAFE-NPO-PRESERVE-HISTORY",
+    "status": "PASS",
+    "detail": "historic entry exists"
+  },
+  {
+    "id": "REG-WEIGHT",
+    "status": "PASS",
+    "detail": "[{'d': '2026-10-15', 'kg': 65.2}]"
+  },
+  {
+    "id": "REG-WARFARIN",
+    "status": "PASS",
+    "detail": "[{'d': '2026-10-15', 'note': 'Satu mangkuk sayuran, data sintetis'}]"
+  },
+  {
+    "id": "REG-CARE",
+    "status": "PASS",
+    "detail": "{'d': '2026-12-08', 'answers': ['ya', 'ya', 'ya', 'ya', 'ya']}"
+  },
+  {
+    "id": "REG-VISIT",
+    "status": "PASS",
+    "detail": "[{'d': '2027-05-12', 'type': 'Ahli gizi', 'q': 'Pertanyaan dari uji sintetis'}]"
+  },
+  {
+    "id": "REG-CLASS-QUIZ",
+    "status": "PASS",
+    "detail": "quiz available"
+  },
+  {
+    "id": "REG-SUMMARY",
+    "status": "PASS",
+    "detail": "Measured BW summary"
+  },
+  {
+    "id": "REG-RESET",
+    "status": "PASS",
+    "detail": "{}"
+  },
+  {
+    "id": "B03-NO-RUNTIME",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "id": "MIG-BETA1-HISTORY",
+    "status": "PASS",
+    "detail": "2026-10-20 · PagiBubur haluscatatan lamaRiwayat saja, tidak aktif sebagai rencana saat ini. Perlu konfirmasi ulang dengan tenaga kesehatan.Hapus"
+  },
+  {
+    "id": "MIG-NO-RUNTIME",
+    "status": "PASS",
+    "detail": "[]"
+  }
+]

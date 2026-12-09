@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TAB-01",
+    "status": "PASS",
+    "detail": "guard initialized without blocking normal use"
+  },
+  {
+    "id": "TAB-02",
+    "status": "PASS",
+    "detail": "theme change does not block edits"
+  },
+  {
+    "id": "TAB-03",
+    "status": "PASS",
+    "detail": "other-tab health-data change locks controls"
+  },
+  {
+    "id": "TAB-04",
+    "status": "PASS",
+    "detail": "reload remains available, sensitive actions blocked"
+  },
+  {
+    "id": "TAB-05",
+    "status": "PASS",
+    "detail": "old inline save refuses to overwrite new records"
+  },
+  {
+    "id": "TAB-06",
+    "status": "PASS",
+    "detail": "restore rejects stale-tab overwrite"
+  },
+  {
+    "id": "TAB-07",
+    "status": "PASS",
+    "detail": "new dynamic controls remain locked without hiding text"
+  },
+  {
+    "id": "TAB-10",
+    "status": "PASS",
+    "detail": "existing text fields remain readable/selectable for copy"
+  },
+  {
+    "id": "TAB-08",
+    "status": "PASS",
+    "detail": "no runtime exceptions"
+  },
+  {
+    "id": "TAB-09",
+    "status": "PASS",
+    "detail": "external localStorage clear triggers lock"
+  }
+]
