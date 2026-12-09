@@ -1,5 +1,21 @@
 # SANTAP changelog
 
+## 6.0-beta5.1, 2026-12-09
+
+- Menyempurnakan semua tautan footer dengan **tanpa garis bawah**, **ikon panah kecil sebelum teks** pada seluruh daftar menu, dan perubahan warna saat hover atau fokus keyboard. Tautan merek tetap menggunakan logo SANTAP yang sudah tersedia.
+- Warna baru tidak ditambahkan: hover memakai token `--sage` (mint), normal memakai `--cream` (butter), latar tetap `--teal-900`; ikon mengikuti warna teks.
+- Penyesuaian fokus keyboard, target sentuh pada perangkat sentuh, dan preferensi pengurangan animasi.
+- Kunci cache PWA diubah sehingga tampilan terbaru dimuat setelah instalasi/update. Metadata versi cadangan diperbarui tanpa mengubah enkripsi atau format data.
+- Seluruh teks, URL, identitas pengembang, serta fitur P1 sampai P7 tidak diubah. Tidak ada fitur pengguna PLP/tendik yang ditambahkan.
+- Kandidat **BETA**, bukan rilis klinis atau penerapan produksi.
+
+## 6.0-beta5, 2026-12-09
+
+- Menambahkan laporan catatan untuk kontrol (pilihan 7/14/30 hari) yang dapat ditinjau, disalin, atau dicetak melalui browser. Tidak ada skor klinis baru atau penyimpanan tambahan.
+- Ringkasan menghindari penyamaan data tidak tercatat dengan nol; validasi data korup menghentikan penyusunan laporan.
+- Mode cetak membatasi konten yang dicetak pada laporan terpilih dan memperingatkan pengguna tentang informasi pribadi.
+- Service worker menyertakan `santap-laporan.js`; format cadangan `.santap` tidak berubah, penanda appVersion diperbarui.
+
 ## 6.0-beta4, 2026-12-09
 
 - Menambahkan pengaman **perubahan data lintas tab** pada browser yang sama: mendengarkan perubahan `pulih_*` dan `localStorage.clear()`, menampilkan peringatan aksesibel, membekukan isian (teks tetap dapat dipilih/disalin), dan menyediakan tombol muat ulang.

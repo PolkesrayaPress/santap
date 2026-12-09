@@ -60,7 +60,7 @@ async function keyFor(pass,salt){assert(globalThis.crypto?.subtle,'Enkripsi memb
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
 function readCurrent(storage){const r={};for(const k of KEYS){const raw=storage.getItem('pulih_'+k);if(raw!==null){assert(raw.length<=DATA_LIMIT,'Data lokal terlalu besar.');try{r[k]=JSON.parse(raw)}catch{throw Error('Data lokal '+k+' rusak. Jangan hapus data; lakukan pemeriksaan terlebih dahulu.')}}}
- return validateData({format:DATA_FORMAT,appVersion:'6.0-beta4',createdAt:new Date().toISOString(),records:r});
+ return validateData({format:DATA_FORMAT,appVersion:'6.0-beta5.1',createdAt:new Date().toISOString(),records:r});
 }
 async function encrypt(data,pass){assert(typeof pass==='string'&&pass.length>=12&&pass.length<=256,'Kata sandi minimal 12 dan maksimal 256 karakter.');
  validateData(data);const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));

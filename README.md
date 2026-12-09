@@ -1,4 +1,4 @@
-# SANTAP v6.0-beta4
+# SANTAP v6.0-beta5
 
 **Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke**
 
@@ -42,6 +42,15 @@ Poltekkes Kemenkes Palangka Raya.
 - **Peringatan:** kata sandi tidak disimpan atau dikirim; bila lupa, berkas tidak dapat dipulihkan. Penyimpanan asal `localStorage` **tetap tidak dienkripsi**, jadi kunci layar perangkat wajib digunakan. Data kesehatan tidak otomatis hilang dari perangkat lama. Hindari perangkat bersama, dan jangan mengirim file/kata sandi melalui kanal yang tidak aman.
 - Fitur memerlukan browser yang mendukung Web Crypto pada origin aman (HTTPS atau localhost). Pengujian pada hosting HTTPS nyata masih tertunda. Jangan gunakan data pasien nyata selama kandidat beta.
 
+### Laporan kontrol 7, 14, atau 30 hari pada beta5
+
+- Di **Ringkasan > Laporan catatan untuk kontrol**, pilih periode 7, 14, atau 30 hari, lalu **Buat laporan**. Data bersumber dari catatan di perangkat yang sama, tanpa jaringan atau akun baru.
+- Laporan memuat status rencana diet yang **tercatat** (bukan verifikasi klinis), perkiraan porsi makan dari catatan, jumlah minum oral yang *tercatat*, hari dengan checklist perawatan mulut, berat yang ditimbang langsung, dan maksimal 10 catatan tambahan pengasuh.
+- **Salin laporan** menyalin teks ke clipboard. **Cetak atau simpan sebagai PDF** memakai dialog cetak browser, bila didukung. Tidak ada PDF yang dihasilkan oleh server dan tidak ada data kesehatan yang dikirim otomatis.
+- Periode dihitung secara inklusif menurut tanggal lokal perangkat. Catatan kosong ditampilkan sebagai **tidak ada catatan**, bukan nol asupan. Catatan yang strukturnya rusak menghentikan pembuatan laporan agar tidak menampilkan ringkasan sebagian yang menyesatkan.
+- **Privasi:** catatan dapat memuat data kesehatan pribadi yang diketik pengasuh. Periksa dan amankan hasil salinan atau cetakan. Cetak pada perangkat tepercaya, dan bagikan hanya kepada tenaga kesehatan atau pihak yang berwenang.
+- Laporan hanya ringkasan administratif untuk mendukung komunikasi saat kontrol, bukan rekomendasi klinis, verifikasi IDDSI, atau penilaian kecukupan gizi.
+
 ### Pengaman dua tab pada beta4
 
 - Apabila tab SANTAP lain mengubah atau menghapus catatan, **tab yang sedang Anda baca akan dikunci untuk penyuntingan** (teks yang belum disimpan tetap dapat dipilih dan disalin) dan muncul peringatan. Ini mengurangi kemungkinan catatan lama menimpa hasil pemulihan yang lebih baru.
@@ -59,7 +68,7 @@ Poltekkes Kemenkes Palangka Raya.
 
 ## Instalasi untuk uji lokal atau GitHub Pages
 
-1. Buka folder `santap/` di dalam arsip. Untuk GitHub Pages, **unggah isi folder** (`index.html`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `sw.js`, `icon.svg`, `manifest.webmanifest`, `.nojekyll`, dan file dokumen). Jangan unggah ZIP mentah sebagai halaman. **Untuk GitHub Pages unggah hanya aset aplikasi statis** (`index.html`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `sw.js`, `icon.svg`, `manifest.webmanifest`, `.nojekyll`); jangan unggah `server-opsional/`, `tests/`, atau dokumen internal ke website publik.
+1. Buka folder `santap/` di dalam arsip. Untuk GitHub Pages, **unggah isi folder** (`index.html`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `santap-laporan.js`, `sw.js`, `icon.svg`, `manifest.webmanifest`, `.nojekyll`, dan file dokumen). Jangan unggah ZIP mentah sebagai halaman. **Untuk GitHub Pages unggah hanya aset aplikasi statis** (`index.html`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `santap-laporan.js`, `sw.js`, `icon.svg`, `manifest.webmanifest`, `.nojekyll`); jangan unggah `server-opsional/`, `tests/`, atau dokumen internal ke website publik.
 2. Pada GitHub: buat repo, unggah file ke root branch `main`, lalu Settings > Pages > Deploy from a branch > `main` > `/ (root)`. Setelah HTTPS aktif, akses URL tersebut.
 3. PWA: buka aplikasi online terlebih dahulu, lalu gunakan opsi browser **Instal aplikasi** atau **Tambahkan ke layar utama** bila tersedia. Tidak semua browser menampilkan opsi install.
 4. Jangan mengunggah data pasien, kunci API, atau `server-opsional/api/config.php` ke GitHub. Folder `server-opsional/` adalah contoh untuk hosting PHP dan **tidak diperlukan** untuk GitHub Pages.
@@ -86,10 +95,17 @@ Poltekkes Kemenkes Palangka Raya.
 - Mode AI otomatis pada server opsional bisa mengirim data kepada penyedia AI pihak ketiga setelah persetujuan terpisah. Hindari data identitas pasien.
 - Laporan kelayakan teknis pada kandidat ini tidak sama dengan validasi klinis, aksesibilitas lengkap, keamanan produksi, atau uji lapangan.
 
+## Tampilan footer v6.0-beta5.1
+
+- Tautan di footer **tidak bergaris bawah**. Pada bagian Alat dan Informasi, tiap tautan memiliki ikon panah kecil di sebelah kiri. Logo SANTAP yang sudah ada tetap menjadi ikon tautan beranda.
+- Saat kursor berada di atas tautan, warna teks dan ikon berubah dari butter menjadi mint; navigasi keyboard juga memperlihatkan perubahan warna dan cincin fokus. Pada layar sentuh tidak perlu melakukan hover.
+- Jika pembaruan belum terlihat karena cache PWA, muat ulang ketika internet aktif, tutup dan buka aplikasi lagi. Jangan menghapus data situs atau `localStorage` hanya untuk memperbarui tampilan karena itu dapat menghilangkan catatan.
+- Perbaikan ini tidak mengubah perhitungan gizi, jurnal, rencana diet, status pengguna, URL, atau isi laporan kontrol.
+
 ## Status dan rollback
 
-**v6.0-beta4: CANDIDATE / BETA, belum STABLE.**
+**v6.0-beta5.1: CANDIDATE / BETA, belum STABLE.**
 
-Untuk rollback kode statis, unggah kembali seluruh aset ZIP `santap-github-v6.0-beta3.zip` dari salinan aman, termasuk `sw.js`, lalu pastikan cache service worker diperbarui. Data `pulih_*` tidak otomatis terhapus bila file aplikasi diganti. Sebelum rollback, unduh dan uji cadangan terenkripsi yang diperlukan. Beta3 dapat membaca format `.santap` v1 dari beta4, tetapi tidak memiliki peringatan perubahan lintas tab. Jangan gunakan rollback untuk melewati peninjauan klinis atau privasi. Menu historis tetap harus diperiksa terhadap rencana tenaga kesehatan. Jangan menghapus data pasien tanpa izin. Tidak dilakukan deployment produksi pada batch ini.
+Untuk rollback kode statis, unggah kembali seluruh aset ZIP `santap-github-v6.0-beta4.zip` dari salinan aman, termasuk `sw.js`, lalu pastikan cache service worker diperbarui. Data `pulih_*` tidak otomatis terhapus bila file aplikasi diganti. Sebelum rollback, unduh dan uji cadangan terenkripsi yang diperlukan. Beta4 dapat membaca format `.santap` v1 dari beta5. Setelah rollback, modul laporan beta5 tidak lagi tersedia; catatan lama tetap tersimpan bila penyimpanan browser tidak dihapus. Jangan gunakan rollback untuk melewati peninjauan klinis atau privasi. Menu historis tetap harus diperiksa terhadap rencana tenaga kesehatan. Jangan menghapus data pasien tanpa izin. Tidak dilakukan deployment produksi pada batch ini.
 
 Baca juga `CHANGELOG.md`, `TEST_REPORT.md`, dan `SANTAP_PROJECT_STATE.md` di dalam paket. Sistem desain asli tetap di `design-system/MASTER.md`.

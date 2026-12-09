@@ -1,0 +1,206 @@
+{
+  "version": "6.0-beta5.1",
+  "method": "Isolated Chromium static HTML+CSS fixture, source JavaScript not executed",
+  "results": [
+    {
+      "id": "FTR-01",
+      "description": "Href dan teks semua tautan footer tetap sama",
+      "status": "PASS",
+      "actual": "18 lama / 18 baru"
+    },
+    {
+      "id": "FTR-02",
+      "description": "Ada 17 tautan daftar dan satu tautan logo",
+      "status": "PASS",
+      "actual": "17"
+    },
+    {
+      "id": "FTR-03",
+      "description": "Atribusi dan teks footer selain nomor versi identik",
+      "status": "PASS",
+      "actual": "Deddy/Yetti tetap dalam footer"
+    },
+    {
+      "id": "FTR-04-SMALL",
+      "description": "Semua footer link tanpa underline",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-05-SMALL",
+      "description": "Tiap ikon ada dan memiliki mask gambar yang terdefinisi",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-06-SMALL",
+      "description": "Warna default adalah butter yang berasal dari palet",
+      "status": "PASS",
+      "actual": "rgb(254, 249, 199)"
+    },
+    {
+      "id": "FTR-07-SMALL",
+      "description": "Hover menjadi mint pada teks dan ikon",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'iconColor': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR-08-SMALL",
+      "description": "Fokus keyboard terlihat dan berubah warna",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR-09-SMALL",
+      "description": "Tidak ada overflow horizontal akibat footer",
+      "status": "PASS",
+      "actual": "{'w': 360, 'viewport': 360}"
+    },
+    {
+      "id": "FTR-10-SMALL",
+      "description": "Footer tetap kontras pada mode gelap",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(254, 249, 199)', 'background': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR-04-MOBILE",
+      "description": "Semua footer link tanpa underline",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-05-MOBILE",
+      "description": "Tiap ikon ada dan memiliki mask gambar yang terdefinisi",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-06-MOBILE",
+      "description": "Warna default adalah butter yang berasal dari palet",
+      "status": "PASS",
+      "actual": "rgb(254, 249, 199)"
+    },
+    {
+      "id": "FTR-07-MOBILE",
+      "description": "Hover menjadi mint pada teks dan ikon",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'iconColor': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR-08-MOBILE",
+      "description": "Fokus keyboard terlihat dan berubah warna",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR-09-MOBILE",
+      "description": "Tidak ada overflow horizontal akibat footer",
+      "status": "PASS",
+      "actual": "{'w': 390, 'viewport': 390}"
+    },
+    {
+      "id": "FTR-10-MOBILE",
+      "description": "Footer tetap kontras pada mode gelap",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(254, 249, 199)', 'background': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR-04-TABLET",
+      "description": "Semua footer link tanpa underline",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-05-TABLET",
+      "description": "Tiap ikon ada dan memiliki mask gambar yang terdefinisi",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-06-TABLET",
+      "description": "Warna default adalah butter yang berasal dari palet",
+      "status": "PASS",
+      "actual": "rgb(254, 249, 199)"
+    },
+    {
+      "id": "FTR-07-TABLET",
+      "description": "Hover menjadi mint pada teks dan ikon",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'iconColor': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR-08-TABLET",
+      "description": "Fokus keyboard terlihat dan berubah warna",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR-09-TABLET",
+      "description": "Tidak ada overflow horizontal akibat footer",
+      "status": "PASS",
+      "actual": "{'w': 768, 'viewport': 768}"
+    },
+    {
+      "id": "FTR-10-TABLET",
+      "description": "Footer tetap kontras pada mode gelap",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(254, 249, 199)', 'background': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR-04-DESKTOP",
+      "description": "Semua footer link tanpa underline",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-05-DESKTOP",
+      "description": "Tiap ikon ada dan memiliki mask gambar yang terdefinisi",
+      "status": "PASS",
+      "actual": "{'dec': 'none', 'color': 'rgb(254, 249, 199)', 'icon': 'url(\"data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\'%3E%3Cpath d=\\'m9 18 6-6-6-6\\' fill=\\'none\\' stroke=\\'black\\' stroke-width=\\'2.5\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'/%3E%3C/svg%3E\")', 'iconSize': '16px', 'gap': '8px', 'hasBefore': '\"\"'}"
+    },
+    {
+      "id": "FTR-06-DESKTOP",
+      "description": "Warna default adalah butter yang berasal dari palet",
+      "status": "PASS",
+      "actual": "rgb(254, 249, 199)"
+    },
+    {
+      "id": "FTR-07-DESKTOP",
+      "description": "Hover menjadi mint pada teks dan ikon",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'iconColor': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR-08-DESKTOP",
+      "description": "Fokus keyboard terlihat dan berubah warna",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR-09-DESKTOP",
+      "description": "Tidak ada overflow horizontal akibat footer",
+      "status": "PASS",
+      "actual": "{'w': 1440, 'viewport': 1440}"
+    },
+    {
+      "id": "FTR-10-DESKTOP",
+      "description": "Footer tetap kontras pada mode gelap",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(254, 249, 199)', 'background': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR-11",
+      "description": "Preferensi reduced motion menonaktifkan animasi",
+      "status": "PASS",
+      "actual": "{'a': '0s', 'icon': '0s'}"
+    },
+    {
+      "id": "FTR-12",
+      "description": "Kontras normal dan hover memenuhi sekurang-kurangnya 4,5:1",
+      "status": "PASS",
+      "actual": "normal 11.43:1, hover 9.04:1"
+    }
+  ],
+  "passed": 33,
+  "failed": 0
+}
