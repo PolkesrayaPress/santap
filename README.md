@@ -8,7 +8,7 @@
 **Buku rawat digital untuk membantu pengasuh keluarga mencatat pelaksanaan rencana gizi penyintas stroke di rumah.**
 
 ![Status](https://img.shields.io/badge/status-BETA%20CANDIDATE-f59e0b?style=flat-square)
-![Version](https://img.shields.io/badge/versi-6.0--beta5.4-046670?style=flat-square)
+![Version](https://img.shields.io/badge/versi-6.0--beta5.5-046670?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-046670?style=flat-square)
 ![Language](https://img.shields.io/badge/bahasa-Indonesia-046670?style=flat-square)
 
@@ -46,7 +46,7 @@ SANTAP memakai konsep **Buku Rawat + Teman Harian**, dengan tujuh bab dan ringka
 
 | Informasi | Keterangan |
 |---|---|
-| Versi | **6.0-beta5.4**, kandidat pengujian |
+| Versi | **6.0-beta5.5**, kandidat pengujian |
 | Jenis | Website statis dan Progressive Web App (PWA) |
 | Bahasa antarmuka | Indonesia |
 | Teknologi | HTML, CSS, JavaScript; PHP **opsional** dan tidak disarankan diaktifkan untuk publik |
@@ -119,7 +119,7 @@ Untuk panduan tombol per halaman dan arti istilah, lihat halaman **Panduan** di 
 
 Angka energi, gula total, lemak dan natrium mengikuti **satuan per sajian yang dimasukkan**. Untuk minuman, kriteria Nutri-Level menggunakan kandungan **per 100 ml produk siap konsumsi**, bukan berat serbuk kering.
 
-### Perubahan penting pada v6.0-beta5.4
+### Perubahan penting pada v6.0-beta5.4 (dipertahankan)
 
 PerBPOM Nomor 10 Tahun 2026 Lampiran V menyatakan bahwa gula untuk Nutri-Level tidak termasuk **laktosa**. Karena itu, kolom **Gula (g)** tetap menampung gula sesuai label, tetapi penilaian Nutri-Level sekarang memerlukan status laktosa:
 
@@ -148,6 +148,8 @@ flowchart TB
   U[Pengasuh dalam browser] --> UI[index.html: antarmuka dan mesin label]
   UI --> G[santap-v6.js: jurnal, menu, kelas]
   UI --> L[santap-laporan.js: laporan lokal]
+  UI --> H[santap-storage-health.js: pemeriksaan integritas data lokal]
+  H --> S
   UI --> B[santap-backup.js: cadangan terenkripsi]
   UI --> T[santap-tab-guard.js: peringatan lintas tab]
   UI --> S[(localStorage: kunci pulih_)]
@@ -201,6 +203,18 @@ Foto label atau masukan AI merupakan **data tidak dipercaya**. Pastikan angka, t
 
 **Cara mencadangkan:** buka Ringkasan, buat kata sandi yang kuat, unduh berkas `.santap`, simpan secara aman, dan pastikan proses impor dapat diuji dengan **data sintetis**. Jangan kirim berkas dan kata sandinya bersama-sama.
 
+### Jika catatan lokal rusak (FIX-03, beta5.5)
+
+SANTAP memeriksa JSON dan jenis data paling luar pada kategori catatan penyimpanan lokal saat aplikasi dibuka serta sebelum menyimpan. Jika ada kategori yang rusak, muncul peringatan **"Catatan perangkat perlu diperiksa"** dan perubahan catatan diblokir. **Data yang rusak tidak dihapus, tidak direset otomatis, dan tidak diganti diam-diam dengan catatan kosong.** Panel tampilan dapat menampilkan nilai bawaan sementara, tetapi itu **bukan** berarti catatan asli hilang.
+
+1. **Jangan** tekan hapus data situs, bersihkan `localStorage`, atau menyimpan catatan baru di tab yang sedang bermasalah.
+2. Buka **Ringkasan → Cadangkan dan pindahkan catatan**. Pada browser HTTPS yang mendukung WebCrypto, isi kata sandi minimal 12 karakter dan pilih **Unduh salinan darurat terenkripsi**. Simpan berkas `.santap-darurat` dan kata sandinya secara terpisah. Berkas ini berisi teks data mentah yang mungkin rusak, hanya untuk pemeriksaan manual pihak tepercaya, **tidak dapat diimpor langsung** sebagai cadangan normal.
+3. Jika sebelumnya memiliki berkas cadangan normal **`.santap`** yang sehat, Anda dapat memulihkannya setelah membaca peringatan dan menyetujui penggantian **seluruh** catatan lokal. **Data yang dicatat setelah cadangan lama dibuat tidak otomatis ikut dipulihkan.**
+4. Jika tidak punya cadangan yang sehat, hentikan perubahan data dan minta bantuan pengelola tepercaya. SANTAP tidak melakukan perbaikan otomatis atas catatan bermasalah.
+5. Setelah pemulihan berhasil, muat ulang aplikasi. Penguncian pada tab saat ini tetap berlaku sampai reload agar data lama tidak disimpan kembali.
+
+**Batas perlindungan:** pemeriksaan ini mendeteksi JSON tidak terbaca, ukuran tidak wajar, dan jenis data paling luar yang keliru pada kategori kesehatan. Preferensi tema tidak mengunci catatan. Ini **belum memvalidasi semua isi catatan secara klinis atau seluruh struktur bersarang**. Salinan darurat terenkripsi melindungi berkas unduhan, tetapi catatan aktif di browser tetap tidak terenkripsi.
+
 **Cara menghapus:** gunakan fitur penghapusan data SANTAP setelah memastikan data boleh dihapus. Menghapus data browser atau menggunakan mode privat dapat menghilangkan catatan tanpa pemulihan. Jangan membersihkan data situs hanya untuk menyegarkan cache PWA.
 
 Untuk perangkat bersama, gunakan kunci layar/perangkat pribadi dan hindari catatan kesehatan yang dapat mengidentifikasi seseorang saat pengujian beta. Data kesehatan termasuk data pribadi spesifik yang membutuhkan tata kelola sesuai aturan yang berlaku.
@@ -220,6 +234,7 @@ santap/
 ├── index.html                 # UI dan mesin baca label
 ├── santap-v6.js               # Fitur Buku Rawat v6
 ├── santap-laporan.js          # Laporan kontrol lokal
+├── santap-storage-health.js     # Deteksi JSON/tipe data bermasalah dan kunci tulis
 ├── santap-backup.js           # Ekspor/impor data terenkripsi
 ├── santap-tab-guard.js        # Peringatan perubahan lintas tab
 ├── sw.js                      # Cache statis PWA
@@ -306,14 +321,14 @@ Saat online, muat ulang aplikasi dan buka kembali sesudah service worker mendapa
 
 ## 17. Keterbatasan, risiko dan roadmap
 
-**Masih terbuka:** validasi populasi formula antropometri, penanganan JSON lokal yang korup, ketepatan historis rencana diet pada laporan periode, pemeriksaan bahasa gejala darurat, keamanan endpoint PHP, serta pengujian nyata PWA/aksesibilitas/pengasuh.
+**Masih terbuka:** validasi populasi formula antropometri, ketepatan historis rencana diet pada laporan periode, pemeriksaan bahasa gejala darurat, keamanan endpoint PHP, serta pengujian nyata PWA/aksesibilitas/pengasuh.
 
 **Rencana prioritas:**
 
-1. **FIX-03:** mendeteksi data `localStorage` rusak dan mencegah penimpaan diam-diam.
+1. **FIX-03 tahap berikutnya:** validasi struktur isi catatan yang lebih mendalam, setelah fixture kompatibilitas data lama tersedia dan disetujui.
 2. Penguatan keamanan endpoint opsional sebelum boleh diaktifkan publik.
 3. Validasi aturan Nutri-Level, antropometri, IDDSI dan konten pengasuh oleh pihak kompeten.
-4. UAT pengasuh menggunakan data sintetis dan staging HTTPS.
+4. UAT pengasuh dan pemulihan data di staging HTTPS, tanpa data pasien nyata.
 5. Fitur catatan kesulitan makan/menelan hanya setelah alur keselamatan disepakati.
 
 SANTAP tetap berstatus **CANDIDATE / BETA** sampai semua gate wajib yang relevan memiliki bukti.
@@ -346,7 +361,7 @@ Untuk perubahan versi, baca [CHANGELOG.md](CHANGELOG.md); untuk hasil pengujian,
 ---
 
 <div align="center">
-  <strong>SANTAP v6.0-beta5.4</strong><br>
+  <strong>SANTAP v6.0-beta5.5</strong><br>
   Prototipe untuk edukasi dan pencatatan yang belum divalidasi klinis.<br>
   <small>POLKESRAYA AI ENGINEERING | Chat Edition v2.1-alpha1</small>
 </div>

@@ -1,5 +1,15 @@
 # SANTAP changelog
 
+## 6.0-beta5.5, 2026-12-10
+
+- FIX-03 / F-07: tambah `santap-storage-health.js` untuk mendeteksi JSON lokal yang tidak terbaca, tipe data root yang salah, dan ukuran record berlebihan. Saat rusak, tampilkan peringatan aksesibel, jangan menghapus data, dan blokir penulisan serta penghapusan data dari aplikasi.
+- Mesin `store` pada `index.html` dan `read/save` pada `santap-v6.js` kini memakai pemeriksaan integritas bersama; hasil fallback tidak pernah dijadikan izin otomatis untuk menimpa catatan rusak. Jika data berhasil dipulihkan, tab tetap dikunci sampai reload.
+- Tambahkan **salinan darurat terenkripsi** menggunakan PBKDF2-SHA256/AES-256-GCM atas catatan mentah bila ditemukan kerusakan. Format `.santap-darurat` hanya untuk bantuan pemulihan manual, **tidak bisa diimpor** lewat mekanisme cadangan normal `.santap`.
+- Cache shell PWA memuat modul integritas baru dan memakai nama cache beta5.5. Panduan README, laporan uji, peta dependensi dan UAT diperbarui.
+- Tidak mengubah skema data, algoritma gizi, desain, menu, footer, URL, profil pengembang, atau endpoint PHP. Pemeriksaan JSON mendeteksi bentuk luar dan sintaks, bukan semua kesalahan isi bersarang.
+- Pengujian: RED pada beta5.4 membuktikan catatan korup dapat tertimpa; unit/kriptografi/browser FIX-03 dan regresi fitur lama diuji pada kandidat dengan data sintetis. Tidak ada uji HTTPS publik atau validasi klinis. Status tetap **CANDIDATE/BETA**.
+
+
 ## 6.0-beta5.4, 2026-12-10
 
 - FIX-02 / F-03: Nutri-Level untuk minuman kini meminta verifikasi apakah gula label mengandung laktosa; bila mengandung laktosa, jumlahnya per sajian harus diketahui agar dapat dikecualikan sebelum klasifikasi. Jika status atau jumlahnya tidak dapat diverifikasi, hasil huruf tidak ditampilkan.

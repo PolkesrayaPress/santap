@@ -5,8 +5,8 @@ const bridge=window.SANTAP_V6_BRIDGE;
 if(!bridge) throw new Error('SANTAP v5 baseline belum siap.');
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const validDate=(d,allowFuture=false)=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d&&(allowFuture||d<=today());
-const read=(key,fallback)=>{try{const raw=localStorage.getItem('pulih_'+key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}};
-const save=(key,val)=>{if(window.SANTAP_TAB_GUARD?.isLocked())return false;try{localStorage.setItem('pulih_'+key,JSON.stringify(val));return true}catch{return false}};
+const read=(key,fallback)=>window.SANTAP_STORAGE_HEALTH.read(localStorage,key,fallback);
+const save=(key,val)=>{if(window.SANTAP_STORAGE_HEALTH.isLocked()||window.SANTAP_TAB_GUARD?.isLocked())return false;try{localStorage.setItem('pulih_'+key,JSON.stringify(val));return true}catch{return false}};
 const num=(n,min,max)=>{const raw=String(n).trim();if(!/^(?:\d+)(?:\.\d+)?$/.test(raw))return null;const v=Number(raw);return Number.isFinite(v)&&v>=min&&v<=max?v:null};
 const text=(id,msg)=>{el(id).textContent=msg};
 // Izin makan dan izin minum memerlukan level masing-masing dalam rencana yang dicatat.

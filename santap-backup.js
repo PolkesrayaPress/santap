@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const KEYS=['vals','rx','meals','prods','drink','drinkGoal','oralChecks','weight','vitk','warfarin','care','visits','menuPlans'];
 const TYPES={vals:'object',rx:'object',meals:'array',prods:'array',drink:'array',drinkGoal:'number-or-null',oralChecks:'object',weight:'array',vitk:'array',warfarin:'boolean',care:'object',visits:'array',menuPlans:'array'};
-const FORMAT='santap-encrypted-backup-v1',DATA_FORMAT='santap-local-data-v1';
+const FORMAT='santap-encrypted-backup-v1',DATA_FORMAT='santap-local-data-v1',EMERGENCY_FORMAT='santap-emergency-encrypted-v1';
 const ITERATIONS=250000,FILE_LIMIT=2000000,DATA_LIMIT=900000;
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const isObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
@@ -60,7 +60,7 @@ async function keyFor(pass,salt){assert(globalThis.crypto?.subtle,'Enkripsi memb
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
 function readCurrent(storage){const r={};for(const k of KEYS){const raw=storage.getItem('pulih_'+k);if(raw!==null){assert(raw.length<=DATA_LIMIT,'Data lokal terlalu besar.');try{r[k]=JSON.parse(raw)}catch{throw Error('Data lokal '+k+' rusak. Jangan hapus data; lakukan pemeriksaan terlebih dahulu.')}}}
- return validateData({format:DATA_FORMAT,appVersion:'6.0-beta5.4',createdAt:new Date().toISOString(),records:r});
+ return validateData({format:DATA_FORMAT,appVersion:'6.0-beta5.5',createdAt:new Date().toISOString(),records:r});
 }
 async function encrypt(data,pass){assert(typeof pass==='string'&&pass.length>=12&&pass.length<=256,'Kata sandi minimal 12 dan maksimal 256 karakter.');
  validateData(data);const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
@@ -79,6 +79,22 @@ async function decrypt(fileText,pass){assert(typeof fileText==='string'&&fileTex
  let data;try{data=JSON.parse(dec.decode(raw))}catch{throw Error('Isi cadangan tidak dapat dibaca.')}
  return validateData(data);
 }
+// Salinan mentah semua kunci yang dikenal, termasuk JSON rusak, selalu terenkripsi.
+// Format ini sengaja TIDAK DAPAT diimpor dengan alur pemulihan biasa.
+async function encryptEmergency(storage,pass){
+ assert(typeof pass==='string'&&pass.length>=12&&pass.length<=256,'Kata sandi minimal 12 dan maksimal 256 karakter.');
+ assert(window.SANTAP_STORAGE_HEALTH?.isLocked(),'Salinan darurat hanya tersedia jika data lokal bermasalah.');
+ const records={};
+ for(const k of [...KEYS,'theme']){
+  let raw;try{raw=storage.getItem('pulih_'+k)}catch{throw Error('Tidak dapat membaca data browser untuk membuat salinan darurat.')}
+  if(raw!==null){assert(raw.length<=DATA_LIMIT,'Salah satu catatan terlalu besar untuk diselamatkan otomatis.');records[k]=raw}
+ }
+ const payload={format:'santap-emergency-raw-v1',appVersion:'6.0-beta5.5',createdAt:new Date().toISOString(),records};
+ const bytes=enc.encode(JSON.stringify(payload));assert(bytes.length<=DATA_LIMIT,'Data mentah terlalu besar untuk satu salinan darurat.');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFor(pass,salt);
+ const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes));
+ return JSON.stringify({format:EMERGENCY_FORMAT,kdf:'PBKDF2-SHA256',iterations:ITERATIONS,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),ciphertext:b64(ciphertext)});
+}
 function applyRestore(storage,data){assert(!window.SANTAP_TAB_GUARD?.isLocked(),'Catatan berubah di tab lain. Muat ulang sebelum memulihkan data.');validateData(data);const previous={};
  for(const k of KEYS)previous[k]=storage.getItem('pulih_'+k);
  const expected={};for(const k of KEYS)expected[k]=Object.hasOwn(data.records,k)?JSON.stringify(data.records[k]):null;
@@ -90,16 +106,34 @@ function applyRestore(storage,data){assert(!window.SANTAP_TAB_GUARD?.isLocked(),
  return Object.keys(data.records).length;
 }
 // Test seam: fungsi di bawah tidak mengubah data sebelum applyRestore dipanggil.
-window.SANTAP_BACKUP={KEYS,readCurrent,encrypt,decrypt,validateData,applyRestore};
+window.SANTAP_BACKUP={KEYS,readCurrent,encrypt,decrypt,validateData,applyRestore,encryptEmergency};
 const button=document.getElementById('backupDownload');if(!button)return;
 const input=document.getElementById('backupPass'),status=document.getElementById('backupStatus'),file=document.getElementById('backupFile'),confirmBox=document.getElementById('backupConfirm'),restore=document.getElementById('backupRestore');
+const emergency=document.getElementById('backupEmergency'),emergencyHelp=document.getElementById('backupEmergencyHelp');
+if(window.SANTAP_STORAGE_HEALTH?.isLocked()){
+ if(emergency)emergency.hidden=false;
+ if(emergencyHelp)emergencyHelp.hidden=false;
+}
+
 const say=(s)=>{status.textContent=s};
 function available(){return Boolean(globalThis.crypto?.subtle&&globalThis.crypto?.getRandomValues)}
-if(!available()){button.disabled=true;restore.disabled=true;say('Cadangan terenkripsi hanya tersedia lewat HTTPS atau localhost pada browser yang mendukung enkripsi.');}
+if(!available()){button.disabled=true;restore.disabled=true;if(emergency)emergency.disabled=true;say('Cadangan terenkripsi hanya tersedia lewat HTTPS atau localhost pada browser yang mendukung enkripsi.');}
 button.addEventListener('click',async()=>{
  if(!available())return;button.disabled=true;say('Mengenkripsi cadangan di perangkat...');
  try{const data=readCurrent(localStorage),serialized=await encrypt(data,input.value);const blob=new Blob([serialized],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='santap-cadangan-'+new Date().toISOString().slice(0,10)+'.santap';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);say('Cadangan terenkripsi berhasil dibuat. Simpan berkas dan kata sandi secara terpisah.');}
  catch(e){say(e.message||'Tidak dapat membuat cadangan.');}finally{input.value='';button.disabled=false;}
+});
+if(emergency)emergency.addEventListener('click',async()=>{
+ if(!available()||!window.SANTAP_STORAGE_HEALTH?.isLocked())return;
+ emergency.disabled=true;
+ say('Mengenkripsi salinan darurat di perangkat...');
+ try{
+  const data=await encryptEmergency(localStorage,input.value),url=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'})),a=document.createElement('a');
+  a.href=url;a.download='santap-salinan-darurat-'+new Date().toISOString().slice(0,10)+'.santap-darurat';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  say('Salinan darurat terenkripsi selesai. Simpan berkas dan kata sandi secara terpisah. Berkas ini tidak dapat dipulihkan secara otomatis.');
+ }catch(e){say(e.message||'Salinan darurat tidak dapat dibuat. Data browser tidak diubah.');}
+ finally{input.value='';emergency.disabled=false}
 });
 restore.addEventListener('click',async()=>{
  if(!available())return;

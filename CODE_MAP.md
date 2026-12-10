@@ -40,3 +40,13 @@ Project ID SANTAP. Baseline sumber: v6.0-beta4. Coverage file aplikasi: index.ht
 - `index.html` -> tombol simpan produk -> mereset input laktosa untuk produk berikutnya; `applyAI` juga meresetnya.
 - `sw.js` -> versi shell beta5.4 agar cache lama tidak mempertahankan antarmuka lama; `santap-backup.js` hanya mengubah metadata versi, bukan format enkripsi.
 - `README.md` diganti dokumentasi komprehensif; tidak ada perubahan dependensi runtime lain.
+
+
+## Delta FIX-03 / v6.0-beta5.5 (berdasarkan source)
+
+- `index.html` -> `santap-storage-health.js` (**EXTRACTED**, tag script sinkron tepat sebelum kode aplikasi). Script memeriksa seluruh kunci `pulih_*` yang dikenal sebelum inisialisasi catatan utama.
+- `index.html store.get/set` -> `window.SANTAP_STORAGE_HEALTH.read/isLocked` (**EXTRACTED**, pembacaan terkontrol dan penulisan diblokir pada kerusakan).
+- `santap-v6.js read/save` -> `SANTAP_STORAGE_HEALTH.read/isLocked` (**EXTRACTED**, jurnal P1 sampai P7 mengikuti pengaman yang sama).
+- `santap-backup.js` -> `SANTAP_STORAGE_HEALTH.isLocked` (**EXTRACTED**, tombol salinan darurat hanya saat ada kerusakan). Impor normal memvalidasi cadangan terenkripsi dan dapat mengganti data hanya lewat persetujuan pengguna; tidak menjalankan pemulihan otomatis.
+- `sw.js` -> `santap-storage-health.js` (**EXTRACTED**, shell cache). `santap-laporan.js` masih membaca record lokal dengan aturan fail-closed yang sudah ada dan tidak diubah.
+- **Gaps:** tipe objek root diperiksa, validasi nested komprehensif belum ditambahkan. Pengujian HTTPS nyata, kondisi browser dua tab, dan validasi klinis belum dilakukan. Peta ini bukan graph lengkap seluruh aplikasi.
