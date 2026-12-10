@@ -1,0 +1,18 @@
+PASS UI-01 corruption banner visible 
+PASS UI-02 identifies category 
+PASS UI-03 original data retained 
+PASS UI-04 journal editing disabled 
+PASS UI-05 non-secure context blocks WebCrypto recovery 
+PASS UI-06 emergency option revealed on summary 
+PASS UI-07 emergency explanation visible 
+PASS UI-08 corrupt data not overwritten 
+PASS UI-09 source did not throw page errors []
+PASS UI-10 no horizontal overflow at 390px 
+PASS UI-11 healthy data has no banner 
+PASS UI-12 healthy journal action enabled 
+PASS UI-13 emergency button hidden when healthy 
+PASS UI-14 healthy store writes 
+PASS UI-15 healthy boot without page errors []
+PASS UI-16 late corruption triggers warning on save 
+PASS UI-17 late corruption preserved 
+SUMMARY 17 / 17

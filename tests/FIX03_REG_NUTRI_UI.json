@@ -1,0 +1,48 @@
+{
+  "version": "6.0-beta5.4",
+  "method": "isolated Chromium with synthetic input",
+  "results": [
+    {
+      "id": "UI-01 default no Nutri-Level",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "UI-02 known lactose subtraction",
+      "status": "PASS",
+      "actual": "Susu contohJumlah yang dimakan (1,0 sajian)Lemak total0,0 gGula5,0 gNatrium0 mgSetara garam sekitar 0,0 g. Batas natrium harian pasien belum diisi di Rencana di"
+    },
+    {
+      "id": "UI-03 invalid lactose blocked",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "UI-04 verified no lactose shows correct B",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "UI-05 new product resets lactose mode",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "UI-06 AI import resets lactose",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "UI-07 AI result requires label verification",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "UI-08 no runtime errors",
+      "status": "PASS",
+      "actual": "[]"
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

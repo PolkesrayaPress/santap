@@ -1,0 +1,8 @@
+UI-01 default no Nutri-Level PASS 
+UI-02 known lactose subtraction PASS Susu contohJumlah yang dimakan (1,0 sajian)Lemak total0,0 gGula5,0 gNatrium0 mgSetara gara
+UI-03 invalid lactose blocked PASS 
+UI-04 verified no lactose shows correct B PASS 
+UI-05 new product resets lactose mode PASS 
+UI-06 AI import resets lactose PASS 
+UI-07 AI result requires label verification PASS 
+UI-08 no runtime errors PASS []

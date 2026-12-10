@@ -1,0 +1,17 @@
+FIX01-01 PASS {'na': '', 's': ''}
+FIX01-02 PASS 
+FIX01-03 PASS 
+FIX01-04 PASS Tidak tersimpan: penyimpanan perangkat penuh, diblokir, atau tab terkunci. Rencana lama tetap berlak
+FIX01-05 PASS {'lv': '', 'cair': '', 'by': '', 'date': '', 'menu': '', 'naLim': '', 'alg': '', 'oralStatus': ''}
+FIX01-06 PASS 
+FIX01-07 PASS Tidak tersimpan. Isian produk tetap ada. Periksa penyimpanan perangkat dan coba lagi.
+FIX01-08 PASS 
+FIX01-09 PASS 
+FIX01-10 PASS 
+FIX01-16 PASS {'oralStatus': 'oral', 'lv': '4', 'cair': '2', 'naLim': '', 'alg': '', 'by': 'Petugas sintetis', 'da
+FIX01-11 PASS 
+FIX01-12 PASS 
+FIX01-13 PASS 
+FIX01-14 PASS 
+FIX01-15 PASS []
+SUMMARY 16 / 16

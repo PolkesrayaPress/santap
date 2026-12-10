@@ -1,0 +1,26 @@
+PASS missing values return fallback without false warning
+PASS valid array is read normally
+PASS invalid JSON is reported with accessible warning
+PASS malformed JSON not mutated by scanner and reader
+PASS array key with object root causes lock
+PASS object key with array root causes lock
+PASS null at array key causes lock
+PASS nonboolean warfarin key causes lock
+PASS nonfinite goal JSON is rejected (wrong type)
+PASS valid nullable goal does not lock
+PASS invalid theme falls back without locking clinical records
+PASS large raw data causes lock without parsing
+PASS writes to corrupted key are blocked
+PASS unrelated writes are also blocked when any key corrupt
+PASS valid storage writes normally
+PASS late corruption is caught at write time
+PASS wipe handler honors corruption lock
+PASS v6 module uses shared read and write guard
+PASS emergency export refuses when data healthy
+PASS emergency encrypted export hides raw malformed JSON
+PASS emergency archive is rejected by normal restore
+PASS emergency export rejects weak password
+PASS normal encrypted backup path remains functional
+PASS valid restore removes malformed raw only after explicit call
+PASS malformed restore rejected without storage mutation
+RESULT 25/25

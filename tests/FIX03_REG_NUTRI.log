@@ -1,0 +1,67 @@
+{
+  "candidate": "/mnt/data/santap_beta55_work/santap/index.html",
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "REG-01 unknown lactose must block",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-02 verified no lactose sugar B",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-03 verified lactose subtracts sugar",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-04 lactose greater than total fails",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-05 negative lactose fails",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-06 lactose amount missing fails",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-07 missing sugar fails",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-08 no ready-to-drink volume fails",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-09 high sodium gets D",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-10 artificial sweetener min C",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-11 natural sweetener min B",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-12 unknown sweetener disallows low grade",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-13 milk fat exception",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-14 boundaries A/B",
+      "status": "PASS"
+    },
+    {
+      "name": "REG-15 unchanged original sugar for portion",
+      "status": "PASS"
+    }
+  ]
+}

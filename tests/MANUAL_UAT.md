@@ -33,3 +33,16 @@ Use synthetic data, staged HTTPS, separate test device, no API credentials in Gi
 5. Uji menghapus data ketika penyimpanan diblokir. Record lama harus tetap ada dan aplikasi menampilkan peringatan.
 6. Uji penyimpanan kembali ketika hambatan diatasi. Data baru harus tersimpan tanpa menambah entri duplikat.
 7. Lakukan uji manual untuk pembaruan cache offline pada HTTPS dan cetak nyata secara terpisah (belum dilakukan pada paket ini). Jangan menghapus localStorage untuk sekadar refresh.
+
+
+## UAT FIX-03 (v6.0-beta5.5) pada HTTPS staging, data sintetis
+
+1. Buat cadangan terenkripsi `.santap` berisi jurnal sintetis. Uji impor pada perangkat uji yang terpisah.
+2. Pada browser khusus pengujian, suntikkan JSON rusak ke `pulih_meals` melalui DevTools. **Jangan lakukan langkah ini pada perangkat berisi data nyata.** Muat ulang.
+3. Pastikan muncul peringatan yang dapat dibaca, kategori `meals` disebut, jurnal tidak dapat disimpan/diubah, dan `pulih_meals` mentah tidak berubah.
+4. Pada Ringkasan, buat salinan darurat `.santap-darurat` dengan kata sandi minimal 12 karakter. Pastikan berkas terenkripsi dan gagal dibuka sebagai cadangan `.santap` normal.
+5. Impor cadangan `.santap` normal yang tervalidasi. Pastikan aplikasi meminta persetujuan penggantian seluruh catatan, data lama tidak berubah saat pembatalan, dan reload diperlukan setelah impor.
+6. Muat ulang setelah pemulihan, lalu uji jurnal, Nutri-Level, laporan kontrol, dark/light, navigasi footer, mode offline, dan keterbacaan layar 360, 390, 768, serta 1440 piksel.
+7. Jika tidak tersedia cadangan normal, berhenti dan minta bantuan pengelola. Jangan menghapus data browser.
+
+Catat hasil aktual, perangkat, browser, versi, tanggal dan screenshot yang diambil sendiri. Jangan menandai PASS tanpa menjalankannya.

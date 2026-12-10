@@ -1,0 +1,93 @@
+{
+  "candidate": "v6.0-beta5.5",
+  "suite": "FIX03 Chromium data synthetic / about:blank",
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "id": "UI-01 corruption banner visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-02 identifies category",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-03 original data retained",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-04 journal editing disabled",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-05 non-secure context blocks WebCrypto recovery",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-06 emergency option revealed on summary",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-07 emergency explanation visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-08 corrupt data not overwritten",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-09 source did not throw page errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "UI-10 no horizontal overflow at 390px",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-11 healthy data has no banner",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-12 healthy journal action enabled",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-13 emergency button hidden when healthy",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-14 healthy store writes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-15 healthy boot without page errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "UI-16 late corruption triggers warning on save",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-17 late corruption preserved",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}
