@@ -1,31 +1,50 @@
-# SANTAP v6.0-beta5.2 | TEST_REPORT | 2026-12-10
+# SANTAP v6.0-beta5.4 | TEST REPORT
 
-- **project_id:** SANTAP; framework POLKESRAYA AI ENGINEERING v2.1-alpha1.
-- **Baseline:** santap-github-v6.0-beta5.1.zip, SHA-256 `4ac00bf7609a5bb03e80c38c46578c9691618f68166a7d14e670b9f24b057cda`.
-- **Kandidat:** v6.0-beta5.2. Pengujian memakai data sintetis, bukan pasien. Kode pihak ketiga dari internet tidak dijalankan.
-- **DoD:** ikon footer semantik + link terjaga; rincian laporan per tanggal benar dan read-only; source klinis tidak berubah; ZIP terverifikasi.
+- **Tanggal:** 10 Desember 2026
+- **Project ID:** SANTAP
+- **Batch:** FIX-02 Nutri-Level dan penyusunan ulang README
+- **Baseline:** `santap-github-v6.0-beta5.3.zip`, SHA-256 `4a441c9b78614eb69310f0559d1d40df18cb18a8d24a3f0691c385372d71d522`
+- **Lingkungan:** sandbox lokal Node.js v22, Chromium Playwright dengan `localStorage` sintetis, pemeriksaan PHP CLI. Tidak melakukan deployment.
+- **Status kandidat:** CANDIDATE / BETA, tidak dinyatakan STABLE.
 
-| ID / cakupan | Metode aktual, lingkungan | Kriteria dan hasil | Status | Bukti |
+## Acceptance criteria
+
+- **AC-01:** Nilai gula Nutri-Level harus mengecualikan laktosa yang jumlahnya diverifikasi, tanpa estimasi otomatis.
+- **AC-02:** Jika status/jumlah laktosa tidak diketahui atau tidak valid, jangan tampilkan huruf Nutri-Level.
+- **AC-03:** Status laktosa kembali tidak diketahui saat data produk baru diisi melalui AI atau setelah penyimpanan.
+- **AC-04:** Untuk hasil teoretis A/B tanpa komposisi atau status BTP pemanis cukup, jangan menampilkan huruf definitif.
+- **AC-05:** README menjelaskan fitur sebenarnya, prosedur instalasi, keselamatan, penyimpanan, pengujian, rollback dan atribusi.
+- **AC-06:** Fungsi sebelumnya, desain, footer, API dan format cadangan tidak berubah di luar scope.
+
+## Bukti uji saat ini
+
+| ID | Metode | Kriteria | Hasil aktual | Status |
 |---|---|---|---|---|
-| FTR2-01..13 (28 kasus) | DOM BeautifulSoup dan Playwright Chromium, footer HTML/CSS saja pada 360,390,768,1440 px | 18 link sama; 17 SVG berbeda dan dekoratif; warna, hover, fokus, kontras token, reduced-motion, no overflow | **PASS 28/28** | `tests/BETA5_2_FOOTER_RESULTS.json`, gambar footer 390/1440 px |
-| DAY-01..08 | Node 22, JS VM, storage sintetis read-only | Pengelompokan harian, batas tanggal, jumlah entri, larangan asumsi angka nol, tidak mengubah penyimpanan | **PASS 8/8** | `tests/BETA5_2_REPORT_UNIT_RESULTS.json`, RED historis terpisah tidak dikemas |
-| RUI-01..10 | Playwright Chromium, UI laporan dengan JS laporan saja, storage simulasi, jaringan ditolak | Preview rincian, data tidak membentuk HTML aktif, pergantian periode, data rusak, print CSS, tanpa overflow | **PASS 10/10** | `tests/BETA5_2_REPORT_UI_RESULTS.json` |
-| REP-01..13 | Node 22, regresi fungsi laporan baseline | Fungsi laporan lama tetap sesuai dan fail-closed | **PASS 13/13** | `tests/BETA5_2_REGRESSION_UNIT.json` |
-| BUI/REG5 (18 kasus) | Playwright Chromium, UI aplikasi secara terisolasi, storage sintetis | Laporan lama, pencetakan, dan pembatasan input cairan/makanan IDDSI | **PASS 18/18** | `tests/BETA5_2_REGRESSION_BROWSER.json` |
-| CRYPT/RESTORE/VALID/BACKUP (15 kasus) | Node WebCrypto asli pada data sintetis | Enkripsi/dekripsi dan penolakan input buruk, rollback transaksi impor | **PASS 15/15** | `tests/BETA5_2_BACKUP_RESULTS.json` |
-| SW52-01..05 | Node JS VM, Cache API simulasi | Cache versi beta5.2, shell laporan, pengecualian endpoint PHP, fallback navigasi offline | **PASS 5/5** | `tests/BETA5_2_SW_RESULTS.json` |
-| STATIC-CONTRACT | Pembandingan source baseline vs kandidat | Semua 18 link footer/105 link luar footer, nama pengembang, modul v6, tab guard, endpoint PHP utuh | **STATIC VERIFIED** | Build review `verify.py` di lingkungan pembuatan (tidak bergantung deploy) |
-| SYNTAX | Node --check pada modul/test/inline JS, PHP -l pada tiga PHP opsional | Tidak ada galat sintaks | **PASS** | pemeriksaan saat batch |
-| ZIP | Reopen ZipFile, CRC, manifest hash, relative path, kode sumber aktual | Diperiksa setelah paket diproduksi | **lihat checkpoint akhir** | `BUILD_MANIFEST.json` dan berkas ZIP final |
-| HTTPS-PWA | Browser aktual pada hosting HTTPS pengguna | Tidak dijalankan pada versi ini | **NOT_RUN** | perlu UAT situs uji |
-| CLINICAL-UAT | Peninjauan pakar disfagia dan pengujian pengasuh nyata | Bukti belum tersedia | **BLOCKED** | release gate tetap tertutup |
+| RED-01 | Node.js VM, 15 fixture pada baseline beta5.3 | Test baru dapat mendeteksi perilaku lama | 7 PASS, 8 FAIL sesuai kegagalan yang hendak diperbaiki | EVIDENCE RED |
+| FIX02-U | Node.js VM, `TEST_FIX02_UNIT.cjs`, data sintetis | Seluruh 15 fixture Nutri-Level lulus | 15/15 PASS | PASS |
+| FIX02-UI | Chromium Playwright terisolasi, `TEST_FIX02_BROWSER.py` | 8 skenario input, reset, AI, dan error | 8/8 PASS | PASS |
+| FIX02-REG | Chromium Playwright terisolasi, regresi FIX01 dari baseline | Perilaku lama tetap benar pada kandidat | 16/16 PASS | PASS |
+| FIX02-SW | Simulasi service worker Node VM | Nama cache beta5.4 dan aset wajib tersedia | 1/1 PASS | PASS |
+| LINT-JS | `node --check` pada skrip eksternal dan 2 skrip inline nonkosong | Tidak ada kesalahan sintaks | Semua diperiksa lulus | PASS |
+| LINT-PHP | `php -l` pada dua endpoint PHP opsional | Tidak ada kesalahan sintaks | 2/2 PASS | PASS |
+| STATIC-DIFF | SHA-256 sumber baseline vs kandidat | Tidak ada perubahan pada domain v6, laporan, guard, dan endpoint | Seluruh file tersebut byte-identical | STATIC |
+| DOC-01 | Pemeriksaan struktur Markdown/rujukan sumber | README memuat 18 bagian dan tautan dokumen internal | Struktur tersedia, format SARING asli tidak tersedia | STATIC |
+| PWA-HTTPS | Instalasi dan penggunaan offline di domain HTTPS nyata | Offline nyata berjalan | Belum dijalankan | NOT_RUN |
+| CLINICAL-01 | Tinjauan ahli gizi dan kompetensi disfagia | Substansi tervalidasi | Belum ada persetujuan ahli | BLOCKED |
+| PUBLIC-01 | Pengujian pengasuh nyata dan otorisasi publikasi | UAT dan persetujuan rilis | Belum ada | BLOCKED |
 
-**Total pengujian terfokus yang dieksekusi: 97/97 PASS**, tersebar pada lingkungan sesuai tabel. Ini bukan pernyataan bahwa semua perilaku aplikasi sudah diuji, dan bukan validasi klinis. Pengujian footer tidak menjalankan JavaScript sumber. Pengujian regresi browser menggunakan data sintetis dan pemblokiran jaringan. Pengujian WebCrypto dilakukan di Node, bukan pada hosting produksi.
+**Total skenario fungsional baru dan regresi yang dijalankan: 40/40 PASS** (15+8+16+1). Kegagalan baseline RED merupakan bukti pengujian sebelum perbaikan dan tidak dihitung sebagai kegagalan kandidat.
 
-## Riwayat RED/GREEN dan cakupan
+## Batasan dan risiko tersisa
 
-Uji DAY-01 sampai DAY-05 awalnya gagal di baseline beta5.1 karena rincian harian belum tersedia. Setelah patch, DAY-01 sampai DAY-08 lulus. Kriteria tidak diubah. Cakupan perubahan utama: `index.html`, `santap-laporan.js`, cache/version, dan dokumen. Tidak ada pembaruan model medis, sumber gizi, akses, data pasien, maupun penerapan produksi.
+- Hasil Nutri-Level adalah **estimasi edukasi**, bukan verifikasi regulasi BPOM secara menyeluruh. Status bebas laktosa, jumlah laktosa dan pemanis masih berasal dari input pengguna, sehingga kesalahan informasi tetap mungkin terjadi.
+- Antropometri dan standar IDDSI membutuhkan penilaian ahli pada populasi sasaran. Tidak ada pengujian dengan pasien.
+- Endpoint `server-opsional/api/` masih tanpa autentikasi. Jangan diaktifkan untuk publik.
+- `localStorage` dapat mengalami kerusakan JSON atau hilang jika data browser dihapus. FIX-03 belum dikerjakan.
+- Tidak ada klaim pengujian riil pada hosting HTTPS, PWA offline, atau perangkat pengasuh.
 
-## Keputusan rilis
+## Pemeriksaan perubahan
 
-**CANDIDATE / BETA, bukan STABLE.** Belum ada uji pengguna, persetujuan klinis, uji PWA HTTPS sungguhan, atau deployment berizin.
+Perubahan kode: `index.html`, `sw.js`, dan metadata versi `santap-backup.js`. Dokumentasi: `README.md`, `CHANGELOG.md`, `CODE_MAP.md`, laporan dan checkpoint. Ditambahkan 3 skrip uji terfokus dan 3 berkas hasil. Modul `santap-v6.js`, `santap-laporan.js`, `santap-tab-guard.js`, dua endpoint PHP, `icon.svg`, dan `manifest.webmanifest` tidak berubah.
+
+Tidak ada perubahan database, data klinis, akses pengguna atau deployment. Semua test browser menggunakan input sintetis. Bukti ini hanya berlaku untuk kandidat dan hash yang tercantum dalam manifest paket akhir.

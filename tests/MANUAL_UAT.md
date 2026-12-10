@@ -23,3 +23,13 @@ Use synthetic data, staged HTTPS, separate test device, no API credentials in Gi
 5. Cetak laporan di ponsel yang mendukung browser printing; pastikan laporan yang ditampilkan sama dengan pratinjau, tanpa kartu cadangan.
 6. Setelah memperbarui aset pada HTTPS uji, muat ulang tanpa menghapus `localStorage`; verifikasi data yang sebelumnya tersimpan tidak hilang. Uji PWA offline nyata masih menjadi pekerjaan terpisah.
 7. Jangan gunakan data pasien nyata sampai review klinis dan tata kelola data disahkan.
+
+## Tambahan beta5.3: pengujian integritas data pada browser staging (data sintetis)
+
+1. Impor JSON label produk A dengan natrium 430 mg, gula 5 g, energi 200 kkal.
+2. Impor label produk B dengan natrium, gula, dan energi `null`. Pastikan semuanya kosong, termasuk komposisi dan alergen produk A. Verifikasi kembali terhadap kemasan.
+3. Setelah memilih produk B, pastikan angka pada ringkasan tidak menyatakan angka lama sebagai angka B.
+4. Dalam lingkungan uji berizin, simulasikan penyimpanan penuh atau terblokir. Rencana diet, catatan makan, dan produk tidak boleh dinyatakan tersimpan. Isi formulir tetap ada agar dapat dicoba lagi.
+5. Uji menghapus data ketika penyimpanan diblokir. Record lama harus tetap ada dan aplikasi menampilkan peringatan.
+6. Uji penyimpanan kembali ketika hambatan diatasi. Data baru harus tersimpan tanpa menambah entri duplikat.
+7. Lakukan uji manual untuk pembaruan cache offline pada HTTPS dan cetak nyata secara terpisah (belum dilakukan pada paket ini). Jangan menghapus localStorage untuk sekadar refresh.

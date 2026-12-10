@@ -1,0 +1,8 @@
+PASS DAY-01 detailed section
+PASS DAY-02 2 meal entries on the same day
+PASS DAY-03 250 ml from 2 drink entries on same day
+PASS DAY-04 drink-only day preserved
+PASS DAY-05 care-only day preserved
+PASS DAY-06 outside period excluded from detail
+PASS DAY-07 summary not misleading
+PASS DAY-08 read-only

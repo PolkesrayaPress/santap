@@ -23,3 +23,20 @@ Project ID SANTAP. Baseline sumber: v6.0-beta4. Coverage file aplikasi: index.ht
 - `santap-backup.js` -> metadata versi beta5.2 tanpa perubahan format data.
 - Source `santap-v6.js`, `santap-tab-guard.js`, `icon.svg`, manifest, dan endpoint PHP tidak diubah.
 - Coverage ini terfokus pada dampak footer/laporan, bukan analisis dependensi semua JavaScript yang dinamis.
+
+## Delta FIX-01 / beta5.3
+
+- `index.html` -> `applyAI(cleanLabel(...))` untuk import foto/JSON; field produk lama dikosongkan sebelum setiap produk baru, angka `null` tetap kosong. Source path/kontrak endpoint PHP tidak diubah.
+- `index.html` -> `store.set('rx'|'meals'|'prods')` sekarang write-then-commit: status UI dan state lokal diperbarui hanya setelah penyimpanan sukses. Input gagal dipertahankan agar dapat dicoba ulang.
+- `index.html` -> status simpan antropometri: memberi pesan jika penyimpanan `vals` gagal.
+- `santap-v6.js` -> `SANTAP_V6_BRIDGE.getRx()` (dependency): memakai rencana yang benar-benar sukses tersimpan; source v6 tidak diubah.
+- `santap-laporan.js` -> localStorage: pembaca data lama, kontrak tidak berubah.
+- `sw.js` -> cache shell versi beta5.3, untuk mencegah source beta5.2 tetap dipakai setelah pembaruan.
+- Graph terbatas pada jalur yang ditelaah; dependensi dinamis dan hosting nyata belum diuji.
+
+## Delta FIX-02 / beta5.4 (scope terbatas)
+
+- `index.html` -> input status/angka laktosa `lbLacMode`, `lbLac` -> `nutriLevel(d,sweet)` -> penilaian estimasi. Semua edge EXTRACTED dari kode. Output untuk data tidak pasti menjadi "tidak dapat ditentukan".
+- `index.html` -> tombol simpan produk -> mereset input laktosa untuk produk berikutnya; `applyAI` juga meresetnya.
+- `sw.js` -> versi shell beta5.4 agar cache lama tidak mempertahankan antarmuka lama; `santap-backup.js` hanya mengubah metadata versi, bukan format enkripsi.
+- `README.md` diganti dokumentasi komprehensif; tidak ada perubahan dependensi runtime lain.

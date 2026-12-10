@@ -1,5 +1,24 @@
 # SANTAP changelog
 
+## 6.0-beta5.4, 2026-12-10
+
+- FIX-02 / F-03: Nutri-Level untuk minuman kini meminta verifikasi apakah gula label mengandung laktosa; bila mengandung laktosa, jumlahnya per sajian harus diketahui agar dapat dikecualikan sebelum klasifikasi. Jika status atau jumlahnya tidak dapat diverifikasi, hasil huruf tidak ditampilkan.
+- Data laktosa tidak ditebak dari nama bahan maupun foto AI. Status kembali ke "Belum diketahui" setiap kali formulir produk baru diisi atau setelah produk disimpan.
+- Apabila komposisi/BTP pemanis belum tersedia dan hasil teoritis A/B, estimasi juga ditahan sampai data diperiksa. Ambang numerik gula, natrium, dan lemak serta pengecualian susu plain yang sudah ada tidak diubah.
+- README.md ditulis ulang dalam format panduan proyek lengkap: identitas, fitur, penggunaan, alur, diagram, instalasi, privasi, pengujian, rollback, FAQ, roadmap dan hak penggunaan. Format disusun berdasarkan pola dokumentasi komprehensif yang diminta pengguna; README SARING asli tidak tersedia untuk perbandingan satu per satu.
+- Peningkatan terbatas pada input label, panduan dan metadata versi/cache. Tidak mengubah IDDSI, data/format backup, laporan, menu, footer, palet atau profil pengembang. Tidak ada perubahan skema data.
+- Hasil pengujian teknis di TEST_REPORT.md menggunakan data sintetis. Status tetap CANDIDATE/BETA, bukan validasi klinis/regulasi menyeluruh.
+
+## 6.0-beta5.3, 2026-12-10
+
+- FIX-01 / F-01: saat impor data label dari foto atau JSON untuk produk baru, kosongkan seluruh nilai produk lama sebelum mengisi bidang terbaca. Nilai `null` tetap kosong, dan setiap produk harus diverifikasi ulang terhadap kemasan.
+- FIX-01 / F-02: gunakan pola **simpan terlebih dahulu, lalu ubah state** untuk resep, jurnal makan, dan daftar produk. Ketika `localStorage` gagal, tampilkan pesan dan pertahankan isian maupun data lama. Pemeriksaan penghapusan gagal juga ditambahkan.
+- Input JSON label yang bukan objek ditolak tanpa membuat halaman gagal. Output pembacaan foto dibersihkan dengan parser yang sama dengan mode JSON manual.
+- Kode kalkulator, aturan IDDSI, Nutri-Level, laporan, modul backup (kecuali metadata versi), keamanan tab, URL, menu, footer, font, warna, dan identitas pengembang dipertahankan.
+- Pembaruan cache service worker dan metadata versi. Tidak ada perubahan skema data atau ketergantungan baru.
+- TDD: 16 skenario FIX01 mengalami kegagalan yang relevan pada baseline (8 dari 11 test pertama gagal) sebelum patch; pada kandidat 16/16 lulus. Regresi teknis dan uji simulasi PWA tercatat dalam TEST_REPORT.md.
+- **Kandidat BETA**, belum STABLE, belum dilakukan deployment atau validasi klinis.
+
 ## 6.0-beta5.2, 2026-12-10
 
 - Mengganti 17 ikon panah identik pada tautan menu footer dengan **17 ikon vektor berbeda yang sesuai dengan fungsi tautannya** (jurnal, menu, kelas, rencana diet, label, tanya, makan, ukur, ringkasan, vitamin K, cek diri, kontrol, panduan, privasi, formula, riwayat, dan tentang). Ikon dekoratif menggunakan `aria-hidden`, teks tautan tetap terbaca pembaca layar.

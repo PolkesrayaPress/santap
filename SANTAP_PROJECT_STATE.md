@@ -1,45 +1,16 @@
-# SANTAP_PROJECT_STATE | v6.0-beta5.2 | 2026-12-10
+# SANTAP_PROJECT_STATE | v6.0-beta5.4 | 2026-12-10
 
-- **project_id:** SANTAP; **classification:** STANDARD; **framework:** POLKESRAYA AI ENGINEERING Chat Edition v2.1-alpha1.
-- **Baseline:** ZIP `santap-github-v6.0-beta5.1.zip`, SHA-256 `4ac00bf7609a5bb03e80c38c46578c9691618f68166a7d14e670b9f24b057cda`. Versi terpasang pada situs pengguna belum diperiksa; pernyataan bahwa situs berjalan adalah **USER_REPORTED**.
-- **Scope disetujui:** koreksi footer ke ikon yang bermakna dan berbeda per tautan, tanpa garis bawah dan perubahan warna hover/fokus; melanjutkan pengembangan terbatas melalui rincian harian pada laporan kontrol.
-- **Non-goals:** ubah stack, API, penghitungan klinis, role PLP/tendik, data storage/schema, desain palet, URL, footer credit, deployment, konten IDDSI, AI eksternal, akun pasien.
-- **Desain:** Buku Rawat + Teman Harian; palet teal/butter/mint; dua atribusi pengembang tidak berubah.
-
-## Acceptance criteria dan bukti
-
-| AC | Kriteria | Status |
-|---|---|---|
-| AC-F01 | 17 footer menu memakai ikon SVG semantik berbeda dan aksesibel | **PASS**, FTR2-02..05 |
-| AC-F02 | Semua 18 href/teks footer serta 105 link luar footer dipertahankan, tidak bergaris bawah | **PASS**, FTR2-01,08 dan static check |
-| AC-F03 | Hover/fokus mint, fokus keyboard terlihat, reduced motion serta mobile/desktop tidak overflow | **PASS**, FTR2-09..13 |
-| AC-R01 | Laporan kontrol menampilkan tanggal yang benar-benar dicatat, tidak menciptakan nol dan menggabungkan entri hari sama | **PASS**, DAY-01..07, RUI-01..02 |
-| AC-R02 | Laporan tidak menulis data; data korup gagal tertutup; pencetakan tetap seperti sebelumnya | **PASS**, DAY-08, RUI-03..08, REP-01..13 |
-| AC-C01 | Pengaman klinis, API, data model, izin, identitas pengembang dan PWA shell tetap | **STATIC + PASS terbatas**, regresi BUI/REG5, SW dan diff |
-| AC-P01 | ZIP kandidat, manifest hash, CRC, dokumentasi, rollback tersedia | Lihat verifikasi akhir paket |
-
-## Perubahan aktual
-
-- `index.html`: SVG inline `aria-hidden` 17 jenis sesuai link; style lokal footer; versi dan riwayat; penjelasan rincian laporan. Semua link/atribusi mempertahankan teks dan href.
-- `santap-laporan.js`: baris rincian tanggal dari entri makan, minum, berat timbang dan perawatan mulut yang sudah tercatat. Tidak ada perhitungan diet/diagnosis baru atau mutasi localStorage.
-- `sw.js`: hanya key cache menjadi `santap-shell-v6-beta5-2`.
-- `santap-backup.js`: hanya `appVersion` metadata menjadi `6.0-beta5.2`.
-- Dokumen `README.md`, `CHANGELOG.md`, `CODE_MAP.md`, `tests/MANUAL_UAT.md`, `TEST_REPORT.md`, `SANTAP_PROJECT_STATE.md`, `BUILD_MANIFEST.json`; test fixture baru di `tests/`.
-- **Tidak berubah:** `santap-v6.js`, `santap-tab-guard.js`, ikon utama, manifest PWA, PHP opsional, formula, akses, dan warna desain utama.
-
-## Evidence dan risiko
-
-- **EVIDENCE:** 97/97 tes teknis terfokus lulus, synthetic; rincian `TEST_REPORT.md`. JavaScript dan PHP sintaks lulus; perbandingan fitur lama dan footer berbasis source.
-- **NOT_RUN:** PWA offline pada HTTPS nyata, uji di hosting pengguna, uji cetak printer ponsel nyata.
-- **BLOCKED:** validasi klinis independen, uji kegunaan pengasuh, keputusan rilis publik. Tidak ada klaim siap dipakai pada pasien.
-- **Risiko residual:** data tetap pada localStorage tidak terenkripsi. Ringkasan laporan bisa mengandung informasi pribadi. AI PHP opsional belum siap untuk website publik.
-- **Profil relevan:** P07 checkpoint; P01 graph dampak terbatas `index.html → santap-laporan.js → storage` dan `sw.js → static shell`; P02 test RED/GREEN; P03 perubahan minimum; P06 audit footer; P05 stop saat bukti cukup.
-
-## Instalasi uji dan rollback
-
-1. Buat cadangan terenkripsi jika terdapat catatan yang perlu disimpan, dan simpan ZIP beta5.1 sebagai cadangan. Gunakan data sintetis pada pengujian.
-2. Di GitHub Pages/staging HTTPS, unggah **hanya aset statis** dari folder `santap/`: `index.html`, empat modul JS, `sw.js`, `icon.svg`, `manifest.webmanifest`, dan `.nojekyll`. Jangan publikasi `server-opsional`, tes, atau laporan internal.
-3. Reload setelah service worker memperbarui cache. Jangan menghapus localStorage hanya untuk menyegarkan desain.
-4. Jika perlu rollback, ganti semua aset statis dengan v6.0-beta5.1, tunggu service worker memperbarui cache, dan periksa data yang dipertahankan. Tidak ada migrasi schema, format backup `.santap` tetap v1.
-
-**Keputusan:** kandidat BETA saja, belum STABLE; deployment tidak dilakukan. Selanjutnya lakukan UAT HTTPS pada perangkat sebenarnya dan telaah klinis sebelum publikasi pasien.
+- **Project ID:** SANTAP. Framework: POLKESRAYA AI ENGINEERING Chat Edition v2.1-alpha1.
+- **Klasifikasi:** STANDARD. Batch: FIX-02 Nutri-Level dan README berbasis pola dokumentasi SARING.
+- **Baseline immutable:** `santap-github-v6.0-beta5.3.zip`, SHA-256 `4a441c9b78614eb69310f0559d1d40df18cb18a8d24a3f0691c385372d71d522`.
+- **Target:** `6.0-beta5.4` candidate. Tidak ada klaim versi yang terpasang pada hosting pengguna.
+- **AC:** 01 gula selain laktosa, 02 tidak menghitung saat belum valid, 03 reset per produk, 04 status BTP pemanis tidak pasti, 05 README lengkap, 06 tidak ada regresi modul lama.
+- **Scope file:** `index.html`, metadata `sw.js` dan `santap-backup.js`, `README.md`, `CHANGELOG.md`, `CODE_MAP.md`, test baru, report, state, manifest. Non-scope: IDDSI, antropometri, laporan, auth PHP, migrasi data, tema/palet, footer, atribusi pengembang, role pengguna PLP/tendik.
+- **Sumber domain:** PerBPOM 10/2026 Lampiran V tentang gula selain laktosa, persyaratan pemanis, pengecualian lemak susu plain. Rujukan dicantumkan README. Penilaian oleh ahli yang berwenang belum dilakukan.
+- **Bukti teknis:** RED baseline 8 kegagalan terarah; Node FIX02 15/15; Chromium FIX02 UI 8/8; regresi FIX01 16/16; SW simulasi 1/1; lint JS/PHP PASS; diff file terfokus. Lihat `TEST_REPORT.md` dan `tests/FIX02_*`.
+- **SARING README:** diminta sebagai model dokumentasi, tetapi file README asli SARING tidak tersedia dalam berkas yang dapat diinspeksi. README ini menggunakan format 18 bagian komprehensif, bukan salinan persis.
+- **Status:** CANDIDATE/BETA. Uji domain klinis, PWA HTTPS nyata, dan UAT pengasuh NOT_RUN/BLOCKED. F-04 endpoint publik, F-07 localStorage korup dan isu klinis lain tetap terbuka.
+- **Paket:** GitHub ZIP seluruh kode. Untuk hosting publik GitHub Pages gunakan hanya aset statis runtime, bukan folder tests maupun PHP opsional.
+- **Rollback:** arsip beta5.3, simpan cadangan terenkripsi terlebih dahulu. Jangan menghapus `localStorage` untuk refresh. Format cadangan `.santap` tidak diubah.
+- **Next:** FIX-03 perlindungan data lokal korup, audit endpoint jika hendak diaktifkan, uji HTTPS/PWA nyata dan validasi ahli sebelum STABLE.
+- **Applied profiles:** P07 baseline/checkpoint, P01 perubahan dependensi terfokus, P02 RED/GREEN/regresi, P03 perubahan minimal, P05 berhenti setelah bukti, P06 peninjauan teks UI label; tidak ada klaim audit independen.

@@ -1,9 +1,9 @@
 {
   "project_id": "SANTAP",
-  "version": "6.0-beta5.2",
+  "version": "6.0-beta5.4",
   "status": "CANDIDATE/BETA",
-  "baseline_zip": "santap-github-v6.0-beta5.1.zip",
-  "baseline_sha256": "4ac00bf7609a5bb03e80c38c46578c9691618f68166a7d14e670b9f24b057cda",
+  "baseline_zip": "santap-github-v6.0-beta5.3.zip",
+  "baseline_sha256": "4a441c9b78614eb69310f0559d1d40df18cb18a8d24a3f0691c385372d71d522",
   "manifest_excludes_itself": true,
   "files": [
     {
@@ -13,28 +13,28 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 7573,
-      "sha256": "13c19761d62831f7b02a22375c9798023e3280b90e108d0ff9d580d2f6c3086d"
+      "bytes": 10211,
+      "sha256": "1dc82392fc914186e01f3ea9bc5340fe8d2e7a8efff2b07da1d761c52ab04d1f"
     },
     {
       "path": "CODE_MAP.md",
-      "bytes": 2408,
-      "sha256": "2cea5ae316696f7f6c7ba24456a26ad4c87815fdceb37f8cd2c889735d751576"
+      "bytes": 3966,
+      "sha256": "e7a95e6a2a18f8b47726f425d0d0df6de17b81df75e5d6f4f59a08940ac73bad"
     },
     {
       "path": "README.md",
-      "bytes": 14516,
-      "sha256": "141652a826dd1a0db7fa52186b76f3c524c1ac813e3cdcfb1edeb532d245cd32"
+      "bytes": 22304,
+      "sha256": "0e2005a1486c8c93103fd03a281d69785a4156aa1b51ef06a02b9a671bdd8eff"
     },
     {
       "path": "SANTAP_PROJECT_STATE.md",
-      "bytes": 4542,
-      "sha256": "6748dd3fdd96c9f4b693ed20341954bf3de5a04aee503cb0222f117b9a1d6bd8"
+      "bytes": 2435,
+      "sha256": "6c4ca2386b81dde5eeb28186e999a4d9aaa32cc96f98e42223d9faa6c7c7023a"
     },
     {
       "path": "TEST_REPORT.md",
-      "bytes": 4051,
-      "sha256": "ee1294f61e5b7a478fe6c1ebe1c7ad700b6edbd55099e48ca65fd16f616b9b22"
+      "bytes": 4408,
+      "sha256": "0180c71c79babad45204a39f919a2f06a3f25007f5ad00a73608c28f554a3008"
     },
     {
       "path": "design-system/MASTER.md",
@@ -48,8 +48,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 156655,
-      "sha256": "72d26aff009b36211fc67daed3d9556f87c8a85b75c322f14dcde1ac7a94251a"
+      "bytes": 160892,
+      "sha256": "c69f6a2fa764e0fdc4168ee975f4ed181236e47b9b9f9851241980a1078b7395"
     },
     {
       "path": "manifest.webmanifest",
@@ -59,7 +59,7 @@
     {
       "path": "santap-backup.js",
       "bytes": 12191,
-      "sha256": "02f27161b1931e4e7e2ccde9b323f2727c6719afb0fce322f5bb27e1c2c9bd8e"
+      "sha256": "55d4560e867b1c7da2b712f4caad2985b5a258a02f4fbb09245a82c9886ac326"
     },
     {
       "path": "santap-laporan.js",
@@ -104,7 +104,7 @@
     {
       "path": "sw.js",
       "bytes": 1133,
-      "sha256": "9427d6aef4ab5fe08d429683bf93724c8aa4731c4488c0e6a3df8316e2165616"
+      "sha256": "a8960b0f89c569c57ca20fda76e2b4d56416198ace07607eaccc1fcda0f4f6b9"
     },
     {
       "path": "tests/BETA1_BROWSER_RESULTS_HISTORICAL.json",
@@ -272,9 +272,69 @@
       "sha256": "3a2b892c35d7c303a1b9d27ca59ddc06b7d2ebd898ba5a3f79cc5fc20bd7c049"
     },
     {
+      "path": "tests/FIX01_BACKUP.log",
+      "bytes": 18,
+      "sha256": "c6535f5b8f41e25865663ac56a4b2a236e86311bac63a1836a499abe662ba83f"
+    },
+    {
+      "path": "tests/FIX01_BROWSER_RESULTS.json",
+      "bytes": 1939,
+      "sha256": "317fc5d17b20e85164b1fc2dd3bb433e7c9ae9d0ffe077b95b2e98bd1174b093"
+    },
+    {
+      "path": "tests/FIX01_BROWSER_RUN.log",
+      "bytes": 660,
+      "sha256": "0bfb3f827eb8c9737700e565ae1d941034a5070e2720751e7bfe941b5a03885e"
+    },
+    {
+      "path": "tests/FIX01_DAYDETAIL_UNIT.log",
+      "bytes": 302,
+      "sha256": "24afd3854b5aff8d5191bea020b9ee23197903c1431eae88cc7d2e12e4062761"
+    },
+    {
+      "path": "tests/FIX01_REGRESSION_BROWSER.log",
+      "bytes": 1494,
+      "sha256": "ca9e79ddf0b40a7203f2ba4a47e232482edf6034ef4140ee1850102441ae74ae"
+    },
+    {
+      "path": "tests/FIX01_REPORT_UI.log",
+      "bytes": 18,
+      "sha256": "86a324553fe5abca044e17a2dc6b4c601e094b6bf6645b818ff46a4814567efb"
+    },
+    {
+      "path": "tests/FIX01_REPORT_UNIT.log",
+      "bytes": 171,
+      "sha256": "16d31c72eb17743adac342c433d81113b9c1ec90fae8c40e67ef05a9615a6609"
+    },
+    {
+      "path": "tests/FIX01_SW_RESULTS.json",
+      "bytes": 257,
+      "sha256": "e8d1963b54aa6001a6d78617ade2935f64282ab05638f83eb45cf9c3d6f6d3cd"
+    },
+    {
+      "path": "tests/FIX01_SW_RUN.log",
+      "bytes": 71,
+      "sha256": "f5a594ed487bd2b860c79c585e24541f2a89cb6f75a9ee0095cd8850109db618"
+    },
+    {
+      "path": "tests/FIX02_BROWSER_RESULTS.json",
+      "bytes": 1133,
+      "sha256": "050eb72798b11e3ee1ce3776efc43568c955caf536602af31b45dcbc20554201"
+    },
+    {
+      "path": "tests/FIX02_REGRESSION_BROWSER_RESULTS.json",
+      "bytes": 1966,
+      "sha256": "69f9b05b03ae3d48c94cf6e7fb2224f66ffb05721c6ad253610dec214dbec6df"
+    },
+    {
+      "path": "tests/FIX02_UNIT_RESULTS.json",
+      "bytes": 1421,
+      "sha256": "f86acbd6cbe1be569876137bd0d9fac18e7ca095f9a41da4cdb9ad9a4e942645"
+    },
+    {
       "path": "tests/MANUAL_UAT.md",
-      "bytes": 3237,
-      "sha256": "b7db7b011eafbcdc285e616a7db4a24087a8d3ef12f96caf26d3c42776b9044b"
+      "bytes": 4282,
+      "sha256": "40f79b2e45a37cbfaf785ca21b9cb86da7380f49fe6905186506c31925b80049"
     },
     {
       "path": "tests/SW_UNIT_TEST.cjs",
@@ -315,6 +375,26 @@
       "path": "tests/TEST_BROWSER_BETA4.py",
       "bytes": 7725,
       "sha256": "37390a6c1344022cec286275e28d7ea280cdae9865bcd08f71eb7d5d2796a8d9"
+    },
+    {
+      "path": "tests/TEST_FIX01_BROWSER.py",
+      "bytes": 7447,
+      "sha256": "b34c24fac160e62dacd487d756a807ee6c9e1bc160d02a6b25c3aac88071db7c"
+    },
+    {
+      "path": "tests/TEST_FIX02_BROWSER.py",
+      "bytes": 3873,
+      "sha256": "847716aa1953cb138a545ebd1c11b0bbd057e323e4be29b777dd1cce7b8bcd3f"
+    },
+    {
+      "path": "tests/TEST_FIX02_REGRESSION.py",
+      "bytes": 7485,
+      "sha256": "a93bc5e1cbfd7ec0fb0a4e786fbe7a98ae8b1a6204330fc59ca152960fdacf60"
+    },
+    {
+      "path": "tests/TEST_FIX02_UNIT.cjs",
+      "bytes": 2551,
+      "sha256": "4f5080035cfc87d1b22bd8b279a4430f98b659828e079ab44817867f28554542"
     },
     {
       "path": "tests/TEST_FOOTER_BETA5_1.py",
@@ -365,6 +445,11 @@
       "path": "tests/TEST_SW_BETA5_2.cjs",
       "bytes": 2473,
       "sha256": "3bbf9d9cbbf2fff3eee1f6d8b97fd96b11ec3f7fc72be30cc08c77c4df5d1d0c"
+    },
+    {
+      "path": "tests/TEST_SW_FIX01.cjs",
+      "bytes": 2523,
+      "sha256": "7ac3549893a12a72c1786a353bab8e94ed9363d4f6f061fb52bd6ae9852217ae"
     },
     {
       "path": "tests/TEST_TABS_BETA4.py",

@@ -285,7 +285,7 @@ footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
 <li class="reveal"><b>Tidak menggantikan IGD.</b> Tanda stroke mendadak harus segera ke rumah sakit.</li>
 </ul>
 
-<h2 class="reveal">Status rilis dan batasan</h2><p class="note">Kandidat v6.0-beta5.2 untuk pengujian teknis dan kegunaan. Belum dinyatakan aman untuk keputusan klinis atau penggunaan pasien tanpa supervisi profesional.</p>
+<h2 class="reveal">Status rilis dan batasan</h2><p class="note">Kandidat v6.0-beta5.4 untuk pengujian teknis dan kegunaan. Belum dinyatakan aman untuk keputusan klinis atau penggunaan pasien tanpa supervisi profesional.</p>
 <div class="card scroll reveal"><table><thead><tr><th>Modul</th><th>Bentuk</th><th>Versi</th><th>Status</th></tr></thead><tbody>
 <tr><td>Rencana diet</td><td>Web</td><td>5.0</td><td><span class="pill warn">Kandidat uji</span></td></tr>
 <tr><td>Cek label (NutriBestie v4)</td><td>Web; server opsional</td><td>5.2</td><td><span class="pill warn">Kandidat uji</span></td></tr>
@@ -434,6 +434,8 @@ footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
 <section id="riwayat" class="page" data-title="Riwayat Versi" hidden>
 <div class="pagehead"><p class="eyebrow">Riwayat Versi</p><h1>Apa yang berubah</h1></div>
 <div class="card scroll"><table><thead><tr><th>Versi</th><th>Perubahan</th></tr></thead><tbody>
+<tr><td><b>6.0-beta5.4</b></td><td>Perhitungan Nutri-Level memerlukan verifikasi status laktosa dan kandungan BTP pemanis; nilai tidak diketahui ditandai tidak dapat ditentukan.</td></tr>
+<tr><td><b>6.0-beta5.3</b></td><td>Integritas data: nilai label pangan lama dibersihkan saat membaca produk baru; kegagalan penyimpanan rencana diet, makan, dan produk kini ditampilkan tanpa menimpa data sebelumnya.</td></tr>
 <tr><td><b>6.0-beta5.2</b></td><td>Ikon footer dibedakan menurut fungsi tiap tautan. Laporan kontrol juga menampilkan rincian per hari yang benar-benar tercatat; bukan pengukuran kecukupan gizi atau diagnosis.</td></tr>
 <tr><td><b>6.0-beta5.1</b></td><td>Footer tanpa underline, ikon panah umum, dan warna hover/fokus dari palet SANTAP.</td></tr>
 <tr><td><b>6.0-beta5</b></td><td>Laporan kontrol berdasarkan catatan 7, 14, atau 30 hari terakhir, dengan pilihan salin dan cetak tanpa pengiriman data.</td></tr>
@@ -488,7 +490,8 @@ footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
 </div>
 </div>
 <div>
-<div class="card" aria-live="polite"><h3>Tinggi badan estimasi</h3><div id="outTB"></div></div>
+<div class="card" aria-live="polite"><h3>Tinggi badan estimasi</h3><p id="calcStoreMsg" role="status" aria-live="polite" class="small"></p>
+<div id="outTB"></div></div>
 <div class="card" aria-live="polite"><h3>Berat badan estimasi</h3><div id="outBB"></div></div>
 <div class="card" aria-live="polite"><h3>Indeks massa tubuh</h3><div id="outIMT"></div>
 <p class="small">Dihitung dari estimasi di atas. Kedua standar ditampilkan berdampingan.</p></div>
@@ -534,7 +537,7 @@ footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
 <div><label for="mTime">Waktu makan</label><select id="mTime"><option>Pagi</option><option>Selingan pagi</option><option>Siang</option><option>Selingan sore</option><option>Malam</option></select></div>
 <div><label for="mSisa">Sisa di piring</label><select id="mSisa"><option value="0">Habis</option><option value="25">Sisa ¼</option><option value="50">Sisa ½</option><option value="75">Sisa ¾</option><option value="100">Tidak dimakan</option></select></div></div>
 <label for="mNote">Catatan (batuk saat makan, tersedak, menolak)</label><input id="mNote">
-<button class="btn" id="addMeal">Tambah catatan</button>
+<button class="btn" id="addMeal">Tambah catatan</button> <span class="small" id="mMsg" role="status" aria-live="polite"></span>
 </div>
 <div class="card"><h2>Rata-rata asupan 7 hari</h2><div class="bars" id="mBars"></div>
 <p class="small" id="mFlag"></p></div>
@@ -638,6 +641,12 @@ footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
 <div><label for="lbS">Gula (g)</label><input id="lbS" type="number" inputmode="decimal"></div>
 <div><label for="lbNa">Natrium (mg)</label><input id="lbNa" type="number" inputmode="decimal"></div>
 </div>
+<div class="mA" style="margin-top:12px">
+<label for="lbLacMode">Status laktosa dalam angka gula pada label</label>
+<select id="lbLacMode"><option value="unknown">Belum diketahui, jangan hitung Nutri-Level</option><option value="none">Tidak ada laktosa dalam angka gula, sudah diperiksa</option><option value="known">Ada laktosa, jumlahnya diketahui dan terverifikasi</option></select>
+<p class="small">Ketentuan BPOM mengecualikan laktosa. Jangan memperkirakan jumlah laktosa dari foto atau komposisi. Bila tidak dapat dipastikan, hasil Nutri-Level tidak ditampilkan.</p>
+</div>
+<div class="mA" id="lbLacWrap" style="display:none"><label for="lbLac">Jumlah laktosa per sajian (g), dari data terverifikasi</label><input id="lbLac" type="number" inputmode="decimal" min="0" step="any" placeholder="Harus diketahui, bukan perkiraan"></div>
 <label class="mA" style="font-weight:400"><input type="checkbox" id="lbMilk" style="width:auto;min-height:0"> Susu cair plain atau susu bubuk plain (syarat lemak total dikecualikan)</label>
 <label for="lbComp">Komposisi</label><textarea id="lbComp" rows="4" placeholder="Salin daftar komposisi persis seperti di kemasan"></textarea>
 <label for="lbDecl">Pernyataan alergen di kemasan (bila ada)</label><input id="lbDecl" placeholder="Contoh: Mengandung susu dan kedelai">
@@ -706,7 +715,7 @@ footer h3{font-size:17px;color:var(--sage)}footer p{font-size:15px}
 <p><b>Dikembangkan oleh:</b><br>Deddy Eko Heryanto, S.T. (Pranata Komputer Ahli Muda)<br>Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. (PLP Ahli Muda)<br>Poltekkes Kemenkes Palangka Raya</p>
 <p>Tekstur dan cairan mengacu pada kerangka IDDSI.</p></div>
 <div><h3>Alat</h3><ul><li><a href="#harian"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h4"/></svg><span>Buku Harian Rawat</span></a></li><li><a href="#menu-rencana"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M16 3c-3 3-3 8 0 10h4V3M18 13v8"/></svg><span>Menu</span></a></li><li><a href="#kelas"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5-10-5ZM6 12v5c3 3 9 3 12 0v-5M22 9v7"/></svg><span>Kelas pengasuh</span></a></li><li><a href="#tekstur"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2" fill="currentColor" stroke="none"/></svg><span>Rencana diet</span></a></li><li><a href="#label"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8V4h4M17 4h4v4M3 16v4h4M17 20h4v-4M8 8v8M11 8v8M15 8v8M18 8v8"/></svg><span>Cek label</span></a></li><li><a href="#tanya"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3v-6a8 8 0 1 1 18-5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Tanya NutriBestie</span></a></li><li><a href="#makan"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18a9 9 0 0 1-18 0ZM5 21h14M8 4c-2 2 2 3 0 5M13 3c-2 2 2 3 0 5"/></svg><span>Catatan makan</span></a></li><li><a href="#ukur"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 7h5M6 11h3M6 15h5M6 19h3"/></svg><span>Ukur tanpa berdiri</span></a></li><li><a href="#ringkas"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 17V9h4v8M11 17V5h4v12M17 17v-6h4v6"/></svg><span>Ringkasan</span></a></li></ul></div>
-<div><h3>Informasi</h3><ul><li><a href="#vitk"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 4C9 4 4 9 4 16a4 4 0 0 0 4 4c7 0 12-5 12-16ZM5 19c3-5 6-7 11-10"/></svg><span>Vitamin K</span></a></li><li><a href="#diripengasuh"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21S3 15 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 13-9 13Z"/><path d="M8 12h8M12 8v8"/></svg><span>Cek diri</span></a></li><li><a href="#kontrol"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5M17 3v5M3 10h18M8 15h3M8 18h7"/></svg><span>Jadwal kontrol</span></a></li><li><a href="#panduan"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v15"/></svg><span>Panduan</span></a></li><li><a href="#keamanan"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg><span>Keamanan dan Privasi</span></a></li><li><a href="#formula"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg><span>Status formula</span></a></li><li><a href="#riwayat"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6M12 6v6l4 3"/></svg><span>Riwayat Versi</span></a></li><li><a href="#tentang"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Tentang</span></a></li></ul><p style="margin-top:14px">Versi 6.0-beta5.2 &middot; 2026</p></div>
+<div><h3>Informasi</h3><ul><li><a href="#vitk"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 4C9 4 4 9 4 16a4 4 0 0 0 4 4c7 0 12-5 12-16ZM5 19c3-5 6-7 11-10"/></svg><span>Vitamin K</span></a></li><li><a href="#diripengasuh"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21S3 15 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 13-9 13Z"/><path d="M8 12h8M12 8v8"/></svg><span>Cek diri</span></a></li><li><a href="#kontrol"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5M17 3v5M3 10h18M8 15h3M8 18h7"/></svg><span>Jadwal kontrol</span></a></li><li><a href="#panduan"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v15"/></svg><span>Panduan</span></a></li><li><a href="#keamanan"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg><span>Keamanan dan Privasi</span></a></li><li><a href="#formula"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg><span>Status formula</span></a></li><li><a href="#riwayat"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6M12 6v6l4 3"/></svg><span>Riwayat Versi</span></a></li><li><a href="#tentang"><svg class="footer-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Tentang</span></a></li></ul><p style="margin-top:14px">Versi 6.0-beta5.4 &middot; 2026</p></div>
 </div></footer>
 <nav class="book-bottom" aria-label="Akses cepat"><a href="#beranda">Hari ini</a><a href="#tekstur">Rencana</a><a href="#harian">Catat</a><a href="#label">Label</a><a href="#ringkas">Ringkas</a></nav>
 <script>
@@ -773,7 +782,7 @@ function calcAll(){
  const mt=$('mTB').value,mb=$('mBB').value;
  const a=read($('inTB'),TBneed[mt]),b=read($('inBB'),BBneed[mb]);
  const u=+$('usia').value;if(mt==='chumlea'&&!(u>=18&&u<=100))a.errs.push('Usia diperlukan untuk metode Chumlea (18 sampai 100 tahun).');
- store.set('vals',vals);
+ if(!store.set('vals',vals)){$('calcStoreMsg').textContent='Pengukuran belum disimpan di perangkat. Periksa ruang penyimpanan dan coba lagi.'}else{$('calcStoreMsg').textContent=''}
  if(a.errs.length){state.tb=null;$('outTB').innerHTML=`<p class="err">${a.errs.map(esc).join('<br>')}</p>`}
  else{state.tb=TB[mt](a.d);state.tbM=$('mTB').selectedOptions[0].text;state.tbK=mt;$('outTB').innerHTML=`<div class="result">${fmt(state.tb)} cm</div><p class="small">${esc(state.tbM)}. Populasi asal: ${esc(REG[mt][1])}.</p>${badge(mt)}`}
  if(b.errs.length){state.bbAll=null;state.bb=null;$('outBB').innerHTML=`<p class="err">${b.errs.map(esc).join('<br>')}</p>`}
@@ -813,8 +822,9 @@ $('saveLv').addEventListener('click',()=>{
  if(date>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)){$('lvMsg').textContent='Tanggal resep tidak boleh di masa depan.';return}
  if(oralStatus==='oral'&&!$('lv').value&&!$('cair').value){$('lvMsg').textContent='Isi setidaknya satu level dari resep atau konfirmasi kembali ke tenaga kesehatan.';return}
  if(lim&&(!Number.isFinite(+lim)||+lim<=0||+lim>10000)){$('lvMsg').textContent='Batas natrium tidak valid. Periksa resep.';return}
- rx={oralStatus,lv:oralStatus==='nil'?'':$('lv').value,cair:oralStatus==='nil'?'':$('cair').value,naLim:lim,alg:$('alg').value,by,date,menu:oralStatus==='nil'?'':$('menu').value};
- store.set('rx',rx);$('lvMsg').textContent='Rencana tercatat. Ikuti dokumen asli tenaga kesehatan.';showLv();summary();renderLabel();window.dispatchEvent(new Event('santap:rx-changed'));
+  const next={oralStatus,lv:oralStatus==='nil'?'':$('lv').value,cair:oralStatus==='nil'?'':$('cair').value,naLim:lim,alg:$('alg').value,by,date,menu:oralStatus==='nil'?'':$('menu').value};
+  if(!store.set('rx',next)){$('lvMsg').textContent='Tidak tersimpan: penyimpanan perangkat penuh, diblokir, atau tab terkunci. Rencana lama tetap berlaku; periksa lalu coba lagi.';return}
+  rx=next;$('lvMsg').textContent='Rencana tercatat. Ikuti dokumen asli tenaga kesehatan.';showLv();summary();renderLabel();window.dispatchEvent(new Event('santap:rx-changed'));
 });
 
 /* Catatan makan */
@@ -830,8 +840,8 @@ function renderMeals(){
  $('mFlag').innerHTML=low>=3?`<span class="bad"><b>${low} hari dengan asupan di bawah separuh porsi.</b> Hubungi ahli gizi atau fasilitas kesehatan lebih awal dari jadwal kontrol.</span>`:'Persentase adalah bagian porsi yang dimakan, bukan kecukupan energi.';
  summary();
 }
-$('addMeal').addEventListener('click',()=>{if(!$('mDate').value)return;meals.push({d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim()});store.set('meals',meals);$('mNote').value='';renderMeals()});
-$('mRows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){meals.splice(+i,1);store.set('meals',meals);renderMeals()}});
+$('addMeal').addEventListener('click',()=>{if(!$('mDate').value)return;const next=[...meals,{d:$('mDate').value,t:$('mTime').value,s:+$('mSisa').value,n:$('mNote').value.trim()}];if(!store.set('meals',next)){$('mMsg').textContent='Tidak tersimpan. Periksa penyimpanan perangkat dan coba lagi.';return}meals=next;$('mMsg').textContent='Catatan tersimpan.';$('mNote').value='';renderMeals()});
+$('mRows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){const next=meals.filter((_,j)=>j!==+i);if(!store.set('meals',next)){$('mMsg').textContent='Tidak berhasil menghapus. Catatan lama tetap tersedia.';return}meals=next;$('mMsg').textContent='Catatan dihapus.';renderMeals()}});
 
 /* ===== Cek label: mesin NutriBestie deterministik ===== */
 const norm=t=>' '+String(t).toLowerCase().replace(/[^a-z0-9à-ÿ]+/g,' ')+' ';
@@ -846,25 +856,30 @@ const LVL=['A','B','C','D'];
 function lev(v,cut){for(let i=0;i<3;i++)if(v<=cut[i])return i;return 3}
 function nutriLevel(d,sweet){
  if(!(d.vol>0))return{err:'Volume siap minum per sajian belum diisi, jadi Nutri-Level tidak dihitung.'};
+ // PerBPOM 10/2026 Lampiran V: gula untuk Nutri-Level tidak termasuk laktosa.
+ // Status tidak diketahui selalu gagal tertutup, tidak ada estimasi laktosa dari nama/komposisi.
+ if(d.lacMode!=='none'&&d.lacMode!=='known')return{err:'Status laktosa belum dipastikan. Periksa label atau data komposisi yang terverifikasi; Nutri-Level tidak dapat ditentukan.'};
+ if(d.lacMode==='known'&&(!Number.isFinite(d.lac)||d.lac<0||!Number.isFinite(d.S)||d.lac>d.S))return{err:'Jumlah laktosa harus terverifikasi dan berada antara 0 dan total gula per sajian. Nutri-Level tidak dihitung.'};
+ const sugar=Number.isFinite(d.S)?d.S-(d.lacMode==='known'?d.lac:0):NaN;
  const per=x=>x/d.vol*100,out={},miss=[];
- if(isFinite(d.S))out.S=[per(d.S),lev(per(d.S),[0.5,6,12.5])];else miss.push('gula');
- if(isFinite(d.Na))out.Na=[per(d.Na),lev(per(d.Na),[5,120,500])];else miss.push('natrium');
- if(d.milk)out.F=null;else if(isFinite(d.F))out.F=[per(d.F),lev(per(d.F),[0.5,3,17])];else miss.push('lemak total');
- if(miss.length)return{err:`Data ${miss.join(', ')} belum diisi, jadi Nutri-Level tidak dapat ditentukan.`,out};
+ if(Number.isFinite(sugar)&&sugar>=0)out.S=[per(sugar),lev(per(sugar),[0.5,6,12.5])];else miss.push('gula di luar laktosa');
+ if(Number.isFinite(d.Na)&&d.Na>=0)out.Na=[per(d.Na),lev(per(d.Na),[5,120,500])];else miss.push('natrium');
+ if(d.milk)out.F=null;else if(Number.isFinite(d.F)&&d.F>=0)out.F=[per(d.F),lev(per(d.F),[0.5,3,17])];else miss.push('lemak total');
+ if(miss.length)return{err:`Data ${miss.join(', ')} belum tersedia atau tidak valid, jadi Nutri-Level tidak dapat ditentukan.`,out};
  let L=Math.max(out.S[1],out.Na[1],out.F?out.F[1]:0),note='';
  if(L<=1){
-  if(sweet==='unk')note=`Level ${LVL[L]} masih sementara: komposisi belum diisi, sehingga penggunaan BTP pemanis belum dapat diverifikasi.`;
-  else if(sweet==='art'){L=2;note='Terdeteksi BTP pemanis buatan. Level A dan B tidak boleh memakai pemanis buatan, sehingga estimasi menjadi Level C.'}
-  else if(sweet==='nat'&&L===0){L=1;note='Terdeteksi BTP pemanis alami. Level A tidak boleh memakai BTP pemanis, sehingga estimasi menjadi Level B.'}
+  if(sweet==='unk')return{err:'Komposisi atau status BTP pemanis belum dapat diperiksa. Level A/B tidak dapat ditentukan tanpa verifikasi pemanis.',out};
+  if(sweet==='art'){L=2;note='Ditemukan istilah BTP pemanis buatan. Level A/B tidak sesuai ketentuan; estimasi paling baik Level C. Pastikan identifikasi dari kemasan.'}
+  else if(sweet==='nat'&&L===0){L=1;note='Ditemukan istilah BTP pemanis alami. Level A tidak sesuai ketentuan; estimasi paling baik Level B.'}
  }
  return{out,L,note};
 }
 let prods=store.get('prods',[]);
 function lbRead(){const n=id=>{const v=String($(id).value).trim().replace(',','.');return v===''?NaN:parseFloat(v)};
- return{nm:$('lbNm').value.trim()||'Produk tanpa nama',type:$('lbType').value,saji:n('lbSaji'),vol:n('lbVol'),eat:n('lbEat'),E:n('lbE'),F:n('lbF'),SF:n('lbSF'),P:n('lbP'),S:n('lbS'),Na:n('lbNa'),milk:$('lbMilk').checked,comp:$('lbComp').value,decl:$('lbDecl').value}}
+ return{nm:$('lbNm').value.trim()||'Produk tanpa nama',type:$('lbType').value,saji:n('lbSaji'),vol:n('lbVol'),eat:n('lbEat'),E:n('lbE'),F:n('lbF'),SF:n('lbSF'),P:n('lbP'),S:n('lbS'),Na:n('lbNa'),milk:$('lbMilk').checked,lacMode:$('lbLacMode').value,lac:n('lbLac'),comp:$('lbComp').value,decl:$('lbDecl').value}}
 let lbLast=null;
 function renderLabel(){
- const d=lbRead(),isA=d.type!=='B';document.querySelectorAll('.mA').forEach(e=>e.style.display=isA?'':'none');
+ const d=lbRead(),isA=d.type!=='B';document.querySelectorAll('.mA').forEach(e=>e.style.display=isA?'':'none');$('lbLacWrap').style.display=isA&&d.lacMode==='known'?'':'none';
  const eat=d.eat>0?d.eat:NaN,html=[];
  const SRC=/(pati|starch)\s+(jagung|tapioka|singkong|ubi|kentang|beras|sagu|corn|tapioca|cassava|potato|rice)/i;
  const algs=(d.comp.trim()?findTerms(d.comp,ALG):[]).filter(a=>!(/^(pati|starch)$/i.test(a.term)&&SRC.test(d.comp)&&!new RegExp('(pati|starch)(?!\\s+(jagung|tapioka|singkong|ubi|kentang|beras|sagu|corn|tapioca|cassava|potato|rice))','i').test(d.comp))),btps=d.comp.trim()?findTerms(d.comp,BTPDB):[];
@@ -888,7 +903,7 @@ function renderLabel(){
  if(isA){const r=nutriLevel(d,sweet);
   if(r.err)html.push(`<h3>Nutri-Level BPOM</h3><p class="small">${esc(r.err)}</p>`);
   else{const f=(k,u)=>r.out[k]?`${fmt(r.out[k][0])} ${u}/100 ml, Level ${LVL[r.out[k][1]]}`:'dikecualikan';
-   html.push(`<h3>Estimasi Nutri-Level: <span class="pill">${LVL[r.L]}</span></h3><table><tbody><tr><td>Gula</td><td class="n">${f('S','g')}</td></tr><tr><td>Natrium</td><td class="n">${f('Na','mg')}</td></tr><tr><td>Lemak total</td><td class="n">${f('F','g')}</td></tr></tbody></table>${r.note?`<p>${esc(r.note)}</p>`:''}<p class="small">Estimasi berdasarkan kriteria PerBPOM 10/2026 untuk minuman, bukan Nutri-Level resmi pada kemasan dan bukan penilaian keamanan.</p>`)}}
+   html.push(`<h3>Estimasi Nutri-Level: <span class="pill">${LVL[r.L]}</span></h3><table><tbody><tr><td>Gula</td><td class="n">${f('S','g')}</td></tr><tr><td>Natrium</td><td class="n">${f('Na','mg')}</td></tr><tr><td>Lemak total</td><td class="n">${f('F','g')}</td></tr></tbody></table>${r.note?`<p>${esc(r.note)}</p>`:''}<p class="small">Estimasi berdasarkan Lampiran V PerBPOM 10/2026 untuk minuman, dengan pengecualian laktosa sesuai status yang dimasukkan pengguna. Bukan Nutri-Level resmi atau penilaian keamanan. Periksa kembali jenis produk, komposisi, serta BTP pemanis.</p>`)}}
  else html.push('<p class="small">Nutri-Level hanya berlaku untuk minuman, jadi tidak dihitung untuk produk ini.</p>');
  /* Alergen */
  const decl=d.decl.trim();
@@ -904,9 +919,9 @@ function renderProds(){
  $('lbRows').innerHTML=prods.length?prods.map((p,i)=>`<tr><td>${esc(p.nm)}</td><td>${p.na==null?'tidak diisi':Math.round(p.na)+' mg'}</td><td>${p.s==null?'tidak diisi':fmt(p.s)+' g'}</td><td>${esc([...new Set(p.f)].join('; ')||'tidak ada')}</td><td><button class="btn ghost" style="margin:0;min-height:36px;padding:4px 10px" data-pdel="${i}">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Belum ada produk.</td></tr>';
  summary();
 }
-document.querySelector('#label .card').addEventListener('input',renderLabel);$('lbType').addEventListener('change',renderLabel);
-$('lbSave').addEventListener('click',()=>{renderLabel();if(!lbLast)return;prods.unshift(lbLast);prods=prods.slice(0,30);store.set('prods',prods);$('lbMsg').textContent='Tersimpan. Formulir dikosongkan untuk produk berikutnya.';['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbComp','lbDecl'].forEach(id=>$(id).value='');$('lbEat').value='1';$('lbMilk').checked=false;aiFilled=false;$('vfWrap').style.display='none';$('phMsg').innerHTML='';document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));lockSave();renderProds();renderLabel()});
-$('lbRows').addEventListener('click',e=>{const i=e.target.dataset.pdel;if(i!==undefined){prods.splice(+i,1);store.set('prods',prods);renderProds()}});
+document.querySelector('#label .card').addEventListener('input',renderLabel);$('lbType').addEventListener('change',renderLabel);$('lbLacMode').addEventListener('change',renderLabel);
+$('lbSave').addEventListener('click',()=>{if(aiFilled&&!$('lbVf').checked){$('lbMsg').textContent='Cocokkan dahulu data AI dengan kemasan.';return}renderLabel();if(!lbLast)return;const next=[lbLast,...prods].slice(0,30);if(!store.set('prods',next)){$('lbMsg').textContent='Tidak tersimpan. Isian produk tetap ada. Periksa penyimpanan perangkat dan coba lagi.';return}prods=next;$('lbMsg').textContent='Tersimpan. Formulir dikosongkan untuk produk berikutnya.';['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbLac','lbComp','lbDecl'].forEach(id=>$(id).value='');$('lbType').value='B';$('lbLacMode').value='unknown';$('lbEat').value='1';$('lbMilk').checked=false;$('lbVf').checked=false;aiFilled=false;$('vfWrap').style.display='none';$('phMsg').innerHTML='';document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));lockSave();renderProds();renderLabel()});
+$('lbRows').addEventListener('click',e=>{const i=e.target.dataset.pdel;if(i!==undefined){const next=prods.filter((_,j)=>j!==+i);if(!store.set('prods',next)){$('lbMsg').textContent='Tidak berhasil menghapus. Produk lama tetap tersedia.';return}prods=next;$('lbMsg').textContent='Produk dihapus.';renderProds()}});
 
 
 /* ===== Baca foto label (via api/label.php) ===== */
@@ -922,10 +937,14 @@ async function readOne(file){
 }
 function merge(list){const o={tidak_terbaca:[]};for(const d of list){for(const[k,v]of Object.entries(d)){if(k==='tidak_terbaca'){o.tidak_terbaca.push(...v);continue}if(o[k]==null&&v!=null)o[k]=v}}return o}
 function applyAI(d){
+ // Produk baru selalu merupakan sesi baru: angka yang tidak terbaca tidak boleh diwarisi.
+ const ids=['lbNm','lbSaji','lbVol','lbE','lbF','lbSF','lbP','lbS','lbNa','lbLac','lbComp','lbDecl'];
+ ids.forEach(id=>$(id).value='');$('lbType').value='B';$('lbLacMode').value='unknown';$('lbEat').value='1';$('lbMilk').checked=false;$('lbVf').checked=false;$('lbMsg').textContent='';
  document.querySelectorAll('#label .ai').forEach(e=>e.classList.remove('ai'));
  const notes=[],set=(id,v)=>{if(v==null||v==='')return;$(id).value=typeof v==='number'?String(Math.round(v*100)/100):v;$(id).classList.add('ai')};
  const tm={minuman_siap_minum:'A1',minuman_bubuk_konsentrat:'A2',pangan_lain:'B'};
  if(d.jenis&&tm[d.jenis]){$('lbType').value=tm[d.jenis];$('lbType').classList.add('ai')}
+ else notes.push('Jenis pangan tidak dapat dipastikan dari label. Pilih kategori produk secara manual sebelum menyimpan.');
  set('lbNm',d.nama_produk);set('lbSaji',d.takaran_saji);set('lbVol',d.volume_saji_ml);
  let f=1;
  if(d.basis==='per_100g'||d.basis==='per_100ml'){if(d.takaran_saji>0){f=d.takaran_saji/100;notes.push(`Tabel gizi ditulis ${d.basis==='per_100g'?'per 100 g':'per 100 ml'}; angka sudah dikonversi ke per sajian ${d.takaran_saji} ${d.satuan_takaran||''}.`)}else{f=null;notes.push('Tabel gizi ditulis per 100 g/ml tetapi takaran saji tidak terbaca, jadi angka gizi tidak diisi.')}}
@@ -943,7 +962,7 @@ $('phIn').addEventListener('change',async e=>{
  const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
  if(!$('phOk').checked){$('phMsg').innerHTML='<p class="err">Centang persetujuan pengiriman foto terlebih dahulu.</p>';return}
  $('phMsg').innerHTML=`<p class="small">Membaca ${files.length} foto...</p>`;
- try{const res=[];for(const f of files)res.push(await readOne(f));applyAI(merge(res))}catch(err){$('phMsg').innerHTML=`<p class="err">${esc(err.message)}</p><p class="small">Anda tetap bisa mengisi formulir secara manual.</p>`}
+ try{const res=[];for(const f of files)res.push(await readOne(f));applyAI(cleanLabel(merge(res)))}catch(err){$('phMsg').innerHTML=`<p class="err">${esc(err.message)}</p><p class="small">Anda tetap bisa mengisi formulir secara manual.</p>`}
 });
 document.querySelector('#label .card').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('ai');lockSave()});
 $('lbVf').addEventListener('change',()=>{lockSave();renderLabel()});
@@ -1009,6 +1028,7 @@ $('byoFill').addEventListener('click',()=>{
  const raw=$('byoJson').value,m=raw.match(/\{[\s\S]*\}/);
  if(!m){$('phMsg').innerHTML='<p class="err">Tidak ditemukan kode JSON. Salin seluruh jawaban AI, termasuk tanda kurung kurawal { }.</p>';return}
  let d;try{d=JSON.parse(m[0])}catch(e){$('phMsg').innerHTML='<p class="err">JSON tidak lengkap atau rusak. Minta AI mengulang jawaban hanya dalam format JSON.</p>';return}
+ if(!d||typeof d!=='object'||Array.isArray(d)){$('phMsg').innerHTML='<p class="err">Data JSON harus berupa satu objek label pangan.</p>';return}
  if(d.versi&&d.versi!=='pulih-label-1'){$('phMsg').innerHTML='<p class="err">Versi JSON tidak dikenali. Salin ulang prompt terbaru.</p>';return}
  applyAI(cleanLabel(d));$('byoJson').value='';
  $('phMsg').scrollIntoView({behavior:'smooth',block:'center'});

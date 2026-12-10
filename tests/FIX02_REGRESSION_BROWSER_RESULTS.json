@@ -1,0 +1,89 @@
+{
+  "suite": "FIX-01 regression on SANTAP v6.0-beta5.4",
+  "candidate": "6.0-beta5.4",
+  "baseline_sha256": "864997d1a703a85b61319db4d8e5168b1b303b7169881fc79a96c2f4a8ab9ca1",
+  "results": [
+    {
+      "id": "FIX01-01",
+      "status": "PASS",
+      "actual": "{'na': '', 's': ''}"
+    },
+    {
+      "id": "FIX01-02",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-03",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-04",
+      "status": "PASS",
+      "actual": "Tidak tersimpan: penyimpanan perangkat penuh, diblokir, atau tab terkunci. Rencana lama tetap berlaku; periksa lalu coba lagi."
+    },
+    {
+      "id": "FIX01-05",
+      "status": "PASS",
+      "actual": "{'lv': '', 'cair': '', 'by': '', 'date': '', 'menu': '', 'naLim': '', 'alg': '', 'oralStatus': ''}"
+    },
+    {
+      "id": "FIX01-06",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-07",
+      "status": "PASS",
+      "actual": "Tidak tersimpan. Isian produk tetap ada. Periksa penyimpanan perangkat dan coba lagi."
+    },
+    {
+      "id": "FIX01-08",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-09",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-10",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-16",
+      "status": "PASS",
+      "actual": "{'oralStatus': 'oral', 'lv': '4', 'cair': '2', 'naLim': '', 'alg': '', 'by': 'Petugas sintetis', 'date': '2026-10-01', 'menu': ''}"
+    },
+    {
+      "id": "FIX01-11",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-12",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-13",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-14",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FIX01-15",
+      "status": "PASS",
+      "actual": "[]"
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

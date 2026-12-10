@@ -1,0 +1,21 @@
+B01-BASIC PASS []
+B02-ROLE PASS PLP developer only
+SAFE-FLUID-NO-LEVEL PASS Belum disimpan. Perlu izin melalui mulut, level cairan, nama penetap, dan tanggal rencana dari tenaga kesehatan.; stored None
+SAFE-MENU-NO-LEVEL PASS planAdd.disabled True
+REG-FLUID-ALLOW PASS [{'d': '2026-10-15', 'ml': 120}]
+REG-MENU-ALLOW PASS [{'d': '2026-10-20', 'meal': 'Pagi', 'food': 'Bubur halus', 'note': '', 'rxKey': '["oral","Terapis wicara (uji sintetis)","2026-10-15","4","Bubur halus"]'}]
+SAFE-PLAN-STALE PASS 2026-10-20 · PagiBubur halusRiwayat saja, tidak aktif sebagai rencana saat ini. Perlu konfirmasi ulang dengan tenaga kesehatan.Hapus
+SAFE-NPO-BLOCK-PLAN PASS NPO disabled
+SAFE-NPO-BLOCK-FLUID PASS Belum disimpan. Perlu izin melalui mulut, level cairan, nama penetap, dan tanggal rencana dari tenaga kesehatan.
+SAFE-NPO-PRESERVE-HISTORY PASS historic entry exists
+REG-WEIGHT PASS [{'d': '2026-10-15', 'kg': 65.2}]
+REG-WARFARIN PASS [{'d': '2026-10-15', 'note': 'Satu mangkuk sayuran, data sintetis'}]
+REG-CARE PASS {'d': '2026-12-10', 'answers': ['ya', 'ya', 'ya', 'ya', 'ya']}
+REG-VISIT PASS [{'d': '2027-05-12', 'type': 'Ahli gizi', 'q': 'Pertanyaan dari uji sintetis'}]
+REG-CLASS-QUIZ PASS quiz available
+REG-SUMMARY PASS Measured BW summary
+REG-RESET PASS {}
+B03-NO-RUNTIME PASS []
+MIG-BETA1-HISTORY PASS 2026-10-20 · PagiBubur haluscatatan lamaRiwayat saja, tidak aktif sebagai rencana saat ini. Perlu konfirmasi ulang dengan tenaga kesehatan.Hapus
+MIG-NO-RUNTIME PASS []
+SUMMARY 20 / 20
