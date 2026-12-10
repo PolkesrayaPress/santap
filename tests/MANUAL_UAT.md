@@ -13,3 +13,13 @@ Use synthetic data, staged HTTPS, separate test device, no API credentials in Gi
 9. Lakukan review domain dengan ahli gizi dan tenaga kompeten disfagia. Catat nama reviewer (disimpan internal), sumber rujukan, tanggal, status dan keputusan.
 10. Buka dua tab SANTAP di origin sama dengan data sintetis. Edit catatan pada tab A, pastikan tab B menjadi read-only dengan peringatan dan tombol muat ulang; periksa bahwa perubahan tema tidak memicu penguncian. Ulangi ketika tab A memulihkan berkas cadangan. Tidak boleh ada data lama yang diam-diam menimpa catatan baru.
 11. Jika apa pun gagal, jangan gunakan data nyata atau rilis publik; kembalikan versi v5.4 dan catat bukti masalah.
+
+## Manual UAT tambahan beta5.2 (belum dijalankan pada perangkat nyata)
+
+1. Pada ponsel 360/390 px dan desktop, periksa footer: setiap tautan mempunyai ikon sesuai fungsi, tidak ada garis bawah, URL dan teks lama tidak berubah. Coba hover mouse, tab keyboard, dan kedua tema.
+2. Buka Ringkasan > Laporan kontrol; pilih 7/14/30 hari. Dengan data sintetis buat entri pada beberapa tanggal, biarkan satu tanggal kosong, lalu pastikan hanya tanggal dengan catatan yang ditampilkan pada rincian.
+3. Tambahkan dua entri minum sintetis pada tanggal yang sama, pastikan subtotal berdasarkan entri, bukan target kebutuhan cairan.
+4. Simpan catatan berat timbang langsung, verifikasi bahwa hasil tidak dicampur dengan estimasi antropometri.
+5. Cetak laporan di ponsel yang mendukung browser printing; pastikan laporan yang ditampilkan sama dengan pratinjau, tanpa kartu cadangan.
+6. Setelah memperbarui aset pada HTTPS uji, muat ulang tanpa menghapus `localStorage`; verifikasi data yang sebelumnya tersimpan tidak hilang. Uji PWA offline nyata masih menjadi pekerjaan terpisah.
+7. Jangan gunakan data pasien nyata sampai review klinis dan tata kelola data disahkan.

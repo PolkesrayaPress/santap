@@ -1,0 +1,40 @@
+{
+  "version": "6.0-beta5.2",
+  "method": "node vm synthetic fixture",
+  "results": [
+    {
+      "id": "DAY-01 detailed section",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-02 2 meal entries on the same day",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-03 250 ml from 2 drink entries on same day",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-04 drink-only day preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-05 care-only day preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-06 outside period excluded from detail",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-07 summary not misleading",
+      "status": "PASS"
+    },
+    {
+      "id": "DAY-08 read-only",
+      "status": "PASS"
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

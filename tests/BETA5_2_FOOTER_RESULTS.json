@@ -1,0 +1,149 @@
+{
+  "version": "6.0-beta5.2",
+  "method": "DOM compare + Playwright Chromium isolated footer, no app source JS",
+  "baseline_sha256": "4ac00bf7609a5bb03e80c38c46578c9691618f68166a7d14e670b9f24b057cda",
+  "results": [
+    {
+      "id": "FTR2-01",
+      "status": "PASS",
+      "actual": "old=18,new=18"
+    },
+    {
+      "id": "FTR2-02",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FTR2-03",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FTR2-04",
+      "status": "PASS",
+      "actual": "unique shapes: 17"
+    },
+    {
+      "id": "FTR2-05",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FTR2-06",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FTR2-07",
+      "status": "PASS",
+      "actual": ""
+    },
+    {
+      "id": "FTR2-08-360",
+      "status": "PASS",
+      "actual": "{'u': 'none', 'c': 'rgb(254, 249, 199)', 'icon': 'rgb(254, 249, 199)', 'w': 16}"
+    },
+    {
+      "id": "FTR2-09-360",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'icon': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR2-10-360",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR2-11-360",
+      "status": "PASS",
+      "actual": "360"
+    },
+    {
+      "id": "FTR2-12-360",
+      "status": "PASS",
+      "actual": "{'c': 'rgb(254, 249, 199)', 'bg': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR2-08-390",
+      "status": "PASS",
+      "actual": "{'u': 'none', 'c': 'rgb(254, 249, 199)', 'icon': 'rgb(254, 249, 199)', 'w': 16}"
+    },
+    {
+      "id": "FTR2-09-390",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'icon': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR2-10-390",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR2-11-390",
+      "status": "PASS",
+      "actual": "390"
+    },
+    {
+      "id": "FTR2-12-390",
+      "status": "PASS",
+      "actual": "{'c': 'rgb(254, 249, 199)', 'bg': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR2-08-768",
+      "status": "PASS",
+      "actual": "{'u': 'none', 'c': 'rgb(254, 249, 199)', 'icon': 'rgb(254, 249, 199)', 'w': 16}"
+    },
+    {
+      "id": "FTR2-09-768",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'icon': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR2-10-768",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR2-11-768",
+      "status": "PASS",
+      "actual": "768"
+    },
+    {
+      "id": "FTR2-12-768",
+      "status": "PASS",
+      "actual": "{'c': 'rgb(254, 249, 199)', 'bg': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR2-08-1440",
+      "status": "PASS",
+      "actual": "{'u': 'none', 'c': 'rgb(254, 249, 199)', 'icon': 'rgb(254, 249, 199)', 'w': 16}"
+    },
+    {
+      "id": "FTR2-09-1440",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'icon': 'rgb(159, 236, 218)'}"
+    },
+    {
+      "id": "FTR2-10-1440",
+      "status": "PASS",
+      "actual": "{'color': 'rgb(159, 236, 218)', 'outline': 'solid'}"
+    },
+    {
+      "id": "FTR2-11-1440",
+      "status": "PASS",
+      "actual": "1440"
+    },
+    {
+      "id": "FTR2-12-1440",
+      "status": "PASS",
+      "actual": "{'c': 'rgb(254, 249, 199)', 'bg': 'rgb(11, 59, 64)'}"
+    },
+    {
+      "id": "FTR2-13",
+      "status": "PASS",
+      "actual": "['0s', '0s']"
+    }
+  ],
+  "passed": 28,
+  "failed": 0
+}

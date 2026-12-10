@@ -1,5 +1,15 @@
 # SANTAP changelog
 
+## 6.0-beta5.2, 2026-12-10
+
+- Mengganti 17 ikon panah identik pada tautan menu footer dengan **17 ikon vektor berbeda yang sesuai dengan fungsi tautannya** (jurnal, menu, kelas, rencana diet, label, tanya, makan, ukur, ringkasan, vitamin K, cek diri, kontrol, panduan, privasi, formula, riwayat, dan tentang). Ikon dekoratif menggunakan `aria-hidden`, teks tautan tetap terbaca pembaca layar.
+- Seluruh 18 teks/URL tautan footer dan atribusi kedua pengembang tetap sama, tanpa garis bawah, dengan warna hover dan fokus keyboard tetap dari token warna SANTAP. Tidak memakai library ikon eksternal.
+- Laporan kontrol 7/14/30 hari menambahkan **rincian berdasarkan tanggal yang benar-benar memiliki catatan**. Menampilkan jumlah entri makan, rerata porsi dimakan dari catatan, total cairan yang dicatat, berat timbang, dan checklist perawatan mulut pada tanggal terkait. Hari tanpa entri tidak dianggap asupan nol.
+- Tidak mengubah rumus gizi, logika pengamanan IDDSI, data, API PHP opsional, atau mekanisme backup. Kunci cache PWA dan metadata versi cadangan diperbarui. Format data tetap sama.
+- Uji terisolasi CSS/DOM/JS, regresi laporan, backup WebCrypto dan simulasi cache PWA dilakukan dengan data sintetis. Uji HTTPS produksi dan validasi klinis masih belum dilakukan.
+- Status **CANDIDATE/BETA**, bukan verifikasi klinis atau deployment.
+
+
 ## 6.0-beta5.1, 2026-12-09
 
 - Menyempurnakan semua tautan footer dengan **tanpa garis bawah**, **ikon panah kecil sebelum teks** pada seluruh daftar menu, dan perubahan warna saat hover atau fokus keyboard. Tautan merek tetap menggunakan logo SANTAP yang sudah tersedia.

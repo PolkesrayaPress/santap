@@ -1,40 +1,45 @@
-# SANTAP PROJECT_STATE | v6.0-beta5.1 | 2026-12-09
+# SANTAP_PROJECT_STATE | v6.0-beta5.2 | 2026-12-10
 
-- **Project ID:** SANTAP. **Klasifikasi:** QUICK (UI footer saja), framework POLKESRAYA AI ENGINEERING v2.1-alpha1.
-- **Baseline:** `santap-github-v6.0-beta5.zip`, SHA-256 `139a3ec0e17c9b4f0b3421b0dd964bf835428a118bafaf1519999c4246d2341b` (tool evidence). Website dilaporkan pengguna telah berjalan, versi deployment tidak diverifikasi.
-- **Tujuan dan otorisasi:** hilangkan underline di semua link footer, beri ikon kecil di depan, ubah warna pada hover. Default ikon berupa chevron kecil untuk 17 tautan daftar; ikon/logo SANTAP lama dipertahankan pada tautan beranda.
-- **Non-goals:** perubahan modul gizi, IDDSI, role/akses, data, desain dasar, halaman selain footer, API, deployment, publikasi, dan pembuatan fitur PLP/tendik pengguna.
-- **Design baseline:** Buku Rawat + Teman Harian; palet dan tipografi asli. Atribusi Deddy Eko Heryanto, S.T. dan Yetti Wira Citerawati SY, S.Pd., S.Gz., M.Pd. berikut jabatan keduanya tetap utuh.
+- **project_id:** SANTAP; **classification:** STANDARD; **framework:** POLKESRAYA AI ENGINEERING Chat Edition v2.1-alpha1.
+- **Baseline:** ZIP `santap-github-v6.0-beta5.1.zip`, SHA-256 `4ac00bf7609a5bb03e80c38c46578c9691618f68166a7d14e670b9f24b057cda`. Versi terpasang pada situs pengguna belum diperiksa; pernyataan bahwa situs berjalan adalah **USER_REPORTED**.
+- **Scope disetujui:** koreksi footer ke ikon yang bermakna dan berbeda per tautan, tanpa garis bawah dan perubahan warna hover/fokus; melanjutkan pengembangan terbatas melalui rincian harian pada laporan kontrol.
+- **Non-goals:** ubah stack, API, penghitungan klinis, role PLP/tendik, data storage/schema, desain palet, URL, footer credit, deployment, konten IDDSI, AI eksternal, akun pasien.
+- **Desain:** Buku Rawat + Teman Harian; palet teal/butter/mint; dua atribusi pengembang tidak berubah.
 
-## Acceptance criteria
+## Acceptance criteria dan bukti
 
-| AC | Kriteria | Status dan bukti |
+| AC | Kriteria | Status |
 |---|---|---|
-| AC-F01 | Semua 18 tautan footer tanpa underline, dengan 17 ikon chevron + ikon merek existing | **PASS**, FTR-02, FTR-04, FTR-05 |
-| AC-F02 | Hover dan fokus keyboard mengubah teks dan ikon ke mint, fokus terlihat, reduced-motion dihormati | **PASS**, FTR-06..08, FTR-11..12 |
-| AC-F03 | Semua URL/teks/atribusi preserved, tanpa overflow 360/390/768/1440, dark mode utuh | **PASS**, FTR-01,03,09,10, STATIC-DIFF |
-| AC-F04 | Cache PWA diperbarui, kode domain tidak berubah, ZIP integritas diverifikasi | **STATIC**, cek perbandingan source dan syntax; SHA/CRC ZIP pada bagian rilis di bawah |
+| AC-F01 | 17 footer menu memakai ikon SVG semantik berbeda dan aksesibel | **PASS**, FTR2-02..05 |
+| AC-F02 | Semua 18 href/teks footer serta 105 link luar footer dipertahankan, tidak bergaris bawah | **PASS**, FTR2-01,08 dan static check |
+| AC-F03 | Hover/fokus mint, fokus keyboard terlihat, reduced motion serta mobile/desktop tidak overflow | **PASS**, FTR2-09..13 |
+| AC-R01 | Laporan kontrol menampilkan tanggal yang benar-benar dicatat, tidak menciptakan nol dan menggabungkan entri hari sama | **PASS**, DAY-01..07, RUI-01..02 |
+| AC-R02 | Laporan tidak menulis data; data korup gagal tertutup; pencetakan tetap seperti sebelumnya | **PASS**, DAY-08, RUI-03..08, REP-01..13 |
+| AC-C01 | Pengaman klinis, API, data model, izin, identitas pengembang dan PWA shell tetap | **STATIC + PASS terbatas**, regresi BUI/REG5, SW dan diff |
+| AC-P01 | ZIP kandidat, manifest hash, CRC, dokumentasi, rollback tersedia | Lihat verifikasi akhir paket |
 
 ## Perubahan aktual
 
-- `index.html`: CSS terlokalisasi footer (hapus underline, `::before` ikon 16px, warna mint saat hover/fokus, target sentuh, reduced-motion); nomor versi dan riwayat versi. Seluruh `href` footer dan atribusi tetap.
-- `sw.js`: kunci cache dari `santap-shell-v6-beta5` menjadi `santap-shell-v6-beta5-1` agar stylesheet inline pada HTML diperbarui.
-- `santap-backup.js`: hanya metadata `appVersion` berubah menjadi `6.0-beta5.1`; format data/kriptografi tidak berubah.
-- `CHANGELOG.md`, `README.md`, `TEST_REPORT.md`, `SANTAP_PROJECT_STATE.md`, `BUILD_MANIFEST.json` dan fixture uji footer pada `tests/`.
-- **Tidak berubah:** kalkulator `santap-v6.js`, laporan `santap-laporan.js`, guard tab, IDDSI, endpoint PHP, ikon, manifest web, sistem desain dan semua 105 link di luar footer.
+- `index.html`: SVG inline `aria-hidden` 17 jenis sesuai link; style lokal footer; versi dan riwayat; penjelasan rincian laporan. Semua link/atribusi mempertahankan teks dan href.
+- `santap-laporan.js`: baris rincian tanggal dari entri makan, minum, berat timbang dan perawatan mulut yang sudah tercatat. Tidak ada perhitungan diet/diagnosis baru atau mutasi localStorage.
+- `sw.js`: hanya key cache menjadi `santap-shell-v6-beta5-2`.
+- `santap-backup.js`: hanya `appVersion` metadata menjadi `6.0-beta5.2`.
+- Dokumen `README.md`, `CHANGELOG.md`, `CODE_MAP.md`, `tests/MANUAL_UAT.md`, `TEST_REPORT.md`, `SANTAP_PROJECT_STATE.md`, `BUILD_MANIFEST.json`; test fixture baru di `tests/`.
+- **Tidak berubah:** `santap-v6.js`, `santap-tab-guard.js`, ikon utama, manifest PWA, PHP opsional, formula, akses, dan warna desain utama.
 
-## Evidence, batas dan rilis
+## Evidence dan risiko
 
-- **PASS:** 33/33 pengujian footer pada browser Chromium terisolasi (tanpa menjalankan JS aplikasi), sintaks JS/PHP, CRC dan manifest setelah paket akhir.
-- **STATIC:** Perbandingan source, link, metadata cache.
-- **NOT_RUN:** full-app browser regresi dengan data pengasuh, PWA offline pada HTTPS dan pengujian produksi.
-- **BLOCKED:** validasi klinis dan UAT pengasuh; tidak berubah akibat patch visual.
-- **Status:** **CANDIDATE / BETA**, belum STABLE; perubahan produksi memerlukan otorisasi tersendiri.
-- **Instalasi staging:** Backup catatan sesuai panduan dan simpan ZIP beta5. Unggah aset statis `santap/` ke staging HTTPS, termasuk `index.html` dan `sw.js`. Muat ulang aplikasi setelah service worker berhasil memperbarui cache; jangan hapus data situs hanya demi memperbarui CSS.
-- **Rollback:** pulihkan seluruh aset statis beta5 beserta `sw.js`, lalu reload setelah pembaruan cache. Tidak ada migrasi data. Metadata berkas cadangan tetap kompatibel karena format `.santap` tidak berubah.
-- **Profil aktif:** P07 source checkpoint; P03/P05 patch minimum; P02 uji fokus; P06 audit rendering responsif/warna. P01 hanya dependency map ringkas (`index.html` ↔ `sw.js` → cached HTML); tidak mengklaim graf menyeluruh.
-- **Checkpoint selanjutnya:** user memeriksa footer pada URL staging yang telah disetujui dan perangkat nyata. Kebutuhan klinis beta5 tetap tertunda.
+- **EVIDENCE:** 97/97 tes teknis terfokus lulus, synthetic; rincian `TEST_REPORT.md`. JavaScript dan PHP sintaks lulus; perbandingan fitur lama dan footer berbasis source.
+- **NOT_RUN:** PWA offline pada HTTPS nyata, uji di hosting pengguna, uji cetak printer ponsel nyata.
+- **BLOCKED:** validasi klinis independen, uji kegunaan pengasuh, keputusan rilis publik. Tidak ada klaim siap dipakai pada pasien.
+- **Risiko residual:** data tetap pada localStorage tidak terenkripsi. Ringkasan laporan bisa mengandung informasi pribadi. AI PHP opsional belum siap untuk website publik.
+- **Profil relevan:** P07 checkpoint; P01 graph dampak terbatas `index.html → santap-laporan.js → storage` dan `sw.js → static shell`; P02 test RED/GREEN; P03 perubahan minimum; P06 audit footer; P05 stop saat bukti cukup.
 
-## Verifikasi akhir paket
+## Instalasi uji dan rollback
 
-- Paket: `santap-github-v6.0-beta5.1.zip`. Hash SHA-256 ZIP distribusi dicatat dalam checkpoint eksternal setelah paket final selesai; berkas di dalam ZIP tidak menyimpan hash dirinya sendiri.
+1. Buat cadangan terenkripsi jika terdapat catatan yang perlu disimpan, dan simpan ZIP beta5.1 sebagai cadangan. Gunakan data sintetis pada pengujian.
+2. Di GitHub Pages/staging HTTPS, unggah **hanya aset statis** dari folder `santap/`: `index.html`, empat modul JS, `sw.js`, `icon.svg`, `manifest.webmanifest`, dan `.nojekyll`. Jangan publikasi `server-opsional`, tes, atau laporan internal.
+3. Reload setelah service worker memperbarui cache. Jangan menghapus localStorage hanya untuk menyegarkan desain.
+4. Jika perlu rollback, ganti semua aset statis dengan v6.0-beta5.1, tunggu service worker memperbarui cache, dan periksa data yang dipertahankan. Tidak ada migrasi schema, format backup `.santap` tetap v1.
+
+**Keputusan:** kandidat BETA saja, belum STABLE; deployment tidak dilakukan. Selanjutnya lakukan UAT HTTPS pada perangkat sebenarnya dan telaah klinis sebelum publikasi pasien.

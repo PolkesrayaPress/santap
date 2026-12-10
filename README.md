@@ -1,4 +1,4 @@
-# SANTAP v6.0-beta5
+# SANTAP v6.0-beta5.2
 
 **Sajian Aman, Nutrisi Tepat, Asuhan Pascastroke**
 
@@ -41,6 +41,13 @@ Poltekkes Kemenkes Palangka Raya.
 - **Impor:** buat cadangan data tujuan lebih dulu. Pilih file `.santap`, masukkan kata sandi yang benar, centang persetujuan, tinjau dialog konfirmasi, lalu pulihkan dan **Muat ulang**. Seluruh catatan SANTAP pada browser tujuan akan **diganti**, bukan digabung. Aplikasi menolak format tidak dikenal, level IDDSI tidak sah, rentang nilai yang tidak sesuai, dan ukuran file di atas 2 MB.
 - **Peringatan:** kata sandi tidak disimpan atau dikirim; bila lupa, berkas tidak dapat dipulihkan. Penyimpanan asal `localStorage` **tetap tidak dienkripsi**, jadi kunci layar perangkat wajib digunakan. Data kesehatan tidak otomatis hilang dari perangkat lama. Hindari perangkat bersama, dan jangan mengirim file/kata sandi melalui kanal yang tidak aman.
 - Fitur memerlukan browser yang mendukung Web Crypto pada origin aman (HTTPS atau localhost). Pengujian pada hosting HTTPS nyata masih tertunda. Jangan gunakan data pasien nyata selama kandidat beta.
+
+### Penyempurnaan laporan kontrol pada beta5.2
+
+- Saat memilih **Buat laporan**, setelah ringkasan, SANTAP menyajikan **rincian per tanggal yang mempunyai data**. Ini membantu pengasuh dan tenaga kesehatan membaca perubahan catatan tanpa menebak nilai untuk hari yang kosong.
+- Tanggal dengan beberapa catatan minum dijumlahkan **hanya dari entri yang tersimpan**, disertai jumlah entrinya. Jumlah tersebut bukan otomatis total asupan satu hari, bukan target kebutuhan cairan, dan tidak menentukan aman menelan.
+- Pada tanggal dengan catatan makan, rata-rata persentase porsi yang dimakan hanya dihitung dari entri pada tanggal itu. Catatan berat badan berasal dari penimbangan langsung yang dilaporkan pengguna. Status checklist perawatan mulut adalah laporan aktivitas, bukan penilaian kualitas.
+- Laporan tetap dibuat dan dicetak secara lokal. Jangan membagikan rincian catatan yang berisi identitas pribadi kepada pihak yang tidak berwenang.
 
 ### Laporan kontrol 7, 14, atau 30 hari pada beta5
 
@@ -95,17 +102,17 @@ Poltekkes Kemenkes Palangka Raya.
 - Mode AI otomatis pada server opsional bisa mengirim data kepada penyedia AI pihak ketiga setelah persetujuan terpisah. Hindari data identitas pasien.
 - Laporan kelayakan teknis pada kandidat ini tidak sama dengan validasi klinis, aksesibilitas lengkap, keamanan produksi, atau uji lapangan.
 
-## Tampilan footer v6.0-beta5.1
+## Tampilan footer v6.0-beta5.2
 
-- Tautan di footer **tidak bergaris bawah**. Pada bagian Alat dan Informasi, tiap tautan memiliki ikon panah kecil di sebelah kiri. Logo SANTAP yang sudah ada tetap menjadi ikon tautan beranda.
+- Tautan di footer **tidak bergaris bawah**. Pada bagian Alat dan Informasi, tiap tautan memiliki **ikon kecil yang berbeda sesuai fungsi** di sebelah kiri (contoh: buku untuk panduan, perisai untuk keamanan, kalender untuk kontrol, dan kalkulator untuk formula). Logo SANTAP yang sudah ada tetap menjadi ikon tautan beranda.
 - Saat kursor berada di atas tautan, warna teks dan ikon berubah dari butter menjadi mint; navigasi keyboard juga memperlihatkan perubahan warna dan cincin fokus. Pada layar sentuh tidak perlu melakukan hover.
 - Jika pembaruan belum terlihat karena cache PWA, muat ulang ketika internet aktif, tutup dan buka aplikasi lagi. Jangan menghapus data situs atau `localStorage` hanya untuk memperbarui tampilan karena itu dapat menghilangkan catatan.
 - Perbaikan ini tidak mengubah perhitungan gizi, jurnal, rencana diet, status pengguna, URL, atau isi laporan kontrol.
 
 ## Status dan rollback
 
-**v6.0-beta5.1: CANDIDATE / BETA, belum STABLE.**
+**v6.0-beta5.2: CANDIDATE / BETA, belum STABLE.**
 
-Untuk rollback kode statis, unggah kembali seluruh aset ZIP `santap-github-v6.0-beta4.zip` dari salinan aman, termasuk `sw.js`, lalu pastikan cache service worker diperbarui. Data `pulih_*` tidak otomatis terhapus bila file aplikasi diganti. Sebelum rollback, unduh dan uji cadangan terenkripsi yang diperlukan. Beta4 dapat membaca format `.santap` v1 dari beta5. Setelah rollback, modul laporan beta5 tidak lagi tersedia; catatan lama tetap tersimpan bila penyimpanan browser tidak dihapus. Jangan gunakan rollback untuk melewati peninjauan klinis atau privasi. Menu historis tetap harus diperiksa terhadap rencana tenaga kesehatan. Jangan menghapus data pasien tanpa izin. Tidak dilakukan deployment produksi pada batch ini.
+Untuk rollback kode statis, unggah kembali seluruh aset ZIP `santap-github-v6.0-beta5.1.zip` dari salinan aman, termasuk `sw.js`, lalu pastikan cache service worker diperbarui. Data `pulih_*` tidak otomatis terhapus bila file aplikasi diganti. Sebelum rollback, unduh dan uji cadangan terenkripsi yang diperlukan. Beta5.1 dapat membaca format `.santap` v1 dari beta5.2. Setelah rollback, rincian laporan per tanggal dan ikon khusus footer beta5.2 tidak tersedia; catatan lama tetap tersimpan bila penyimpanan browser tidak dihapus. Jangan gunakan rollback untuk melewati peninjauan klinis atau privasi. Menu historis tetap harus diperiksa terhadap rencana tenaga kesehatan. Jangan menghapus data pasien tanpa izin. Tidak dilakukan deployment produksi pada batch ini.
 
 Baca juga `CHANGELOG.md`, `TEST_REPORT.md`, dan `SANTAP_PROJECT_STATE.md` di dalam paket. Sistem desain asli tetap di `design-system/MASTER.md`.

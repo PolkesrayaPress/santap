@@ -1,0 +1,92 @@
+[
+  {
+    "id": "BUI-01",
+    "status": "PASS",
+    "info": "controls present"
+  },
+  {
+    "id": "BUI-02",
+    "status": "PASS",
+    "info": "empty initial state"
+  },
+  {
+    "id": "BUI-03",
+    "status": "PASS",
+    "info": "initial empty report"
+  },
+  {
+    "id": "BUI-04",
+    "status": "PASS",
+    "info": "report does not mutate initialized storage"
+  },
+  {
+    "id": "BUI-05",
+    "status": "PASS",
+    "info": "safe text rendering"
+  },
+  {
+    "id": "BUI-06",
+    "status": "PASS",
+    "info": "stale report reset"
+  },
+  {
+    "id": "BUI-07",
+    "status": "PASS",
+    "info": "30-day choice"
+  },
+  {
+    "id": "BUI-08",
+    "status": "PASS",
+    "info": "corrupted records fail closed"
+  },
+  {
+    "id": "BUI-09",
+    "status": "PASS",
+    "info": "print report=block, backup=none, white-space=pre-wrap"
+  },
+  {
+    "id": "BUI-10",
+    "status": "PASS",
+    "info": "old sections remain"
+  },
+  {
+    "id": "BUI-11",
+    "status": "PASS",
+    "info": "developer credit preserved, no PLP user role"
+  },
+  {
+    "id": "BUI-12",
+    "status": "PASS",
+    "info": "390 px overflow"
+  },
+  {
+    "id": "BUI-13",
+    "status": "PASS",
+    "info": "[]"
+  },
+  {
+    "id": "BUI-14",
+    "status": "PASS",
+    "info": "1440 px overflow"
+  },
+  {
+    "id": "REG5-01",
+    "status": "PASS",
+    "info": "drink blocked without fluid level"
+  },
+  {
+    "id": "REG5-02",
+    "status": "PASS",
+    "info": "menu blocked without food level"
+  },
+  {
+    "id": "REG5-03",
+    "status": "PASS",
+    "info": "valid liquid plan permits recording"
+  },
+  {
+    "id": "REG5-04",
+    "status": "PASS",
+    "info": "not orally permitted blocks future entries"
+  }
+]

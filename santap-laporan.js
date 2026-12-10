@@ -1,4 +1,4 @@
-/* SANTAP v6.0-beta5: laporan kontrol lokal. Tidak menentukan keputusan klinis. */
+/* SANTAP v6.0-beta5.2: laporan kontrol lokal. Tidak menentukan keputusan klinis. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const DAYS=[7,14,30];
@@ -34,6 +34,16 @@ function generate(storage,period,end=localToday()){
  const drink=drinks.length?`${nfmt(totalDrink)} ml dari ${drinks.length} catatan, pada ${daysDrink} hari`:'Tidak ada catatan minum pada periode ini (bukan berarti tidak minum).';
  const weighed=weights.length?weights.slice(-8).map(w=>`  ${w.d}: ${nfmt(w.kg)} kg (timbangan langsung)`).join('\n'):'  Belum ada hasil timbang langsung yang tercatat dalam periode ini.';
  const notes=meals.filter(m=>typeof m.n==='string'&&m.n.trim()).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,10).map(m=>`  ${m.d} ${m.t.slice(0,45)}: ${m.n.trim().slice(0,300)}`);
+ // Rincian hanya tanggal dengan entri nyata. Tidak menciptakan nilai nol pada hari yang tidak dicatat.
+ const days=[...new Set([...meals.map(x=>x.d),...drinks.map(x=>x.d),...weights.map(x=>x.d),...inCheck.map(([d])=>d)])].sort().reverse();
+ const daily=days.map(d=>{
+  const items=[];
+  const m=meals.filter(x=>x.d===d);if(m.length){const eaten=m.reduce((a,x)=>a+100-x.s,0)/m.length;items.push(`${m.length} catatan makan (rata-rata porsi dimakan ${nfmt(eaten)}%)`)}
+  const v=drinks.filter(x=>x.d===d);if(v.length)items.push(`${nfmt(v.reduce((a,x)=>a+x.ml,0))} ml dari ${v.length} entri minum tercatat`);
+  const w=weights.filter(x=>x.d===d);if(w.length)items.push(`berat ditimbang ${w.map(x=>nfmt(x.kg)+' kg').join(', ')}`);
+  const c=checks[d];if(c&&typeof c==='object'){const care=[];if(c.before===true)care.push('sebelum');if(c.after===true)care.push('sesudah');items.push(`perawatan mulut: ${care.length?care.join(' dan '):'checklist belum dicentang'}`)}
+  return `  ${d} | ${items.join('; ')}`;
+ });
  const status=rx.oralStatus==='nil'?'Tercatat tidak diizinkan melalui mulut':rx.oralStatus==='oral'?'Tercatat diizinkan melalui mulut':'Belum tercatat';
  const lv=['3','4','5','6','7'].includes(rx.lv)?rx.lv:'belum tercatat',cair=['0','1','2','3','4'].includes(rx.cair)?rx.cair:'belum tercatat';
  const dateRx=dateOK(rx.date)?rx.date:'belum tercatat',by=typeof rx.by==='string'&&rx.by.trim()?rx.by.trim().slice(0,120):'belum tercatat';
@@ -57,6 +67,10 @@ function generate(storage,period,end=localToday()){
  'Checklist mencatat kegiatan yang dilaporkan, bukan kualitas perawatan.',
  '',
  'BERAT BADAN TERUKUR',weighed,
+ '',
+ 'RINCIAN HARI YANG TERCATAT (bukan gambaran asupan harian lengkap)',
+ ...(daily.length?daily:['  Tidak ada catatan bertanggal pada periode ini.']),
+ 'Tanggal tanpa entri tidak ditampilkan. Angka minum hanya berasal dari entri yang disimpan.',
  '',
  'CATATAN PENGASUH (maksimal 10 entri terbaru)',
  ...(notes.length?notes:['  Tidak ada catatan tambahan dalam periode ini.']),

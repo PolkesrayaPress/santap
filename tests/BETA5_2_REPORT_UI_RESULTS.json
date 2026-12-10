@@ -1,0 +1,58 @@
+{
+  "version": "6.0-beta5.2",
+  "method": "Chromium isolated report UI, fake storage, network denied, synthetic data",
+  "results": [
+    {
+      "id": "RUI-01",
+      "status": "PASS",
+      "actual": "daily section displayed"
+    },
+    {
+      "id": "RUI-02",
+      "status": "PASS",
+      "actual": "daily aggregation"
+    },
+    {
+      "id": "RUI-03",
+      "status": "PASS",
+      "actual": "untrusted text stays literal"
+    },
+    {
+      "id": "RUI-04",
+      "status": "PASS",
+      "actual": "report is read only"
+    },
+    {
+      "id": "RUI-05",
+      "status": "PASS",
+      "actual": "period change invalidates preview"
+    },
+    {
+      "id": "RUI-06",
+      "status": "PASS",
+      "actual": "14-day period"
+    },
+    {
+      "id": "RUI-07",
+      "status": "PASS",
+      "actual": "invalid data fail closed"
+    },
+    {
+      "id": "RUI-08",
+      "status": "PASS",
+      "actual": "print retains formatting"
+    },
+    {
+      "id": "RUI-09",
+      "status": "PASS",
+      "actual": "[]"
+    },
+    {
+      "id": "RUI-10",
+      "status": "PASS",
+      "actual": "no horizontal overflow at 390px"
+    }
+  ],
+  "passed": 10,
+  "failed": 0
+}

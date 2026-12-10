@@ -1,0 +1,22 @@
+/* SANTAP beta5.2 acceptance tests, independent synthetic report fixture. */
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const p=path.join(__dirname,'..','santap-laporan.js');
+const window={};vm.runInNewContext(fs.readFileSync(p,'utf8'),{window,document:{getElementById:()=>null},Date,Intl,console},{timeout:2500});
+const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem(){throw Error('UNEXPECTED WRITE')},removeItem(){throw Error('UNEXPECTED DELETE')}};
+const fill=(k,v)=>map.set('pulih_'+k,JSON.stringify(v));
+fill('meals',[{d:'2026-12-05',t:'Pagi',s:30,n:''},{d:'2026-12-05',t:'Siang',s:50,n:''},{d:'2026-12-08',t:'Malam',s:20,n:''},{d:'2026-12-02',t:'Pagi',s:0,n:''}]);
+fill('drink',[{d:'2026-12-05',ml:100},{d:'2026-12-05',ml:150},{d:'2026-12-07',ml:250},{d:'2026-12-02',ml:500}]);
+fill('weight',[{d:'2026-12-07',kg:60.5}]);
+fill('oralChecks',{'2026-12-08':{before:true,after:false}});
+const s=JSON.stringify([...map]);
+const r=window.SANTAP_LAPORAN.generate(storage,7,'2026-12-09');
+let fails=0;const results=[];const ck=(n,f)=>{try{f();results.push({id:n,status:'PASS'});console.log('PASS',n)}catch(e){fails++;results.push({id:n,status:'FAIL',actual:e.message});console.log('FAIL',n,e.message)}};
+ck('DAY-01 detailed section',()=>assert.match(r.text,/RINCIAN HARI YANG TERCATAT/));
+ck('DAY-02 2 meal entries on the same day',()=>assert.match(r.text,/2026-12-05[^\n]*2 catatan makan/));
+ck('DAY-03 250 ml from 2 drink entries on same day',()=>assert.match(r.text,/2026-12-05[^\n]*250 ml[^\n]*2 entri/));
+ck('DAY-04 drink-only day preserved',()=>assert.match(r.text,/2026-12-07[^\n]*250 ml/));
+ck('DAY-05 care-only day preserved',()=>assert.match(r.text,/2026-12-08[^\n]*perawatan mulut/i));
+ck('DAY-06 outside period excluded from detail',()=>{const sub=r.text.split('RINCIAN HARI YANG TERCATAT')[1]||'';assert.doesNotMatch(sub,/2026-12-02/)});
+ck('DAY-07 summary not misleading',()=>assert.match(r.text,/bukan berarti nilainya nol/));
+ck('DAY-08 read-only',()=>assert.equal(JSON.stringify([...map]),s));
+fs.writeFileSync(path.join(__dirname,'BETA5_2_REPORT_UNIT_RESULTS.json'),JSON.stringify({version:'6.0-beta5.2',method:'node vm synthetic fixture',results,passed:results.length-fails,failed:fails},null,2));process.exitCode=fails?1:0;
