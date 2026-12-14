@@ -1,0 +1,73 @@
+{
+  "candidate": "v6.0-beta5.6",
+  "suite": "FIX05 Date roll-over Chromium synthetic Asia/Makassar",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "id": "DAY-01 initial local day",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "DAY-02 seven-day chart ends on 09",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "DAY-03 auto date advances after midnight",
+      "status": "PASS",
+      "detail": "2026-12-10"
+    },
+    {
+      "id": "DAY-04 chart advances after midnight",
+      "status": "PASS",
+      "detail": "/12kosong05/12kosong06/12kosong07/12kosong08/12kosong09/12kosong10/12kosong"
+    },
+    {
+      "id": "DAY-05 summary dates advance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "DAY-06 v6 default date advances",
+      "status": "PASS",
+      "detail": "2026-12-10"
+    },
+    {
+      "id": "DAY-07 no runtime errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "DAY-08 manual meal date preserved",
+      "status": "PASS",
+      "detail": "2026-12-04"
+    },
+    {
+      "id": "DAY-09 manual weight date preserved",
+      "status": "PASS",
+      "detail": "2026-12-05"
+    },
+    {
+      "id": "DAY-10 manually chosen future plan date preserved",
+      "status": "PASS",
+      "detail": "2026-12-11"
+    },
+    {
+      "id": "DAY-11 untouched drink date advances",
+      "status": "PASS",
+      "detail": "2026-12-10"
+    },
+    {
+      "id": "DAY-12 no storage mutation on day change",
+      "status": "PASS",
+      "detail": "['pulih_vals']"
+    },
+    {
+      "id": "DAY-13 no runtime errors manual dates",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "project_id": "SANTAP",
+  "candidate_version": "6.0-beta5.7",
+  "environment": "Chromium 144 / about:blank DOM with in-memory storage mock, synthetic data (not origin/PWA)",
+  "cases": [
+    {
+      "id": "S57-B01-form-render",
+      "status": "PASS",
+      "note": "True"
+    },
+    {
+      "id": "S57-B02-no-page-js-error",
+      "status": "PASS",
+      "note": "True"
+    },
+    {
+      "id": "S57-B03-invalid-input-rejected",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B04-add-persist",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B05-note-html-escaped",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B06-reports-ui",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B07-page-reload-persist",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B08-delete-by-index",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B09-failed-save-no-success",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B10-future-date-rejected",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B11-delete-all-covers-observation",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B12-corrupt-locks-form",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B13-tampered-record-locks-form",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B14-both-modes-form-visible",
+      "status": "PASS",
+      "note": "ok"
+    },
+    {
+      "id": "S57-B15-responsive-no-overflow",
+      "status": "PASS",
+      "note": "ok"
+    }
+  ],
+  "passed": 15,
+  "failed": 0
+}

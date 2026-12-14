@@ -1,0 +1,9 @@
+{
+  "project_id": "SANTAP",
+  "candidate": "6.0-beta5.7",
+  "method": "Node VM synthetic storage-event injection",
+  "passed": [
+    "TAB-01-theme-does-not-lock",
+    "TAB-02-new-observation-locks-other-tab"
+  ]
+}

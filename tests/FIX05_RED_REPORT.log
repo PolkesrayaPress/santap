@@ -1,0 +1,82 @@
+FAIL RX-01 current status explicitly stated The input did not match the regular expression /RENCANA YANG TERCATAT SAAT LAPORAN DIBUAT/. Input:
+
+'SANTAP | LAPORAN CATATAN UNTUK KONTROL\n' +
+  'Periode: 2026-11-27 sampai 2026-12-10 (14 hari kalender)\n' +
+  'Dibuat di perangkat pengguna. Tidak dikirim ke server.\n' +
+  '\n' +
+  'RENCANA YANG TERCATAT (bukan validasi klinis)\n' +
+  'Status pemberian melalui mulut: Tercatat diizinkan melalui mulut\n' +
+  'Level tekstur makanan: 5; level cairan: 2\n' +
+  'Penetap yang dicatat: Tenaga kesehatan sintetis; tanggal rencana: 2026-12-09\n' +
+  '\n' +
+  'CATATAN MAKAN\n' +
+  '80% perkiraan porsi dimakan dari 1 catatan makan\n' +
+  '\n' +
+  'CATATAN CAIRAN YANG DIMINUM MELALUI MULUT\n' +
+  'Tidak ada catatan minum pada periode ini (bukan berarti tidak minum).\n' +
+  'Jumlah yang dicatat bukan ukuran total kebutuhan atau kecukupan cairan.\n' +
+  '\n' +
+  'PERAWATAN MULUT\n' +
+  'Hari dengan checklist sebelum makan: 0; setelah makan: 0.\n' +
+  'Checklist mencatat kegiatan yang dilaporkan, bukan kualitas perawatan.\n' +
+  '\n' +
+  'BERAT BADAN TERUKUR\n' +
+  '  Belum ada hasil timbang langsung yang tercatat dalam periode ini.\n' +
+  '\n' +
+  'RINCIAN HARI YANG TERCATAT (bukan gambaran asupan harian lengkap)\n' +
+  '  2026-11-30 | 1 catatan makan (rata-rata porsi dimakan 80%)\n' +
+  'Tanggal tanpa entri tidak ditampilkan. Angka minum hanya berasal dari entri yang disimpan.\n' +
+  '\n' +
+  'CATATAN PENGASUH (maksimal 10 entri terbaru)\n' +
+  '  2026-11-30 Pagi: Catatan sintetis\n' +
+  '\n' +
+  'PERTANYAAN SAAT KONTROL\n' +
+  '  ___________________________________________________________\n' +
+  '  ___________________________________________________________\n' +
+  '\n' +
+  'PERINGATAN: Tidak ada catatan bukan berarti nilainya nol. Ringkasan ini bukan diagnosis,\n' +
+  'penilaian kecukupan gizi, verifikasi aman menelan, atau pengganti rencana tenaga kesehatan.\n' +
+  'Periksa informasi dan identitas pribadi dalam catatan sebelum mencetak atau membagikannya.'
+
+FAIL RX-02 warns not evidence of historical diet The input did not match the regular expression /tidak membuktikan.*berlaku.*seluruh periode/i. Input:
+
+'SANTAP | LAPORAN CATATAN UNTUK KONTROL\n' +
+  'Periode: 2026-11-27 sampai 2026-12-10 (14 hari kalender)\n' +
+  'Dibuat di perangkat pengguna. Tidak dikirim ke server.\n' +
+  '\n' +
+  'RENCANA YANG TERCATAT (bukan validasi klinis)\n' +
+  'Status pemberian melalui mulut: Tercatat diizinkan melalui mulut\n' +
+  'Level tekstur makanan: 5; level cairan: 2\n' +
+  'Penetap yang dicatat: Tenaga kesehatan sintetis; tanggal rencana: 2026-12-09\n' +
+  '\n' +
+  'CATATAN MAKAN\n' +
+  '80% perkiraan porsi dimakan dari 1 catatan makan\n' +
+  '\n' +
+  'CATATAN CAIRAN YANG DIMINUM MELALUI MULUT\n' +
+  'Tidak ada catatan minum pada periode ini (bukan berarti tidak minum).\n' +
+  'Jumlah yang dicatat bukan ukuran total kebutuhan atau kecukupan cairan.\n' +
+  '\n' +
+  'PERAWATAN MULUT\n' +
+  'Hari dengan checklist sebelum makan: 0; setelah makan: 0.\n' +
+  'Checklist mencatat kegiatan yang dilaporkan, bukan kualitas perawatan.\n' +
+  '\n' +
+  'BERAT BADAN TERUKUR\n' +
+  '  Belum ada hasil timbang langsung yang tercatat dalam periode ini.\n' +
+  '\n' +
+  'RINCIAN HARI YANG TERCATAT (bukan gambaran asupan harian lengkap)\n' +
+  '  2026-11-30 | 1 catatan makan (rata-rata porsi dimakan 80%)\n' +
+  'Tanggal tanpa entri tidak ditampilkan. Angka minum hanya berasal dari entri yang disimpan.\n' +
+  '\n' +
+  'CATATAN PENGASUH (maksimal 10 entri terbaru)\n' +
+  '  2026-11-30 Pagi: Catatan sintetis\n' +
+  '\n' +
+  'PERTANYAAN SAAT KONTROL\n' +
+  '  ___________________________________________________________\n' +
+  '  ___________________________________________________________\n' +
+  '\n' +
+  'PERINGATAN: Tidak ada catatan bukan berarti nilainya nol. Ringkasan ini bukan diagnosis,\n' +
+  'penilaian kecukupan gizi, verifikasi aman menelan, atau pengganti rencana tenaga kesehatan.\n' +
+  'Periksa informasi dan identitas pribadi dalam catatan sebelum mencetak atau membagikannya.'
+
+PASS RX-03 meal date remains in report
+PASS RX-04 no write to storage

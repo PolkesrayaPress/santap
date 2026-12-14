@@ -46,3 +46,24 @@ Use synthetic data, staged HTTPS, separate test device, no API credentials in Gi
 7. Jika tidak tersedia cadangan normal, berhenti dan minta bantuan pengelola. Jangan menghapus data browser.
 
 Catat hasil aktual, perangkat, browser, versi, tanggal dan screenshot yang diambil sendiri. Jangan menandai PASS tanpa menjalankannya.
+
+
+## UAT FIX-05 / beta5.6 (staging, data sintetis)
+
+1. Atur perangkat uji mendekati pergantian hari lokal. Biarkan SANTAP terbuka, lalu setelah lewat tengah malam kembali ke tab. Tanggal bawaan jurnal makan dan minum harus menjadi tanggal baru; ringkasan dan grafik tujuh hari diperbarui.
+2. Sebelum tengah malam, pilih tanggal terdahulu secara manual pada jurnal makan atau timbang. Setelah tengah malam, tanggal yang dipilih harus tetap sama. Periksa tanggal sebelum menyimpan.
+3. Buat rencana diet sintetis pada tanggal A dan catatan makan pada tanggal B. Ubah rencana pada tanggal C. Cetak laporan 14 hari: rencana yang tampil harus diberi label **rencana pada saat laporan dibuat**, bukan rencana historis yang berlaku pada B.
+4. Tutup layar, refresh, buka ringkasan dan laporan 7/14/30 hari. Periksa tidak ada catatan berubah tanpa penekanan Simpan. Tidak boleh ada duplikat akibat pergantian hari.
+5. Uji PWA di HTTPS dengan aplikasi terpasang dan offline, terutama setelah pemutakhiran cache. Catat OS, browser, tanggal, screenshot aktual dan hasil. Jangan menghapus data browser hanya untuk refresh.
+
+
+## v6.0-beta5.7: pengamatan makan dan menelan (belum dieksekusi pada perangkat pasien)
+
+1. Di staging HTTPS dengan data sintetis, buka **Catatan makan**. Biarkan tanggal tetap hari ini, pilih "Saat makan/minum" dan "Batuk atau berdeham", isi catatan tanpa nama pasien. Pastikan berhasil disimpan lalu tetap muncul setelah reload.
+2. Coba tanggal masa depan, kategori belum dipilih, dan teks di atas 280 karakter. Pastikan ditolak tanpa mengubah data lama.
+3. Cetak Laporan Kontrol 7 hari. Pastikan tanggal dan kejadian muncul, tidak ada skor diagnosis. Cek tombol salin dan PDF pada perangkat nyata.
+4. Buat cadangan terenkripsi, lalu impor pada profil/browser uji lain. Pastikan catatan ikut pulih. Sebelum impor cadangan beta5.6, perhatikan bahwa seluruh kategori data baru yang tidak ada dalam cadangan lama ikut diganti/hilang setelah konfirmasi.
+5. Buka dua tab; uji perubahan data, lalu pastikan tab tertinggal tidak bisa menyimpan pengamatan baru.
+6. Uji PWA pada HTTPS asli termasuk offline setelah cache terpasang, tanpa menghapus localStorage.
+7. Uji Android/iOS, mode terang/gelap, keyboard, pembaca layar dan pengasuh nyata. **Belum lulus otomatis**, butuh bukti dan reviewer.
+8. Keselamatan: Jangan meminta pengguna mencoba kejadian tersedak sungguhan. Uji seluruh skenario hanya dengan data sintetis.

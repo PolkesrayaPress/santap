@@ -1,0 +1,60 @@
+{
+  "project_id": "SANTAP",
+  "version": "6.0-beta5.8",
+  "baseline_hash": "6552c5b84d0f59786e232b1b06d5e33cf2b3b23f767a7012a4d57a47e3099cd1",
+  "results": {
+    "footer a": {
+      "baseline": 18,
+      "candidate": 18,
+      "same": true
+    },
+    "nav a": {
+      "baseline": 10,
+      "candidate": 10,
+      "same": true
+    },
+    ".subnav a": {
+      "baseline": 49,
+      "candidate": 49,
+      "same": true
+    },
+    ".chapter-nav a": {
+      "baseline": 0,
+      "candidate": 0,
+      "same": true
+    },
+    ".book-bottom a": {
+      "baseline": 5,
+      "candidate": 5,
+      "same": true
+    },
+    "CSS_identical": true,
+    "profile_credit_identical": true,
+    "unchanged_source_paths": {
+      "santap-v6.js": true,
+      "santap-laporan.js": true,
+      "santap-storage-health.js": true,
+      "santap-tab-guard.js": true,
+      "manifest.webmanifest": true,
+      "icon.svg": true,
+      "design-system/MASTER.md": true,
+      "server-opsional/api/chat.php": true,
+      "server-opsional/api/label.php": true
+    },
+    "syntax": {
+      "santap-v6.js": true,
+      "santap-backup.js": true,
+      "sw.js": true,
+      "santap-tab-guard.js": true,
+      "santap-storage-health.js": true,
+      "santap-laporan.js": true,
+      "santap-observasi.js": true,
+      "inline_0": true,
+      "inline_1": true,
+      "server-opsional/api/config.sample.php": true,
+      "server-opsional/api/chat.php": true,
+      "server-opsional/api/label.php": true
+    }
+  },
+  "all_checks_pass": true
+}

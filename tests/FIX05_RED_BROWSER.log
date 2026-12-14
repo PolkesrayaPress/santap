@@ -1,0 +1,14 @@
+PASS DAY-01 initial local day 
+PASS DAY-02 seven-day chart ends on 09 
+FAIL DAY-03 auto date advances after midnight 2026-12-09
+FAIL DAY-04 chart advances after midnight /12kosong04/12kosong05/12kosong06/12kosong07/12kosong08/12kosong09/12kosong
+FAIL DAY-05 summary dates advance 
+FAIL DAY-06 v6 default date advances 2026-12-09
+PASS DAY-07 no runtime errors []
+PASS DAY-08 manual meal date preserved 2026-12-04
+PASS DAY-09 manual weight date preserved 2026-12-05
+PASS DAY-10 manually chosen future plan date preserved 2026-12-11
+FAIL DAY-11 untouched drink date advances 2026-12-09
+PASS DAY-12 no storage mutation on day change ['pulih_vals']
+PASS DAY-13 no runtime errors manual dates []
+SUMMARY 8 / 13

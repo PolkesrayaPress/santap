@@ -1,0 +1,73 @@
+{
+  "project_id": "SANTAP",
+  "candidate_version": "6.0-beta5.8",
+  "runtime": "Chromium local synthetic about:blank, no HTTPS, localStorage mocked",
+  "passed": 16,
+  "total": 16,
+  "cases": [
+    {
+      "id": "S58-01-inputs-edit-mode-available",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-02-edit-commit-replaces-one",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-03-cancel-preserves-record",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-04-invalid-edit-no-write",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-05-quota-failure-preserves-record",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-06-delete-reject-preserves-record",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-07-delete-confirm-commits",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-08-delete-quota-failure-preserves-record",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-09-beta57-record-editable",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-10-report-picks-correction",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-11-backup-sees-correction",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-12-escaped-html-in-edit",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-13-edit-date-not-overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-14-corrupt-locked",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-15-responsive-light-dark",
+      "status": "PASS"
+    },
+    {
+      "id": "S58-16-no-uncaught-js",
+      "status": "PASS"
+    }
+  ]
+}

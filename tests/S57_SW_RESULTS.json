@@ -1,0 +1,15 @@
+{
+  "project_id": "SANTAP",
+  "candidate": "v6.0-beta5.7",
+  "method": "Self-authored Node VM service worker mocks, no actual HTTPS origin/offline",
+  "passed": [
+    "SW57-1-all-handlers",
+    "SW57-2-caches-new-asset",
+    "SW57-3-deletes-only-old-santap-cache",
+    "SW57-4-api-not-cached",
+    "SW57-5-foreign-origin-not-intercepted",
+    "SW57-6-new-asset-request-intercepted",
+    "SW57-7-post-not-intercepted"
+  ],
+  "fail": []
+}

@@ -1,0 +1,135 @@
+{
+  "project_id": "SANTAP",
+  "baseline_sha256": "daee88b89bf7a54bd56b8a216fb39003f05ec544381715dca9d68206cb0a68ca",
+  "baseline_version": "6.0-beta5.6",
+  "candidate_version": "6.0-beta5.7",
+  "changes": [
+    {
+      "path": "CHANGELOG.md",
+      "change": "modified",
+      "sha256": "72240e64e6c10266a7910659c01e4d8a31ec45728831f75bfbeecc015b5cb136"
+    },
+    {
+      "path": "CODE_MAP.md",
+      "change": "modified",
+      "sha256": "7b02ac44ca0155ecb9ef2108fac1c41208b7acba3ee7f239fd604786a828972f"
+    },
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "a935493abea17cd1a09af47850bac00c30f0d5eafeb1dec0267a929b163d8a45"
+    },
+    {
+      "path": "SANTAP_PROJECT_STATE.md",
+      "change": "modified",
+      "sha256": "87e6dc5a3b03eb673b3d51ab0167773d3d6a960ea3bb0e6033ff6be5f2101f41"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "change": "modified",
+      "sha256": "f27ae7da4d9ef240adb90cb0b2f71861fdd6548a8df7ae3705f333f68c7eb2f7"
+    },
+    {
+      "path": "index.html",
+      "change": "modified",
+      "sha256": "0c12fa412dfe128b4afac0042fc19fe4cc6cc3338611cd72f725439dee90f58e"
+    },
+    {
+      "path": "santap-backup.js",
+      "change": "modified",
+      "sha256": "edf7a3985d0095fd4ba41642006b37c8f7f8299418908cf060976ddf2de8938a"
+    },
+    {
+      "path": "santap-laporan.js",
+      "change": "modified",
+      "sha256": "b4c5075310a4c00b605f8f2dd69e156f23045d7f283f5715cac6512e84b6d245"
+    },
+    {
+      "path": "santap-observasi.js",
+      "change": "added",
+      "sha256": "559b674adb17344e2217a26d2210bf5b0e38a8e6aa371f4e736042d95d38e83c"
+    },
+    {
+      "path": "santap-storage-health.js",
+      "change": "modified",
+      "sha256": "2a459761ddb9786936753327d979c3181ea144c99b39d7d7bb9c38c4dc9ea456"
+    },
+    {
+      "path": "santap-tab-guard.js",
+      "change": "modified",
+      "sha256": "648fab33295a753f54e3aba99abc25015e3aeb3c5729db7a1f94b54b512a23d4"
+    },
+    {
+      "path": "sw.js",
+      "change": "modified",
+      "sha256": "b765e88893a8ebfc263e314d05f531e319d7fa061fc33bcb67f27a80f4ea6c13"
+    },
+    {
+      "path": "tests/MANUAL_UAT.md",
+      "change": "modified",
+      "sha256": "b41e22e1ee7e979e80bb54f0505767877dc40cfab80a649def56908c7bbae8fe"
+    },
+    {
+      "path": "tests/S57_BROWSER_RESULTS.json",
+      "change": "added",
+      "sha256": "a22d1cb2ac6823f55648eedb4dc68cff8adc42982700ecc396a662431e78f825"
+    },
+    {
+      "path": "tests/S57_OBSERVASI_390.png",
+      "change": "added",
+      "sha256": "d3ef20127dae895d884845d271e6bc59d430c3feb163202cc491b88f55a69b56"
+    },
+    {
+      "path": "tests/S57_STATIC_RESULTS.json",
+      "change": "added",
+      "sha256": "cd02716e41349ff37239a91e28e7c6c1fb60f87cc93ac8ecef909f2a208ad982"
+    },
+    {
+      "path": "tests/S57_SW_RESULTS.json",
+      "change": "added",
+      "sha256": "2fe53649d53216956f18cef97cf94527d226341c94550cb1e048c2d82166f691"
+    },
+    {
+      "path": "tests/S57_TAB_RESULTS.json",
+      "change": "added",
+      "sha256": "e1a83957bc4adf170871333b46a96d01023d334ff66efc8aa2ec69a879474b69"
+    },
+    {
+      "path": "tests/S57_UNIT_RESULTS.json",
+      "change": "added",
+      "sha256": "07d44d75c647fb461e1a6cced95e993383d7ef6c46d535099cc93de6e0f3c7a0"
+    },
+    {
+      "path": "tests/TEST_S57_BROWSER.py",
+      "change": "added",
+      "sha256": "bc2876575082bd3758e215d2517feaea331088b808d8777c184fef44ba502b76"
+    },
+    {
+      "path": "tests/TEST_S57_SW.cjs",
+      "change": "added",
+      "sha256": "3dff048dcd77b6837f5d2bed620b81731307c9ceab5177a0d18dbe29ce3c1647"
+    },
+    {
+      "path": "tests/TEST_S57_TAB.cjs",
+      "change": "added",
+      "sha256": "cf5cbc2b99d140365a9c6a4ed8c8e9bc72ffcd4f3419155f28a7f1477be32d79"
+    },
+    {
+      "path": "tests/TEST_S57_UNIT.cjs",
+      "change": "added",
+      "sha256": "128553626dba5db7ae7d4932e1d4736e1e72c64c3b2eed2d33410795f70849dc"
+    }
+  ],
+  "checked_contracts": [
+    "footer text+href",
+    "main nav text+href",
+    "mobile bottom nav text+href",
+    "style tokens/CSS identical",
+    "developer credit present",
+    "PHP endpoints identical",
+    "unchanged JS base",
+    "manifest/icon unchanged"
+  ],
+  "syntax": "JS+inline JS+PHP PASS",
+  "static_test": "PASS"
+}
