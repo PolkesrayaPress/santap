@@ -1,0 +1,42 @@
+{
+  "project_id": "SANTAP",
+  "candidate": "v6.0-beta5.9",
+  "baseline_sha256": "c214d4ea13bbc124f4a27872464568ab8bcd544e0b47dc96764d10b0a636516d",
+  "method": "source diff, Node --check, PHP -l",
+  "count": 8,
+  "passed": 8,
+  "tests": [
+    {
+      "id": "S59-ST01-protected-runtime-byte-identical",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST02-version-only-other-runtime",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST03-nav-footer-style-preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST04-observation-contract",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST05-js-syntax",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST06-php-lint",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST07-shell-contract",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-ST08-no-data-egress-from-module",
+      "status": "PASS"
+    }
+  ]
+}

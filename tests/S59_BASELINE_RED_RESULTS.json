@@ -1,0 +1,98 @@
+{
+  "project_id": "SANTAP",
+  "environment": "Chromium isolated about:blank with in-memory localStorage mock; synthetic only",
+  "count": 18,
+  "passed": 4,
+  "tests": [
+    {
+      "id": "S59-01-empty-history",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-02-one-record",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-03-exact-30-no-next",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-04-31-first-page-and-count",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "S59-05-31-last-page-is-read-only",
+      "status": "FAIL",
+      "detail": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-obs-page=\\\"next\\\"]\")\n"
+    },
+    {
+      "id": "S59-06-navigation-returns-first",
+      "status": "FAIL",
+      "detail": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-obs-page=\\\"prev\\\"]\")\n"
+    },
+    {
+      "id": "S59-07-multi-page-61",
+      "status": "FAIL",
+      "detail": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-obs-page=\\\"next\\\"]\")\n"
+    },
+    {
+      "id": "S59-08-edit-later-page-targets-source-index",
+      "status": "FAIL",
+      "detail": "Locator.click: Error: strict mode violation: locator(\"#obsHistory [data-obs-edit]\") resolved to 30 elements:\n    1) <button type=\"button\" class=\"btn ghost\" data-obs-edit=\"60\" aria-label=\"Ubah pengamatan 2026-12-13\">Ubah</button> aka get_by_role(\"row\", name=\"-12-13 Saat "
+    },
+    {
+      "id": "S59-09-cancel-on-last-page",
+      "status": "FAIL",
+      "detail": "Locator.click: Error: strict mode violation: locator(\"#obsHistory [data-obs-edit]\") resolved to 30 elements:\n    1) <button type=\"button\" class=\"btn ghost\" data-obs-edit=\"60\" aria-label=\"Ubah pengamatan 2026-12-13\">Ubah</button> aka get_by_role(\"row\", name=\"-12-13 Saat "
+    },
+    {
+      "id": "S59-10-decline-delete-older-row",
+      "status": "FAIL",
+      "detail": "Locator.click: Error: strict mode violation: locator(\"#obsHistory [data-obs-delete]\") resolved to 30 elements:\n    1) <button type=\"button\" class=\"btn ghost\" data-obs-delete=\"60\" aria-label=\"Hapus pengamatan 2026-12-13\">Hapus</button> aka get_by_role(\"row\", name=\"-12-13"
+    },
+    {
+      "id": "S59-11-delete-last-item-clamps-page",
+      "status": "FAIL",
+      "detail": "Locator.click: Error: strict mode violation: locator(\"#obsHistory [data-obs-delete]\") resolved to 30 elements:\n    1) <button type=\"button\" class=\"btn ghost\" data-obs-delete=\"60\" aria-label=\"Hapus pengamatan 2026-12-13\">Hapus</button> aka get_by_role(\"row\", name=\"-12-13"
+    },
+    {
+      "id": "S59-12-storage-error-protects-old-data",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "S59-13-page-change-does-not-clear-active-edit",
+      "status": "FAIL",
+      "detail": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-obs-page=\\\"prev\\\"]\")\n"
+    },
+    {
+      "id": "S59-14-all-500-browsable-no-data-write",
+      "status": "FAIL",
+      "detail": "Locator.is_enabled: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-obs-page=\\\"next\\\"]\")\n"
+    },
+    {
+      "id": "S59-15-oldest-500-edit-and-xss-escaped",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "S59-16-backup-report-compatible",
+      "status": "FAIL",
+      "detail": "('backup first row', 'Record number 000')"
+    },
+    {
+      "id": "S59-17-responsive-both-themes",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "S59-18-no-page-errors",
+      "status": "PASS"
+    }
+  ],
+  "screenshot": "S59_OBSERVASI_390.png",
+  "tested_source": "santap-github-v6.0-beta5.8.zip",
+  "source_sha256": "c214d4ea13bbc124f4a27872464568ab8bcd544e0b47dc96764d10b0a636516d",
+  "role": "RED baseline evidence, no production deployment"
+}

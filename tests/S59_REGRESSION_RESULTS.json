@@ -1,0 +1,78 @@
+{
+  "project_id": "SANTAP",
+  "version": "6.0-beta5.9",
+  "method": "Node VM isolated JavaScript and real Node WebCrypto + static service-worker contract",
+  "node": "v22.16.0",
+  "cases": [
+    {
+      "id": "S59-R01-old-record-valid",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R02-edit-preserves-data-schema",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R03-invalid-symptom-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R04-corrupt-observation-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R05-backup-version-candidate",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R06-beta57-backup-data-compatible",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R07-old-beta56-data-compatible",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R07b-beta58-data-compatible",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R08-aes-gcm-roundtrip-real-webcrypto",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R09-wrong-password-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R10-restore-previous-category-preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R11-restore-invalid-does-not-write",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R12-report-reflects-edit",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R13-report-is-readonly",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R14-PWA-cache-version-bumped",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R15-PWA-cache-includes-observations",
+      "status": "PASS"
+    },
+    {
+      "id": "S59-R16-PWA-no-api-caching",
+      "status": "PASS"
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}
