@@ -1,54 +1,35 @@
-# SANTAP v6.0-beta5.5 | Laporan Pengujian | 2026-12-10
+# SANTAP | TEST_REPORT v6.0-beta5.9
 
-**Status:** CANDIDATE/BETA, belum STABLE. Scope FIX-03 data lokal rusak. Semua input pengujian sintetis.
+- project_id **SANTAP**, candidate **v6.0-beta5.9**, 2026-12-14; baseline `santap-github-v6.0-beta5.8.zip`, SHA-256 `c214d4ea13bbc124f4a27872464568ab8bcd544e0b47dc96764d10b0a636516d`.
+- Intent IMPLEMENT / STANDARD, batch S59-OBS-PAGINATION. Frozen AC and test policy outside ZIP in `S59_SCOPE.md`, `S59_TEST_POLICY.json`; tests with synthetic data only. Historical reports retained unchanged.
 
-**Baseline immutable:** `santap-github-v6.0-beta5.4.zip`, SHA-256 `6ef112090fba4a9da0cba64e971a0fe89122d62b6f685c932a91f6e596dc4544`.
-**Kandidat:** v6.0-beta5.5, bukti per file diperiksa melalui `BUILD_MANIFEST.json`. Node.js 22.16.0, Python Playwright + Chromium lokal, PHP CLI. Pengujian Chromium memakai `about:blank` dan `localStorage` sintetis. Tidak ada data pasien nyata.
+| Test ID | AC | Method and environment | Criterion | Actual status | Evidence | Limits |
+|---|---|---|---|---|---|---|
+| S59-BROWSER | 01/02/03/05 | Chromium headless, actual authored HTML, JS in isolated about:blank with mocked localStorage | 18 pagination, edit/delete, edge, XSS, themes and viewport cases pass | **18/18 PASS** | `tests/S59_BROWSER_RESULTS.json` | No HTTPS/physical phone |
+| S59-VM | 02/04/05 | Node VM, real Node WebCrypto | 17 backup, old version, reports, guard/PWA static cases pass | **17/17 PASS** | `tests/S59_REGRESSION_RESULTS.json` | Backup not tested on second physical device |
+| S59-SW | 04/05 | Node VM service worker Cache API mocks | 7 offline shell / exclusion simulation cases pass | **7/7 PASS** | `tests/S59_SW_RESULTS.json` | Not actual HTTPS/offline browser |
+| S59-STATIC | 04/05 | Baseline source byte diff, JS `node --check`, HTML inline JS check, PHP `-l` | 8 structural/syntax guards pass | **8/8 PASS** | `tests/S59_STATIC_RESULTS.json` | Not full accessibility or security audit |
+| S59-LOCAL-ORIGIN | 05 | Local HTTP test on 127.0.0.1, Chromium | Opens application from local test server | **BLOCKED** | Local check returned `net::ERR_BLOCKED_BY_ADMINISTRATOR` | Testing sandbox browser policy |
+| S59-HTTPS | 05 | HTTPS staging install, real SW/offline and import | Actual PWA behavior | **NOT_RUN** | Not available | G8 unmet |
+| S59-CLINICAL | domain | Clinician and caregiver UAT | Formal review before real-world care decisions | **BLOCKED** | No reviewer approval | Not clinical validation |
 
-## Kriteria penerimaan
+### Verification details
 
-| AC | Kriteria | Hasil |
-|---|---|---|
-| AC-01 | JSON tidak valid/tipe root catatan salah menampilkan peringatan tanpa menghapus byte asli | PASS, FIX03-UNIT dan UI |
-| AC-02 | Tidak ada penulisan/penghapusan data otomatis pada status rusak | PASS, FIX03-UNIT dan UI |
-| AC-03 | Semua modul penyimpanan utama memakai satu pemeriksaan integritas | PASS, FIX03-UNIT dan inspeksi source |
-| AC-04 | Jika tersedia WebCrypto, dapat membuat salinan darurat terenkripsi, terpisah dari cadangan normal | PASS, uji WebCrypto Node; UI HTTPS nyata NOT_RUN |
-| AC-05 | Hanya cadangan sah dapat dipulihkan, dengan persetujuan; tidak ada pemulihan otomatis | PASS, uji backend crypto/transaction dan kode UI; konfirmasi pengguna saat runtime nyata NOT_RUN |
-| AC-06 | Perhitungan gizi, alur label, jurnal, laporan, PWA dan format backup normal tidak mengalami regresi terdeteksi | PASS pada cakupan test terfokus; HTTPS/PWA penuh NOT_RUN |
-| AC-07 | README, panduan UAT, changelog, checkpoint, manifest serta ZIP valid | PASS setelah pemeriksaan paket final |
+- RED before code patch: **4/18** target tests passed; other cases failed or cascaded because no page-navigation controls existed. Tests did not run a production website. After patch and test-fixture date adjustment to remain inside the 7-day report window, **18/18** passed. Fixture correction changed only synthetic test date; no runtime clinical rule changed.
+- Positive: 1/30/31/61/500 entries; newest-first, page count, boundary buttons, selected original row. Negative: failed save quota, delete rejected, unsaved form preserved, XSS escaping, no write on page changes.
+- Read-only HTML/CSS/footer tests assert that all 18 footer links and navigation remain byte-equivalent modulo intended version label. Sensitive source (IDDSI, calculations, storage health, PHP) stayed byte-identical.
+- **50/50** independent targeted test assertions passed (18 browser + 17 VM + 7 SW simulation + 8 static), not 50 live clinical tests. Initial static script had two false failures because version text was intentionally changed; assertion corrected to normalize approved version/history delta without changing the application's CSS, navigation or footer.
 
-## Bukti tes aktual (kandidat v6.0-beta5.5)
+### Outstanding limits
 
-| ID | Metode/berkas | Kriteria | Aktual | Status |
-|---|---|---|---|---|
-| RED-03 | Node baseline v6.0-beta5.4, `TEST_FIX03_BASELINE.cjs`, `FIX03_RED.log` | Data rusak tidak boleh ditimpa | **FAIL yang disengaja**: beta5.4 mengembalikan `true` untuk penulisan ke jurnal rusak | RED |
-| UNIT-03 | `node tests/TEST_FIX03_UNIT.cjs`, `FIX03_UNIT.log` | Lock, fallback, tipe, enkripsi, restore | 25/25 | PASS |
-| UI-03 | `python tests/TEST_FIX03_BROWSER.py`, `FIX03_BROWSER_RESULTS.json` | Banner, blok edit, rollback, sehat/rusak | 17/17 | PASS |
-| REG-NUTRI | `node tests/TEST_FIX02_UNIT.cjs index.html`, `FIX03_REG_NUTRI.log` | Rumus Nutri-Level lama tetap berfungsi | 15/15 | PASS |
-| REG-LABEL | `python tests/TEST_FIX03_NUTRI_BROWSER.py`, `FIX03_REG_NUTRI_UI.json` | UI laktosa/label tidak berubah | 8/8 | PASS |
-| REG-INTEGRITY | `python tests/TEST_FIX03_DATA_REGRESSION.py`, `FIX03_REG_OLD_INTEGRITY.json` | Kasus penyimpanan versi sebelumnya | 16/16 | PASS |
-| REG-CRYPTO | `node tests/TEST_BACKUP_BETA5.cjs`, `FIX03_REG_BACKUP.log` | Backup standar dan rollback tetap berfungsi | 15/15 | PASS |
-| REG-REPORT | `node tests/TEST_BETA5_2_NEW.cjs`, `FIX03_REG_REPORT.log` | Rincian harian tanpa mutasi data | 8/8 | PASS |
-| REG-PWA | `node tests/TEST_FIX03_SW.cjs`, `FIX03_SW_RESULTS.json` | Cache shell baru dan pengecualian PHP/API | 5/5 | PASS |
-| LINT | `node --check` untuk JS runtime dan inline; `php -l` untuk PHP opsional | Tidak ada sintaks invalid | Tidak ada error | PASS |
-| PACKAGE | `zipfile.testzip`, path/symlink, hashes, manifest | Tidak ada CRC/path/hash mismatch | Cocok | PASS |
+- Existing active `localStorage` is plaintext, while `.santap` export is encrypted; public PHP AI endpoints must not be enabled without separate approved access/security work. Cross-tab guard remains best effort.
+- Staging HTTPS, real service-worker offline and two-tab interaction, real caregiver usability, device-specific print, and clinical review remain **NOT_RUN/BLOCKED**. Previous historical regression suites are not promoted to fresh PASS. Single-model code review is not independent audit.
+- Candidate BETA only. No production deployment or alteration of patient records.
 
-**Total uji fungsional dan regresi terfokus = 109/109 PASS.** Ini bukan 109 pengujian klinis atau penetrasi keamanan. `TEST_SW_BETA5_2.cjs` lama memang mengharapkan nama cache lama dan tidak dipakai sebagai kriteria versi baru; versi `TEST_FIX03_SW.cjs` menggunakan kriteria yang sama dengan *cache version* dan daftar asset v6.0-beta5.5.
+### Install / rollback
 
-## Gate yang belum terpenuhi
+1. Encrypt and save user backup first. Deploy contents of `santap/` as static files on authorized staging only; exclude optional PHP and test/docs. Refresh PWA shell online without clearing localStorage.
+2. Verify an existing entry beyond the 30th is visible/editable/deletable only on explicit confirmation; test 7/14/30-day reports, backup/decrypt, both themes and offline after cache update.
+3. If broken, restore complete beta5.8 static assets, refresh SW; unchanged key/schema and `.santap` format. Rollback does not erase local data; do not wipe storage.
 
-- **NOT_RUN:** uji PWA offline/restore antarperangkat pada HTTPS staging nyata; navigasi langsung ke file/localhost diblokir lingkungan browser pengujian.
-- **NOT_RUN:** simulasi bersamaan beberapa tab pada origin nyata, pengujian screen reader dan seluruh kombinasi perangkat/lansia.
-- **NOT_RUN:** validasi semantik semua isi JSON bersarang dan tes data besar/korup dengan riwayat produksi yang beragam.
-- **BLOCKED:** pengesahan ahli atas IDDSI, Nutri-Level, populasi formula antropometri, dan uji pengguna nyata.
-- **HIGH TERBUKA:** endpoint PHP opsional belum punya autentikasi untuk penggunaan publik; jangan unggah endpoint ini ke hosting publik.
-
-## Catatan keamanan
-
-- Salinan darurat memakai PBKDF2-SHA256 250.000 iterasi dan AES-256-GCM, file `.santap-darurat`, tidak untuk diimpor otomatis. Password tidak disimpan; catatan aktif dalam `localStorage` **tidak terenkripsi**.
-- Format cadangan `.santap` normal tidak berubah. Pemulihan normal hanya setelah pengguna memberi persetujuan mengganti keseluruhan catatan. Aplikasi tidak memperbaiki JSON rusak secara otomatis.
-- Tes unit enkripsi menggunakan Node WebCrypto terpisah. Browser Chromium pada `about:blank` tidak menyediakan konteks aman untuk WebCrypto. Ini tercatat sebagai pembatasan, bukan PASS pada HTTPS nyata.
-
-## Keputusan
-
-**CANDIDATE/BETA.** Tidak ada klaim STABLE, penerapan produksi, audit independen, atau validasi klinis. Persetujuan pemilik tetap dibutuhkan sebelum deployment. Lakukan pengujian staging, UAT, dan validasi domain untuk mengejar release gate selanjutnya.
+External release passport and package verification bind the final ZIP SHA-256 after archival completion.

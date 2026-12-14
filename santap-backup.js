@@ -1,7 +1,7 @@
 /* SANTAP v6.0-beta4: cadangan terenkripsi perangkat-ke-perangkat, tanpa server. */
 (()=>{'use strict';
-const KEYS=['vals','rx','meals','prods','drink','drinkGoal','oralChecks','weight','vitk','warfarin','care','visits','menuPlans'];
-const TYPES={vals:'object',rx:'object',meals:'array',prods:'array',drink:'array',drinkGoal:'number-or-null',oralChecks:'object',weight:'array',vitk:'array',warfarin:'boolean',care:'object',visits:'array',menuPlans:'array'};
+const KEYS=['vals','rx','meals','prods','drink','drinkGoal','oralChecks','weight','vitk','warfarin','care','visits','menuPlans','swallowObservations'];
+const TYPES={vals:'object',rx:'object',meals:'array',prods:'array',drink:'array',drinkGoal:'number-or-null',oralChecks:'object',weight:'array',vitk:'array',warfarin:'boolean',care:'object',visits:'array',menuPlans:'array',swallowObservations:'array'};
 const FORMAT='santap-encrypted-backup-v1',DATA_FORMAT='santap-local-data-v1',EMERGENCY_FORMAT='santap-emergency-encrypted-v1';
 const ITERATIONS=250000,FILE_LIMIT=2000000,DATA_LIMIT=900000;
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
@@ -45,6 +45,8 @@ function validateData(data){
  rows('visits',x=>safeDate(x.d)&&boundedText(x.type,100)&&boundedText(x.q??'',600));
  rows('vitk',x=>safeDate(x.d)&&boundedText(x.note,220));
  rows('menuPlans',x=>safeDate(x.d)&&boundedText(x.food,500)&&boundedText(x.meal,100)&&boundedText(x.note??'',240)&&boundedText(x.rxKey??'',3000));
+ rows('swallowObservations',x=>Object.keys(x).sort().join('|')==='d|event|moment|note|reported'&&safeDate(x.d)&&x.d>='1900-01-01'&&x.d<=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)&&['sebelum','saat','sesudah'].includes(x.moment)&&['batuk','tersedak','suara','sulit','menolak','lainnya'].includes(x.event)&&boundedText(x.note,280)&&typeof x.reported==='boolean');
+ if(r.swallowObservations)assert(r.swallowObservations.length<=500,'Catatan pengamatan melebihi batas.');
  rows('prods',x=>boundedText(x.nm,500)&&Array.isArray(x.f)&&x.f.length<=40&&x.f.every(z=>boundedText(z,500))&&(['na','s'].every(k=>x[k]===null||(typeof x[k]==='number'&&Number.isFinite(x[k])&&x[k]>=0&&x[k]<10000000))));
  if(r.drinkGoal!==undefined&&r.drinkGoal!==null)assert(r.drinkGoal>=100&&r.drinkGoal<=5000,'Target minum tidak valid.');
  if(r.care&&Object.keys(r.care).length){assert(!r.care.d||safeDate(r.care.d),'Tanggal refleksi tidak valid.');assert(!r.care.answers||(Array.isArray(r.care.answers)&&r.care.answers.length===5&&r.care.answers.every(a=>['ya','tidak','ragu'].includes(a))),'Jawaban refleksi tidak valid.')}
@@ -60,7 +62,7 @@ async function keyFor(pass,salt){assert(globalThis.crypto?.subtle,'Enkripsi memb
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
 function readCurrent(storage){const r={};for(const k of KEYS){const raw=storage.getItem('pulih_'+k);if(raw!==null){assert(raw.length<=DATA_LIMIT,'Data lokal terlalu besar.');try{r[k]=JSON.parse(raw)}catch{throw Error('Data lokal '+k+' rusak. Jangan hapus data; lakukan pemeriksaan terlebih dahulu.')}}}
- return validateData({format:DATA_FORMAT,appVersion:'6.0-beta5.5',createdAt:new Date().toISOString(),records:r});
+ return validateData({format:DATA_FORMAT,appVersion:'6.0-beta5.9',createdAt:new Date().toISOString(),records:r});
 }
 async function encrypt(data,pass){assert(typeof pass==='string'&&pass.length>=12&&pass.length<=256,'Kata sandi minimal 12 dan maksimal 256 karakter.');
  validateData(data);const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
@@ -89,7 +91,7 @@ async function encryptEmergency(storage,pass){
   let raw;try{raw=storage.getItem('pulih_'+k)}catch{throw Error('Tidak dapat membaca data browser untuk membuat salinan darurat.')}
   if(raw!==null){assert(raw.length<=DATA_LIMIT,'Salah satu catatan terlalu besar untuk diselamatkan otomatis.');records[k]=raw}
  }
- const payload={format:'santap-emergency-raw-v1',appVersion:'6.0-beta5.5',createdAt:new Date().toISOString(),records};
+ const payload={format:'santap-emergency-raw-v1',appVersion:'6.0-beta5.9',createdAt:new Date().toISOString(),records};
  const bytes=enc.encode(JSON.stringify(payload));assert(bytes.length<=DATA_LIMIT,'Data mentah terlalu besar untuk satu salinan darurat.');
  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFor(pass,salt);
  const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes));

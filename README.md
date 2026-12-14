@@ -8,7 +8,7 @@
 **Buku rawat digital untuk membantu pengasuh keluarga mencatat pelaksanaan rencana gizi penyintas stroke di rumah.**
 
 ![Status](https://img.shields.io/badge/status-BETA%20CANDIDATE-f59e0b?style=flat-square)
-![Version](https://img.shields.io/badge/versi-6.0--beta5.5-046670?style=flat-square)
+![Version](https://img.shields.io/badge/versi-6.0--beta5.9-046670?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-046670?style=flat-square)
 ![Language](https://img.shields.io/badge/bahasa-Indonesia-046670?style=flat-square)
 
@@ -46,7 +46,7 @@ SANTAP memakai konsep **Buku Rawat + Teman Harian**, dengan tujuh bab dan ringka
 
 | Informasi | Keterangan |
 |---|---|
-| Versi | **6.0-beta5.5**, kandidat pengujian |
+| Versi | **6.0-beta5.9**, kandidat pengujian |
 | Jenis | Website statis dan Progressive Web App (PWA) |
 | Bahasa antarmuka | Indonesia |
 | Teknologi | HTML, CSS, JavaScript; PHP **opsional** dan tidak disarankan diaktifkan untuk publik |
@@ -75,13 +75,13 @@ Tidak ada akun atau **peran PLP/tendik sebagai pengguna aplikasi**. Jabatan PLP 
 | **2. Tekstur** | Mencatat status oral, level makanan/cairan, penetap dan tanggal | Level IDDSI **ditentukan tenaga kesehatan**, bukan aplikasi |
 | **3. Menu** | Mencatat menu dari rencana petugas | Bukan generator resep medis atau penjamin kesesuaian tekstur |
 | **4. Label** | Memasukkan informasi label, natrium, alergen dan BTP | Angka tidak terbaca tidak ditebak; Nutri-Level bersifat estimasi terbatas |
-| **5. Harian** | Catatan makan, minum, timbang dan perawatan mulut | Catatan belum tentu mewakili total asupan harian |
+| **5. Harian** | Catatan makan, minum, timbang, perawatan mulut dan pengamatan saat makan/menelan | Pengamatan bukan diagnosis atau penilaian aman menelan; catatan tidak lengkap bukan berarti tidak terjadi kesulitan |
 | **6. Kelas** | Materi pengenalan dan kuis | Materi masih membutuhkan peninjauan klinis |
 | **7. Tanya** | Edukasi NutriBestie melalui salin prompt atau layanan opsional | Bukan konsultasi medis darurat |
 | **Vitamin K** | Catatan opsional bila ada resep warfarin | Tidak mengubah dosis atau pengobatan |
 | **Cek Diri Pengasuh** | Refleksi kondisi pengasuh | Tidak menghasilkan diagnosis psikologis |
 | **Jadwal Kontrol** | Catatan jadwal dan ekspor `.ics` | Tanpa notifikasi server |
-| **Laporan Kontrol** | Ringkasan 7/14/30 hari dan rincian tanggal yang tercatat | Tidak menghitung status gizi atau skor malnutrisi |
+| **Laporan Kontrol** | Ringkasan 7/14/30 hari, rincian tanggal, dan pengamatan makan/menelan yang tercatat | Tidak menghitung status gizi, menilai disfagia, atau menetapkan terapi |
 | **Cadangan Data** | Ekspor-impor berkas `.santap` terenkripsi | Impor **mengganti** data lokal, bukan menggabungkan |
 | **Pengaman Dua Tab** | Memperingatkan saat ada perubahan catatan dari tab lain | Perlindungan best-effort, bukan sinkronisasi |
 
@@ -107,11 +107,21 @@ Diagram ini adalah **alur produk**, bukan protokol terapi. Kehadiran dokumen ren
 1. Buka menu **Rencana diet**. Masukkan status izin makan/minum melalui mulut, level IDDSI yang telah ditetapkan, nama penetap dan tanggal. Jangan memilih level sendiri.
 2. Buka **Harian** untuk mencatat jumlah yang disajikan/diminum, timbang langsung, serta checklist perawatan mulut. Bila rencana cairan tidak lengkap, pencatatan minum ditolak.
 3. Buka **Menu** hanya jika rencana makanan tercatat lengkap dan sesuai petugas. Jika rencana berubah, menu lama menjadi riwayat dan harus diperiksa ulang.
-4. Buka **Cek label** untuk membaca natrium dan informasi produk. Periksa kembali angka terhadap kemasan asli.
+4. Buka **Catatan makan > Catatan pengamatan makan dan menelan** bila ada kejadian yang terlihat. Pilih tanggal, kapan terjadi, dan jenis pengamatan, tanpa memasukkan identitas pribadi. Kolom **Sudah disampaikan** hanya dicentang bila kejadian memang telah disampaikan kepada tenaga kesehatan. Jika salah memasukkan catatan, pilih **Ubah** pada riwayat, koreksi, lalu **Simpan perubahan**. Pilih **Batal perubahan** jika tidak ingin menyimpan koreksi. Tombol **Hapus** sekarang meminta konfirmasi sebelum menghapus satu entri.
+5. Buka **Cek label** untuk membaca natrium dan informasi produk. Periksa kembali angka terhadap kemasan asli.
 5. Buka **Ringkasan**, pilih **7, 14, atau 30 hari**, lalu salin atau cetak laporan. Hari tanpa catatan bukan berarti pasien tidak makan atau tidak minum.
 6. Buka **Cadangkan dan pindahkan catatan** untuk membuat salinan terenkripsi sebelum mengganti perangkat atau memperbarui aplikasi.
 
 Untuk panduan tombol per halaman dan arti istilah, lihat halaman **Panduan** di dalam aplikasi.
+
+
+### Fitur pengamatan v6.0-beta5.7 sampai v6.0-beta5.9
+
+Fitur berada pada **Catatan makan**, tanpa menu atau peran pengguna baru. Teks pengamatan dibatasi 280 karakter. Pilihan kejadian adalah kategori observasi pengasuh, **bukan** klasifikasi penyakit. Riwayat dapat ditinjau hingga **500 catatan** lewat tombol **Lebih baru** dan **Lebih lama** (30 per halaman), **dikoreksi dengan tombol Ubah** termasuk pada halaman lama, dibatalkan tanpa menyimpan dengan **Batal perubahan**, dan dihapus setelah konfirmasi eksplisit. Tampilan halaman hanya membaca data, tidak menghapus atau memindahkan catatan; bila catatan pada halaman terakhir dihapus, halaman sebelumnya ditampilkan secara otomatis. Koreksi baru muncul dalam laporan kontrol saat laporan dibuat ulang. Jika ruang penyimpanan penuh atau tab lain mengunci perubahan, catatan sebelumnya tetap disimpan dan formulir koreksi tidak direset. Laporan kontrol menampilkan pengamatan sesuai tanggal; tidak ada catatan **tidak berarti** tidak ada kejadian. Jangan mengubah menu, obat, atau level IDDSI berdasarkan pengamatan atau hasil aplikasi.
+
+Dalam kondisi tersedak berat, gangguan napas, atau gejala stroke mendadak, segera cari pertolongan darurat. Untuk kejadian menelan yang mengkhawatirkan, segera hubungi tenaga kesehatan. Validasi konten oleh tenaga berkompeten disfagia belum selesai.
+
+Rujukan konteks: [IDDSI Framework](https://www.iddsi.org/standards/framework) dan [NICE NG236, rekomendasi rehabilitasi stroke](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations). Kedua sumber bukan bukti bahwa aplikasi atau menu pasien telah divalidasi.
 
 ## 6. Cek label NutriBestie dan Nutri-Level
 
@@ -148,11 +158,14 @@ flowchart TB
   U[Pengasuh dalam browser] --> UI[index.html: antarmuka dan mesin label]
   UI --> G[santap-v6.js: jurnal, menu, kelas]
   UI --> L[santap-laporan.js: laporan lokal]
+  UI --> O[santap-observasi.js: pengamatan saat makan dan menelan]
   UI --> H[santap-storage-health.js: pemeriksaan integritas data lokal]
   H --> S
   UI --> B[santap-backup.js: cadangan terenkripsi]
   UI --> T[santap-tab-guard.js: peringatan lintas tab]
   UI --> S[(localStorage: kunci pulih_)]
+  O --> S
+  L --> S
   UI --> W[sw.js: cache berkas statis]
   UI -. opsional, jangan aktifkan publik tanpa audit keamanan .-> API[PHP server opsional: AI label dan chat]
 ```
@@ -165,7 +178,7 @@ Semua modul pencatatan utama berjalan di browser. `sw.js` melakukan cache **aset
 
 1. Buka paket ZIP dan masuk ke folder `santap/`.
 2. Siapkan repository GitHub untuk aplikasi statis. Tempatkan **isi berkas runtime**, bukan ZIP, di akar branch yang digunakan untuk Pages.
-3. Berkas runtime minimal: `index.html`, `santap-v6.js`, `santap-laporan.js`, `santap-backup.js`, `santap-tab-guard.js`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `.nojekyll`.
+3. Berkas runtime minimal: `index.html`, `santap-storage-health.js`, `santap-tab-guard.js`, `santap-v6.js`, `santap-backup.js`, `santap-laporan.js`, **`santap-observasi.js`**, `sw.js`, `manifest.webmanifest`, `icon.svg`, `.nojekyll`.
 4. Buka **Settings > Pages**, pilih **Deploy from a branch**, lalu pilih branch dan `/ (root)` sesuai konfigurasi repo.
 5. Akses situs melalui HTTPS setelah Pages selesai menerbitkan.
 6. Pastikan halaman terbuka, menu berfungsi, data sintetis dapat disimpan, laporan dapat dibuat, dan berkas PWA diperbarui.
@@ -203,6 +216,13 @@ Foto label atau masukan AI merupakan **data tidak dipercaya**. Pastikan angka, t
 
 **Cara mencadangkan:** buka Ringkasan, buat kata sandi yang kuat, unduh berkas `.santap`, simpan secara aman, dan pastikan proses impor dapat diuji dengan **data sintetis**. Jangan kirim berkas dan kata sandinya bersama-sama.
 
+### Pembaruan tanggal harian dan konteks laporan (beta5.6)
+
+- Jika SANTAP tetap terbuka melewati tengah malam, setelah aplikasi kembali aktif tanggal bawaan pencatatan makan, minum, timbang, catatan Vitamin K, dan perencana menu diperbarui ke tanggal lokal perangkat. Ringkasan dan grafik tujuh hari ikut disegarkan.
+- **Tanggal yang dipilih sendiri tidak diubah otomatis.** Pastikan tanggal benar sebelum menekan Simpan, terutama ketika mencatat kejadian hari sebelumnya.
+- Laporan Kontrol 7, 14, atau 30 hari menjelaskan bahwa **rencana diet yang ditampilkan adalah rencana yang tersimpan saat laporan dibuat**, bukan catatan resmi seluruh perubahan rencana pada periode tersebut. Bawa dokumen resep asli saat kontrol.
+- Pergantian tanggal tidak mengirim data ke server atau mengubah catatan yang sudah tersimpan. Data tetap berada pada browser pengguna.
+
 ### Jika catatan lokal rusak (FIX-03, beta5.5)
 
 SANTAP memeriksa JSON dan jenis data paling luar pada kategori catatan penyimpanan lokal saat aplikasi dibuka serta sebelum menyimpan. Jika ada kategori yang rusak, muncul peringatan **"Catatan perangkat perlu diperiksa"** dan perubahan catatan diblokir. **Data yang rusak tidak dihapus, tidak direset otomatis, dan tidak diganti diam-diam dengan catatan kosong.** Panel tampilan dapat menampilkan nilai bawaan sementara, tetapi itu **bukan** berarti catatan asli hilang.
@@ -216,6 +236,8 @@ SANTAP memeriksa JSON dan jenis data paling luar pada kategori catatan penyimpan
 **Batas perlindungan:** pemeriksaan ini mendeteksi JSON tidak terbaca, ukuran tidak wajar, dan jenis data paling luar yang keliru pada kategori kesehatan. Preferensi tema tidak mengunci catatan. Ini **belum memvalidasi semua isi catatan secara klinis atau seluruh struktur bersarang**. Salinan darurat terenkripsi melindungi berkas unduhan, tetapi catatan aktif di browser tetap tidak terenkripsi.
 
 **Cara menghapus:** gunakan fitur penghapusan data SANTAP setelah memastikan data boleh dihapus. Menghapus data browser atau menggunakan mode privat dapat menghilangkan catatan tanpa pemulihan. Jangan membersihkan data situs hanya untuk menyegarkan cache PWA.
+
+Catatan pengamatan makan dan menelan disimpan di kunci `pulih_swallowObservations`. Catatan ini termasuk cadangan terenkripsi dan laporan 7/14/30 hari. **Impor cadangan lama** yang tidak memuat kategori baru akan mengosongkan kategori pengamatan pada perangkat tujuan setelah persetujuan mengganti seluruh data. Cadangkan data perangkat tujuan terlebih dahulu.
 
 Untuk perangkat bersama, gunakan kunci layar/perangkat pribadi dan hindari catatan kesehatan yang dapat mengidentifikasi seseorang saat pengujian beta. Data kesehatan termasuk data pribadi spesifik yang membutuhkan tata kelola sesuai aturan yang berlaku.
 
@@ -234,9 +256,10 @@ santap/
 ├── index.html                 # UI dan mesin baca label
 ├── santap-v6.js               # Fitur Buku Rawat v6
 ├── santap-laporan.js          # Laporan kontrol lokal
+├── santap-observasi.js        # Jurnal pengamatan non-diagnostik pengasuh
 ├── santap-storage-health.js     # Deteksi JSON/tipe data bermasalah dan kunci tulis
 ├── santap-backup.js           # Ekspor/impor data terenkripsi
-├── santap-tab-guard.js        # Peringatan perubahan lintas tab
+├── santap-tab-guard.js        # Peringatan perubahan lintas tab, termasuk catatan pengamatan
 ├── sw.js                      # Cache statis PWA
 ├── manifest.webmanifest       # Identitas PWA
 ├── icon.svg                   # Ikon aplikasi
@@ -361,7 +384,7 @@ Untuk perubahan versi, baca [CHANGELOG.md](CHANGELOG.md); untuk hasil pengujian,
 ---
 
 <div align="center">
-  <strong>SANTAP v6.0-beta5.5</strong><br>
+  <strong>SANTAP v6.0-beta5.9</strong><br>
   Prototipe untuk edukasi dan pencatatan yang belum divalidasi klinis.<br>
   <small>POLKESRAYA AI ENGINEERING | Chat Edition v2.1-alpha1</small>
 </div>

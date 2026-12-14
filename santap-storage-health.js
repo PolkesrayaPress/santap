@@ -4,7 +4,7 @@
 const TYPES=Object.freeze({
  vals:'object',rx:'object',meals:'array',prods:'array',drink:'array',drinkGoal:'number-or-null',
  oralChecks:'object',weight:'array',vitk:'array',warfarin:'boolean',care:'object',
- visits:'array',menuPlans:'array',theme:'theme'
+ visits:'array',menuPlans:'array',swallowObservations:'array',theme:'theme'
 });
 const MAX_RECORD=900000;
 const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
@@ -14,6 +14,10 @@ function typeOK(value,type){
  if(type==='number-or-null')return value===null||(typeof value==='number'&&Number.isFinite(value));
  if(type==='theme')return value==='dark'||value==='light'||value===null;
  return typeof value===type;
+}
+function validObservation(x){
+ return x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')==='d|event|moment|note|reported'&&/^(?:19|20|21)\d{2}-\d{2}-\d{2}$/.test(x.d)&&!Number.isNaN(Date.parse(x.d+'T00:00:00Z'))&&new Date(x.d+'T00:00:00Z').toISOString().slice(0,10)===x.d&&x.d<=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)&&
+ ['sebelum','saat','sesudah'].includes(x.moment)&&['batuk','tersedak','suara','sulit','menolak','lainnya'].includes(x.event)&&typeof x.note==='string'&&x.note.length<=280&&typeof x.reported==='boolean';
 }
 function scan(storage){
  const issues=[];
@@ -26,6 +30,7 @@ function scan(storage){
   let value;
   try{value=JSON.parse(raw)}catch{issues.push({key,reason:'Format JSON tidak dapat dibaca.'});continue}
   if(!typeOK(value,type))issues.push({key,reason:'Jenis data tidak sesuai.'});
+  else if(key==='swallowObservations'&&(value.length>500||value.some(x=>!validObservation(x))))issues.push({key,reason:'Isi pengamatan tidak sesuai.'});
  }
  return issues;
 }

@@ -1,5 +1,41 @@
 # SANTAP changelog
 
+## 6.0-beta5.9, 2026-12-14
+
+- Riwayat pengamatan makan dan menelan yang sebelumnya hanya menampilkan 30 catatan terbaru kini memakai halaman 30 catatan. **Lebih baru** dan **Lebih lama** membuka semua catatan yang tersimpan (hingga 500), dalam urutan tanggal terbaru dan posisi input.
+- Tombol **Ubah** dan **Hapus** pada halaman lama menggunakan indeks catatan asli, bukan posisi halaman. Setelah edit, halaman catatan yang diperbarui ditampilkan; setelah menghapus entri terakhir pada halaman, navigasi menyesuaikan. Perpindahan halaman tidak mengubah penyimpanan atau membuang perubahan yang sedang disunting.
+- Menambahkan penanda `Menampilkan X–Y dari N catatan` dan `Halaman P dari Q`, tombol keyboard-accessible dan status batas halaman; tidak menambah data pasien, sinkronisasi atau pengambilan keputusan klinis.
+- `index.html` menambahkan entri riwayat versi baru; cache shell `santap-shell-v6-beta5-9` dan metadata versi backup diselaraskan. Tidak mengubah format `.santap`, skema `pulih_swallowObservations`, maksimum 500 catatan, rumus, IDDSI, endpoint PHP, ikon footer, palet, navigasi, atau atribusi pengembang.
+- Pengujian terfokus dengan data sintetis dan browser terisolasi. PWA HTTPS/offline nyata dan persetujuan klinis belum dilakukan. Status **BETA CANDIDATE**.
+
+
+## 6.0-beta5.8, 2026-12-13
+
+- Tambahkan alur **Ubah**, **Simpan perubahan**, **Batal perubahan** pada riwayat pengamatan makan dan menelan. Koreksi menimpa satu entri yang dipilih, bukan menambah duplikasi; tidak menulis data sebelum pengguna memilih Simpan.
+- Tombol **Hapus** sekarang meminta konfirmasi per entri untuk mengurangi penghapusan tidak sengaja. Penolakan atau kegagalan penyimpanan mempertahankan catatan lama. Peringatan data rusak dan pengaman tab lain tetap berlaku.
+- Koreksi otomatis ikut laporan kontrol dan cadangan berikutnya melalui kategori data yang sama. Format cadangan `.santap`, struktur kunci dan pembatasan klinis tidak berubah. Laporan lama yang sudah disalin/cetak tidak ikut berubah otomatis.
+- PWA cache `santap-shell-v6-beta5-8`; metadata versi backup beta5.8. Tidak mengubah formula, level IDDSI, server PHP opsional, ikon footer, desain, pengguna, dan endpoint.
+- Uji browser pada synthetic DOM dan Node WebCrypto dicatat di `TEST_REPORT.md`; HTTPS/PWA offline nyata dan sign-off klinis belum dilakukan. **BETA CANDIDATE**.
+
+
+## 6.0-beta5.7, 2026-12-13
+
+- Tambahkan **catatan pengamatan makan dan menelan** pada Bab Catatan makan, untuk kejadian yang dilihat pengasuh, bukan diagnosis atau verifikasi menelan aman. Input validasi tanggal/waktu/jenis kejadian, catatan opsional, status sudah disampaikan, riwayat dan hapus entri.
+- Simpan di `pulih_swallowObservations` dengan gagal-tertutup saat penyimpanan penuh, data rusak atau pengaman tab mengunci; daftarkan kunci baru dalam `santap-tab-guard.js` agar perubahan di tab lain mengunci penyuntingan; sanitasi tampilan dan batas maksimal 500 pengamatan. Tidak membuat akun, sinkronisasi atau transfer data keluar.
+- Laporan Kontrol 7/14/30 hari mencakup pengamatan dan menegaskan bahwa tidak adanya catatan bukan bukti tidak adanya kejadian. Cadangan terenkripsi memvalidasi kategori baru, tetap menerima cadangan lama yang sah, dan penghapusan semua data mencakup kategori baru.
+- Tambahkan `santap-observasi.js` ke shell PWA, versi cache `santap-shell-v6-beta5-7`. Perbarui panduan, kode, UAT dan laporan pengujian.
+- Tidak mengubah formula, IDDSI, regulasi Nutri-Level, server PHP opsional, URL, footer, warna, font, navigasi, atau kredit pengembang. Tidak dilakukan deployment.
+- Tetap BETA karena validasi klinis, keamanan endpoint PHP publik, dan pengujian HTTPS/offline nyata belum selesai.
+
+
+## 6.0-beta5.6, 2026-12-10
+
+- FIX-05: tanggal bawaan catatan di halaman Harian dan modul lanjutan diperbarui ketika aplikasi kembali aktif sesudah pergantian hari. Tanggal pilihan manual tidak ditimpa; grafik tujuh hari, ringkasan, dan panel hari ini disegarkan.
+- Laporan Kontrol secara eksplisit memberi konteks bahwa level IDDSI dan rencana diet yang tercantum adalah data yang tersimpan **saat laporan dibuat**, bukan bukti historis per tanggal makan.
+- Tidak mengubah algoritma gizi, status izin oral, struktur penyimpanan, format cadangan terenkripsi, endpoint PHP opsional, desain, logo, footer, dan identitas pengembang.
+- Pengujian RED/GREEN serta regresi dicatat dalam TEST_REPORT.md; uji enkripsi historis memiliki assertion substring acak yang flaky, dicatat sebagai utang tes tanpa menghapus bukti gagal.
+- Memperbarui cache shell PWA ke `santap-shell-v6-beta5-6`, README, manual UAT, peta kode, dan manifest. Tidak ada deployment.
+
 ## 6.0-beta5.5, 2026-12-10
 
 - FIX-03 / F-07: tambah `santap-storage-health.js` untuk mendeteksi JSON lokal yang tidak terbaca, tipe data root yang salah, dan ukuran record berlebihan. Saat rusak, tampilkan peringatan aksesibel, jangan menghapus data, dan blokir penulisan serta penghapusan data dari aplikasi.

@@ -1,6 +1,6 @@
 /* SANTAP v6.0-beta4: pengaman edit tab lama (best-effort, bukan kunci database). */
 (()=>{'use strict';
-const OWNED=new Set(['pulih_vals','pulih_rx','pulih_meals','pulih_prods','pulih_drink','pulih_drinkGoal','pulih_oralChecks','pulih_weight','pulih_vitk','pulih_warfarin','pulih_care','pulih_visits','pulih_menuPlans']);
+const OWNED=new Set(['pulih_vals','pulih_rx','pulih_meals','pulih_prods','pulih_drink','pulih_drinkGoal','pulih_oralChecks','pulih_weight','pulih_vitk','pulih_warfarin','pulih_care','pulih_visits','pulih_menuPlans','pulih_swallowObservations']);
 const warning=document.getElementById('tabDataWarning');
 const reload=document.getElementById('tabDataReload');
 let locked=false;

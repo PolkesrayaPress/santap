@@ -50,3 +50,39 @@ Project ID SANTAP. Baseline sumber: v6.0-beta4. Coverage file aplikasi: index.ht
 - `santap-backup.js` -> `SANTAP_STORAGE_HEALTH.isLocked` (**EXTRACTED**, tombol salinan darurat hanya saat ada kerusakan). Impor normal memvalidasi cadangan terenkripsi dan dapat mengganti data hanya lewat persetujuan pengguna; tidak menjalankan pemulihan otomatis.
 - `sw.js` -> `santap-storage-health.js` (**EXTRACTED**, shell cache). `santap-laporan.js` masih membaca record lokal dengan aturan fail-closed yang sudah ada dan tidak diubah.
 - **Gaps:** tipe objek root diperiksa, validasi nested komprehensif belum ditambahkan. Pengujian HTTPS nyata, kondisi browser dua tab, dan validasi klinis belum dilakukan. Peta ini bukan graph lengkap seluruh aplikasi.
+
+
+## Delta FIX-05 / v6.0-beta5.6 (source terfokus)
+
+- `index.html` -> kalkulasi `localToday()` pada runtime -> `days7`, judul ringkasan, dan tanggal bawaan jurnal. Event `visibilitychange`, `focus`, `pageshow` memanggil `revalidateDay` hanya jika tanggal lokal berubah (EXTRACTED: fungsi utama). Jalur ini **tidak menulis** localStorage.
+- `index.html` -> event `santap:day-changed` -> `santap-v6.js` (**EXTRACTED**: event listener) untuk menggeser default `drinkDate`, `weightDate`, `vitkDate`, `planDate` bila belum diganti manual; re-render ringkasan minum/perawatan mulut/refleksi/panel hari ini.
+- `santap-laporan.js` -> localStorage `pulih_rx`, `pulih_meals`, lainnya (read-only): header rencana kini menyebut status **pada saat laporan dibuat**, tidak membuat snapshot historis resep yang belum tersedia. Data dan format laporan lainnya dipertahankan.
+- `sw.js` -> cache key beta5.6 (EXTRACTED); daftar aset unchanged. `santap-backup.js` serta PHP opsional tidak disentuh.
+- Tidak membuat graph seluruh runtime. Endpoint PHP autentikasi tetap HIGH jika diaktifkan; HTTPS, klinis, dan perilaku banyak tab nyata tetap belum diuji.
+
+## Delta v6.0-beta5.7 | SANTAP Observasi (P01 scoped map, source-derived)
+
+- `index.html` -> `santap-observasi.js` (EXTRACTED: script tag dan kontrol ID).
+- `santap-observasi.js` -> `pulih_swallowObservations` (EXTRACTED: write/read dengan guard) dan `SANTAP_STORAGE_HEALTH`, `SANTAP_TAB_GUARD` (EXTRACTED: pemeriksaan kunci sebelum tulis). `santap-tab-guard.js` mendaftarkan kunci baru sebagai event `storage` yang mengunci tab tertinggal.
+- `santap-storage-health.js` -> `pulih_swallowObservations` (EXTRACTED: validasi saat aplikasi dibuka), `santap-backup.js` -> kategori yang sama (EXTRACTED: validate/export/import), `santap-laporan.js` -> kategori yang sama (EXTRACTED: laporan read-only).
+- `index.html` -> penghapusan menyeluruh (EXTRACTED: wipeKeys mencakup kategori baru); `sw.js` -> shell `santap-observasi.js` (EXTRACTED: cache aset, bukan data kesehatan).
+- Jalur dinamis/hosting, service worker nyata, akses pasien lintas perangkat: **UNKNOWN/NOT_RUN**. Peta ini bukan graph exhaustive. Kontrak lain diperiksa dengan diff statis dan uji terfokus; verifikasi klinis tidak dapat disimpulkan dari lint.
+
+
+## Delta v6.0-beta5.8 | koreksi pengamatan (scope terfokus)
+
+- `index.html` -> tombol `obsCancel` dan label versi -> `santap-observasi.js` (EXTRACTED: elemen DOM + script defer, tidak ada perubahan navigasi/footer atau token CSS).
+- `santap-observasi.js` -> `beginEdit(index)` -> form pengamatan existing, `add()` -> `save(localStorage,next)` -> kunci `pulih_swallowObservations`; `remove()` -> `window.confirm` -> `save()`. Koreksi dan hapus hanya memodifikasi data setelah commit sukses.
+- `santap-laporan.js` -> `pulih_swallowObservations` (READ, EXTRACTED sebelumnya), memakai entri terkoreksi ketika laporan diminta ulang. Tidak menambahkan antarmuka, role, atau API.
+- `santap-backup.js` -> `readCurrent()` -> kategori yang sama; perubahan hanya metadata `appVersion`. Format, kunci, KDF dan enkripsi tidak berubah.
+- `sw.js` -> `santap-observasi.js` dalam cache shell, versi cache baru.
+- Area tidak diperiksa: runtime hosting asli, lintas tab origin nyata, efek cetak pada perangkat, audit seluruh graph dependencies. Ini hanya peta ketergantungan langsung, bukan graph lengkap.
+
+
+## Delta v6.0-beta5.9 | pagination pengamatan (peta terbatas, bersumber dari source)
+
+- `index.html` -> elemen `#obsHistory` dan `santap-observasi.js` (EXTRACTED: kontrol DOM dan script tag; baris riwayat versi ditambahkan). Footer, navigasi, CSS, dan semua URL tidak berubah.
+- `santap-observasi.js` -> `orderedRows()` -> penyusunan `{entry,index}` berdasarkan tanggal dan indeks asli; `render()` -> tampilan halaman 30 baris, pagination dan status teks. Event delegated `history.click` memilih tombol halaman atau `data-obs-edit`/`data-obs-delete` yang tetap mengarah pada indeks asli.
+- `santap-observasi.js` -> `save(localStorage,next)` memakai `SANTAP_STORAGE_HEALTH` dan `SANTAP_TAB_GUARD` (EXTRACTED: jalur mutasi lama tidak dilonggarkan). Perpindahan halaman tidak memanggil penyimpanan. `santap-laporan.js` dan `santap-backup.js` tetap membaca semua entri, bukan hanya halaman terlihat.
+- `sw.js` -> cache shell versi beta5.9; aset sama, tidak ada cache API. `santap-backup.js` hanya mengubah metadata versi.
+- **Gaps:** peta ini hanya mencakup jalur pagination, bukan graph runtime menyeluruh. Pengujian HTTPS nyata, service worker pada hosting, perangkat seluler fisik dan clinical UAT belum dilakukan.

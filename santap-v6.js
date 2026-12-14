@@ -26,7 +26,9 @@ let plans=filterValid(read('menuPlans',[]),x=>x&&validDate(x.d,true)&&typeof x.f
 let caregiver=read('care',{});if(!caregiver||typeof caregiver!=='object')caregiver={};
 let warfarin=read('warfarin',false)===true;
 let goal=read('drinkGoal',null);if(!Number.isFinite(goal)||goal<100||goal>5000)goal=null;
-for(const id of ['drinkDate','weightDate','vitkDate','planDate'])el(id).value=today();
+const AUTO_DATE_IDS=['drinkDate','weightDate','vitkDate','planDate'];
+let lastAutoDate=today();
+for(const id of AUTO_DATE_IDS)el(id).value=lastAutoDate;
 const persist=(key,val,status)=>{if(!save(key,val)){text(status,'Penyimpanan penuh atau diblokir. Data baru tidak tersimpan.');return false}return true};
 function refreshHome(){
  const rx=bridge.getRx();
@@ -104,6 +106,11 @@ window.santapV6Summary=()=>{
 function init(){
  oralToday();renderDrinks();renderWeights();renderMenu();renderWarfarin();renderCare();renderVisits();refreshHome();bridge.refreshSummary();
  window.addEventListener('hashchange',()=>{refreshHome();renderMenu();oralToday();});
+ window.addEventListener('santap:day-changed',()=>{
+  const next=today(),previous=lastAutoDate;if(next===previous)return;
+  for(const id of AUTO_DATE_IDS){if(el(id).value===previous)el(id).value=next}
+  lastAutoDate=next;oralToday();renderDrinks();renderCare();refreshHome();bridge.refreshSummary();
+ });
  window.addEventListener('santap:rx-changed',()=>{renderMenu();renderDrinks();refreshHome();});
  window.addEventListener('santap:reset',()=>{drinks=[];checks={};weights=[];vitk=[];visits=[];plans=[];caregiver={};warfarin=false;goal=null;for(const id of ['drinkMl','drinkGoal','weightKg','vitkNote','visitQ','planNote'])el(id).value='';oralToday();renderDrinks();renderWeights();renderMenu();renderWarfarin();renderCare();renderVisits();refreshHome();bridge.refreshSummary();});
 }
