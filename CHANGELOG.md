@@ -1,3 +1,20 @@
+# Changelog
+
+## 6.0-beta5.11, 2026-12-15
+- Menambahkan filter rentang tanggal inklusif pada riwayat pengamatan makan/menelan dan menggabungkannya dengan tiga filter yang sudah ada.
+- Validasi interval terbalik dengan peringatan jelas. Hapus filter mengosongkan tanggal; pencarian hanya membaca `localStorage`.
+- Tidak ada perubahan format data, logika gizi, IDDSI, URL, footer, palette, backend atau skema cadangan.
+- Cache PWA diperbarui. Distribusi GitHub Pages dipisah dari arsip internal, maksimum 90 berkas per paket.
+- Tetap BETA CANDIDATE: tidak ada deployment HTTPS, UAT pengasuh atau validasi klinis.
+
+
+## 6.0-beta5.11, 2026-12-15
+- Menambahkan filter rentang tanggal inklusif pada riwayat pengamatan makan/menelan dan menggabungkannya dengan tiga filter yang sudah ada.
+- Validasi interval terbalik dengan peringatan jelas. Hapus filter mengosongkan tanggal; pencarian hanya membaca `localStorage`.
+- Tidak ada perubahan format data, logika gizi, IDDSI, URL, footer, palette, backend atau skema cadangan.
+- Cache PWA diperbarui. Distribusi GitHub Pages dipisah dari arsip internal, maksimum 90 berkas per paket.
+- Tetap BETA CANDIDATE: tidak ada deployment HTTPS, UAT pengasuh atau validasi klinis.
+
 # SANTAP changelog
 
 ## 6.0-beta5.10, 2026-12-15

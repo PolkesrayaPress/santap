@@ -1,4 +1,4 @@
-/* SANTAP v6.0-beta5.10 | Jurnal pengamatan pengasuh, bukan penilaian disfagia. */
+/* SANTAP v6.0-beta5.11 | Jurnal pengamatan pengasuh, bukan penilaian disfagia. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const STORAGE_KEY='pulih_swallowObservations';
@@ -16,8 +16,8 @@ function save(storage,rows){if(window.SANTAP_STORAGE_HEALTH?.isLocked()||window.
  try{storage.setItem(STORAGE_KEY,JSON.stringify(rows));return true}catch{return false}}
 window.SANTAP_OBSERVASI=Object.freeze({MOMENTS,EVENTS,validDate,validEntry,load,save});
 const date=$('obsDate'),moment=$('obsMoment'),event=$('obsEvent'),note=$('obsNote'),reported=$('obsReported'),button=$('obsSave'),cancel=$('obsCancel'),history=$('obsHistory'),status=$('obsStatus');
-const filterText=$('obsFilterText'),filterEvent=$('obsFilterEvent'),filterReported=$('obsFilterReported'),filterClear=$('obsFilterClear'),filterStatus=$('obsFilterStatus');
-if(!date||!moment||!event||!note||!reported||!button||!cancel||!history||!status||!filterText||!filterEvent||!filterReported||!filterClear||!filterStatus)return;
+const filterText=$('obsFilterText'),filterEvent=$('obsFilterEvent'),filterReported=$('obsFilterReported'),filterStart=$('obsFilterStart'),filterEnd=$('obsFilterEnd'),filterClear=$('obsFilterClear'),filterStatus=$('obsFilterStatus');
+if(!date||!moment||!event||!note||!reported||!button||!cancel||!history||!status||!filterText||!filterEvent||!filterReported||!filterStart||!filterEnd||!filterClear||!filterStatus)return;
 const PAGE_SIZE=30;let pageIndex=0;
 let rows=[];let dataError=null;let editingIndex=null;let previousAutoDate=today();date.value=previousAutoDate;date.max=previousAutoDate;
 function say(message){status.textContent=message}
@@ -28,14 +28,15 @@ function beginEdit(index){if(!Number.isInteger(index)||index<0||index>=rows.leng
  button.textContent='Simpan perubahan';cancel.hidden=false;say('Mode ubah. Periksa isi catatan lalu simpan, atau pilih Batal perubahan.');date.focus();return true;
 }
 function orderedRows(){return rows.map((entry,index)=>({entry,index})).sort((a,b)=>b.entry.d.localeCompare(a.entry.d)||b.index-a.index)}
-function activeFilter(){return Boolean(filterText.value.trim()||filterEvent.value||filterReported.value)}
+function activeFilter(){return Boolean(filterText.value.trim()||filterEvent.value||filterReported.value||filterStart.value||filterEnd.value)}
+function reversedDates(){return Boolean(filterStart.value&&filterEnd.value&&filterStart.value>filterEnd.value)}
 function filteredRows(){const query=filterText.value.trim().slice(0,80).toLocaleLowerCase('id-ID');
- return orderedRows().filter(({entry:x})=>(!query||[x.d,MOMENTS[x.moment],EVENTS[x.event],x.note].some(v=>v.toLocaleLowerCase('id-ID').includes(query)))&&(!filterEvent.value||x.event===filterEvent.value)&&(!filterReported.value||(filterReported.value==='yes'?x.reported:!x.reported)));
+ return (reversedDates()?[]:orderedRows().filter(({entry:x})=>(!query||[x.d,MOMENTS[x.moment],EVENTS[x.event],x.note].some(v=>v.toLocaleLowerCase('id-ID').includes(query)))&&(!filterEvent.value||x.event===filterEvent.value)&&(!filterReported.value||(filterReported.value==='yes'?x.reported:!x.reported))&&(!filterStart.value||x.d>=filterStart.value)&&(!filterEnd.value||x.d<=filterEnd.value)));
 }
 function render(){
  if(dataError){history.textContent=dataError;filterStatus.textContent='Riwayat bermasalah. Filter tidak tersedia sampai data dipulihkan.';return;}
  const ordered=filteredRows();const total=ordered.length;const pageCount=Math.max(1,Math.ceil(total/PAGE_SIZE));
- filterStatus.textContent=`Hasil pencarian: ${total} dari ${rows.length} catatan tersimpan. Pencarian tidak mengubah data.`;
+ filterStatus.textContent=reversedDates()?'Rentang tanggal tidak valid: tanggal mulai sesudah tanggal akhir. Periksa filter. Data tersimpan tidak berubah.':`Hasil pencarian: ${total} dari ${rows.length} catatan tersimpan. Pencarian tidak mengubah data.`;
  pageIndex=Math.max(0,Math.min(pageIndex,pageCount-1));
  const offset=pageIndex*PAGE_SIZE;const visible=ordered.slice(offset,offset+PAGE_SIZE);
  const pager=total>PAGE_SIZE?`<div class="obs-history-pages"><p class="small" role="status">Menampilkan ${offset+1}–${Math.min(offset+PAGE_SIZE,total)} dari ${total} catatan · Halaman ${pageIndex+1} dari ${pageCount}</p><nav class="row" aria-label="Halaman riwayat pengamatan"><button type="button" class="btn ghost" data-obs-page="prev" ${pageIndex===0?'disabled':''} aria-label="Tampilkan pengamatan lebih baru">&#8592; Lebih baru</button><button type="button" class="btn ghost" data-obs-page="next" ${pageIndex>=pageCount-1?'disabled':''} aria-label="Tampilkan pengamatan lebih lama">Lebih lama &#8594;</button></nav></div>`:total?`<p class="small">Menampilkan 1–${total} dari ${total} catatan.</p>`:'';
@@ -57,8 +58,8 @@ function remove(index){if(!Number.isInteger(index)||index<0||index>=rows.length)
  const next=rows.filter((_,i)=>i!==index);if(!save(localStorage,next)){say('Tidak dapat menghapus. Catatan sebelumnya tetap tersedia.');return false}
  rows=next;resetForm();say('Catatan pengamatan dihapus.');render();return true;
 }
-for(const [control,kind] of [[filterText,'input'],[filterEvent,'change'],[filterReported,'change']])control.addEventListener(kind,()=>{pageIndex=0;render()});
-filterClear.addEventListener('click',()=>{filterText.value='';filterEvent.value='';filterReported.value='';pageIndex=0;render();filterText.focus()});
+for(const [control,kind] of [[filterText,'input'],[filterEvent,'change'],[filterReported,'change'],[filterStart,'change'],[filterEnd,'change']])control.addEventListener(kind,()=>{pageIndex=0;render()});
+filterClear.addEventListener('click',()=>{filterText.value='';filterEvent.value='';filterReported.value='';filterStart.value='';filterEnd.value='';pageIndex=0;render();filterText.focus()});
 button.addEventListener('click',add);
 cancel.addEventListener('click',()=>{resetForm();say('Perubahan dibatalkan. Catatan tersimpan tidak diubah.');});
 history.addEventListener('click',ev=>{const pageButton=ev.target.closest('button[data-obs-page]');if(pageButton){if(pageButton.disabled)return;const delta=pageButton.dataset.obsPage==='prev'?-1:1;const max=Math.max(0,Math.ceil(filteredRows().length/PAGE_SIZE)-1);pageIndex=Math.max(0,Math.min(max,pageIndex+delta));render();return;}const edit=ev.target.closest('button[data-obs-edit]');if(edit){beginEdit(Number(edit.dataset.obsEdit));return;}const del=ev.target.closest('button[data-obs-delete]');if(del)remove(Number(del.dataset.obsDelete))});

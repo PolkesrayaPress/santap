@@ -1,5 +1,5 @@
 /* Cache hanya kode statis, bukan data kesehatan atau panggilan API. */
-const CACHE='santap-shell-v6-beta5-10';
+const CACHE='santap-shell-v6-beta5-11';
 const SHELL=['./index.html','./santap-storage-health.js','./santap-tab-guard.js','./santap-v6.js','./santap-backup.js','./santap-laporan.js','./santap-observasi.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('santap-shell-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

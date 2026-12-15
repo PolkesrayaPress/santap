@@ -8,7 +8,7 @@
 **Buku rawat digital untuk membantu pengasuh keluarga mencatat pelaksanaan rencana gizi penyintas stroke di rumah.**
 
 ![Status](https://img.shields.io/badge/status-BETA%20CANDIDATE-f59e0b?style=flat-square)
-![Version](https://img.shields.io/badge/versi-6.0--beta5.10-046670?style=flat-square)
+![Version](https://img.shields.io/badge/versi-6.0--beta5.11-046670?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-046670?style=flat-square)
 ![Language](https://img.shields.io/badge/bahasa-Indonesia-046670?style=flat-square)
 
@@ -46,7 +46,7 @@ SANTAP memakai konsep **Buku Rawat + Teman Harian**, dengan tujuh bab dan ringka
 
 | Informasi | Keterangan |
 |---|---|
-| Versi | **6.0-beta5.10**, kandidat pengujian |
+| Versi | **6.0-beta5.11**, kandidat pengujian |
 | Jenis | Website statis dan Progressive Web App (PWA) |
 | Bahasa antarmuka | Indonesia |
 | Teknologi | HTML, CSS, JavaScript; PHP **opsional** dan tidak disarankan diaktifkan untuk publik |
@@ -114,6 +114,18 @@ Diagram ini adalah **alur produk**, bukan protokol terapi. Kehadiran dokumen ren
 
 Untuk panduan tombol per halaman dan arti istilah, lihat halaman **Panduan** di dalam aplikasi.
 
+
+### Filter rentang tanggal v6.0-beta5.11
+
+Pada **Riwayat pengamatan**, isi **Mulai tanggal** atau **Sampai tanggal** (atau keduanya) untuk melihat catatan sesuai periode, termasuk tanggal awal dan akhir. Filter periode dapat digabung dengan pencarian teks, jenis kejadian, dan status penyampaian. Jika tanggal mulai lebih akhir daripada tanggal akhir, aplikasi menampilkan peringatan dan tidak menampilkan hasil sampai diperbaiki. **Hapus filter** mengosongkan semua filter sekaligus. Filter bekerja di browser, tidak menulis data atau mengirim catatan ke server. Hasil nihil tidak membuktikan tidak ada keluhan menelan.
+
+Untuk GitHub Pages, gunakan **paket runtime saja** (13 berkas) dan ekstrak sebelum mengunggah isinya. Simpan laporan pengujian serta endpoint PHP opsional dalam arsip internal, bukan pada repository publik. Pembagian arsip engineering dijaga maksimal 90 berkas per bagian. Backup data pengasuh tidak boleh diunggah ke repository.
+
+### Filter rentang tanggal v6.0-beta5.11
+
+Pada **Riwayat pengamatan**, isi **Mulai tanggal** atau **Sampai tanggal** (atau keduanya) untuk melihat catatan sesuai periode, termasuk tanggal awal dan akhir. Filter periode dapat digabung dengan pencarian teks, jenis kejadian, dan status penyampaian. Jika tanggal mulai lebih akhir daripada tanggal akhir, aplikasi menampilkan peringatan dan tidak menampilkan hasil sampai diperbaiki. **Hapus filter** mengosongkan semua filter sekaligus. Filter bekerja di browser, tidak menulis data atau mengirim catatan ke server. Hasil nihil tidak membuktikan tidak ada keluhan menelan.
+
+Untuk GitHub Pages, gunakan **paket runtime saja** (13 berkas) dan ekstrak sebelum mengunggah isinya. Simpan laporan pengujian serta endpoint PHP opsional dalam arsip internal, bukan pada repository publik. Pembagian arsip engineering dijaga maksimal 90 berkas per bagian. Backup data pengasuh tidak boleh diunggah ke repository.
 
 ### Fitur pengamatan v6.0-beta5.7 sampai v6.0-beta5.10
 
@@ -306,6 +318,10 @@ Pengujian tidak dilakukan menggunakan data pasien nyata. Audit satu model bukan 
 4. Ganti **seluruh aset statis** yang terkait, termasuk `index.html` dan `sw.js`, agar tidak menggunakan campuran versi cache.
 5. Muat ulang setelah PWA memperbarui service worker. **Jangan hapus `localStorage` untuk memperbarui tampilan**.
 
+**Rollback beta5.11:** pulihkan seluruh aset runtime v6.0-beta5.10 pada staging dan periksa cache PWA. Data pengamatan dan cadangan `.santap` tidak berubah. Filter tanggal tidak tersedia pada versi lama; jangan hapus `localStorage`.
+
+**Rollback beta5.11:** pulihkan seluruh aset runtime v6.0-beta5.10 pada staging dan periksa cache PWA. Data pengamatan dan cadangan `.santap` tidak berubah. Filter tanggal tidak tersedia pada versi lama; jangan hapus `localStorage`.
+
 **Rollback beta5.10:** pulihkan semua aset statis **v6.0-beta5.9** dari salinan sebelumnya, termasuk service worker, lalu uji kembali fitur jurnal dan laporan. Skema pengamatan serta format `.santap` v1 tidak berubah, sehingga tidak ada migrasi data. Versi beta5.9 tidak memiliki filter baru, tetapi tetap memiliki navigasi 30 catatan per halaman. Jangan menghapus `localStorage` untuk mengganti cache, dan jangan melakukan migrasi atau penghapusan destruktif tanpa persetujuan eksplisit.
 
 ## 16. Pemecahan masalah dan FAQ
@@ -388,7 +404,7 @@ Untuk perubahan versi, baca [CHANGELOG.md](CHANGELOG.md); untuk hasil pengujian,
 ---
 
 <div align="center">
-  <strong>SANTAP v6.0-beta5.10</strong><br>
+  <strong>SANTAP v6.0-beta5.11</strong><br>
   Prototipe untuk edukasi dan pencatatan yang belum divalidasi klinis.<br>
   <small>SMARTPROMPT.ID / POLKESRAYA AI ENGINEERING | Chat Edition v3.1-alpha1</small>
 </div>
