@@ -8,7 +8,7 @@
 **Buku rawat digital untuk membantu pengasuh keluarga mencatat pelaksanaan rencana gizi penyintas stroke di rumah.**
 
 ![Status](https://img.shields.io/badge/status-BETA%20CANDIDATE-f59e0b?style=flat-square)
-![Version](https://img.shields.io/badge/versi-6.0--beta5.9-046670?style=flat-square)
+![Version](https://img.shields.io/badge/versi-6.0--beta5.10-046670?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-046670?style=flat-square)
 ![Language](https://img.shields.io/badge/bahasa-Indonesia-046670?style=flat-square)
 
@@ -46,7 +46,7 @@ SANTAP memakai konsep **Buku Rawat + Teman Harian**, dengan tujuh bab dan ringka
 
 | Informasi | Keterangan |
 |---|---|
-| Versi | **6.0-beta5.9**, kandidat pengujian |
+| Versi | **6.0-beta5.10**, kandidat pengujian |
 | Jenis | Website statis dan Progressive Web App (PWA) |
 | Bahasa antarmuka | Indonesia |
 | Teknologi | HTML, CSS, JavaScript; PHP **opsional** dan tidak disarankan diaktifkan untuk publik |
@@ -75,7 +75,7 @@ Tidak ada akun atau **peran PLP/tendik sebagai pengguna aplikasi**. Jabatan PLP 
 | **2. Tekstur** | Mencatat status oral, level makanan/cairan, penetap dan tanggal | Level IDDSI **ditentukan tenaga kesehatan**, bukan aplikasi |
 | **3. Menu** | Mencatat menu dari rencana petugas | Bukan generator resep medis atau penjamin kesesuaian tekstur |
 | **4. Label** | Memasukkan informasi label, natrium, alergen dan BTP | Angka tidak terbaca tidak ditebak; Nutri-Level bersifat estimasi terbatas |
-| **5. Harian** | Catatan makan, minum, timbang, perawatan mulut dan pengamatan saat makan/menelan | Pengamatan bukan diagnosis atau penilaian aman menelan; catatan tidak lengkap bukan berarti tidak terjadi kesulitan |
+| **5. Harian** | Catatan makan, minum, timbang, perawatan mulut dan pengamatan saat makan/menelan serta cari/filter riwayat | Pengamatan bukan diagnosis atau penilaian aman menelan; catatan tidak lengkap bukan berarti tidak terjadi kesulitan |
 | **6. Kelas** | Materi pengenalan dan kuis | Materi masih membutuhkan peninjauan klinis |
 | **7. Tanya** | Edukasi NutriBestie melalui salin prompt atau layanan opsional | Bukan konsultasi medis darurat |
 | **Vitamin K** | Catatan opsional bila ada resep warfarin | Tidak mengubah dosis atau pengobatan |
@@ -109,15 +109,17 @@ Diagram ini adalah **alur produk**, bukan protokol terapi. Kehadiran dokumen ren
 3. Buka **Menu** hanya jika rencana makanan tercatat lengkap dan sesuai petugas. Jika rencana berubah, menu lama menjadi riwayat dan harus diperiksa ulang.
 4. Buka **Catatan makan > Catatan pengamatan makan dan menelan** bila ada kejadian yang terlihat. Pilih tanggal, kapan terjadi, dan jenis pengamatan, tanpa memasukkan identitas pribadi. Kolom **Sudah disampaikan** hanya dicentang bila kejadian memang telah disampaikan kepada tenaga kesehatan. Jika salah memasukkan catatan, pilih **Ubah** pada riwayat, koreksi, lalu **Simpan perubahan**. Pilih **Batal perubahan** jika tidak ingin menyimpan koreksi. Tombol **Hapus** sekarang meminta konfirmasi sebelum menghapus satu entri.
 5. Buka **Cek label** untuk membaca natrium dan informasi produk. Periksa kembali angka terhadap kemasan asli.
-5. Buka **Ringkasan**, pilih **7, 14, atau 30 hari**, lalu salin atau cetak laporan. Hari tanpa catatan bukan berarti pasien tidak makan atau tidak minum.
-6. Buka **Cadangkan dan pindahkan catatan** untuk membuat salinan terenkripsi sebelum mengganti perangkat atau memperbarui aplikasi.
+6. Buka **Ringkasan**, pilih **7, 14, atau 30 hari**, lalu salin atau cetak laporan. Hari tanpa catatan bukan berarti pasien tidak makan atau tidak minum.
+7. Buka **Cadangkan dan pindahkan catatan** untuk membuat salinan terenkripsi sebelum mengganti perangkat atau memperbarui aplikasi.
 
 Untuk panduan tombol per halaman dan arti istilah, lihat halaman **Panduan** di dalam aplikasi.
 
 
-### Fitur pengamatan v6.0-beta5.7 sampai v6.0-beta5.9
+### Fitur pengamatan v6.0-beta5.7 sampai v6.0-beta5.10
 
 Fitur berada pada **Catatan makan**, tanpa menu atau peran pengguna baru. Teks pengamatan dibatasi 280 karakter. Pilihan kejadian adalah kategori observasi pengasuh, **bukan** klasifikasi penyakit. Riwayat dapat ditinjau hingga **500 catatan** lewat tombol **Lebih baru** dan **Lebih lama** (30 per halaman), **dikoreksi dengan tombol Ubah** termasuk pada halaman lama, dibatalkan tanpa menyimpan dengan **Batal perubahan**, dan dihapus setelah konfirmasi eksplisit. Tampilan halaman hanya membaca data, tidak menghapus atau memindahkan catatan; bila catatan pada halaman terakhir dihapus, halaman sebelumnya ditampilkan secara otomatis. Koreksi baru muncul dalam laporan kontrol saat laporan dibuat ulang. Jika ruang penyimpanan penuh atau tab lain mengunci perubahan, catatan sebelumnya tetap disimpan dan formulir koreksi tidak direset. Laporan kontrol menampilkan pengamatan sesuai tanggal; tidak ada catatan **tidak berarti** tidak ada kejadian. Jangan mengubah menu, obat, atau level IDDSI berdasarkan pengamatan atau hasil aplikasi.
+
+**Baru v6.0-beta5.10, pencarian dan penyaringan riwayat:** Pada bagian **Riwayat pengamatan**, ketik kata kunci pada **Cari tanggal, kejadian, atau catatan**. Pencarian menerima sebagian tanggal format `YYYY-MM-DD`, jenis kejadian, waktu kejadian, atau teks catatan, tanpa membedakan huruf besar/kecil. Pilih **Jenis kejadian** dan **Status penyampaian** jika ingin mempersempit hasil; ketiganya digabungkan. Daftar menampilkan 30 hasil per halaman, sementara **Hasil pencarian: X dari Y catatan** menunjukkan jumlah yang cocok dan jumlah keseluruhan. Tekan **Hapus filter** untuk kembali menampilkan semuanya. Filter hanya mengubah tampilan, tidak menyimpan kata kunci atau mengirim data keluar. Semua entri yang cocok tetap dapat dipilih **Ubah** atau **Hapus** dengan perlindungan yang sama. Jika setelah koreksi entri tidak lagi cocok dengan filter, aplikasi memberi pesan agar filter dihapus untuk melihat entri tersebut. Status **Belum ditandai** bukan bukti kejadian belum disampaikan; hanya berarti kotaknya belum ditandai pengasuh. Apabila data lokal rusak, filter tidak akan menyembunyikan peringatan pemulihan.
 
 Dalam kondisi tersedak berat, gangguan napas, atau gejala stroke mendadak, segera cari pertolongan darurat. Untuk kejadian menelan yang mengkhawatirkan, segera hubungi tenaga kesehatan. Validasi konten oleh tenaga berkompeten disfagia belum selesai.
 
@@ -283,6 +285,8 @@ Prinsip pengujian POLKESRAYA AI ENGINEERING: bedakan **PASS** dari uji aktual, *
 
 | Gate | Status kandidat | Catatan |
 |---|---|---|
+| Pencarian/filter pengamatan (beta5.10) | **20/20 browser terfokus PASS** | Data sintetis, tanpa server; lihat `tests/S510_BROWSER_RESULTS.json` |
+| Regresi riwayat 500 catatan (beta5.10) | **18/18 browser terfokus PASS** | Bukan uji pengasuh nyata; lihat `tests/S510_PG_BROWSER_RESULTS.json` |
 | Pemeriksaan sintaks dan regresi kode | Lihat `TEST_REPORT.md` | Hasil terkait hash kandidat |
 | FIX-02: kasus laktosa dan Nutri-Level | Lihat `tests/FIX02_UNIT_RESULTS.json` | Input sintetis dan pemeriksaan batas |
 | FIX-02: antarmuka browser | Lihat `tests/FIX02_BROWSER_RESULTS.json` | Browser terisolasi, bukan pengujian situs produksi |
@@ -302,7 +306,7 @@ Pengujian tidak dilakukan menggunakan data pasien nyata. Audit satu model bukan 
 4. Ganti **seluruh aset statis** yang terkait, termasuk `index.html` dan `sw.js`, agar tidak menggunakan campuran versi cache.
 5. Muat ulang setelah PWA memperbarui service worker. **Jangan hapus `localStorage` untuk memperbarui tampilan**.
 
-**Rollback:** pulihkan aset lengkap **v6.0-beta5.3** dari salinan lama, termasuk service worker, dan ulangi pemeriksaan fitur. Versi ini tidak mengubah skema data `.santap` v1. Saat rollback, perhitungan Nutri-Level kembali ke perilaku lama, sehingga **jangan gunakan hasil klasifikasi tersebut untuk keputusan kesehatan**. Jangan melakukan migrasi atau penghapusan destruktif tanpa persetujuan eksplisit.
+**Rollback beta5.10:** pulihkan semua aset statis **v6.0-beta5.9** dari salinan sebelumnya, termasuk service worker, lalu uji kembali fitur jurnal dan laporan. Skema pengamatan serta format `.santap` v1 tidak berubah, sehingga tidak ada migrasi data. Versi beta5.9 tidak memiliki filter baru, tetapi tetap memiliki navigasi 30 catatan per halaman. Jangan menghapus `localStorage` untuk mengganti cache, dan jangan melakukan migrasi atau penghapusan destruktif tanpa persetujuan eksplisit.
 
 ## 16. Pemecahan masalah dan FAQ
 
@@ -352,7 +356,7 @@ Saat online, muat ulang aplikasi dan buka kembali sesudah service worker mendapa
 2. Penguatan keamanan endpoint opsional sebelum boleh diaktifkan publik.
 3. Validasi aturan Nutri-Level, antropometri, IDDSI dan konten pengasuh oleh pihak kompeten.
 4. UAT pengasuh dan pemulihan data di staging HTTPS, tanpa data pasien nyata.
-5. Fitur catatan kesulitan makan/menelan hanya setelah alur keselamatan disepakati.
+5. Tinjau dan validasi bersama tenaga kesehatan kompeten seluruh alur **Catatan pengamatan makan dan menelan** yang telah ada sejak beta5.7, tanpa membuat diagnosis atau mengubah IDDSI otomatis.
 
 SANTAP tetap berstatus **CANDIDATE / BETA** sampai semua gate wajib yang relevan memiliki bukti.
 
@@ -384,7 +388,7 @@ Untuk perubahan versi, baca [CHANGELOG.md](CHANGELOG.md); untuk hasil pengujian,
 ---
 
 <div align="center">
-  <strong>SANTAP v6.0-beta5.9</strong><br>
+  <strong>SANTAP v6.0-beta5.10</strong><br>
   Prototipe untuk edukasi dan pencatatan yang belum divalidasi klinis.<br>
-  <small>POLKESRAYA AI ENGINEERING | Chat Edition v2.1-alpha1</small>
+  <small>SMARTPROMPT.ID / POLKESRAYA AI ENGINEERING | Chat Edition v3.1-alpha1</small>
 </div>

@@ -1,5 +1,13 @@
 # SANTAP changelog
 
+## 6.0-beta5.10, 2026-12-15
+
+- Menambah **Cari tanggal, kejadian, atau catatan**, **Jenis kejadian**, **Status penyampaian** serta **Hapus filter** di Riwayat pengamatan makan/menelan. Teks, kejadian dan status digabungkan secara AND; teks tidak peka kapital. Hasil dihitung dan dihalaman 30 catatan per halaman termasuk sampai 500 catatan lama.
+- Pencarian hanya menggunakan memori browser dan tidak memanggil API, tidak menulis `localStorage`, tidak menyimpan keyword, serta tidak mengubah urutan/isi data asli. Ketika tidak cocok, ada pesan berbeda dari riwayat benar-benar kosong. Tombol Edit/Hapus tetap mengikat indeks data asal.
+- Setelah koreksi yang tidak lagi cocok dengan filter, tampilkan penjelasan dan cara melihatnya. Peringatan data korup tidak dapat ditutupi hasil pencarian. Kontrol diberi label, status jumlah hasil, dan diuji pada mode terang/gelap serta empat viewport.
+- Versi cache PWA dan metadata `appVersion` dalam cadangan diperbarui, **tanpa** mengubah format data/kriptografi. README, peta dependensi dan tes diperbarui. PHP opsional, formula, IDDSI, menu, footer 18 tautan, CSS/token dan kredit pengembang dipertahankan.
+- Uji source terisolasi, regresi pengamatan/laporan/cadangan, sintaks dan ZIP final dicatat dalam `TEST_REPORT.md`. PWA HTTPS nyata, perangkat fisik dan validasi klinis belum dilakukan. Status tetap **BETA CANDIDATE**.
+
 ## 6.0-beta5.9, 2026-12-14
 
 - Riwayat pengamatan makan dan menelan yang sebelumnya hanya menampilkan 30 catatan terbaru kini memakai halaman 30 catatan. **Lebih baru** dan **Lebih lama** membuka semua catatan yang tersimpan (hingga 500), dalam urutan tanggal terbaru dan posisi input.
