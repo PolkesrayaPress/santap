@@ -1,4 +1,4 @@
-# SANTAP v6.0-beta5.2 | Peta kode terfokus
+# SANTAP | Peta kode perubahan terfokus sampai v6.0-beta5.10
 
 Project ID SANTAP. Baseline sumber: v6.0-beta4. Coverage file aplikasi: index.html, santap-laporan.js, santap-v6.js, santap-backup.js, santap-tab-guard.js, sw.js, manifest.webmanifest, dua PHP opsional. Jalur dinamis, kode eksternal, dan keterkaitan runtime live tidak diaudit menyeluruh.
 
@@ -86,3 +86,13 @@ Project ID SANTAP. Baseline sumber: v6.0-beta4. Coverage file aplikasi: index.ht
 - `santap-observasi.js` -> `save(localStorage,next)` memakai `SANTAP_STORAGE_HEALTH` dan `SANTAP_TAB_GUARD` (EXTRACTED: jalur mutasi lama tidak dilonggarkan). Perpindahan halaman tidak memanggil penyimpanan. `santap-laporan.js` dan `santap-backup.js` tetap membaca semua entri, bukan hanya halaman terlihat.
 - `sw.js` -> cache shell versi beta5.9; aset sama, tidak ada cache API. `santap-backup.js` hanya mengubah metadata versi.
 - **Gaps:** peta ini hanya mencakup jalur pagination, bukan graph runtime menyeluruh. Pengujian HTTPS nyata, service worker pada hosting, perangkat seluler fisik dan clinical UAT belum dilakukan.
+
+## Delta v6.0-beta5.10 | Pencarian/filter riwayat (peta manual terfokus)
+
+- `index.html` -> `#obsFilterText`, `#obsFilterEvent`, `#obsFilterReported`, `#obsFilterClear`, `#obsFilterStatus` (EXTRACTED: kontrol input lokal yang berada tepat sebelum `#obsHistory` dan terhubung ke modul lama).
+- `santap-observasi.js` -> `filteredRows()` (EXTRACTED: baca array `rows` in-memory yang sebelumnya berasal dari `pulih_swallowObservations`, pencarian terhadap tanggal/label waktu/jenis kejadian/catatan dan status pelaporan; hasil dipaging `PAGE_SIZE=30`); **tidak ada operasi tulis pada pencarian**.
+- `santap-observasi.js` -> `beginEdit/remove` (EXTRACTED: aksi hasil filter memakai `index` asal yang dibawa `orderedRows`); `add()` tetap menulis hanya setelah `save(localStorage,next)` sukses; bila hasil koreksi tidak cocok filter, status memberi instruksi.
+- `santap-observasi.js` -> `dataError/render` (EXTRACTED: data JSON tidak terbaca memicu peringatan, bukan hasil kosong palsu), `SANTAP_STORAGE_HEALTH` dan `SANTAP_TAB_GUARD` tetap mengunci mutasi.
+- `santap-backup.js` -> `pulih_swallowObservations` dan `santap-laporan.js` -> kategori yang sama (kontrak pembacaan **byte-identical** dengan beta5.9 selain metadata `appVersion`); pencarian tidak memengaruhi backup/laporan.
+- `sw.js` -> cache key `santap-shell-v6-beta5-10` (EXTRACTED), daftar aset tetap. Tidak ada penyimpanan baru, peran baru, endpoint atau transfer catatan.
+- **Gaps:** hubungan dinamis tak dibuktikan secara menyeluruh; pengujian HTTPS pada server pengguna, PWA offline fisik, keberhasilan UAT pengasuh dan validasi domain tetap NOT_RUN/BLOCKED. Hanya peta file/edge terdampak, bukan graph komprehensif.
