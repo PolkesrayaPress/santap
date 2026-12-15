@@ -1,0 +1,70 @@
+{
+  "schema": "santap-evidence-1",
+  "project_id": "SANTAP",
+  "candidate_version": "6.0-beta5.10",
+  "source_fingerprint_sha256": "3cecd1f596e8934e7081890eaaf5840f781f5ed363e0450563b45e53936d9f66",
+  "baseline_zip_sha256": "299c5c7a2aa51ea37194e6a27176a9c6060889d5158c41088e5bf4e6e466a3cd",
+  "batch_id": "S510-OBS-FILTER",
+  "date": "2026-12-15",
+  "checks": [
+    {
+      "id": "S510_BROWSER",
+      "path": "tests/S510_BROWSER_RESULTS.json",
+      "sha256": "ef560ce2f1d9fd64644405d869815f4506fb1b697435eb557a4e0d5951389df5",
+      "assertions": 20,
+      "status": "PASS",
+      "source_fingerprint_sha256": "3cecd1f596e8934e7081890eaaf5840f781f5ed363e0450563b45e53936d9f66",
+      "environment": "Chromium headless about:blank, authored HTML + inspected app JS; no external services; synthetic localStorage",
+      "limitations": "not production or clinical validation"
+    },
+    {
+      "id": "S510_PG_BROWSER",
+      "path": "tests/S510_PG_BROWSER_RESULTS.json",
+      "sha256": "a028fbff75c9f4b63b3b93b369cf4e78c26a0af868e9036fb8c0d41afb8fc4ad",
+      "assertions": 18,
+      "status": "PASS",
+      "source_fingerprint_sha256": "3cecd1f596e8934e7081890eaaf5840f781f5ed363e0450563b45e53936d9f66",
+      "environment": "Chromium isolated about:blank with in-memory localStorage mock; synthetic only",
+      "limitations": "not production or clinical validation"
+    },
+    {
+      "id": "S510_REGRESSION",
+      "path": "tests/S510_REGRESSION_RESULTS.json",
+      "sha256": "9c2fef7c8f53bd2c3641e4d621dfad1318a72c19b0ba4813d363c07a0ead8796",
+      "assertions": 12,
+      "status": "PASS",
+      "source_fingerprint_sha256": "3cecd1f596e8934e7081890eaaf5840f781f5ed363e0450563b45e53936d9f66",
+      "environment": "v22.16.0 Node VM real WebCrypto synthetic",
+      "limitations": "not production or clinical validation"
+    },
+    {
+      "id": "S510_SW",
+      "path": "tests/S510_SW_RESULTS.json",
+      "sha256": "3ddbe68347fa4e3e356b65c80d6ae8fc0371c3cb06af1de747da6574c3652588",
+      "assertions": 7,
+      "status": "PASS",
+      "source_fingerprint_sha256": "3cecd1f596e8934e7081890eaaf5840f781f5ed363e0450563b45e53936d9f66",
+      "environment": "Node VM mock service worker, HTTPS NOT RUN",
+      "limitations": "not production or clinical validation"
+    },
+    {
+      "id": "S510_STATIC",
+      "path": "tests/S510_STATIC_RESULTS.json",
+      "sha256": "85d4ef94340391cce7bf797a7370c50446c4a3ba8911c230b9fbc57fba7c3b44",
+      "assertions": 10,
+      "status": "PASS",
+      "source_fingerprint_sha256": "3cecd1f596e8934e7081890eaaf5840f781f5ed363e0450563b45e53936d9f66",
+      "environment": "Python static source+zip compare, Node22 JS --check, PHP CLI lint",
+      "limitations": "not production or clinical validation"
+    }
+  ],
+  "scope_contract_sha256": "ae317e730e93c42943afa4ef1c54b4c231859607b41592c74219ff2277997ed5",
+  "test_policy_sha256": "76b84777256460dcd072a302560ca32e7031946513eb76cbe5414e9520b82da2",
+  "not_run": [
+    "HTTPS staging real SW and offline",
+    "Android/iOS physical phone",
+    "qualified clinician review",
+    "caregiver UAT"
+  ],
+  "review": "single-model review; only synthetic tests; no release/deploy authorization"
+}

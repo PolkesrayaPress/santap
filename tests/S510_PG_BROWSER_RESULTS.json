@@ -1,0 +1,82 @@
+{
+  "project_id": "SANTAP",
+  "candidate_version": "6.0-beta5.10",
+  "environment": "Chromium isolated about:blank with in-memory localStorage mock; synthetic only",
+  "count": 18,
+  "passed": 18,
+  "tests": [
+    {
+      "id": "S510_PG-01-empty-history",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-02-one-record",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-03-exact-30-no-next",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-04-31-first-page-and-count",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-05-31-last-page-is-read-only",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-06-navigation-returns-first",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-07-multi-page-61",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-08-edit-later-page-targets-source-index",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-09-cancel-on-last-page",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-10-decline-delete-older-row",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-11-delete-last-item-clamps-page",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-12-storage-error-protects-old-data",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-13-page-change-does-not-clear-active-edit",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-14-all-500-browsable-no-data-write",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-15-oldest-500-edit-and-xss-escaped",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-16-backup-report-compatible",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-17-responsive-both-themes",
+      "status": "PASS"
+    },
+    {
+      "id": "S510_PG-18-no-page-errors",
+      "status": "PASS"
+    }
+  ],
+  "screenshot": "S510_PG_OBSERVASI_390.png"
+}

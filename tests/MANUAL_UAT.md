@@ -67,3 +67,7 @@ Catat hasil aktual, perangkat, browser, versi, tanggal dan screenshot yang diamb
 6. Uji PWA pada HTTPS asli termasuk offline setelah cache terpasang, tanpa menghapus localStorage.
 7. Uji Android/iOS, mode terang/gelap, keyboard, pembaca layar dan pengasuh nyata. **Belum lulus otomatis**, butuh bukti dan reviewer.
 8. Keselamatan: Jangan meminta pengguna mencoba kejadian tersedak sungguhan. Uji seluruh skenario hanya dengan data sintetis.
+
+## S510 | Panduan UAT tambahan untuk riwayat (belum dieksekusi di hosting)
+
+Gunakan data sintetis pada staging HTTPS. Buat beberapa pengamatan tanggal berbeda dan jenis berbeda, lalu: cari kata kunci huruf besar/kecil; pilih jenis kejadian; pilih status sudah ditandai/belum ditandai; kombinasikan; pindah ke hasil lebih lama; ubah catatan yang ditemukan; pastikan jumlah dan posisi berubah bila tidak lagi cocok; pilih Hapus filter; buat laporan dan cek seluruh catatan masih tercakup; ekspor cadangan lalu pulihkan ke profil browser uji terpisah; coba offline sesudah cache PWA terpasang. Pastikan dua mode warna dan keyboard dapat digunakan pada ponsel. Uji ini NOT_RUN pada website pengguna, tidak memakai data pasien.

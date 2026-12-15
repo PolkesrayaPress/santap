@@ -1,0 +1,50 @@
+{
+  "project_id": "SANTAP",
+  "version": "6.0-beta5.10",
+  "baseline_sha256": "299c5c7a2aa51ea37194e6a27176a9c6060889d5158c41088e5bf4e6e466a3cd",
+  "environment": "Python static source+zip compare, Node22 JS --check, PHP CLI lint",
+  "count": 10,
+  "passed": 10,
+  "tests": [
+    {
+      "id": "S510-ST01-baseline-provenance",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST02-unchanged-clinical-storage-server",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST03-html-minimal-diff",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST04-design-footer-navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST05-backup-shell-only-version",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST06-observation-contract-local-only",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST07-filter-a11y-and-structure",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST08-js-syntax",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST09-php-syntax",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-ST10-no-new-egress-and-cache",
+      "status": "PASS"
+    }
+  ]
+}

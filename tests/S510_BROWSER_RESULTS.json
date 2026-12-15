@@ -1,0 +1,90 @@
+{
+  "project_id": "SANTAP",
+  "candidate": "v6.0-beta5.10",
+  "environment": "Chromium headless about:blank, authored HTML + inspected app JS; no external services; synthetic localStorage",
+  "count": 20,
+  "passed": 20,
+  "tests": [
+    {
+      "id": "S510-01-controls-labels-accessibility",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-02-empty-healthy",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-03-case-insensitive-note-search-no-write",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-04-search-date",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-05-search-event-label",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-06-event-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-07-reported-yes-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-08-reported-no-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-09-combined-AND-distinct-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-10-clear-does-not-save-or-delete",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-11-filter-paging-500",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-12-filter-resets-paging",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-13-edit-original-index-filter-change-notice",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-14-search-preserves-edit-draft",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-15-filter-delete-right-index",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-16-failure-save-protects-existing",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-17-xss-note-filter-escaped",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-18-corrupt-warning-preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-19-responsive-light-dark",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-20-no-uncaught-script-errors",
+      "status": "PASS"
+    }
+  ],
+  "network_attempts_blocked": 6
+}

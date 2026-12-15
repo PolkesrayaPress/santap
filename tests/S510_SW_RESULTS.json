@@ -1,0 +1,37 @@
+{
+  "project_id": "SANTAP",
+  "version": "6.0-beta5.10",
+  "environment": "Node VM mock service worker, HTTPS NOT RUN",
+  "cases": [
+    {
+      "id": "S510-SW01-lifecycle-registered",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-SW02-cache-static-shell",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-SW03-clears-prior-shell-only",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-SW04-no-AI-api-caching",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-SW05-does-not-intercept-foreign",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-SW06-GET-asset-intercepted",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-SW07-POST-not-intercepted",
+      "status": "PASS"
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

@@ -1,0 +1,57 @@
+{
+  "project_id": "SANTAP",
+  "version": "6.0-beta5.10",
+  "env": "v22.16.0 Node VM real WebCrypto synthetic",
+  "passed": 12,
+  "total": 12,
+  "cases": [
+    {
+      "id": "S510-R01-original-record-contract",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R02-key-and-schema-identical",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R03-corrupt-refused",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R04-too-many-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R05-new-export-version-only",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R06-old-backup-valid",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R07-old-restored-without-loss",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R08-backup-aes256-gcm-roundtrip",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R09-wrong-password-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R10-control-report-unfiltered",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R11-restore-invalid-no-overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "S510-R12-no-ai-in-new-observation",
+      "status": "PASS"
+    }
+  ]
+}
