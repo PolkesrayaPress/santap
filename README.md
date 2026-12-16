@@ -8,7 +8,7 @@
 **Buku rawat digital untuk membantu pengasuh keluarga mencatat pelaksanaan rencana gizi penyintas stroke di rumah.**
 
 ![Status](https://img.shields.io/badge/status-BETA%20CANDIDATE-f59e0b?style=flat-square)
-![Version](https://img.shields.io/badge/versi-6.0--beta5.11-046670?style=flat-square)
+![Version](https://img.shields.io/badge/versi-6.0--beta5.12-046670?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-046670?style=flat-square)
 ![Language](https://img.shields.io/badge/bahasa-Indonesia-046670?style=flat-square)
 
@@ -46,7 +46,7 @@ SANTAP memakai konsep **Buku Rawat + Teman Harian**, dengan tujuh bab dan ringka
 
 | Informasi | Keterangan |
 |---|---|
-| Versi | **6.0-beta5.11**, kandidat pengujian |
+| Versi | **6.0-beta5.12**, kandidat pengujian |
 | Jenis | Website statis dan Progressive Web App (PWA) |
 | Bahasa antarmuka | Indonesia |
 | Teknologi | HTML, CSS, JavaScript; PHP **opsional** dan tidak disarankan diaktifkan untuk publik |
@@ -119,13 +119,7 @@ Untuk panduan tombol per halaman dan arti istilah, lihat halaman **Panduan** di 
 
 Pada **Riwayat pengamatan**, isi **Mulai tanggal** atau **Sampai tanggal** (atau keduanya) untuk melihat catatan sesuai periode, termasuk tanggal awal dan akhir. Filter periode dapat digabung dengan pencarian teks, jenis kejadian, dan status penyampaian. Jika tanggal mulai lebih akhir daripada tanggal akhir, aplikasi menampilkan peringatan dan tidak menampilkan hasil sampai diperbaiki. **Hapus filter** mengosongkan semua filter sekaligus. Filter bekerja di browser, tidak menulis data atau mengirim catatan ke server. Hasil nihil tidak membuktikan tidak ada keluhan menelan.
 
-Untuk GitHub Pages, gunakan **paket runtime saja** (13 berkas) dan ekstrak sebelum mengunggah isinya. Simpan laporan pengujian serta endpoint PHP opsional dalam arsip internal, bukan pada repository publik. Pembagian arsip engineering dijaga maksimal 90 berkas per bagian. Backup data pengasuh tidak boleh diunggah ke repository.
-
-### Filter rentang tanggal v6.0-beta5.11
-
-Pada **Riwayat pengamatan**, isi **Mulai tanggal** atau **Sampai tanggal** (atau keduanya) untuk melihat catatan sesuai periode, termasuk tanggal awal dan akhir. Filter periode dapat digabung dengan pencarian teks, jenis kejadian, dan status penyampaian. Jika tanggal mulai lebih akhir daripada tanggal akhir, aplikasi menampilkan peringatan dan tidak menampilkan hasil sampai diperbaiki. **Hapus filter** mengosongkan semua filter sekaligus. Filter bekerja di browser, tidak menulis data atau mengirim catatan ke server. Hasil nihil tidak membuktikan tidak ada keluhan menelan.
-
-Untuk GitHub Pages, gunakan **paket runtime saja** (13 berkas) dan ekstrak sebelum mengunggah isinya. Simpan laporan pengujian serta endpoint PHP opsional dalam arsip internal, bukan pada repository publik. Pembagian arsip engineering dijaga maksimal 90 berkas per bagian. Backup data pengasuh tidak boleh diunggah ke repository.
+Untuk GitHub Pages, gunakan **paket runtime saja** (14 berkas) dan ekstrak sebelum mengunggah isinya. Simpan laporan pengujian serta endpoint PHP opsional dalam arsip internal, bukan pada repository publik. Pembagian arsip engineering dijaga maksimal 90 berkas per bagian. Backup data pengasuh tidak boleh diunggah ke repository.
 
 ### Fitur pengamatan v6.0-beta5.7 sampai v6.0-beta5.10
 
@@ -198,6 +192,12 @@ Semua modul pencatatan utama berjalan di browser. `sw.js` melakukan cache **aset
 6. Pastikan halaman terbuka, menu berfungsi, data sintetis dapat disimpan, laporan dapat dibuat, dan berkas PWA diperbarui.
 
 **Jangan mengunggah ke situs publik:** `server-opsional/`, `tests/`, data pasien, atau kredensial API. `README.md`, `CHANGELOG.md` dan berkas audit boleh disimpan dalam **repo pengembangan privat** bila sesuai pengaturan akses. GitHub Pages **tidak menjalankan PHP**.
+
+### Periksa kesiapan offline (beta5.12)
+
+Pada halaman **Panduan**, tekan **Periksa kesiapan offline**. Aplikasi membaca status service worker serta keberadaan **10 berkas statis** dalam cache versi ini. Status yang mungkin muncul: browser tidak mendukung, alamat tidak aman, service worker belum aktif, cache belum lengkap, halaman belum dikendalikan, atau berkas dasar tersedia.
+
+Pemeriksaan ini **tidak** mengakses catatan pasien, tidak memanggil layanan AI, tidak menulis `localStorage`, dan tidak menjamin website dapat dibuka kembali tanpa koneksi. Untuk verifikasi yang sesungguhnya, selesaikan pemuatan website pada HTTPS, tutup dan buka kembali setelah mematikan internet, lalu cek beranda, navigasi, jurnal sintetis, serta mode terang/gelap. Hindari menghapus data situs. Saat browser melaporkan offline, SANTAP menampilkan peringatan. Indikator tersebut tidak menguji koneksi internet secara aktif.
 
 ## 9. Alternatif hosting dan mode luring
 
@@ -275,6 +275,7 @@ santap/
 ├── santap-backup.js           # Ekspor/impor data terenkripsi
 ├── santap-tab-guard.js        # Peringatan perubahan lintas tab, termasuk catatan pengamatan
 ├── sw.js                      # Cache statis PWA
+├── santap-pwa.js              # Diagnostik mode luring dan registrasi service worker
 ├── manifest.webmanifest       # Identitas PWA
 ├── icon.svg                   # Ikon aplikasi
 ├── .nojekyll                  # Opsi GitHub Pages
@@ -297,6 +298,9 @@ Prinsip pengujian POLKESRAYA AI ENGINEERING: bedakan **PASS** dari uji aktual, *
 
 | Gate | Status kandidat | Catatan |
 |---|---|---|
+| Diagnostik PWA beta5.12 | **11/11 Chromium sintetis PASS** | Cache dan service worker dimock, bukan uji HTTPS nyata; `tests/S512_PWA_RESULTS.json` |
+| Simulasi SW beta5.12 | **8/8 Node VM PASS** | Bukan perilaku offline aktual; `tests/S512_SW_RESULTS.json` |
+| UI checker beta5.12 | **11/11 Chromium terisolasi PASS** | `tests/S512_UI_RESULTS.json`, termasuk dua viewport dan mode gelap |
 | Pencarian/filter pengamatan (beta5.10) | **20/20 browser terfokus PASS** | Data sintetis, tanpa server; lihat `tests/S510_BROWSER_RESULTS.json` |
 | Regresi riwayat 500 catatan (beta5.10) | **18/18 browser terfokus PASS** | Bukan uji pengasuh nyata; lihat `tests/S510_PG_BROWSER_RESULTS.json` |
 | Pemeriksaan sintaks dan regresi kode | Lihat `TEST_REPORT.md` | Hasil terkait hash kandidat |
@@ -318,7 +322,7 @@ Pengujian tidak dilakukan menggunakan data pasien nyata. Audit satu model bukan 
 4. Ganti **seluruh aset statis** yang terkait, termasuk `index.html` dan `sw.js`, agar tidak menggunakan campuran versi cache.
 5. Muat ulang setelah PWA memperbarui service worker. **Jangan hapus `localStorage` untuk memperbarui tampilan**.
 
-**Rollback beta5.11:** pulihkan seluruh aset runtime v6.0-beta5.10 pada staging dan periksa cache PWA. Data pengamatan dan cadangan `.santap` tidak berubah. Filter tanggal tidak tersedia pada versi lama; jangan hapus `localStorage`.
+**Rollback beta5.12:** pulihkan seluruh 13 berkas runtime **v6.0-beta5.11** dari salinan sebelumnya, termasuk `index.html`, `sw.js` dan semua JS. Fitur pemeriksaan kesiapan offline tidak tersedia di versi lama. Tidak ada perubahan skema data atau format `.santap`; jangan menghapus `localStorage`.
 
 **Rollback beta5.11:** pulihkan seluruh aset runtime v6.0-beta5.10 pada staging dan periksa cache PWA. Data pengamatan dan cadangan `.santap` tidak berubah. Filter tanggal tidak tersedia pada versi lama; jangan hapus `localStorage`.
 
@@ -404,7 +408,7 @@ Untuk perubahan versi, baca [CHANGELOG.md](CHANGELOG.md); untuk hasil pengujian,
 ---
 
 <div align="center">
-  <strong>SANTAP v6.0-beta5.11</strong><br>
+  <strong>SANTAP v6.0-beta5.12</strong><br>
   Prototipe untuk edukasi dan pencatatan yang belum divalidasi klinis.<br>
-  <small>SMARTPROMPT.ID / POLKESRAYA AI ENGINEERING | Chat Edition v3.1-alpha1</small>
+  <small>SMARTPROMPT.ID / POLKESRAYA AI ENGINEERING | Chat Edition v3.1-alpha3</small>
 </div>

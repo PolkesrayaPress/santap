@@ -1,11 +1,11 @@
 # Changelog
 
-## 6.0-beta5.11, 2026-12-15
-- Menambahkan filter rentang tanggal inklusif pada riwayat pengamatan makan/menelan dan menggabungkannya dengan tiga filter yang sudah ada.
-- Validasi interval terbalik dengan peringatan jelas. Hapus filter mengosongkan tanggal; pencarian hanya membaca `localStorage`.
-- Tidak ada perubahan format data, logika gizi, IDDSI, URL, footer, palette, backend atau skema cadangan.
-- Cache PWA diperbarui. Distribusi GitHub Pages dipisah dari arsip internal, maksimum 90 berkas per paket.
-- Tetap BETA CANDIDATE: tidak ada deployment HTTPS, UAT pengasuh atau validasi klinis.
+## 6.0-beta5.12, 2026-12-15
+- Menambahkan pemeriksaan kesiapan penggunaan tanpa internet pada menu Panduan. Memeriksa service worker aktif, cache versi terbaru, dan 10 aset statis, tanpa memuat ulang jaringan atau membaca data kesehatan.
+- Menambahkan peringatan saat browser melaporkan offline dan pesan jika registrasi service worker gagal. Ini bukan pengukuran jaringan dan bukan bukti PWA offline pada hosting nyata.
+- Memindahkan registrasi PWA ke `santap-pwa.js`, memperbarui `sw.js` untuk menyimpan dependensi baru dan mengganti nama cache. Format penyimpanan/cadangan, rumus, aturan IDDSI, menu, warna, tautan dan footer tidak berubah.
+- Distribusi GitHub Pages 14 berkas, engineering dipisah ke arsip masing-masing maksimum 90 berkas. Uji HTTPS nyata pada hosting dan perangkat tetap NOT_RUN.
+- Status BETA CANDIDATE; belum ada deployment atau validasi klinis.
 
 
 ## 6.0-beta5.11, 2026-12-15
@@ -14,6 +14,7 @@
 - Tidak ada perubahan format data, logika gizi, IDDSI, URL, footer, palette, backend atau skema cadangan.
 - Cache PWA diperbarui. Distribusi GitHub Pages dipisah dari arsip internal, maksimum 90 berkas per paket.
 - Tetap BETA CANDIDATE: tidak ada deployment HTTPS, UAT pengasuh atau validasi klinis.
+
 
 # SANTAP changelog
 
