@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0-beta5.13, 2026-12-16
+- Penyederhanaan UX untuk pengasuh: halaman **Catat** dengan pilihan tiga tugas, pintasan Beranda dan Panduan tiga langkah. Navigasi bawah kini mengarah ke pemilih Catat, dengan label 15 px pada ponsel, dan nama tab Ringkas diperjelas menjadi Laporan.
+- Memindahkan **cadangkan/pulihkan** ke Keamanan dan Privasi; laporan tetap di Ringkasan. Memindahkan **hapus semua data** ke panel tertutup Keamanan dengan centang pengakuan eksplisit serta konfirmasi dua klik. Guard data rusak dan tab lama tetap wajib.
+- Rute dan formulir lama tidak dihapus. Tidak ada perubahan IDDSI, formula gizi, skema `localStorage`, format `.santap`, endpoint PHP, palet, logo, footer 18 tautan, atau identitas pengembang.
+- Kunci cache baru `santap-shell-v6-beta5-13`; pengujian teknis sintetik tidak menggantikan UAT pengasuh, penilaian klinis, dan pengujian HTTPS nyata. Status BETA CANDIDATE.
+
+
 ## 6.0-beta5.12, 2026-12-15
 - Menambahkan pemeriksaan kesiapan penggunaan tanpa internet pada menu Panduan. Memeriksa service worker aktif, cache versi terbaru, dan 10 aset statis, tanpa memuat ulang jaringan atau membaca data kesehatan.
 - Menambahkan peringatan saat browser melaporkan offline dan pesan jika registrasi service worker gagal. Ini bukan pengukuran jaringan dan bukan bukti PWA offline pada hosting nyata.

@@ -8,7 +8,7 @@
 **Buku rawat digital untuk membantu pengasuh keluarga mencatat pelaksanaan rencana gizi penyintas stroke di rumah.**
 
 ![Status](https://img.shields.io/badge/status-BETA%20CANDIDATE-f59e0b?style=flat-square)
-![Version](https://img.shields.io/badge/versi-6.0--beta5.12-046670?style=flat-square)
+![Version](https://img.shields.io/badge/versi-6.0--beta5.13-046670?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-046670?style=flat-square)
 ![Language](https://img.shields.io/badge/bahasa-Indonesia-046670?style=flat-square)
 
@@ -46,7 +46,7 @@ SANTAP memakai konsep **Buku Rawat + Teman Harian**, dengan tujuh bab dan ringka
 
 | Informasi | Keterangan |
 |---|---|
-| Versi | **6.0-beta5.12**, kandidat pengujian |
+| Versi | **6.0-beta5.13**, kandidat pengujian |
 | Jenis | Website statis dan Progressive Web App (PWA) |
 | Bahasa antarmuka | Indonesia |
 | Teknologi | HTML, CSS, JavaScript; PHP **opsional** dan tidak disarankan diaktifkan untuk publik |
@@ -86,6 +86,16 @@ Tidak ada akun atau **peran PLP/tendik sebagai pengguna aplikasi**. Jabatan PLP 
 | **Pengaman Dua Tab** | Memperingatkan saat ada perubahan catatan dari tab lain | Perlindungan best-effort, bukan sinkronisasi |
 
 Fitur di atas tersedia dalam source. Status pengujian masing-masing dicatat dalam `TEST_REPORT.md`.
+
+### Pembaruan untuk pengasuh awam (beta5.13)
+
+Saat pertama menggunakan aplikasi, buka **Beranda** lalu pilih **Catat makan**, **Catat minum dan perawatan mulut**, atau **Catat kejadian saat makan**. Alternatifnya, tekan tab bawah **Catat** untuk memilih jenis catatan. Semua modul lama tetap dapat diakses melalui navigasi yang sudah ada.
+
+**Cadangkan / pulihkan data:** Menu atas **Keamanan dan Privasi** menyediakan fungsi cadangan terenkripsi dan pemulihan. Ringkasan hanya digunakan untuk menyiapkan laporan. Pilihan **Hapus seluruh catatan** berada dalam panel tertutup pada Keamanan dan Privasi; pengasuh wajib membuka panel, mencentang pernyataan, lalu mengonfirmasi dua kali. Tindakan penghapusan tidak dapat dibatalkan tanpa cadangan yang valid.
+
+**Mulai cepat:** Menu Panduan kini memiliki petunjuk tiga langkah. Pemeriksaan offline yang sudah ada tetap tersedia. Menu Catat baru bukan penyimpanan baru, tetapi jalan masuk ke formulir lama. Data lokal dan format cadangan `.santap` tetap sama.
+
+**Batas:** perubahan UI belum diuji bersama pengasuh asli dan belum mencakup penyederhanaan formulir label. Tidak ada perubahan algoritma gizi atau ketentuan IDDSI.
 
 ## 4. Alur penggunaan harian
 
@@ -242,7 +252,7 @@ Foto label atau masukan AI merupakan **data tidak dipercaya**. Pastikan angka, t
 SANTAP memeriksa JSON dan jenis data paling luar pada kategori catatan penyimpanan lokal saat aplikasi dibuka serta sebelum menyimpan. Jika ada kategori yang rusak, muncul peringatan **"Catatan perangkat perlu diperiksa"** dan perubahan catatan diblokir. **Data yang rusak tidak dihapus, tidak direset otomatis, dan tidak diganti diam-diam dengan catatan kosong.** Panel tampilan dapat menampilkan nilai bawaan sementara, tetapi itu **bukan** berarti catatan asli hilang.
 
 1. **Jangan** tekan hapus data situs, bersihkan `localStorage`, atau menyimpan catatan baru di tab yang sedang bermasalah.
-2. Buka **Ringkasan → Cadangkan dan pindahkan catatan**. Pada browser HTTPS yang mendukung WebCrypto, isi kata sandi minimal 12 karakter dan pilih **Unduh salinan darurat terenkripsi**. Simpan berkas `.santap-darurat` dan kata sandinya secara terpisah. Berkas ini berisi teks data mentah yang mungkin rusak, hanya untuk pemeriksaan manual pihak tepercaya, **tidak dapat diimpor langsung** sebagai cadangan normal.
+2. Buka **Keamanan dan Privasi → Cadangkan dan pindahkan catatan**. Pada browser HTTPS yang mendukung WebCrypto, isi kata sandi minimal 12 karakter dan pilih **Unduh salinan darurat terenkripsi**. Simpan berkas `.santap-darurat` dan kata sandinya secara terpisah. Berkas ini berisi teks data mentah yang mungkin rusak, hanya untuk pemeriksaan manual pihak tepercaya, **tidak dapat diimpor langsung** sebagai cadangan normal.
 3. Jika sebelumnya memiliki berkas cadangan normal **`.santap`** yang sehat, Anda dapat memulihkannya setelah membaca peringatan dan menyetujui penggantian **seluruh** catatan lokal. **Data yang dicatat setelah cadangan lama dibuat tidak otomatis ikut dipulihkan.**
 4. Jika tidak punya cadangan yang sehat, hentikan perubahan data dan minta bantuan pengelola tepercaya. SANTAP tidak melakukan perbaikan otomatis atas catatan bermasalah.
 5. Setelah pemulihan berhasil, muat ulang aplikasi. Penguncian pada tab saat ini tetap berlaku sampai reload agar data lama tidak disimpan kembali.
@@ -321,6 +331,8 @@ Pengujian tidak dilakukan menggunakan data pasien nyata. Audit satu model bukan 
 3. Uji kandidat di staging HTTPS sebelum mengganti situs operasional.
 4. Ganti **seluruh aset statis** yang terkait, termasuk `index.html` dan `sw.js`, agar tidak menggunakan campuran versi cache.
 5. Muat ulang setelah PWA memperbarui service worker. **Jangan hapus `localStorage` untuk memperbarui tampilan**.
+
+**Rollback beta5.13:** pulihkan seluruh 14 berkas runtime **v6.0-beta5.12**, termasuk `index.html`, seluruh JS dan `sw.js`. Pastikan cadangan `.santap` tersimpan dengan aman sebelum upgrade. Tidak ada perubahan struktur data maupun format enkripsi. Setelah rollback, pintasan Catat dan lokasi cadangan kembali mengikuti UI lama. Jangan hapus `localStorage`.
 
 **Rollback beta5.12:** pulihkan seluruh 13 berkas runtime **v6.0-beta5.11** dari salinan sebelumnya, termasuk `index.html`, `sw.js` dan semua JS. Fitur pemeriksaan kesiapan offline tidak tersedia di versi lama. Tidak ada perubahan skema data atau format `.santap`; jangan menghapus `localStorage`.
 
@@ -408,7 +420,7 @@ Untuk perubahan versi, baca [CHANGELOG.md](CHANGELOG.md); untuk hasil pengujian,
 ---
 
 <div align="center">
-  <strong>SANTAP v6.0-beta5.12</strong><br>
+  <strong>SANTAP v6.0-beta5.13</strong><br>
   Prototipe untuk edukasi dan pencatatan yang belum divalidasi klinis.<br>
   <small>SMARTPROMPT.ID / POLKESRAYA AI ENGINEERING | Chat Edition v3.1-alpha3</small>
 </div>

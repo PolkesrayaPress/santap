@@ -1,7 +1,7 @@
-/* SANTAP 6.0-beta5.12 | diagnostik cache aplikasi, tanpa data kesehatan. */
+/* SANTAP 6.0-beta5.13 | diagnostik cache aplikasi, tanpa data kesehatan. */
 (() => {
   'use strict';
-  const CACHE = 'santap-shell-v6-beta5-12';
+  const CACHE = 'santap-shell-v6-beta5-13';
   const SHELL = Object.freeze([
     './index.html', './santap-storage-health.js', './santap-tab-guard.js',
     './santap-v6.js', './santap-backup.js', './santap-laporan.js',
