@@ -1,24 +1,13 @@
-const CACHE_VERSION='saring-1.0.0-rc13-design2.7-manualai1';const ASSETS=['./','./index.html','./style.css','./style.css?v=1.0.0-rc13-design2.7-manualai1','./app.js','./app.js?v=1.0.0-rc13-design2.7-manualai1','./i18n.js?v=1.0.0-rc13-design2.7-manualai1','./recipe-review.js?v=1.0.0-rc13-design2.7','./nutrition-tools.js?v=1.0.0-rc13-design2.7','./help-content.js?v=1.0.0-rc13-design2.7-manualai1','./core.js?v=1.0.0-rc13-design2.7-manualai1','./assets/datasets/nusantara-recipes.json','./personal-ai.js','./nutrition-tools.js','./akg.js','./regulatory.js','./alg-reference.js','./label-review.js','./harvest-review.js','./product-overlay.js','./recipe-review.js','./recipe-mapping.js','./recipe-calculation.js','./docs/LABEL_REVIEW_TEMPLATE.json','./docs/PRODUCT_DATA_RC1.md','./ocr-draft.js?v=1.0.0-rc13-design2.7','./ocr-table.js?v=1.0.0-rc13-design2.7-manualai1','./ocr-ingredients.js?v=1.0.0-rc13-design2.7','./ocr-image-editor.js?v=1.0.0-rc13-design2.7','./scan.js','./scan.js?v=1.0.0-rc13-design2.7','./storage.js','./preventive.js','./help-content.js','./core.js','./food-intelligence.js','./converter.js','./santap-adapter.js','./catalog.js','./dayak-catalog.js','./local-intelligence.js','./atlas.js','./assets/food-atlas/manifest.json','./photo-manager.html','./photo-manager.js','./vendor/jszip.min.js','./assets/datasets/dayak-foods.json','./assets/datasets/dayak-recipes.json','./assets/foods.json','./assets/datasets/cnf2026-01.json','./assets/datasets/cnf2026-02.json','./assets/datasets/cnf2026-03.json','./assets/datasets/usda-foundation2026-01.json','./assets/datasets/fda-previous-01.json','./assets/datasets/tkpi2020-review.json','./assets/datasets/nutrisurvey-review.json','./assets/datasets/andrafarm-review.json','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./DATA_SOURCES.md','./PHOTO_CREDITS.md','./assets/photos/label-gizi.webp','./assets/photos/bumbu-indonesia.webp','./assets/photos/belanja.webp','./assets/photos/catatan-makan.webp','./assets/photos/hero-nasi-campur.webp','./product-catalog.js','./assets/products/manifest.json','./assets/products/products-01.json','./assets/products/products-02.json','./assets/products/products-03.json','./assets/products/products-04.json','./assets/products/products-05.json','./assets/products/products-06.json','./assets/products/products-07.json','./assets/products/products-08.json','./assets/products/products-09.json','./assets/products/products-10.json'];
-const ROOT=self.registration.scope;
-const PREFIX=`saring-scope:${ROOT}|`;
-const CACHE=PREFIX+CACHE_VERSION;
-const STATIC_URLS=new Set(ASSETS.map(path=>new URL(path,ROOT).href));
-const ATLAS_BASE=new URL('assets/food-atlas/',ROOT).href;
-const MANIFEST=new URL('assets/food-atlas/manifest.json',ROOT).href;
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(new URL(p,ROOT),{cache:'reload'}))))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-async function atlasResponse(cache,request){
- const manifest=await cache.match(MANIFEST);if(!manifest)return new Response('Daftar foto belum tersedia',{status:503});
- const url=new URL(request.url);let row;try{const rows=await manifest.json();row=Array.isArray(rows)?rows.find(r=>r&&typeof r.path==='string'&&new URL(r.path,ROOT).href===url.href&&/^[a-f0-9]{64}$/.test(r.sha256)):null}catch{return new Response('Daftar foto tidak valid',{status:503})}
- if(!row)return new Response('Foto tidak terdaftar',{status:404});
- const cached=await cache.match(request);if(cached)return cached;
- try{const response=await fetch(request,{cache:'no-cache'});if(!response.ok)return response;if(response.type==='opaque'||!/^image\/webp(?:;|$)/i.test(response.headers.get('content-type')||''))return new Response('Format foto tidak sesuai',{status:502});
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');if(hash!==row.sha256)return new Response('Versi foto tidak sesuai',{status:502});
- try{await cache.put(request,response.clone())}catch{/* quota: photo may still be used online */}return response;
- }catch{return new Response('Foto belum tersedia tanpa internet',{status:503})}
-}
-self.addEventListener('fetch',e=>{const request=e.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(ROOT))return;
- const atlas=url.href.startsWith(ATLAS_BASE)&&/^dayak-(?:recipe-)?(?:2025|2026)-[a-z0-9-]+\.webp$/.test(url.href.slice(ATLAS_BASE.length));
- if(!STATIC_URLS.has(url.href)&&!atlas)return;
- e.respondWith(caches.open(CACHE).then(async c=>{if(atlas)return atlasResponse(c,request);const cached=await c.match(request);if(cached)return cached;try{return await fetch(request)}catch{return new Response('Berkas SARING belum tersedia tanpa internet',{status:503})}}));
+/* Cache hanya kode statis, bukan data kesehatan atau panggilan API. */
+const CACHE='santap-shell-v6-beta5-13';
+const SHELL=['./index.html','./santap-storage-health.js','./santap-tab-guard.js','./santap-v6.js','./santap-backup.js','./santap-laporan.js','./santap-observasi.js','./santap-pwa.js','./manifest.webmanifest','./icon.svg'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('santap-shell-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{
+ const r=event.request;if(r.method!=='GET')return;
+ const url=new URL(r.url);if(url.origin!==self.location.origin)return;
+ if(url.pathname.includes('/api/')||url.pathname.endsWith('.php'))return;
+ // Jangan cache konten lain atau respons API.
+ if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.match('./index.html')));return}
+ if(SHELL.some(x=>url.pathname.endsWith(x.replace('./','/')))){event.respondWith(caches.match(r).then(c=>c||fetch(r)));return}
 });
