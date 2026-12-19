@@ -1,0 +1,1 @@
+{"name":"saring","version":"1.0.0-rc13-design2.7-manualai1","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js"}}

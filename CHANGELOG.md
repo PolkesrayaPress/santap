@@ -1,176 +1,332 @@
-# Changelog
+# v1.0.0-rc13-design2.7-manualai1 (kandidat staging)
 
-## 6.0-beta5.13, 2026-12-16
-- Penyederhanaan UX untuk pengasuh: halaman **Catat** dengan pilihan tiga tugas, pintasan Beranda dan Panduan tiga langkah. Navigasi bawah kini mengarah ke pemilih Catat, dengan label 15 px pada ponsel, dan nama tab Ringkas diperjelas menjadi Laporan.
-- Memindahkan **cadangkan/pulihkan** ke Keamanan dan Privasi; laporan tetap di Ringkasan. Memindahkan **hapus semua data** ke panel tertutup Keamanan dengan centang pengakuan eksplisit serta konfirmasi dua klik. Guard data rusak dan tab lama tetap wajib.
-- Rute dan formulir lama tidak dihapus. Tidak ada perubahan IDDSI, formula gizi, skema `localStorage`, format `.santap`, endpoint PHP, palet, logo, footer 18 tautan, atau identitas pengembang.
-- Kunci cache baru `santap-shell-v6-beta5-13`; pengujian teknis sintetik tidak menggantikan UAT pengasuh, penilaian klinis, dan pengujian HTTPS nyata. Status BETA CANDIDATE.
+- Tempatkan pilihan AI mandiri sebelum formulir, ringkas petunjuk empat langkah, dan fokuskan isian nama setelah impor JSON.
+- Aktifkan bantuan AI mandiri melalui salin instruksi dan impor JSON, sambil mempertahankan isian manual.
+- Otomatiskan satuan jumlah saat dasar angka dipilih; saat jenis makanan berganti, kosongkan draf lama.
+- Nama hasil AI yang kosong tetap kosong dan perlu diisi sebelum menghitung.
+- OCR lokal dan gateway API tetap tidak tersedia pada rute Periksa makanan.
 
+# v1.0.0-rc13-design2.7-manualai1 (kandidat staging)
 
-## 6.0-beta5.12, 2026-12-15
-- Menambahkan pemeriksaan kesiapan penggunaan tanpa internet pada menu Panduan. Memeriksa service worker aktif, cache versi terbaru, dan 10 aset statis, tanpa memuat ulang jaringan atau membaca data kesehatan.
-- Menambahkan peringatan saat browser melaporkan offline dan pesan jika registrasi service worker gagal. Ini bukan pengukuran jaringan dan bukan bukti PWA offline pada hosting nyata.
-- Memindahkan registrasi PWA ke `santap-pwa.js`, memperbarui `sw.js` untuk menyimpan dependensi baru dan mengganti nama cache. Format penyimpanan/cadangan, rumus, aturan IDDSI, menu, warna, tautan dan footer tidak berubah.
-- Distribusi GitHub Pages 14 berkas, engineering dipisah ke arsip masing-masing maksimum 90 berkas. Uji HTTPS nyata pada hosting dan perangkat tetap NOT_RUN.
-- Status BETA CANDIDATE; belum ada deployment atau validasi klinis.
+- Menu Periksa makanan memakai isian label manual; OCR, gateway API dan impor AI tidak tampil atau aktif pada rute ini.
+- Perhitungan, konfirmasi, catatan dan penyimpanan tetap menggunakan mekanisme semula.
 
+# v1.0.0-rc13-design2.7-manualai1 (kandidat staging)
 
-## 6.0-beta5.11, 2026-12-15
-- Menambahkan filter rentang tanggal inklusif pada riwayat pengamatan makan/menelan dan menggabungkannya dengan tiga filter yang sudah ada.
-- Validasi interval terbalik dengan peringatan jelas. Hapus filter mengosongkan tanggal; pencarian hanya membaca `localStorage`.
-- Tidak ada perubahan format data, logika gizi, IDDSI, URL, footer, palette, backend atau skema cadangan.
-- Cache PWA diperbarui. Distribusi GitHub Pages dipisah dari arsip internal, maksimum 90 berkas per paket.
-- Tetap BETA CANDIDATE: tidak ada deployment HTTPS, UAT pengasuh atau validasi klinis.
+- Terima nama AI yang tidak diketahui sebagai kosong; minta pengguna mengisinya sebelum menghitung.
+- Pertahankan validasi basis, mode, konfirmasi, dan nama maksimum 200 karakter.
+- Tidak mengubah OCR atau koneksi AI.
 
+## RC13-design2.7-i18n3 | Staging
+- Panduan foto label dekat alat OCR. Mesin OCR dan data tidak diubah.
 
-# SANTAP changelog
+## RC13-design2.7-i18n2 (staging)
+- Compact icon theme control and explicit ID/EN segments.
+- Strict joined nutrient-name OCR table replay fix.
 
-## 6.0-beta5.10, 2026-12-15
+# RC13-design2.7-i18n1 | staging candidate
 
-- Menambah **Cari tanggal, kejadian, atau catatan**, **Jenis kejadian**, **Status penyampaian** serta **Hapus filter** di Riwayat pengamatan makan/menelan. Teks, kejadian dan status digabungkan secara AND; teks tidak peka kapital. Hasil dihitung dan dihalaman 30 catatan per halaman termasuk sampai 500 catatan lama.
-- Pencarian hanya menggunakan memori browser dan tidak memanggil API, tidak menulis `localStorage`, tidak menyimpan keyword, serta tidak mengubah urutan/isi data asli. Ketika tidak cocok, ada pesan berbeda dari riwayat benar-benar kosong. Tombol Edit/Hapus tetap mengikat indeks data asal.
-- Setelah koreksi yang tidak lagi cocok dengan filter, tampilkan penjelasan dan cara melihatnya. Peringatan data korup tidak dapat ditutupi hasil pencarian. Kontrol diberi label, status jumlah hasil, dan diuji pada mode terang/gelap serta empat viewport.
-- Versi cache PWA dan metadata `appVersion` dalam cadangan diperbarui, **tanpa** mengubah format data/kriptografi. README, peta dependensi dan tes diperbarui. PHP opsional, formula, IDDSI, menu, footer 18 tautan, CSS/token dan kredit pengembang dipertahankan.
-- Uji source terisolasi, regresi pengamatan/laporan/cadangan, sintaks dan ZIP final dicatat dalam `TEST_REPORT.md`. PWA HTTPS nyata, perangkat fisik dan validasi klinis belum dilakukan. Status tetap **BETA CANDIDATE**.
+- Add ID/EN control next to existing theme toggle. Indonesian default; language choice stored separately. English preview translates shell and home, including menus for both user modes. Tool workflows remain Indonesian with explicit preview notice. Switching language does not rerender, reload, or change OCR/input state.
+- Add developer-only diagnostic1 files with retry for temporary asset download errors. Vendor OCR assets and OCR/parser logic unchanged. The diagnosis still reports OCR baseline 2.7 plus diagnosticVersion.
+- No Android conversion or production deployment.
 
-## 6.0-beta5.9, 2026-12-14
+# RC13-design2.7 | Table & Unit Intelligence (STAGING kandidat)
+Draf tabel dari satu foto dengan judul kolom eksplisit, pemilihan dasar angka, pemisahan %AKG dan penolakan satuan/kolom ambigu. Per kemasan hanya referensi; tidak ada konversi otomatis. Lihat docs/SARING_RC13-design2.7_PANDUAN.md dan docs/ocr-check-design2.7.html. Validasi label nyata dan hak distribusi belum tuntas.
 
-- Riwayat pengamatan makan dan menelan yang sebelumnya hanya menampilkan 30 catatan terbaru kini memakai halaman 30 catatan. **Lebih baru** dan **Lebih lama** membuka semua catatan yang tersimpan (hingga 500), dalam urutan tanggal terbaru dan posisi input.
-- Tombol **Ubah** dan **Hapus** pada halaman lama menggunakan indeks catatan asli, bukan posisi halaman. Setelah edit, halaman catatan yang diperbarui ditampilkan; setelah menghapus entri terakhir pada halaman, navigasi menyesuaikan. Perpindahan halaman tidak mengubah penyimpanan atau membuang perubahan yang sedang disunting.
-- Menambahkan penanda `Menampilkan X–Y dari N catatan` dan `Halaman P dari Q`, tombol keyboard-accessible dan status batas halaman; tidak menambah data pasien, sinkronisasi atau pengambilan keputusan klinis.
-- `index.html` menambahkan entri riwayat versi baru; cache shell `santap-shell-v6-beta5-9` dan metadata versi backup diselaraskan. Tidak mengubah format `.santap`, skema `pulih_swallowObservations`, maksimum 500 catatan, rumus, IDDSI, endpoint PHP, ikon footer, palet, navigasi, atau atribusi pengembang.
-- Pengujian terfokus dengan data sintetis dan browser terisolasi. PWA HTTPS/offline nyata dan persetujuan klinis belum dilakukan. Status **BETA CANDIDATE**.
+# RC13-design2.6 | Ingredient Intelligence (STAGING kandidat)
+Ekstraksi draf komposisi satu foto, pratinjau istilah natrium dari kamus existing, konfirmasi produk sama sebelum mengisi komposisi. Tidak menghitung natrium dari komposisi. Lihat docs/SARING_RC13-design2.6_PANDUAN.md dan docs/ocr-check-design2.6.html. Hak data dan validasi runtime/domain belum tuntas.
 
+# RC13-design2.5 | Nutrition Label Intelligence (STAGING kandidat)
+Draf OCR satu foto diperluas: energi, protein, lemak total, karbohidrat, gula; lemak jenuh hanya referensi teks. Angka ambigu ditolak; verifikasi pengguna dan dasar natrium tetap wajib. Mesin/model, formula, data, penyimpanan, desain dan seluruh rute existing dipertahankan. Lihat docs/SARING_RC13-design2.5_PANDUAN.md. Diagnostik docs/ocr-check-design2.5.html. Hak distribusi dan validasi runtime/domain belum tuntas.
 
-## 6.0-beta5.8, 2026-12-13
+# RC13-design2.4 | Intelligent Image Processing (STAGING candidate)
+- Editor foto opsional sebelum OCR: rotasi per 90°, crop tepi, kecerahan/kontras, abu-abu, pratinjau dan reset per foto; asli dipertahankan.
+- Penggantian foto aktif secara eksplisit membatalkan hasil OCR/draf lama.
+- Penanda versi diagnostik diselaraskan, URL baru tersedia. Tidak ada perubahan engine, data, formula (kecuali versi), storage atau menu.
+- Pengujian komponen terisolasi bukan validasi OCR label nyata atau aplikasi menyeluruh.
 
-- Tambahkan alur **Ubah**, **Simpan perubahan**, **Batal perubahan** pada riwayat pengamatan makan dan menelan. Koreksi menimpa satu entri yang dipilih, bukan menambah duplikasi; tidak menulis data sebelum pengguna memilih Simpan.
-- Tombol **Hapus** sekarang meminta konfirmasi per entri untuk mengurangi penghapusan tidak sengaja. Penolakan atau kegagalan penyimpanan mempertahankan catatan lama. Peringatan data rusak dan pengaman tab lain tetap berlaku.
-- Koreksi otomatis ikut laporan kontrol dan cadangan berikutnya melalui kategori data yang sama. Format cadangan `.santap`, struktur kunci dan pembatasan klinis tidak berubah. Laporan lama yang sudah disalin/cetak tidak ikut berubah otomatis.
-- PWA cache `santap-shell-v6-beta5-8`; metadata versi backup beta5.8. Tidak mengubah formula, level IDDSI, server PHP opsional, ikon footer, desain, pengguna, dan endpoint.
-- Uji browser pada synthetic DOM dan Node WebCrypto dicatat di `TEST_REPORT.md`; HTTPS/PWA offline nyata dan sign-off klinis belum dilakukan. **BETA CANDIDATE**.
+# RC13-design2.3 | OCR label draft (STAGING candidate)
+One selected photo can fill conservative draft sodium, serving size and package count after explicit replacement confirmation. Basis and quantity still require human review; manual and AI paths retained. New diagnostic URL docs/ocr-check-design2.3.html. No crop/rotation or OCR accuracy claim.
 
+# RC13-design2.2 | OCR startup diagnosis (STAGING candidate)
+Worker-reported startup errors now propagate to the adapter; synthetic-label developer diagnostic checks eight relevant asset hashes and logs actual startup phase and error. No engine, model, nutrition, UX layout or storage changes. Actual browser recognition remains unverified. See docs/SARING_OCR_RC13-design2.2.md. Do not publish before required tests and rights.
 
-## 6.0-beta5.7, 2026-12-13
+# RC13-design2.1 | OCR runtime integration (STAGING candidate)
+Pinned Tesseract.js 6.0.1, core 6.0.0 and Indonesian/English models bundled. Existing UX, calculations and verification unchanged. See docs/SARING_OCR_RC13-design2.1.md for actual verification status. Earlier entries historical. Do not publish before data rights and required tests.
 
-- Tambahkan **catatan pengamatan makan dan menelan** pada Bab Catatan makan, untuk kejadian yang dilihat pengasuh, bukan diagnosis atau verifikasi menelan aman. Input validasi tanggal/waktu/jenis kejadian, catatan opsional, status sudah disampaikan, riwayat dan hapus entri.
-- Simpan di `pulih_swallowObservations` dengan gagal-tertutup saat penyimpanan penuh, data rusak atau pengaman tab mengunci; daftarkan kunci baru dalam `santap-tab-guard.js` agar perubahan di tab lain mengunci penyuntingan; sanitasi tampilan dan batas maksimal 500 pengamatan. Tidak membuat akun, sinkronisasi atau transfer data keluar.
-- Laporan Kontrol 7/14/30 hari mencakup pengamatan dan menegaskan bahwa tidak adanya catatan bukan bukti tidak adanya kejadian. Cadangan terenkripsi memvalidasi kategori baru, tetap menerima cadangan lama yang sah, dan penghapusan semua data mencakup kategori baru.
-- Tambahkan `santap-observasi.js` ke shell PWA, versi cache `santap-shell-v6-beta5-7`. Perbarui panduan, kode, UAT dan laporan pengujian.
-- Tidak mengubah formula, IDDSI, regulasi Nutri-Level, server PHP opsional, URL, footer, warna, font, navigasi, atau kredit pengembang. Tidak dilakukan deployment.
-- Tetap BETA karena validasi klinis, keamanan endpoint PHP publik, dan pengujian HTTPS/offline nyata belum selesai.
+# RC13-design2 | Candidate staging incomplete
+- Native blank/error falls back per photo; progress, cancel, separate results and specific messages. Manual verification preserved.
+- Added licensed ind/eng models only; Tesseract.js browser engine remains blocked by asset retrieval.
+- No formula, recipe, storage, AI, palette, navigation or Android change. Browser runtime and domain validation remain open.
 
+# RC13-design1 | Design & UX Foundation (staging terbatas)
+Beranda dan navigasi lebih terarah, Periksa makanan empat langkah, detail gizi terbuka default untuk tenaga kesehatan. Semua kontrak domain dipertahankan. Lihat docs/DESIGN_SYSTEM_RC13-design1.md. Pengujian aplikasi lengkap belum dilakukan; hak distribusi belum dikonfirmasi, jangan publikasikan. Riwayat di bawah historis.
 
-## 6.0-beta5.6, 2026-12-10
+# 1.0.0-rc12 | Candidate staging terbatas, batch 01
+- OCR hanya menyarankan angka pada baris natrium yang jelas dan tunggal, bukan zat gizi lain atau senyawa natrium.
+- Pergantian foto/jenis dan impor AI mengosongkan konteks lama; basis dan satuan harus dipilih jika angka diketahui. Hasil lama disembunyikan saat isian berubah.
+- Katalog, formula, CSS, penyimpanan, SANTAP dan prompt AI tidak diubah. Audit inventaris sumber saja, Progas belum ditranskripsi seluruhnya.
+- Browser, validasi domain, hak dan persetujuan publik belum terpenuhi.
 
-- FIX-05: tanggal bawaan catatan di halaman Harian dan modul lanjutan diperbarui ketika aplikasi kembali aktif sesudah pergantian hari. Tanggal pilihan manual tidak ditimpa; grafik tujuh hari, ringkasan, dan panel hari ini disegarkan.
-- Laporan Kontrol secara eksplisit memberi konteks bahwa level IDDSI dan rencana diet yang tercantum adalah data yang tersimpan **saat laporan dibuat**, bukan bukti historis per tanggal makan.
-- Tidak mengubah algoritma gizi, status izin oral, struktur penyimpanan, format cadangan terenkripsi, endpoint PHP opsional, desain, logo, footer, dan identitas pengembang.
-- Pengujian RED/GREEN serta regresi dicatat dalam TEST_REPORT.md; uji enkripsi historis memiliki assertion substring acak yang flaky, dicatat sebagai utang tes tanpa menghapus bukti gagal.
-- Memperbarui cache shell PWA ke `santap-shell-v6-beta5-6`, README, manual UAT, peta kode, dan manifest. Tidak ada deployment.
+# 1.0.0-rc11.2 | Candidate staging terbatas
+- Menu Resep Nusantara berdiri sendiri di sidebar, beranda, footer dan tautan Masak lebih sehat pada kedua mode; 7/8 menu utama. Rute lama tetap.
+- Pemuatan otomatis katalog 376 entri dari aset aplikasi, tanpa impor JSON atau menu penyimpanan resep untuk pengguna. Pencarian nama/bahan, wilayah, pagination, status gagal dan coba lagi; filter telaah lanjutan khusus tenaga kesehatan.
+- Semua angka gizi sumber tambahan dikosongkan pada katalog turunan, sumber/halaman dan fragmen bahan dipertahankan. Draf bahan tanpa angka/satuan/porsi; konfirmasi manusia tetap wajib.
+- Entry point dan modul berubah menggunakan query versi; cache PWA diperbarui. Kode lama yang mungkin tersimpan tidak dihapus secara destruktif. Tidak ada perubahan formula, storage, AI, CSS atau data Dayak.
+- Hak redistribusi belum terkonfirmasi, domain/browser/regresi menyeluruh belum lulus. Paket hanya uji lokal/staging terbatas.
 
-## 6.0-beta5.5, 2026-12-10
+# 1.0.0-rc10.2 | Candidate
+- Petunjuk kembali ke SARING setelah blok JSON pada keenam mode.
+- Parser menerima petunjuk tetap persis hanya setelah satu blok; prosa bebas tetap ditolak.
+- Petunjuk lokal dipertegas; schema, formula, API-off, data dan CSS tetap.
 
-- FIX-03 / F-07: tambah `santap-storage-health.js` untuk mendeteksi JSON lokal yang tidak terbaca, tipe data root yang salah, dan ukuran record berlebihan. Saat rusak, tampilkan peringatan aksesibel, jangan menghapus data, dan blokir penulisan serta penghapusan data dari aplikasi.
-- Mesin `store` pada `index.html` dan `read/save` pada `santap-v6.js` kini memakai pemeriksaan integritas bersama; hasil fallback tidak pernah dijadikan izin otomatis untuk menimpa catatan rusak. Jika data berhasil dipulihkan, tab tetap dikunci sampai reload.
-- Tambahkan **salinan darurat terenkripsi** menggunakan PBKDF2-SHA256/AES-256-GCM atas catatan mentah bila ditemukan kerusakan. Format `.santap-darurat` hanya untuk bantuan pemulihan manual, **tidak bisa diimpor** lewat mekanisme cadangan normal `.santap`.
-- Cache shell PWA memuat modul integritas baru dan memakai nama cache beta5.5. Panduan README, laporan uji, peta dependensi dan UAT diperbarui.
-- Tidak mengubah skema data, algoritma gizi, desain, menu, footer, URL, profil pengembang, atau endpoint PHP. Pemeriksaan JSON mendeteksi bentuk luar dan sintaks, bukan semua kesalahan isi bersarang.
-- Pengujian: RED pada beta5.4 membuktikan catatan korup dapat tertimpa; unit/kriptografi/browser FIX-03 dan regresi fitur lama diuji pada kandidat dengan data sintetis. Tidak ada uji HTTPS publik atau validasi klinis. Status tetap **CANDIDATE/BETA**.
+# 1.0.0-rc10.1 | Candidate
 
+- Prompt enam mode meminta satu blok kode JSON yang dapat disalin, tanpa prosa tambahan.
+- Petunjuk Copy dan Tempel di panel NutriBestie. Parser, schema, mode guard dan formula tidak berubah.
+- Sinkronisasi versi/cache.
 
-## 6.0-beta5.4, 2026-12-10
+# 1.0.0-rc10 | Candidate
+- Reuse core recipeInsights; optional separate portions and measured cooked weight; compare total, per portion, per 100 g separately.
+- Block synthetic demo and incomplete final sodium drafts; no automatic save. Reset clears stale confirmation.
+- No new source data, API, menus, CSS or storage changes. Scientific, rights and runtime gates remain open.
 
-- FIX-02 / F-03: Nutri-Level untuk minuman kini meminta verifikasi apakah gula label mengandung laktosa; bila mengandung laktosa, jumlahnya per sajian harus diketahui agar dapat dikecualikan sebelum klasifikasi. Jika status atau jumlahnya tidak dapat diverifikasi, hasil huruf tidak ditampilkan.
-- Data laktosa tidak ditebak dari nama bahan maupun foto AI. Status kembali ke "Belum diketahui" setiap kali formulir produk baru diisi atau setelah produk disimpan.
-- Apabila komposisi/BTP pemanis belum tersedia dan hasil teoritis A/B, estimasi juga ditahan sampai data diperiksa. Ambang numerik gula, natrium, dan lemak serta pengecualian susu plain yang sudah ada tidak diubah.
-- README.md ditulis ulang dalam format panduan proyek lengkap: identitas, fitur, penggunaan, alur, diagram, instalasi, privasi, pengujian, rollback, FAQ, roadmap dan hak penggunaan. Format disusun berdasarkan pola dokumentasi komprehensif yang diminta pengguna; README SARING asli tidak tersedia untuk perbandingan satu per satu.
-- Peningkatan terbatas pada input label, panduan dan metadata versi/cache. Tidak mengubah IDDSI, data/format backup, laporan, menu, footer, palet atau profil pengembang. Tidak ada perubahan skema data.
-- Hasil pengujian teknis di TEST_REPORT.md menggunakan data sintetis. Status tetap CANDIDATE/BETA, bukan validasi klinis/regulasi menyeluruh.
+# 1.0.0-rc9 | 2026-12-14 | Candidate
+- Add lexical ingredient review mapping and filter; retain raw ingredients and pending flags.
+- No sodium autofill, API, new menu, storage or formula change.
+- Local JSON remains separate; full domain/rights and runtime gates open.
 
-## 6.0-beta5.3, 2026-12-10
+# RC8 | 1.0.0-rc8 (2026-12-14)
 
-- FIX-01 / F-01: saat impor data label dari foto atau JSON untuk produk baru, kosongkan seluruh nilai produk lama sebelum mengisi bidang terbaca. Nilai `null` tetap kosong, dan setiap produk harus diverifikasi ulang terhadap kemasan.
-- FIX-01 / F-02: gunakan pola **simpan terlebih dahulu, lalu ubah state** untuk resep, jurnal makan, dan daftar produk. Ketika `localStorage` gagal, tampilkan pesan dan pertahankan isian maupun data lama. Pemeriksaan penghapusan gagal juga ditambahkan.
-- Input JSON label yang bukan objek ditolak tanpa membuat halaman gagal. Output pembacaan foto dibersihkan dengan parser yang sama dengan mode JSON manual.
-- Kode kalkulator, aturan IDDSI, Nutri-Level, laporan, modul backup (kecuali metadata versi), keamanan tab, URL, menu, footer, font, warna, dan identitas pengembang dipertahankan.
-- Pembaruan cache service worker dan metadata versi. Tidak ada perubahan skema data atau ketergantungan baru.
-- TDD: 16 skenario FIX01 mengalami kegagalan yang relevan pada baseline (8 dari 11 test pertama gagal) sebelum patch; pada kandidat 16/16 lulus. Regresi teknis dan uji simulasi PWA tercatat dalam TEST_REPORT.md.
-- **Kandidat BETA**, belum STABLE, belum dilakukan deployment atau validasi klinis.
+- Nonaktifkan gateway API dari entry point dan precache; arsip client RC7 tetap tidak terhubung.
+- Satukan prompt, tautan AI pribadi, JSON dan pemeriksaan dalam satu panel opsional; alternatif salin manual, JSON fence, dan pemeriksaan mode.
+- Enam kegiatan bersama, satu evaluasi profesional; submenu di bagian atas, footer dan beranda mengikuti mode. URL, database, CSS, formula dan penyimpanan dipertahankan.
+- Cache/version RC8; uji terbatas, bukan STABLE.
 
-## 6.0-beta5.2, 2026-12-10
+# RC7 | 1.0.0-rc7 (2026-12-14)
 
-- Mengganti 17 ikon panah identik pada tautan menu footer dengan **17 ikon vektor berbeda yang sesuai dengan fungsi tautannya** (jurnal, menu, kelas, rencana diet, label, tanya, makan, ukur, ringkasan, vitamin K, cek diri, kontrol, panduan, privasi, formula, riwayat, dan tentang). Ikon dekoratif menggunakan `aria-hidden`, teks tautan tetap terbaca pembaca layar.
-- Seluruh 18 teks/URL tautan footer dan atribusi kedua pengembang tetap sama, tanpa garis bawah, dengan warna hover dan fokus keyboard tetap dari token warna SANTAP. Tidak memakai library ikon eksternal.
-- Laporan kontrol 7/14/30 hari menambahkan **rincian berdasarkan tanggal yang benar-benar memiliki catatan**. Menampilkan jumlah entri makan, rerata porsi dimakan dari catatan, total cairan yang dicatat, berat timbang, dan checklist perawatan mulut pada tanggal terkait. Hari tanpa entri tidak dianggap asupan nol.
-- Tidak mengubah rumus gizi, logika pengamanan IDDSI, data, API PHP opsional, atau mekanisme backup. Kunci cache PWA dan metadata versi cadangan diperbarui. Format data tetap sama.
-- Uji terisolasi CSS/DOM/JS, regresi laporan, backup WebCrypto dan simulasi cache PWA dilakukan dengan data sintetis. Uji HTTPS produksi dan validasi klinis masih belum dilakukan.
-- Status **CANDIDATE/BETA**, bukan verifikasi klinis atau deployment.
+- Registry tetap Gemini/OpenRouter Free, konfirmasi Free Tier Gemini, capability gate dan konfigurasi aktif/nonaktif.
+- Cooldown isolate pada 429/5xx/network, bounded fallback dan metadata model requested/reported.
+- Status konfigurasi tanpa upstream, protokol RC7, persetujuan foto dibatalkan jika konfigurasi berubah, batas respons gateway.
+- Pilot terbatas; tidak ada jaminan billing/kuota atau audit domain, live API dan browser native belum ditutup.
 
+# RC6 | 1.0.0-rc6 (2026-12-14)
 
-## 6.0-beta5.1, 2026-12-09
+- NutriBestie dual API via gateway terpisah, mode manual/otomatis, tes koneksi sintetis, persetujuan foto, validasi draf dan token sesi.
+- Preservasi menu, CSS, data, formula; cache RC6; update FAQ dan dokumentasi.
+- Kandidat uji terbatas. Live API, full runtime, domain/rights belum ditutup.
 
-- Menyempurnakan semua tautan footer dengan **tanpa garis bawah**, **ikon panah kecil sebelum teks** pada seluruh daftar menu, dan perubahan warna saat hover atau fokus keyboard. Tautan merek tetap menggunakan logo SANTAP yang sudah tersedia.
-- Warna baru tidak ditambahkan: hover memakai token `--sage` (mint), normal memakai `--cream` (butter), latar tetap `--teal-900`; ikon mengikuti warna teks.
-- Penyesuaian fokus keyboard, target sentuh pada perangkat sentuh, dan preferensi pengurangan animasi.
-- Kunci cache PWA diubah sehingga tampilan terbaru dimuat setelah instalasi/update. Metadata versi cadangan diperbarui tanpa mengubah enkripsi atau format data.
-- Seluruh teks, URL, identitas pengembang, serta fitur P1 sampai P7 tidak diubah. Tidak ada fitur pengguna PLP/tendik yang ditambahkan.
-- Kandidat **BETA**, bukan rilis klinis atau penerapan produksi.
+# RC5 | 1.0.0-rc5 (2026-12-14)
 
-## 6.0-beta5, 2026-12-09
+- Panel telaah lokal Nusantara, validasi JSON, pencarian dan provenance. Tidak ada perubahan formula atau penyimpanan.
+- Dataset terpisah; hak dan unit natrium belum diverifikasi.
+- UPDATE parsial, bukan FULL.
 
-- Menambahkan laporan catatan untuk kontrol (pilihan 7/14/30 hari) yang dapat ditinjau, disalin, atau dicetak melalui browser. Tidak ada skor klinis baru atau penyimpanan tambahan.
-- Ringkasan menghindari penyamaan data tidak tercatat dengan nol; validasi data korup menghentikan penyusunan laporan.
-- Mode cetak membatasi konten yang dicetak pada laporan terpilih dan memperingatkan pengguna tentang informasi pribadi.
-- Service worker menyertakan `santap-laporan.js`; format cadangan `.santap` tidak berubah, penanda appVersion diperbarui.
+# RC4 | 1.0.0-rc4 (2026-12-13)
 
-## 6.0-beta4, 2026-12-09
+- Pencarian kandidat natrium lokal bersama untuk dua mode: OFF Indonesia dan staging Gizipedia/NilaiGizi.id, tanpa Shelfpedia baru.
+- Validasi angka mentah OFF, GTIN, basis, sumber dan konflik; per 100 g/mL tidak ditebak.
+- Draf kalkulator setelah konfirmasi label; konfirmasi kalkulator tetap wajib.
+- Penyimpanan tambahan hanya dalam sesi, tidak mengubah katalog atau data pribadi.
+- Version/cache diperbarui; 150 aset lama identik. Kandidat uji terbatas, tidak ada deployment.
 
-- Menambahkan pengaman **perubahan data lintas tab** pada browser yang sama: mendengarkan perubahan `pulih_*` dan `localStorage.clear()`, menampilkan peringatan aksesibel, membekukan isian (teks tetap dapat dipilih/disalin), dan menyediakan tombol muat ulang.
-- Perubahan preferensi tema tidak dianggap perubahan catatan pasien.
-- Memblokir fungsi penyimpanan catatan utama, modul v6, serta pemulihan cadangan bila tab sudah tertinggal. Kontrol baru yang dirender setelah peringatan ikut dinonaktifkan.
-- Memperbarui cache statis PWA agar memuat `santap-tab-guard.js` dan menghapus cache shell versi lama.
-- Tidak ada perubahan rumus klinis, IDDSI, database, API PHP, palet, identitas dan atribusi pengembang, maupun pilihan role PLP/tendik pengguna.
-- Uji browser sintetis serta WebCrypto nyata dan simulasi service worker telah dijalankan. Browser lingkungan pengujian **memblokir localhost**, sehingga uji dua tab pada origin sungguhan dan offline hosting tetap BLOCKED.
-- Status **CANDIDATE/BETA**, belum untuk keputusan klinis, data pasien nyata, atau deployment produksi.
+# RC2 | 1.0.0-rc2 (2026-12-11)
 
+- Enam kegiatan masyarakat dan 12 modul tenaga kesehatan; preferensi lokal, navigasi dan footer adaptif.
+- Kalkulator label per sajian ke gram/mL dan per porsi; Smart Kitchen dengan skenario Juhu, garam/MSG 393/123 mg/g dan data tak lengkap.
+- Telaah sebagian kriteria natrium CISDI, panduan edukasi PERSAGI, pusat referensi.
+- Tidak ada perubahan skema penyimpanan, data, foto, rumus core selain versi. Kandidat uji terbatas; tidak ada deployment.
 
-## 6.0-beta3, 2026-12-09
+# RC1 — 1.0.0-rc1 (2026-12-11)
 
-- Menambahkan cadangan data lokal **terenkripsi AES-256-GCM**, derivasi kunci PBKDF2-SHA256 (250.000 iterasi), salt dan IV acak melalui Web Crypto. Kata sandi tidak disimpan.
-- Memungkinkan impor berkas `.santap` pada browser lain dengan validasi format, ukuran, tipe data, batas klinis dasar, persetujuan eksplisit, dan percobaan pemulihan transaksi bila penyimpanan gagal. Data lama tidak digabung otomatis.
-- Setelah impor berhasil, kontrol pengubahan data dikunci sampai aplikasi dimuat ulang, untuk mencegah pengubahan catatan lama di layar yang belum disegarkan.
-- Memperbarui panduan awam, keamanan/privasi, FAQ pindah ponsel, serta cache PWA agar memasukkan `santap-backup.js`.
-- Menjaga tata letak, palet, footer, dua atribusi pengembang, P1 sampai P7, serta tidak menambahkan peran PLP/tendik sebagai pengguna.
-- Tidak ada server baru, akses data pasien, pengujian klinis, atau deployment produksi.
-- Status **CANDIDATE / BETA**. Pengujian interoperabilitas offline pada hosting HTTPS nyata belum dijalankan.
+- Tabel ALG 39 komponen, 6 kelompok, sumber BPOM 10/2026 Lampiran III.
+- Sumber produk kemasan dan telaah JSON sementara, validasi barcode, basis, satuan, status sumber, izin dan konfirmasi; tanpa penimpaan katalog atau catatan.
+- Versi/cache RC1; UI, seluruh aset, 12 modul, schema dan formula existing tetap.
+- Kandidat uji terbatas, bukan rilis publik stabil. Tidak ada dataset eksternal baru.
 
-## 6.0-beta2, 2026-12-09
+# CHANGELOG
 
-- Memisahkan kelengkapan rencana **makanan** dan **cairan**: pencatatan minum memerlukan level cairan, perencana menu memerlukan level makanan, keduanya harus disertai izin oral, penetap dan tanggal yang tercatat.
-- Mempertahankan rencana menu lama saat resep berubah atau status NPO; seluruh rencana lama ditandai **riwayat saja / tidak aktif** sampai diperiksa ulang. Menu beta1 tanpa pengaitan ke rencana saat ini ditandai historis, tanpa menghapus data.
-- Mengoreksi proses **Hapus semua data** agar nilai antropometri yang dibentuk ulang setelah reset tidak tertinggal di penyimpanan. Bila penghapusan gagal, UI memberikan peringatan.
-- Menaikkan kunci cache service worker ke `santap-shell-v6-beta2`; pengujian unit simulasi cache dilakukan, tetapi pengujian HTTPS offline sungguhan masih tertunda.
-- Mempertahankan 7 bab, P1 sampai P7, semua aset desain dan atribusi pengembang, serta tidak menambahkan akses pengguna PLP/tendik.
-- Status tetap **BETA**: konten/formula klinis dan endpoint AI opsional belum dinyatakan aman untuk produksi.
+## v0.8.6-alpha34
+- Panel referensi BPOM 10/2026 pada modul 01: enam ALG natrium, persen label, simulasi Nutri-Level minuman dengan guard kategori, pemanis, laktosa dan basis, sepuluh contoh takaran saji dan masa peralihan.
+- Tidak mengubah mesin konsumsi, AKG, acuan WHO, foto, desain atau penyimpanan.
 
-## 6.0-beta1, 2026-12-09
+## v0.8.5-alpha33
+- Alat referensi AKG read-only di modul 07: 21 kelompok dan lima tambahan maternal, natrium/kalium/klor. Sumber Tabel 3 Permenkes 28/2019. Tidak mengubah acuan WHO, data pengguna, aset atau CSS.
+- Panduan, rujukan dan cache diperbarui. Audit ALG/ING BPOM 10/2026 terpisah.
 
-- Peralihan tata letak ke **Buku Rawat + Teman Harian** dengan tujuh bab, akses cepat ponsel, dan desain token/palet tetap dari v5.4.
-- P1: pencatatan minum, berat timbang langsung, dan checklist perawatan mulut (semua tersimpan secara lokal).
-- P2: berkas PWA (`sw.js`, `manifest.webmanifest`, `icon.svg`) yang melakukan cache sumber statis saja.
-- P3: pencatatan pangan terkait warfarin yang opsional dan tidak memberi dosis.
-- P4: lima pertanyaan refleksi untuk pengasuh tanpa skor diagnosis.
-- P5: jadwal kontrol dan ekspor kalender `.ics` tanpa identitas pasien.
-- P6: perencana pelaksanaan menu dari daftar yang sudah dicatat dari rencana tenaga kesehatan, bukan generator resep atau kalkulator TKPI.
-- P7: tiga pelajaran dan kuis pengantar yang masih berstatus draf untuk review klinis.
-- Penguatan pengisian rencana IDDSI: status izin makan lewat mulut, penetap dan tanggal wajib sebelum disimpan; rencana lama tidak dihapus dan perlu konfirmasi ulang.
-- Tidak menjumlah/rata-ratakan formula berat badan antropometri yang berstatus uji; tidak membuat IMT klinis dari estimasi tersebut.
-- Memperbarui panduan dan matriks keterbatasan; menambahkan data v6 ke fungsi hapus data lokal.
-- Tidak menambahkan peran **PLP/tendik sebagai pengguna**. Identitas dan gelar pengembang tetap seperti v5.4.
+## v0.8.4-alpha32
+- Hotfix thumbnail beranda: frame blok, cover eksplisit pada gambar loaded, CSS URL berversi dan precache URL yang sama. Seluruh foto, hero, domain dan penyimpanan tetap.
 
-Status: **beta untuk pengujian dengan data sintetis**, bukan rekomendasi klinis atau rilis publik produksi.
+## v0.8.3-alpha31
 
-## 5.4, historis
+- Revisi khusus gambar beranda sesuai referensi pemilik: empat thumbnail full-bleed 4:3 dengan cover dan titik fokus, hero transparan diperbesar secara proporsional menggunakan foto asli. Identitas, susunan panel, teks, modul, kredit dan data tetap.
 
-- Nama SANTAP dan fitur dasar sesuai paket sumber yang diterima.
+## v0.8.2-alpha30
+
+- Hotfix beranda: lima foto dokumentasi pribadi sesuai kategori; kredit lengkap pemilik foto, framing contain responsif, cache versi baru. Tidak ada perubahan domain atau atlas.
+
+## v0.8.1-alpha29
+
+- Runtime hardening: penolakan penulisan snapshot lama di transaksi IndexedDB; ekspor membaca catatan tersimpan terbaru.
+- Precache reload, pembatasan URL cache, pemeriksaan hash foto atlas dan cache bertahap; tidak ada fallback beranda untuk halaman tak dikenal.
+- Batas waktu deteksi OCR opsional dan cleanup. Tesseract belum dibundel. Tidak ada perubahan database, foto, tema, atau 12 modul.
+
+## v0.8.0-alpha28
+- Tren natrium tercatat 7/30 hari pada Catatan makan: subtotal aktual, kelengkapan, rencana terpisah, kontributor berdasarkan nama, hari kosong bukan nol.
+- Tantangan Bijak Garam 30 Hari pada Kebiasaan sehat keluarga: konfirmasi tindakan hari ini, batal tanda, mulai ulang dengan konfirmasi, field cadangan opsional. Tidak ada klaim hasil klinis.
+- Pertahankan 12 modul, data, foto, desain dan mesin OCR sebelumnya. Kandidat uji lokal, tanpa deployment.
+
+## v0.7.9-alpha27
+- Smart Barcode: foto galeri/kamera (jika tersedia), BarcodeDetector opsional dan decoder lokal EAN-13/EAN-8/UPC-A untuk foto jelas, validasi checksum, pencarian tepat dengan konfirmasi serta fallback manual.
+- Label review: pisahkan hasil OCR tiap foto; pilih teks sebelum ekstraksi, jangan langsung mengisi natrium; tahan hasil lama setelah foto/route berubah. Tesseract mandiri belum dibundel, native OCR dan kamera belum diuji nyata.
+- Pertahankan katalog, foto, desain, 12 modul dan skema; sinkronisasi versi/cache, bukti uji dan distribusi. Kandidat uji lokal, bukan izin publikasi.
+
+## v0.7.8-alpha26
+- Audit struktur katalog, pencocokan 21 nilai natrium lokal dan 12 rujukan TKPI terhadap sumber, delapan kelompok kasus uji ilmiah sintetis dan instrumen telaah/UAT.
+- Perbaikan parser petunjuk label: jangan mengambil bagian angka bertanda, berkelompok, desimal atau rentang ambigu; angka eksplisit termasuk 0 mg tetap memerlukan konfirmasi.
+- Tidak ada data baru, perubahan desain, schema atau deployment; validasi ahli, hak sumber dan runtime native tetap terbuka.
+
+## v0.7.7-alpha25
+- Local Menu Planner dalam modul 07: menu lintas tanggal, waktu makan, kategori pangan, basis/jumlah, sumber dan konfirmasi; edit/hapus dan ringkasan per waktu makan.
+- Cari pangan/resep Dayak dan rujukan TKPI/umum; salin nama serta sumber tanpa mengisi otomatis nilai natrium. Draf hasil perhitungan dapat disalin ke form tanpa penyimpanan otomatis.
+- Total sehari hanya jika menu tidak kosong, semua nilai diketahui dan pengguna mengonfirmasi kelengkapan. Tidak menggabungkan rencana dengan konsumsi aktual.
+- Field cadangan opsional menuPlans, maksimal 200 komponen. Cadangan lama diterima. Ekspor terpisah sebelum rollback. Tidak ada perubahan nilai gizi, foto, desain atau jumlah modul.
+
+## v0.7.6-alpha24
+- Visual Portion Intelligence: contoh berat bersih yang ditimbang sendiri, kondisi pangan, tanggal, foto pribadi opsional, simpan/hapus/cadangan lokal.
+- Kalkulator dan resep menggunakan contoh gram hanya dengan nama cocok dan konfirmasi; berat lama ditandai sebagai perkiraan untuk porsi baru. Tidak mengisi natrium dari foto, tidak mengubah takaran awal resep.
+- Skema cadangan 1.0 menerima field portions opsional, maksimal 30 catatan; peringatan rollback karena versi lama mengabaikan field ini.
+- Data, atlas, desain, identitas, rumus dan 12 modul lama dipertahankan. Pengujian native IndexedDB/hosting belum terverifikasi.
+
+## v0.7.5-alpha23
+- Kepanjangan SARING ditampilkan secara konsisten: Sistem Analisis dan Rekomendasi Interaktif tentang Natrium dan Garam. Slogan tetap.
+- Modul resep menampilkan kontribusi natrium per bahan, sumber, basis angka dan perubahan awal/baru. Persentase tidak ditampilkan jika total tidak lengkap atau awal nol.
+- Identitas resep sumber dipertahankan pada contoh dan draf; perubahan masukan membatalkan hasil lama. Perubahan nama/basis mengosongkan angka dan sumber; perubahan satuan mengosongkan takaran.
+- Tidak ada perubahan database, foto, rumus dasar, desain palet atau skema penyimpanan. Pembatasan resep pengawetan tetap.
+- Paket untuk uji lokal/terbatas, hak redistribusi dan validasi ilmiah belum selesai.
+
+## v0.7.4-alpha22
+
+- Tambah atlas visual 119 aset, metadata berbasis ID dan pemetaan sumber; tidak mengubah data gizi.
+- Tambah tampilan visual di modul 04, foto resep di modul 06, dan pengelola foto satuan/massal (ZIP) dengan ekspor perubahan.
+- Hak publikasi belum dikonfirmasi; kandidat lokal saja.
+
+## v0.7.3-alpha21
+
+- Filter kelengkapan natrium, variasi ejaan pangan lokal, pencarian resep berdasarkan bahan dan status template.
+- Dua belas rujukan TKPI yang ditelusuri ke halaman dan kode pangan, terpisah dari data buku.
+- Pemilihan sumber per bahan dengan konfirmasi dan angka tetap kosong; perubahan satuan mengosongkan jumlah agar tidak ditafsirkan ulang.
+- Peringatan khusus wadi; data, desain, foto, dan penyimpanan lama tetap.
+
+## v0.7.2-alpha20
+
+- Pembingkaian foto potret Catat Makanan yang menjaga mangkuk tetap utuh dan terpusat tanpa mengubah file foto.
+- Menyelaraskan versi HTML, package.json, mesin dan cache.
+
+## v0.7.1-alpha19
+
+- Hotfix tampilan kartu **Catat makanan** dan kartu foto lain di beranda: posisi gambar diubah ke **center** agar subjek utama tidak terpotong ke sisi atas atau bawah.
+- Tidak ada perubahan data, database, atau isi modul.
+
+## v0.7.0-alpha18
+- Tambah 85 entri pangan lokal Dayak, 68 profil gizi pada daftar umum, 17 identitas tanpa tabel.
+- Tambah 75 contoh resep dari dua edisi, beserta 823 baris bahan, takaran, porsi dan profil gizi.
+- Proteksi nilai natrium kosong, pemilihan sumber, dan pengawetan; enam contoh dibatasi ke mode baca.
+- Ganti foto Catat Makanan dengan unggahan pengguna; hero, palet, footer dan tiga foto lainnya tetap.
+- Perbarui panduan, sumber, README, versi dan cache.
+
+## v0.6.4-alpha17
+- Hero baru: nasi campur hasil edit yang dipilih pengguna, foto sumber Kandhi Bharata / Pexels.
+- Gambar memenuhi tinggi hero pada desktop, teks tetap di kiri; ponsel menampilkan teks di atas gambar.
+- Kredit sumber dan keterangan penyuntingan AI pada overlay foto; seluruh empat foto kegiatan tetap asli dan tidak diubah.
+- Pembaruan versi, cache dan dokumentasi. Tidak ada perubahan mesin gizi atau database.
+
+## v0.6.3-alpha16
+- Beranda penuh dengan navigasi atas, hero foto lokal, panel natrium harian, dan kisi kartu yang mengikuti konsep Arang Oranye.
+- Memisahkan catatan kosong, angka tidak diketahui, dan kegagalan memuat penyimpanan.
+- Mempertahankan foto, kredit, 12 modul, katalog, palet, logo, footer, dan Montserrat.
+- Memperbarui README dan cache.
+
+## v0.6.2-alpha15
+- Palet #FF5001, #EFEFEF, #B3AEA8, #646368, #231F20 diterapkan pada kedua tema; warna ikon/logo diselaraskan tanpa mengubah bentuk.
+- Hapus penjelasan teknis pemuatan foto dari beranda. Kredit dan lisensi ditampilkan di atas foto melalui hover, keyboard atau sentuhan.
+- Empat deskripsi kegiatan diperpanjang dengan bahasa awam.
+- Warna kartu modul konsisten dalam satu baris pada lebar konten responsif; tidak ada warna acak per tiga modul.
+- PWA, README, pengujian dan dokumentasi diperbarui; katalog, foto, fungsi gizi dan penyimpanan tidak berubah.
+
+## v0.6.1-alpha14
+- Empat foto asli unggahan pengguna dioptimalkan ke WebP lokal dan tampil otomatis pada beranda.
+- Atribusi, lisensi, fallback dan desain dipertahankan. Tidak menggunakan AI generatif.
+- Cache PWA, README, versi dan tes foto diperbarui. Katalog, kalkulasi serta schema data tidak berubah.
+
+## v0.6.0-alpha13
+- Katalog 9.266 entri produk kemasan terpisah, pencarian nama/merek/kategori/barcode dan deteksi komposisi. Seluruh natrium produk tetap null.
+- Integrasi pilihan produk dengan label, kalkulator, detektor dan pembanding A/B.
+- Empat kartu beranda dengan foto nyata Wikimedia Commons opsional, atribusi dan fallback; unduhan foto lokal terblokir.
+- README, panduan, cache dan tes diperbarui.
+
+## v0.5.0-alpha12
+- Integrasi draf perhitungan dari label, kalkulator, bahan/porsi dan resep ke rencana harian serta catatan makan.
+- Alias Indonesia dan pencarian ejaan mirip terbatas; metadata katalog tetap asli.
+- Saran takaran saji dan jumlah sajian dari teks label yang jelas.
+- Konfirmasi kelengkapan konsumsi dan simulasi perubahan porsi; data tidak diketahui tidak dianggap nol.
+- Pintasan kegiatan pada beranda, pembaruan panduan, README, cache dan tes.
+- Palet, Montserrat, footer, 9.810 record, 12 modul dan schema penyimpanan tetap.
+
+## v0.4.7-alpha11
+- Perbaiki konflik warna teks dan latar pada kedua tema dengan pasangan semantik; pertahankan palet alpha10, gradasi, layout dan ilustrasi.
+- Perbaiki kontras kartu hero, navigasi, formulir, hasil, peringatan, panduan, FAQ dan footer.
+- Tambahkan bukti regresi kontras fixture Chromium. Cache dan versi diperbarui.
+
+## v0.4.6-alpha10
+- Revisi tema warna menggunakan palet unggahan: `#244855`, `#E64833`, `#874F41`, `#90AEAD`, `#FBE9D0`.
+- Tombol menu kiri dibuat lebih seragam; warna acak per modul dihilangkan, penekanan hanya untuk status aktif.
+- Tombol **Pengembang** di header dihapus; kredit pengembang tetap berada di footer kiri.
+- Menambahkan gradasi ala referensi website Gizi serta ilustrasi latar bertema gizi pada hero, panduan, dan footer.
+- Mode terang diperkuat agar tidak tampak datar, dengan panel, kartu, dan form yang lebih hidup.
+- Memperbarui cache PWA, warna manifest, README, serta dokumentasi versi.
+
+## v0.4.5-alpha9
+- Navigasi kiri berupa tombol berikon; warna dan hierarki kartu mengikuti pendekatan screenshot Jurusan Gizi tanpa menyalin paletnya.
+- Menulis ulang judul, label, bantuan, FAQ, dan 30 soal dengan bahasa yang lebih mudah dipahami.
+- Panduan untuk masyarakat diperluas menjadi 15 bagian dan 75 langkah; petunjuk hosting tetap dipisahkan di README.
+- Fitur bantuan AI dan pengelolaan data lanjutan dilipat sebagai bagian opsional; seluruh kontrol inti dipertahankan.
+- Footer diperjelas dan cache PWA diperbarui.
+
+## v0.4.4-alpha8
+- Tipografi UI diganti menjadi Montserrat 400–800.
+- Formulir dan tombol pilih file mewarisi font yang sama.
+- Palet, tata letak, footer, katalog 9.810 record, dan fungsi inti dipertahankan.
+
+## v0.4.3-alpha7
+- 3.319 record Indonesia ditambahkan sebagai katalog telaah otomatis: TKPI, NutriSurvey, dan AndraFarm.
+- Perbaikan namespace AndraFarm dan guard status kandidat.
+- Filter sumber pada database serta label sumber pada kalkulator dan resep diperbarui.
+
+## v0.4.2-alpha6
+- Footer mengikuti struktur SANTAP dengan kredit dua pengembang.
+- Satu paket root GitHub dengan README, katalog, panduan, FAQ, tes, dan dokumentasi.
+
+## v0.4.1-alpha5
+- Bundel referensi natrium dan pemuatan otomatis.
+- Deduplikasi ID saat pencarian tanpa menghapus data lama.
+
+## v0.4.0-alpha4
+- Redesign awal UI/UX SARING.
+- Penambahan rute `#guide` dan `#faq`.
+- Penambahan footer, topbar baru, serta perluasan bank soal modul literasi.
+
+## v1.0.0-rc3 (2026-12-11) - local harvested product review
+- Professional-only optional staging importer for Gizipedia and NilaiGizi, with source filtering, confirmation-gated calculation, strict provenance/URL and null handling. Base catalogue/diary unchanged.
+- Separate staging delivery; no scraped dataset in deployable application. 328 source records after deduplication; publication remains blocked by rights and scientific review.
+
+## RC5 FULL reconstruction | 2026-12-14
+- Assemble exact supplied RC2 parts and RC3/RC4/RC5 updates. Runtime unchanged. Correct stale RC4 cache expectation in C08 only. Add full assembly/rollback documentation. No functional regression or deployment claim.
+
+## RC11 (2026-12-15) - Scientific & User Validation candidate
+- Guard AI: mode 3/4/6 membersihkan semua angka gizi, basis dan takaran hasil AI; label 1/2/5 menolak angka gizi tanpa basis. Tidak mengubah kalkulator manual, prompt Copy, SANTAP, atau penyimpanan.
+- 43 synthetic tests authored; RC10.2 37 pass/6 fail, RC11 43 pass. Review queue and separate local validation lab; expert/UAT/AI/rights gates remain open.
+
+## RC11.1 (2026-12-15) - Nusantara Recipe Intelligence
+- Katalog Dayak/Nusantara satu area; filter wilayah, pagination, local opt-in persistence and clear.
+- Human-selected blank ingredient template; explicit basis/unit/porsi, no automatic nutrient or quantity transfer. Existing calculator, data, routes, CSS, personal AI and API-off preserved. Rights/domain/browser gates open.
